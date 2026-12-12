@@ -1393,7 +1393,7 @@
         <div class="hero-nav-list">
           <a class="hero-nav-btn" href="#hard-services" id="navBtnHard">⚙️ الخدمات الصلبة (1–6)</a>
           <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft">🏢 الخدمات الناعمة (7–13)</a>
-          <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses">🎓 الدورات التدريبية (1–13)</a>
+          <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses">🎓 الدورات التدريبية (1–14)</a>
           <a class="hero-nav-btn" href="#calculators-section" id="navBtnCalcs">🧮 الحاسبات الهندسية (27)</a>
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</a>
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (4)</a>
@@ -1425,7 +1425,7 @@
     <section class="section-block" id="courses-section">
       <div class="section-banner banner-hard">
         <h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2>
-        <span class="badge-count" id="coursesBadge">13 دورة</span>
+        <span class="badge-count" id="coursesBadge">14 دورة</span>
       </div>
 
       <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 6)</div>
@@ -2092,6 +2092,132 @@
         lessons: [
           { code: "13.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
           { code: "13.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
+        ]
+      },
+      {
+        id: 14, group: "hard",
+        titleAr: "14. أنظمة إدارة المباني المتقدمة (BMS)", titleEn: "14. Building Management Systems (BMS)",
+        levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
+        durationAr: "حوالي 2 س 30 د", durationEn: "~2h 30m",
+        learnAr: [
+          "فهم البنية الهرمية لنظام BMS (المجال Field، التحكم DDC، والإدارة Server) ومكونات المنظومة",
+          "اختيار وتصميم وحدات التحكم الرقمي المباشر (DDC) ولوحات التحكم وحساب نقاط الإدخال/الإخراج (I/O)",
+          "التعامل مع الحساسات والمشغلات (Sensors & Actuators) ومعادلات الإشارات التناظرية 0-10V / 4-20mA",
+          "إتقان بروتوكولات الاتصال BACnet وModbus ودمج أنظمة التكييف والكهرباء والإنذار والحريق والـ ELV",
+          "بناء الشاشات الرسومية والإنذارات والتسجيلات التاريخية (Trends) وتنفيذ الاختبار والتشغيل والتسليم (T&C)"
+        ],
+        learnEn: [
+          "Master 3-tier BMS architecture (Field, DDC Automation, Management Server) and core components",
+          "Size DDC controllers and control panels and calculate I/O point allocations",
+          "Work with sensors, actuators, and 0–10V / 4–20mA analog signal scaling formulas",
+          "Apply BACnet and Modbus protocols and integrate HVAC, electrical, fire alarm & ELV systems",
+          "Configure graphics, alarms, trend logging, and execute Testing, Commissioning & Handover (T&C)"
+        ],
+        lessons: [
+          {
+            code: "14.1",
+            ar: "نظرة عامة على BMS ومعمارية النظام (01)",
+            en: "BMS Overview & System Architecture (01)",
+            imgFile: "bms-01-overview-and-architecture.jpg",
+            noteAr: "التعرف على مفهوم نظام إدارة المباني، مستوياته الثلاثة (Field, Automation, Management)، وأنواعه، وأهميته في كفاءة الطاقة والراحة.",
+            noteEn: "Overview of BMS fundamentals, 3-tier hierarchy, system types, and role in energy efficiency, comfort, and safety."
+          },
+          {
+            code: "14.2",
+            ar: "مسار تدفق النظام ومعدات BMS الرئيسية (02)",
+            en: "BMS System Flow & Major Equipment (02)",
+            imgFile: "bms-02-system-flow-and-components.jpg",
+            noteAr: "تتبع مسار الإشارات والبيانات بين الحساسات والمشغلات ووحدات DDC ومحطات المشغل والمعدات الرئيسية مثل الخادم وبوابات الربط.",
+            noteEn: "Signal flow across field devices, DDC controllers, operator workstations, servers, gateways, and energy meters."
+          },
+          {
+            code: "14.3",
+            ar: "وحدات التحكم الرقمي المباشر DDC ومنطق التحكم (03)",
+            en: "DDC Controllers & HVAC Control Logic (03)",
+            imgFile: "bms-03-ddc-controllers-and-control-logic.jpg",
+            noteAr: "مكونات وحدات DDC (المعالج، وحدات I/O، الاتصال، الذاكرة، التغذية) ومخططات منطق التحكم للتكييف والإنارة والمحطات.",
+            noteEn: "DDC hardware components, standalone/modular types, and control logic flowcharts for HVAC, lighting, and plants."
+          },
+          {
+            code: "14.4",
+            ar: "الحساسات والمشغلات وإشارات التحكم (04)",
+            en: "BMS Sensors, Actuators & Signal Scaling (04)",
+            imgFile: "bms-04-sensors-and-actuators.jpg",
+            noteAr: "أنواع حساسات الحرارة والرطوبة وثاني أكسيد الكربون والضغط التفاضلي والمشغلات وحساب النسبة المئوية والدرجات من إشارة 4-20mA.",
+            noteEn: "Temperature, humidity, CO2, and differential pressure sensors, actuators, I/O types, and 4–20mA signal scaling."
+          },
+          {
+            code: "14.5",
+            ar: "بروتوكول الاتصال BACnet وشبكاته (05)",
+            en: "BACnet Communication Protocol & Topologies (05)",
+            imgFile: "bms-05-bacnet-communication-protocol.jpg",
+            noteAr: "خصائص بروتوكول BACnet القياسي المفتوح، الفروق بين BACnet/IP وBACnet MS/TP وBACnet/SC، وحساب أحمال الشبكة.",
+            noteEn: "Open ASHRAE BACnet standard, BACnet/IP vs. MS/TP and BACnet/SC comparison, network topologies, and bandwidth sizing."
+          },
+          {
+            code: "14.6",
+            ar: "بروتوكول الاتصال Modbus وأكواد الوظائف (06)",
+            en: "Modbus Communication Protocol & Function Codes (06)",
+            imgFile: "bms-06-modbus-communication-protocol.jpg",
+            noteAr: "العمل بنظام Master-Slave في Modbus RTU وModbus TCP، قراءة السجلات (Holding/Input Registers)، ومقارنته مع BACnet.",
+            noteEn: "Master-slave operation in Modbus RTU and TCP, function codes (01–16), register scaling examples, and Modbus vs. BACnet."
+          },
+          {
+            code: "14.7",
+            ar: "ربط أنظمة التكييف HVAC مع نظام BMS (07)",
+            en: "HVAC Equipment Integration with BMS (07)",
+            imgFile: "bms-07-hvac-equipment-integration.jpg",
+            noteAr: "ربط وحدات مناولة الهواء AHU والمراوح FCU والمبردات وأبراج التبريد والغلايات وصناديق VAV وحساب قدرة المروحة.",
+            noteEn: "Integrating AHUs, FCUs, chillers, cooling towers, boilers, and VAV/CAV boxes with control logic and fan power calculation."
+          },
+          {
+            code: "14.8",
+            ar: "ربط الأنظمة الكهربائية والإنذار والحريق وELV (08)",
+            en: "Electrical, Fire Alarm & ELV Integration (08)",
+            imgFile: "bms-08-electrical-fire-alarm-and-elv-integration.jpg",
+            noteAr: "مراقبة القدرة والطاقة الكهربائية، تكامل إشارات لوحة إنذار الحريق وإيقاف AHU، وربط كاميرات المراقبة والتحكم بالدخول والنداء العام.",
+            noteEn: "Electrical power/energy metering, fire alarm interlocks and AHU shutdown, and ELV integration (CCTV, access control, PA)."
+          },
+          {
+            code: "14.9",
+            ar: "الشاشات الرسومية والإنذارات وتسجيل البيانات (09)",
+            en: "BMS Graphics, Alarms & Trend Logging (09)",
+            imgFile: "bms-09-bms-graphics-alarms-and-monitoring.jpg",
+            noteAr: "تصميم الشاشات الرسومية للمخططات والمعدات، تصنيف أولويات الإنذارات، وضبط فترات تسجيل البيانات التاريخية Trend Logging.",
+            noteEn: "Overview and equipment graphics, alarm priority tiers, monitoring parameters, and historical trend logging intervals."
+          },
+          {
+            code: "14.10",
+            ar: "الاختبار والتشغيل الأولي والتسليم T&C (10)",
+            en: "BMS Testing, Commissioning & Handover (10)",
+            imgFile: "bms-10-testing-commissioning-and-handover.jpg",
+            noteAr: "مراحل الفحص المسبق والاختبار الوظيفي واختبار الشبكات والإنذارات، وضبط نقاط التشغيل، ومخرجات التسليم والتدريب.",
+            noteEn: "Pre-commissioning, functional and network/alarm tests, setpoint verification, as-built/O&M deliverables, and operator training."
+          },
+          {
+            code: "14.11",
+            ar: "أنظمة المباني الذكية وهيكلة التصميم (11)",
+            en: "Smart Building Systems & Architecture Design (11)",
+            imgFile: "bms-11-smart-building-systems-overview.jpg",
+            noteAr: "دمج BMS مع إنترنت الأشياء والتحليلات، وحساب إجمالي نقاط الإدخال والإخراج I/O لطابق يضم AHU والإنارة والحريق.",
+            noteEn: "Smart building architecture combining BMS, IoT, and analytics, plus a worked floor I/O calculation example."
+          },
+          {
+            code: "14.12",
+            ar: "معايير تصميم المباني الذكية ومؤشرات التشغيل (12)",
+            en: "Smart Building Design Criteria & Setpoints (12)",
+            imgFile: "bms-12-smart-building-design-and-kpis.jpg",
+            noteAr: "معايير الدقة ونطاقات التحكم للحرارة والرطوبة وCO2 وحساب مجال التحكم مع التباطؤ Hysteresis ودقة الحساس.",
+            noteEn: "Control accuracy, typical temperature/humidity/CO2 setpoints, and hysteresis control band calculation."
+          },
+          {
+            code: "14.13",
+            ar: "وحدات DDC ولوحات التحكم وتوزيع I/O (13)",
+            en: "DDC Controllers, Control Panels & I/O Sizing (13)",
+            imgFile: "bms-13-ddc-controllers-and-control-panels.jpg",
+            noteAr: "توزيع نقاط الإدخال والإخراج على الأنظمة المختلفة، اختيار سعة وحدة DDC، وحساب أبعاد لوحة التحكم مع هامش التوسع المستقبلي.",
+            noteEn: "System I/O allocation, selecting DDC point capacity, and sizing control panels with expansion margin."
+          }
         ]
       }
     ];
@@ -3574,8 +3700,6 @@
             <div class="lesson-diagram-wrap">
               <img
                 class="lesson-diagram-img"
-              <img
-                class="lesson-diagram-img"
                 src="${encodeURI("./" + l.imgFile)}"
                 data-file="${l.imgFile}"
                 data-module="${m.id}"
@@ -4252,7 +4376,7 @@ startxref
 
       document.getElementById("navBtnHard").textContent = isAr ? "⚙️ الخدمات الصلبة (1–6)" : "⚙️ Hard Services (1–6)";
       document.getElementById("navBtnSoft").textContent = isAr ? "🏢 الخدمات الناعمة (7–13)" : "🏢 Soft Services (7–13)";
-      document.getElementById("navBtnCourses").textContent = isAr ? "🎓 الدورات التدريبية (1–13)" : "🎓 Training Courses (1–13)";
+      document.getElementById("navBtnCourses").textContent = isAr ? "🎓 الدورات التدريبية (1–14)" : "🎓 Training Courses (1–14)";
       document.getElementById("navBtnCalcs").textContent = isAr ? "🧮 الحاسبات الهندسية (27)" : "🧮 Engineering Calculators (27)";
       document.getElementById("navBtnWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
       document.getElementById("navBtnTopics").textContent = isAr ? "📌 الموضوعات المهمة (4)" : "📌 Important Topics (4)";
@@ -4266,7 +4390,7 @@ startxref
       document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
 
       document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
-      document.getElementById("coursesBadge").textContent = isAr ? "13 دورة" : "13 Courses";
+      document.getElementById("coursesBadge").textContent = isAr ? "14 دورة" : "14 Courses";
       document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 6)" : "Hard Services (Modules 1 to 6)";
       document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 7 إلى 13)" : "Soft Services (Modules 7 to 13)";
 
