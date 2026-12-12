@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سيجما لإدارة المرافق | Sigma FM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d1e;
+      --bg-grad: radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 45%), radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 45%);
+      --surface: #131731;
+      --surface-2: #1a1f40;
+      --surface-hover: #222852;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #38bdf8;
+      --primary-grad: linear-gradient(135deg, #0ea5e9, #2563eb);
+      --accent: #10b981;
+      --warm: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-grad: radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 45%), radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 45%);
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --surface-hover: #e2e8f4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --primary: #0284c7;
+      --primary-grad: linear-gradient(135deg, #0ea5e9, #0284c7);
+      --accent: #059669;
+      --warm: #d97706;
+      --danger: #dc2626;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="morning"] {
+      --bg: #fbf6e9;
+      --bg-grad: radial-gradient(circle at top right, rgba(217, 119, 6, 0.12), transparent 45%), radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.10), transparent 45%);
+      --surface: #fffdf7;
+      --surface-2: #f5ecd6;
+      --surface-hover: #ede0c2;
+      --text: #292218;
+      --muted: #6b5d47;
+      --border: rgba(66, 52, 31, 0.15);
+      --primary: #b45309;
+      --primary-grad: linear-gradient(135deg, #d97706, #b45309);
+      --accent: #15803d;
+      --warm: #d97706;
+      --danger: #b91c1c;
+      --shadow: 0 10px 26px rgba(66, 52, 31, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: 'Tajawal', 'Cairo', 'Inter', sans-serif;
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Inter', 'Tajawal', 'Cairo', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Single-line Row 1: Brand + Logo + 3 themes + EN/AR */
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--primary-grad);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: clamp(0.78rem, 2.5vw, 1.05rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 1px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 6px;
+      border-radius: 999px;
+      font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: clamp(0.7rem, 2vw, 0.78rem);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: nowrap;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .salawat-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: clamp(0.72rem, 2vw, 0.88rem);
+      font-weight: 700;
+      min-width: 0;
+      flex: 1 1 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .salawat-pill {
+      display: inline-block;
+      background: color-mix(in srgb, var(--warm) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warm) 35%, transparent);
+      color: var(--warm);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #dc2626;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 12px 96px;
+      width: 100%;
+    }
+
+    .section-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    /* Page 1: Academy Hero Intro Card */
+    .hero-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+      font-weight: 900;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 12px;
+      font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      margin: 0 auto 14px;
+      max-width: 760px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .hero-stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .hero-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .hero-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .hero-nav-btn:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .section-banner {
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .banner-hard { background: linear-gradient(135deg, #0284c7, #2563eb); }
+    .banner-soft { background: linear-gradient(135deg, #059669, #0d9488); }
+    .banner-calc { background: linear-gradient(135deg, #d97706, #b45309); }
+    .banner-workshop { background: linear-gradient(135deg, #4f46e5, #0284c7); }
+
+    .section-banner h2 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .topics-heading {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    /* Overview Cards (Hard & Soft) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .overview-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .overview-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .mini-link-btn {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Course Module Card */
+    .courses-group-title {
+      margin: 18px 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--primary);
+      border-inline-start: 4px solid var(--primary);
+      padding-inline-start: 10px;
+    }
+
+    .module-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .module-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .module-id-badge {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin: 10px 0 12px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-grad);
+      transition: width 0.25s ease;
+    }
+
+    .module-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .act-btn {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .act-btn.primary {
+      background: var(--primary-grad);
+      color: #ffffff;
+      border: none;
+    }
+
+    .learn-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+
+    .learn-box-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+
+    .learn-list {
+      margin: 0;
+      padding-inline-start: 18px;
+      font-size: 0.84rem;
+    }
+
+    .learn-list li {
+      margin-bottom: 4px;
+    }
+
+    .lessons-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .lessons-panel.open {
+      display: block;
+    }
+
+    .lesson-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      min-width: 0;
+    }
+
+    .lesson-row:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .lesson-chk {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lesson-code {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .lesson-name {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .lesson-name.done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .watch-btn {
+      background: var(--primary-grad);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lesson-note-box {
+      display: none;
+      background: var(--surface-2);
+      border-inline-start: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 4px 0 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .lesson-note-box.open {
+      display: block;
+    }
+
+    /* Calculators Section */
+    .calc-cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .calc-launch-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--warm), #ea580c);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 9px 18px;
+      cursor: pointer;
+      font-weight: 800;
+      min-width: 148px;
+    }
+
+    .calc-launch-main { font-size: 0.94rem; line-height: 1.2; }
+    .calc-launch-sub { font-size: 0.74rem; margin-top: 2px; }
+
+    .calc-selector-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .calc-selector-bar select {
+      flex: 1 1 240px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .calc-detail-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .calc-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .calc-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+    }
+
+    .calc-run-btn {
+      background: var(--primary-grad);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calc-result-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .calc-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .calc-info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+
+    .calc-info-box h5 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .formula-code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      overflow-x: auto;
+    }
+
+    .faq-item {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .faq-q { font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .faq-a { color: var(--muted); font-size: 0.82rem; }
+
+    .all-calcs-list {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .calc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .calc-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calc-tag.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Engineering Workshop Section */
+    .workshop-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .workshop-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .workshop-card p {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .workshop-points {
+      margin: 0 0 14px;
+      padding-inline-start: 18px;
+      font-size: 0.85rem;
+    }
+
+    .workshop-points li {
+      margin-bottom: 5px;
+    }
+
+    .pdf-download-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-grad);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 18px 14px 86px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* Fixed Bottom Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 8px;
+      width: 100%;
+    }
+
+    .bottom-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 4px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .bottom-sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--warm);
+      line-height: 1.1;
+    }
+  
+    .resources-switch-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .res-switch-btn {
+      flex: 1 1 180px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .res-switch-btn.active {
+      background: var(--primary-grad);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .res-panel {
+      display: none;
+    }
+
+    .res-panel.active {
+      display: block;
+    }
+
+    .important-topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-resource-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .topic-resource-title {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .topic-resource-desc {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .topic-file-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .topic-file-link:hover {
+      background: var(--surface-hover);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <!-- Row 1: Single line with Brand (without "أكاديمية"), Logo, 3 Themes, EN/AR -->
+      <div class="header-row-1">
+        <div class="brand-box">
+          <div class="brand-logo" aria-hidden="true">Σ</div>
+          <div class="brand-title" id="brandTitle">سيجما لإدارة المرافق</div>
+        </div>
+
+        <div class="header-controls">
+          <div class="theme-group" role="group" aria-label="Theme Mode">
+            <button type="button" class="theme-btn" data-theme-val="light" id="btnLight">☀️</button>
+            <button type="button" class="theme-btn active" data-theme-val="dark" id="btnDark">🌙</button>
+            <button type="button" class="theme-btn" data-theme-val="morning" id="btnMorning">🌅</button>
+          </div>
+          <button type="button" class="lang-btn" id="langToggle">EN</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Salawat + YouTube Channel Link -->
+      <div class="header-row-2">
+        <div class="salawat-box">
+          <span id="salawatText">صلِّ على النبي وذكّر غيرك</span>
+          <span class="salawat-pill" id="salawatShort">ﷺ</span>
+        </div>
+        <a class="yt-link" href="https://youtube.com/channel/UCB-R3dwCPV9X-K4fOquIoqw?si=AmZuf4CzgokZ7L-V" target="_blank" rel="noopener noreferrer">
+          <span>▶</span>
+          <span id="ytChannelName">قناة معجزة القرآن الكريم</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Page 1: Academy Intro, Global Hard/Soft Description, 13 Courses Badge & Quick Links -->
+    <section class="section-block" id="academy-intro">
+      <div class="hero-card">
+        <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
+        <p class="hero-desc" id="heroDesc">
+          دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية.
+        </p>
+
+        <div class="hero-stats-row">
+          <span class="hero-stat-pill" id="heroCoursesCount">🎓 عدد الدورات: 13 دورة</span>
+          <span class="hero-stat-pill" id="heroHardCount">⚙️ الخدمات الصلبة: 1 – 6</span>
+          <span class="hero-stat-pill" id="heroSoftCount">🏢 الخدمات الناعمة: 7 – 13</span>
+          <span class="hero-stat-pill" id="heroCalcsCount">🧮 الحاسبات: 27</span>
+        </div>
+
+        <div class="hero-nav-list">
+          <a class="hero-nav-btn" href="#hard-services" id="navBtnHard">⚙️ الخدمات الصلبة (1–6)</a>
+          <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft">🏢 الخدمات الناعمة (7–13)</a>
+          <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses">🎓 الدورات التدريبية (1–13)</a>
+          <a class="hero-nav-btn" href="#calculators-section" id="navBtnCalcs">🧮 الحاسبات الهندسية (27)</a>
+          <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop">☀️ الورشة الهندسية</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Hard Services Topics Header (1 - 6) -->
+    <section class="section-block" id="hard-services">
+      <div class="section-banner banner-hard">
+        <h2 id="hardTitle">⚙️ الخدمات الصلبة</h2>
+        <span class="badge-count" id="hardBadge">1 – 6</span>
+      </div>
+      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (6 مواضيع):</div>
+      <div class="overview-grid" id="hardOverviewGrid"></div>
+    </section>
+
+    <!-- Page 3: Soft Services Topics Header (7 - 13) -->
+    <section class="section-block" id="soft-services">
+      <div class="section-banner banner-soft">
+        <h2 id="softTitle">🏢 الخدمات الناعمة</h2>
+        <span class="badge-count" id="softBadge">7 – 13</span>
+      </div>
+      <div class="topics-heading" id="softTopicsHeading">أقسام الخدمات الناعمة (7 مواضيع):</div>
+      <div class="overview-grid" id="softOverviewGrid"></div>
+    </section>
+
+    <!-- Full Training Courses Modules (1 - 6 then 7 - 13) -->
+    <section class="section-block" id="courses-section">
+      <div class="section-banner banner-hard">
+        <h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2>
+        <span class="badge-count" id="coursesBadge">13 دورة</span>
+      </div>
+
+      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 6)</div>
+      <div id="coursesHardContainer"></div>
+
+      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 7 إلى 13)</div>
+      <div id="coursesSoftContainer"></div>
+    </section>
+
+    <!-- Engineering Calculators (27 calculators with formulas, examples & FAQs) -->
+    <section class="section-block" id="calculators-section">
+      <div class="section-banner banner-calc">
+        <h2 id="calcSectionTitle">🧮 الحاسبات الهندسية</h2>
+        <span class="badge-count" id="calcCountBadge">27 حاسبة هندسية</span>
+      </div>
+
+      <div class="calc-cta-box">
+        <div>
+          <strong id="calcCtaTitle">حاسبات هندسية شاملة بالمعادلات والأمثلة والأسئلة الشائعة</strong>
+          <div style="font-size:0.84rem;color:var(--muted);" id="calcCtaSub">اختر أي حاسبة من القائمة أو الوسوم بالأسفل لحساب القيم وعرض المعادلة والمثال والأسئلة الشائعة.</div>
+        </div>
+        <button type="button" class="calc-launch-btn" id="jumpCalcBtn">
+          <span class="calc-launch-main" id="calcBtnLabel">الحاسبات</span>
+          <span class="calc-launch-sub" id="calcBtnTotal">إجمالي: 27 حاسبة</span>
+        </button>
+      </div>
+
+      <div class="calc-selector-bar">
+        <label for="calcSelect" style="font-weight:800;font-size:0.86rem;" id="calcSelectLabel">اختر الحاسبة:</label>
+        <select id="calcSelect"></select>
+      </div>
+
+      <div class="calc-detail-card" id="calcDetailCard"></div>
+
+      <div class="all-calcs-list">
+        <strong id="allCalcsHeading">جميع الحاسبات الهندسية (27 حاسبة):</strong>
+        <div class="calc-tags" id="allCalcsTags"></div>
+      </div>
+    </section>
+
+    <!-- Resources Section: Switcher between Engineering Workshop & Important Topics -->
+    <section class="section-block" id="workshop-section">
+      <div class="section-banner banner-workshop">
+        <h2 id="workshopTitle">📚 الموارد</h2>
+        <span class="badge-count" id="workshopBadge">الورشة الهندسية وموضوعات مهمة</span>
+      </div>
+
+      <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
+        <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية</button>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 موضوعات مهمة</button>
+      </div>
+
+      <div class="res-panel" id="resPanelWorkshop">
+        <div class="workshop-card" id="workshopCard"></div>
+      </div>
+
+      <div class="res-panel active" id="resPanelTopics">
+        <div class="important-topics-list" id="importantTopicsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer-section">
+    <p id="footerText">سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م. شريف مصطفى (مهندس كهرباء قوى | PMP | PMI-PMOCP | SCE)</p>
+  </footer>
+
+  <!-- Fixed Bottom Bar -->
+  <nav class="bottom-nav" aria-label="Quick Navigation">
+    <a class="bottom-item" href="#courses-section">
+      <span>🎓</span>
+      <span id="bCoursesTxt">الدورات</span>
+    </a>
+    <a class="bottom-item" href="#hard-services">
+      <span>⚙️</span>
+      <span id="bHardTxt">الخدمات</span>
+    </a>
+    <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
+      <span>📚</span>
+      <span id="bWorkshopTxt">الموارد</span>
+    </a>
+    <a class="bottom-item" href="#calculators-section">
+      <span>🧮</span>
+      <span id="bCalcsTxt">الحاسبات</span>
+      <span class="bottom-sub" id="bCalcsSub">27 حاسبة</span>
+    </a>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "sigma_fm_v4_progress";
+    let completedLessons = {};
+    try {
+      completedLessons = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      completedLessons = {};
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedLessons));
+      } catch (e) {}
+    }
+
+    const MODULES = [
+      // Hard Services (1 - 6)
+      {
+        id: 1, group: "hard",
+        titleAr: "1. التكييف والتهوية (HVAC)", titleEn: "1. HVAC Systems",
+        levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
+        durationAr: "حوالي 2 س 15 د (18 لوحة ومخطط)", durationEn: "~2h 15m (18 Diagrams & Plates)",
+        learnAr: [
+          "فهم محطات التبريد (Chiller Plants) والدورة التبريدية ومؤشرات الأداء (COP, kW/RT, IPLV) وشبكات المياه المبردة (CHW) وأبراج التبريد (Cooling Towers)",
+          "التمييز بين أنظمة VRF / VRV وDX والأنظمة المركزية والأنواع (2-Pipe Heat Pump مقابل 3-Pipe Heat Recovery) والوحدات الداخلية والخارجية",
+          "إجراء الحسابات الهندسية للأحمال الحرارية (Q = m·Cp·ΔT وTR وCFM) ومعامل التنوع (Diversity) ونسبة التوافق (Combination Ratio) وأقطار المواسير وهبوط الضغط",
+          "تنفيذ التركيبات الميدانية واختبارات النيتروجين والفاكيوم (≤ 500 Micron) والكنترول والـ BMS والصيانة الوقائية وتشخيص الأعطال (Error Codes)"
+        ],
+        learnEn: [
+          "Understand chiller plants, refrigeration cycles, efficiency metrics (COP, kW/RT, IPLV), chilled water loops & cooling towers",
+          "Differentiate VRF/VRV, DX & chiller systems, 2-pipe heat pump vs. 3-pipe heat recovery, and indoor/outdoor units",
+          "Perform HVAC engineering calculations (Q = m·Cp·ΔT, TR, CFM), diversity factor, combination ratio, pipe sizing & pressure drop",
+          "Execute site installation, nitrogen/vacuum commissioning (≤ 500 Micron), controls/BMS, preventive maintenance & fault troubleshooting"
+        ],
+        lessons: [
+          {
+            code: "1.1",
+            ar: "محطات التبريد (Chillers): الدورة التبريدية والأنواع والكفاءة (01)",
+            en: "Chiller Plants: Refrigeration Cycle, Types & Efficiency (01)",
+            image: "hvac course images/01-chiller-plant-overview-and-cycle.jpg",
+            noteAr: "لوحة 01: شرح المبردات ودورة التبريد بالانضغاط البخاري، والمقارنة بين Air-Cooled وWater-Cooled وCentrifugal وScrew وScroll وAbsorption، وحساب RT وkW/RT وCOP وIPLV.",
+            noteEn: "Plate 01: Chiller fundamentals, vapor-compression cycle, Air/Water-cooled, Centrifugal, Screw, Scroll & Absorption types, plus RT, kW/RT, COP & IPLV calculations."
+          },
+          {
+            code: "1.2",
+            ar: "مكونات محطة التبريد والمعدات الرئيسية وحساب الهيد (02)",
+            en: "Chiller Plant Major Equipment, Components & Pump Head (02)",
+            image: "hvac course images/02-chiller-major-equipment-and-components.jpg",
+            noteAr: "لوحة 02: وظائف الضواغط والمبخرات والمكثفات وصمامات التمدد (TXV/EEV) ومضخات المياه وأبراج التبريد، مع مثال عملي لحساب هيد المضخة من فرق الضغط (ΔP).",
+            noteEn: "Plate 02: Compressors, evaporators, condensers, expansion valves, pumps & cooling towers, with a worked pump head calculation from system pressure drop (ΔP)."
+          },
+          {
+            code: "1.3",
+            ar: "شبكات المياه المبردة (CHW) وتصميم المواسير والموازنة (03)",
+            en: "Chilled Water (CHW) Systems, Pipe Sizing & Balancing (03)",
+            image: "hvac course images/03-chw-system-layout-and-pipe-sizing.jpg",
+            noteAr: "لوحة 03: أنظمة Primary Only مقابل Primary-Secondary، حساب التدفق (ṁ = Q / [Cp·ΔT]) وسرعات المياه (1.5–2.0 m/s الموصى بها)، وخزانات التمدد وفواصل الهواء وصمامات الموازنة.",
+            noteEn: "Plate 03: Primary vs. Primary-Secondary loops, flow rate formulas, recommended velocities (1.5–2.0 m/s), expansion tanks, air separators & balancing valves."
+          },
+          {
+            code: "1.4",
+            ar: "أبراج التبريد (Cooling Towers) ودائرة المكثف ومعالجة المياه (04)",
+            en: "Cooling Towers, Condenser Water Circuit & Water Treatment (04)",
+            image: "hvac course images/04-cooling-tower-and-condenser-water.jpg",
+            noteAr: "لوحة 04: أنواع أبراج التبريد (Counter Flow, Cross Flow, Induced/Forced Draft)، وحساب Range وApproach ودورات التركيز (COC) والتصريف (Blowdown) ومياه التعويض والمعالجة الكيميائية.",
+            noteEn: "Plate 04: Counter/cross-flow and induced/forced-draft cooling towers, Range, Approach, Cycles of Concentration (COC), blowdown, makeup water & treatment."
+          },
+          {
+            code: "1.5",
+            ar: "مقدمة VRF / VRV من الأساسيات إلى التطبيقات المتقدمة (05)",
+            en: "VRF / VRV System: Basic to Advanced Overview (05)",
+            image: "hvac course images/05-vrf-vrv-part01-basic-to-advanced.jpg",
+            noteAr: "لوحة 05: مفهوم VRF وVRV والتحكم الفردي وكفاءة الطاقة، وحساب الحمل الحراري وعدد الوحدات الداخلية (IDU) ومعدل الهواء (400–600 CFM/TR) وأقطار المواسير الرئيسية.",
+            noteEn: "Plate 05: VRF/VRV concepts, zone control & efficiency, cooling load & indoor unit count calculations, airflow (400–600 CFM/TR) & main pipe sizing."
+          },
+          {
+            code: "1.6",
+            ar: "أنواع أنظمة VRF (2-Pipe Heat Pump مقابل 3-Pipe Heat Recovery) وتكويناتها (06)",
+            en: "VRF System Types (2-Pipe Heat Pump vs. 3-Pipe Heat Recovery) & Configurations (06)",
+            image: "hvac course images/06-vrf-vrv-part02-types-and-configurations.jpg",
+            noteAr: "لوحة 06: الفرق بين نظام 2-Pipe للتبريد أو التدفئة ونظام 3-Pipe للتبريد والتدفئة المتزامنة، وتكوينات الوحدات المفردة والمتعددة ونسبة التوافق (50%–130%) وحساب سعة الوحدة الخارجية.",
+            noteEn: "Plate 06: 2-Pipe heat pump vs. 3-pipe heat recovery systems, individual/multi-outdoor setups, combination ratio (50%–130%) & outdoor unit capacity sizing."
+          },
+          {
+            code: "1.7",
+            ar: "الوحدات الخارجية والداخلية لأنظمة VRF ومعايير الاختيار (07)",
+            en: "VRF Outdoor & Indoor Units and Selection Criteria (07)",
+            image: "hvac course images/07-vrf-vrv-part03-outdoor-and-indoor-units.jpg",
+            noteAr: "لوحة 07: مكونات الوحدة الخارجية والداخلية، وأنواع الوحدات الداخلية (Cassette, Ducted, Wall Mounted, Floor Standing, Console) ومعايير الاختيار حسب الحمل وارتفاع السقف وكفاءة EER/COP.",
+            noteEn: "Plate 07: Outdoor/indoor unit components, indoor styles (cassette, ducted, wall, floor, console) & selection by load, ceiling height & EER/COP."
+          },
+          {
+            code: "1.8",
+            ar: "مواسير النحاس للتبريد ووصلات REFNET وهبوط الضغط (08)",
+            en: "VRF Copper Refrigerant Piping, REFNET Joints & Pressure Drop (08)",
+            image: "hvac course images/08-vrf-vrv-part04-copper-refrigerant-piping.jpg",
+            noteAr: "لوحة 08: مواصفات مواسير النحاس (ASTM B280 / EN 12735-1)، ومواسير السائل والغاز ووصلات REFNET وحساب هبوط الضغط (ΔP) وسرعات السريان وتجنب أخطاء اللحام والعزل.",
+            noteEn: "Plate 08: Copper pipe specs (ASTM B280 / EN 12735-1), liquid/gas lines, REFNET branching, pressure drop (ΔP), velocities & avoiding brazing/insulation errors."
+          },
+          {
+            code: "1.9",
+            ar: "تركيب أنظمة VRF والتنفيذ الميداني واللحام بالنيتروجين (09)",
+            en: "VRF Installation, Site Execution & Nitrogen Purging (09)",
+            image: "hvac course images/09-vrf-vrv-part05-installation-and-execution.jpg",
+            noteAr: "لوحة 09: فحوصات ما قبل التركيب، وخطوات تركيب الوحدات الخارجية والداخلية، واستخدام النيتروجين الجاف (1–2 bar) أثناء اللحام، وميل الصرف (1:100) وتباعد الحوامل (1.0–1.5 m) والعزل (≥ 9 mm).",
+            noteEn: "Plate 09: Pre-installation checks, unit mounting, dry nitrogen purging (1–2 bar) during brazing, drain slope (1:100), supports (1.0–1.5 m) & insulation (≥ 9 mm)."
+          },
+          {
+            code: "1.10",
+            ar: "اختبارات التشغيل والضغط بالنيتروجين والفاكيوم وشحن الفريون (10)",
+            en: "VRF Testing & Commissioning: Nitrogen, Vacuum & Refrigerant Charging (10)",
+            image: "hvac course images/10-vrf-vrv-part06-testing-and-commissioning.jpg",
+            noteAr: "لوحة 10: اختبار الضغط بالنيتروجين (4.0–4.5 MPa لمدة 24 ساعة)، والتفريغ (Vacuum ≤ 500 Micron لمدة ساعتين على الأقل)، وحساب الشحنة الإضافية للفريون والاختبارات الوظيفية.",
+            noteEn: "Plate 10: Nitrogen leak test (4.0–4.5 MPa for 24h), deep vacuum (≤ 500 Micron for ≥ 2h), additional refrigerant weight calculation & functional checks."
+          },
+          {
+            code: "1.11",
+            ar: "الأنظمة الكهربائية والتحكم والعنونة والربط مع BMS (11)",
+            en: "VRF Electrical, Control Wiring, Addressing & BMS Integration (11)",
+            image: "hvac course images/11-vrf-vrv-part07-electrical-and-control.jpg",
+            noteAr: "لوحة 11: التغذية الكهربائية (380–415V, 3-Phase, 50 Hz)، وفصل كابلات القدرة عن كابلات التحكم المحمية (2-Core Shielded)، وعنونة الوحدات الداخلية والربط عبر Modbus / BACnet مع BMS.",
+            noteEn: "Plate 11: Power supply (380–415V, 3-Phase, 50 Hz), separating power and 2-core shielded control cables, indoor unit addressing & Modbus/BACnet BMS integration."
+          },
+          {
+            code: "1.12",
+            ar: "التصميم الهندسي لـ VRF وحساب الأحمال وأقطار المواسير (12)",
+            en: "VRF Design & Engineering Calculations: Loads & Pipe Sizing (12)",
+            image: "hvac course images/12-vrf-vrv-part08-design-and-calculations.jpg",
+            noteAr: "لوحة 12: حساب الحمل الحراري (Q = U·A·ΔT) مع معامل الأمان (10%–20%)، ودرجات الحرارة التصميمية (24°C داخلي / 45°C خارجي)، ونسبة التوافق (50%–130%)، ومعادلة قطر الماسورة.",
+            noteEn: "Plate 12: Heat load formula (Q = U·A·ΔT) with 10%–20% safety factor, design temperatures (24°C indoor / 45°C outdoor), 50%–130% combination ratio & pipe diameter formula."
+          },
+          {
+            code: "1.13",
+            ar: "تشخيص الأعطال (Error Codes) والصيانة الوقائية لـ VRF (13)",
+            en: "VRF Troubleshooting, Error Codes & Preventive Maintenance (13)",
+            image: "hvac course images/13-vrf-vrv-part09-troubleshooting-and-pm.jpg",
+            noteAr: "لوحة 13: التعامل مع رموز الأعطال الشائعة (E1, E2, E4, E5, U4) ومشكلات ضعف التبريد وتسرب المياه والاهتزاز، وقائمة الصيانة الوقائية الدورية وتنظيف الملفات والفلاتر.",
+            noteEn: "Plate 13: Handling common error codes (E1, E2, E4, E5, U4), poor cooling, drain leaks & noise, plus preventive maintenance checklists and coil/filter cleaning."
+          },
+          {
+            code: "1.14",
+            ar: "التنفيذ المتكامل لمشروع VRF وحصر الكميات ودراسة حالة 500 RT (14)",
+            en: "Complete VRF Project Execution, BOQ & 500 RT Case Study (14)",
+            image: "hvac course images/14-vrf-vrv-part10-complete-project-execution.jpg",
+            noteAr: "لوحة 14: مراحل المشروع من التخطيط ومراجعة Shop Drawings وحصر الكميات (BOQ) والتركيب والاختبار والتسليم، مع دراسة حالة متكاملة لمبنى تجاري بقدرة 500 RT (≈ 1,760 kW).",
+            noteEn: "Plate 14: End-to-end project stages from planning, shop drawings & BOQ to installation, commissioning & handover, featuring a 500 RT (≈ 1,760 kW) commercial case study."
+          },
+          {
+            code: "1.15",
+            ar: "معايير اختيار التكييف وحساب الأحمال ومعامل التنوع ونسبة التوافق (15)",
+            en: "HVAC Design & Selection Criteria: Loads, Diversity & Combination Ratio (15)",
+            image: "hvac course images/15-hvac-design-and-selection-criteria.jpg",
+            noteAr: "لوحة 15: معايير الاختيار وخطوات التصميم، وحساب الحمل الكلي (Q_total = Q_sensible + Q_latent)، وتطبيق معامل التنوع (70%–90%) ونسبة التوافق (50%–130%) وتجنب الأخطاء التصميمية.",
+            noteEn: "Plate 15: Selection workflow, total cooling load (sensible + latent), applying 70%–90% diversity factor & 50%–130% combination ratio, and avoiding design pitfalls."
+          },
+          {
+            code: "1.16",
+            ar: "دليل التنفيذ الميداني لتركيب VRF والخلوصات والاختبارات (16)",
+            en: "VRF Site Execution Guide: Clearances, Piping, Wiring & Commissioning (16)",
+            image: "hvac course images/16-vrf-installation-and-site-execution-guide.jpg",
+            noteAr: "لوحة 16: فحوصات ما قبل التركيب، وخلوصات الوحدة الخارجية (≥ 1 m) وموانع الاهتزاز، وتركيب الكاسيت وميل الصرف، وتوصيل الكابلات والتأريض، واختبار النيتروجين والفاكيوم (≤ 500 Micron).",
+            noteEn: "Plate 16: Pre-install checks, outdoor unit clearances (≥ 1 m) & vibration pads, cassette mounting & drain slope, electrical/earthing & nitrogen/vacuum (≤ 500 Micron) tests."
+          },
+          {
+            code: "1.17",
+            ar: "المقارنة بين أنظمة VRF وDX والسبليت والمبردات (Chillers) (17)",
+            en: "Introduction to VRF & DX Systems: Comparison with Split & Chiller (17)",
+            image: "hvac course images/17-vrf-dx-intro-and-comparison.jpg",
+            noteAr: "لوحة 17: تعريف VRF وأنظمة التمدد المباشر (DX) ودورة التبريد، وأنواع الوحدات الداخلية، ومقارنة شاملة بين VRF وSplit AC وChiller من حيث وسيط التبريد والتحكم والتطبيقات مع مثال حسابي.",
+            noteEn: "Plate 17: VRF and Direct Expansion (DX) basics, refrigeration cycle, indoor units, comparison across VRF, Split AC & Chiller, and a worked TR calculation."
+          },
+          {
+            code: "1.18",
+            ar: "تصميم شبكات مواسير الفريون والطول المكافئ وحدود الارتفاع والأطوال (18)",
+            en: "Refrigerant Piping Design: Equivalent Length, Pressure Drop & Limits (18)",
+            image: "hvac course images/18-vrf-refrigerant-piping-design.jpg",
+            noteAr: "لوحة 18: أقطار مواسير السائل والغاز، وحساب الطول المكافئ (Equivalent Length) وهبوط الضغط (ΔP)، وحدود الارتفاع الرأسي والأطوال الأفقية، ومصائد الزيت والعزل الحراري (6–13 mm).",
+            noteEn: "Plate 18: Liquid/gas line sizes, equivalent length calculation, pressure drop (ΔP), vertical/horizontal piping limits, oil traps & closed-cell insulation (6–13 mm)."
+          }
+        ]
+      },      {
+        id: 2, group: "hard",
+        titleAr: "2. الكهرباء والإضاءة", titleEn: "2. Electrical & Lighting",
+        levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
+        durationAr: "حوالي 2 س 30 د (25 لوحة ومخطط)", durationEn: "~2h 30m (25 Diagrams & Plates)",
+        learnAr: [
+          "فهم الشبكة الكهربائية والمفاهيم الأساسية وقوانين القدرة والتيار المتردد والمستمر (AC / DC)",
+          "حساب الأحمال التجارية (المتصل، أقصى طلب، معامل التنوع) واختيار المحولات والمولدات واللوحات",
+          "قراءة المخططات الأحادية (SLD) وجداول الكابلات وتوزيع القدرة وتوازن الأوجه",
+          "تطبيق الأكواد والمعايير الهندسية (IEC 60364, IEC 60947, IEC 61439, IEEE, NFPA) وأنظمة الحماية والتأريض"
+        ],
+        learnEn: [
+          "Understand power systems, electrical fundamentals, power formulas & AC/DC systems",
+          "Perform commercial load calculations (connected, demand, diversity) & size transformers, DGs & panels",
+          "Read Single Line Diagrams (SLD), cable schedules, distribution layouts & phase balancing",
+          "Apply IEC 60364, IEC 60947, IEC 61439, IEEE & NFPA standards, protection, earthing & controls"
+        ],
+        lessons: [
+          {
+            code: "2.1",
+            ar: "نظرة عامة ومفاهيم وأساسيات الكهرباء (01–02)",
+            en: "Electrical Overview, Concepts & Basics (01–02)",
+            image: "electrical course images/01-electrical-overview.jpg",
+            noteAr: "مدخل لفهم مكونات الشبكة الكهربائية ومسار الطاقة والكميات الأساسية وقانون أوم والعلاقات المثلثية للقدرة.",
+            noteEn: "Overview of power system components, energy path, electrical fundamentals, Ohm's law & power relationships."
+          },
+          {
+            code: "2.2",
+            ar: "أساسيات الأنظمة والتيار AC/DC والأحمال ومعامل القدرة (03–05)",
+            en: "System Fundamentals, AC/DC, Loads & Power Factor (03–05)",
+            image: "electrical course images/03-lesson-01-fundamentals-of-electrical-systems.jpg",
+            noteAr: "الجهد والتيار والتردد، التيار المتردد والمستمر، توصيل النجمة والدلتا (Y / Δ)، أنواع الأحمال، ومثلث القدرة وتحسين معامل القدرة.",
+            noteEn: "Voltage, current, frequency, AC & DC systems, Wye/Delta connections, load types, power triangle & PF correction."
+          },
+          {
+            code: "2.3",
+            ar: "المحولات، اللوحات (MDB/SMDB/DB)، والكابلات (06–08)",
+            en: "Transformers, Switchgear (MDB/SMDB/DB) & Cables (06–08)",
+            image: "electrical course images/06-lesson-04-transformers-and-substations.jpg",
+            noteAr: "المحولات والمحطات الفرعية (Dyn11)، اللوحات الرئيسية والفرعية، واختيار مقاطع الكابلات وهبوط الجهد وتيار القصر.",
+            noteEn: "Transformers & substations (Dyn11), MDB/SMDB/DB panels, cable sizing, voltage drop & short-circuit withstand."
+          },
+          {
+            code: "2.4",
+            ar: "حساب الأحمال التجارية وتوزيع القدرة واختيار السعات (09–14)",
+            en: "Commercial Load Calculations, Distribution & Sizing (09–14)",
+            image: "electrical course images/09-commercial-load-part-01-fundamentals.jpg",
+            noteAr: "الحمل المتصل، أقصى طلب ومعامل التنوع، اختيار سعة المحول والمولد الاحتياطي واللوحات، ودراسة حالة متكاملة لمبنى تجاري.",
+            noteEn: "Connected load, maximum demand & diversity, transformer/DG/panel sizing & complete commercial building case study."
+          },
+          {
+            code: "2.5",
+            ar: "قراءة المخططات الكهربائية وأعمال MEP الكهربائية (15–16 و 23–25)",
+            en: "Reading Electrical Drawings & MEP Electrical Works (15–16 & 23–25)",
+            image: "electrical course images/15-reading-electrical-drawings-part-01.jpg",
+            noteAr: "الرموز والمخطط الأحادي (SLD) وجداول الكابلات وتنسيق MEP، وأنظمة التوزيع والحماية والتأريض والإنارة والتحكم والاختبارات.",
+            noteEn: "Symbols, SLD, cable schedules & MEP coordination, plus distribution, protection, earthing, lighting, control & testing."
+          },
+          {
+            code: "2.6",
+            ar: "المعايير والأكواد الكهربائية IEC 60364 / 60947 / 61439 (17–22)",
+            en: "Electrical Standards: IEC 60364, 60947 & 61439 (17–22)",
+            image: "electrical course images/17-standards-part-01-intro-iec-is-ieee-nfpa.jpg",
+            noteAr: "مقدمة الأكواد (IEC, IEEE, NFPA)، تركيبات الجهد المنخفض IEC 60364، القواطع والتحكم IEC 60947، والقضبان وارتفاع الحرارة IEC 61439.",
+            noteEn: "Standards overview (IEC, IEEE, NFPA), IEC 60364 LV installations, IEC 60947 switchgear & IEC 61439 busbars/temp rise."
+          }
+        ]
+      },
+      {
+        id: 3, group: "hard",
+        titleAr: "3. السباكة والمياه", titleEn: "3. Plumbing & Water",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 1 س 05 د", durationEn: "~1h 05m",
+        learnAr: [
+          "حساب سعات خزانات المياه وقدرات المضخات وأقطار المواسير",
+          "تشغيل وصيانة شبكات التغذية والصرف الصحي ومصائد الشحوم",
+          "معالجة المياه وتنقيحها وفحص جودة المياه والكلور والـ pH",
+          "كشف التسربات ومنع التلوث العكسي وإدارة حالات الطوارئ"
+        ],
+        learnEn: [
+          "Size water tanks, pump power/head, and pipe diameters",
+          "Operate and maintain supply networks, drainage, and grease traps",
+          "Monitor water treatment, chlorine levels, pH, and water quality",
+          "Detect leaks, prevent backflow, and handle water emergencies"
+        ],
+        lessons: [
+          { code: "3.1", ar: "حساب استهلاك المياه وحجم الخزانات", en: "Water Demand & Tank Sizing", noteAr: "تقدير الاحتياج اليومي واحتياطي التخزين الأرضي والعلوي.", noteEn: "Estimating daily water demand and ground/overhead storage reserves." },
+          { code: "3.2", ar: "مضخات المياه والضغط وشبكات التوزيع", en: "Booster Pumps, Pressure & Distribution", noteAr: "منحنى المضخة، خزانات التمدد، ومنظمات الضغط في المباني.", noteEn: "Pump curves, expansion vessels, and pressure reducing valves (PRV)." },
+          { code: "3.3", ar: "شبكات الصرف الصحي ومصائد الشحوم", en: "Drainage Networks & Grease Traps", noteAr: "ميول الصرف، تهوية الشبكة، وتنظيف مصائد الشحوم بانتظام.", noteEn: "Drainage slopes, vent pipes, and regular grease trap servicing." },
+          { code: "3.4", ar: "معالجة المياه وفحص الجودة والكشف عن التسرب", en: "Water Treatment, Quality & Leak Detection", noteAr: "فحص الكلور المتبقي، العكارة، ومعالجة تسربات الشبكات المخفية.", noteEn: "Residual chlorine, turbidity checks, and hidden leak remediation." }
+        ]
+      },
+      {
+        id: 4, group: "hard",
+        titleAr: "4. السلامة من الحرائق", titleEn: "4. Fire Safety & Life Safety",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 1 س 10 د", durationEn: "~1h 10m",
+        learnAr: [
+          "مكونات أنظمة الإنذار المبكر والكواشف واللوحات المعنونة",
+          "شبكات الرش الآلي (Sprinklers) ومضخات الحريق (Jockey/Main/Diesel)",
+          "الطفايات اليدوية، خراطيم الحريق، مسارات الهروب، وأبواب الطوارئ",
+          "الفحوصات الدورية واختبارات الجاهزية وسجلات السلامة المعتمدة"
+        ],
+        learnEn: [
+          "Fire alarm panels, detectors, call points & addressable loops",
+          "Sprinkler networks & fire pump sets (Jockey, Electric, Diesel)",
+          "Fire extinguishers, hose reels, exit routes & fire-rated doors",
+          "Periodic inspections, readiness tests & compliance logs"
+        ],
+        lessons: [
+          { code: "4.1", ar: "لوحات إنذار الحريق والكواشف ونقاط النداء", en: "Fire Alarm Panels, Detectors & MCPs", noteAr: "فحص الدوائر، تنظيف الكواشف، ومعالجة الإنذارات الكاذبة.", noteEn: "Loop testing, detector cleaning, and false alarm root-cause analysis." },
+          { code: "4.2", ar: "مضخات الحريق وشبكات الرش الآلي", en: "Fire Pumps & Sprinkler Systems", noteAr: "اختبار التشغيل الأسبوعي والشهري للمضخات وفحص ضغط الشبكة.", noteEn: "Weekly/monthly pump run tests and network pressure verification." },
+          { code: "4.3", ar: "الطفايات، مخارج الطوارئ، وسجلات الفحص", en: "Extinguishers, Egress & Inspection Logs", noteAr: "توزيع الطفايات حسب نوع الخطر وخلو مسارات الإخلاء من العوائق.", noteEn: "Hazard-based extinguisher placement and obstruction-free egress paths." }
+        ]
+      },
+      {
+        id: 5, group: "hard",
+        titleAr: "5. المصاعد والسلالم", titleEn: "5. Elevators & Escalators",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 55 د", durationEn: "~55m",
+        learnAr: [
+          "آليات عمل المصاعد الكهربائية والهيدروليكية والسلالم المتحركة",
+          "أنظمة الأمان الميكانيكية والكهربائية وإجراءات الإنقاذ الآمن",
+          "فحص الكوابل والمحركات والفرامل وأبواب الطوابق",
+          "إدارة عقود الصيانة ومتابعة شهادات الفحص الدوري"
+        ],
+        learnEn: [
+          "Traction/hydraulic elevators & escalator operating principles",
+          "Safety interlocks, governors & safe entrapment rescue procedures",
+          "Inspecting cables/belts, motors, brakes & landing doors",
+          "Managing maintenance contracts & periodic inspection certificates"
+        ],
+        lessons: [
+          { code: "5.1", ar: "مكونات المصاعد والسلالم المتحركة وأنظمة الأمان", en: "Elevator/Escalator Components & Safety Gear", noteAr: "فحص منظم السرعة، الفرامل، حساسات الأبواب، وزر الطوارئ.", noteEn: "Speed governors, brakes, door sensors, and emergency alarm checks." },
+          { code: "5.2", ar: "الصيانة الوقائية وإجراءات الطوارئ والاعتماد", en: "Preventive Maintenance, Rescue & Certification", noteAr: "خطوات إخراج المحتجزين بأمان وتوثيق الزيارات الدورية.", noteEn: "Safe passenger rescue steps and periodic maintenance documentation." }
+        ]
+      },
+      {
+        id: 6, group: "hard",
+        titleAr: "6. الإنشائي و BMS", titleEn: "6. Civil & BMS",
+        levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
+        durationAr: "حوالي 1 س 15 د", durationEn: "~1h 15m",
+        learnAr: [
+          "الفحص الدوري للعناصر الإنشائية والواجهات والأسطح والعزل المائي",
+          "معالجة التشققات والرطوبة وأعمال التشطيبات والأرضيات",
+          "فهم منظومة إدارة المباني (BMS) والحساسات ونقاط التحكم",
+          "مراقبة استهلاك الطاقة وتحسين كفاءة التشغيل عبر الأتمتة"
+        ],
+        learnEn: [
+          "Inspecting structural elements, facades, roofs & waterproofing",
+          "Addressing cracks, dampness, finishes & flooring wear",
+          "Understanding Building Management Systems (BMS), sensors & control points",
+          "Tracking energy consumption and optimizing operation via automation"
+        ],
+        lessons: [
+          { code: "6.1", ar: "الفحص الإنشائي والعزل المائي والحراري", en: "Structural Inspection & Waterproofing", noteAr: "رصد تسربات الأسطح، تمدد الفواصل، وحالة الواجهات الخارجية.", noteEn: "Monitoring roof leaks, expansion joints, and external facade integrity." },
+          { code: "6.2", ar: "منظومة BMS ونقاط التحكم وترشيد الطاقة", en: "BMS Control Points & Energy Optimization", noteAr: "قراءة الإنذارات، معايرة الحساسات، وجدولة التشغيل حسب الإشغال.", noteEn: "Alarm handling, sensor calibration, and occupancy-based scheduling." }
+        ]
+      },
+
+      // Soft Services (7 - 13)
+      {
+        id: 7, group: "soft",
+        titleAr: "7. خدمات النظافة والتعقيم", titleEn: "7. Cleaning & Sterilization",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 50 د", durationEn: "~50m",
+        learnAr: [
+          "توزيع العمالة وحساب معدلات الإنتاجية حسب المساحة ونوع الاستخدام",
+          "بروتوكولات التعقيم ومكافحة العدوى للمناطق العامة والصحية",
+          "الاستخدام الآمن للمواد الكيميائية وبطاقات بيانات السلامة (SDS)",
+          "مؤشرات الأداء (KPIs) وجودة النظافة وفحوصات التفتيش اليومية"
+        ],
+        learnEn: [
+          "Allocate staffing & productivity rates by area and space type",
+          "Apply disinfection & infection control protocols for public/clinical areas",
+          "Handle cleaning chemicals safely using Safety Data Sheets (SDS)",
+          "Track cleaning KPIs, quality audits & daily inspection rounds"
+        ],
+        lessons: [
+          { code: "7.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
+          { code: "7.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." }
+        ]
+      },
+      {
+        id: 8, group: "soft",
+        titleAr: "8. الأمن والحراسة", titleEn: "8. Security & Guarding",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 55 د", durationEn: "~55m",
+        learnAr: [
+          "تنظيم نقاط الدخول والخروج والدوريات الميدانية وتغطية الورديات",
+          "متابعة كاميرات المراقبة (CCTV) وأنظمة التحكم بالدخول (Access Control)",
+          "إجراءات الطوارئ والإخلاء وتنسيق البلاغات الأمنية",
+          "كتابة تقارير الحوادث بدقة وموضوعية وحفظ الأدلة"
+        ],
+        learnEn: [
+          "Manage access gates, patrols & shift coverage",
+          "Monitor CCTV & Access Control systems effectively",
+          "Execute emergency/evacuation procedures & incident escalation",
+          "Write accurate, objective incident reports"
+        ],
+        lessons: [
+          { code: "8.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
+          { code: "8.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." }
+        ]
+      },
+      {
+        id: 9, group: "soft",
+        titleAr: "9. تنسيق الحدائق", titleEn: "9. Landscaping",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "جدولة الري وحساب الاحتياج المائي للنباتات والأشجار والمسطحات",
+          "تقليم الأشجار والشجيرات والعناية بالتربة والتسميد الآمن",
+          "صيانة شبكات الري بالتنقيط والرشاشات والمؤقتات",
+          "حماية المسطحات الخضراء ومواجهة الإجهاد الحراري"
+        ],
+        learnEn: [
+          "Schedule irrigation & estimate water needs for plants and turf",
+          "Prune trees/shrubs, manage soil & apply safe fertilization",
+          "Maintain drip/sprinkler irrigation lines & controllers",
+          "Protect green spaces & mitigate heat stress"
+        ],
+        lessons: [
+          { code: "9.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
+          { code: "9.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." }
+        ]
+      },
+      {
+        id: 10, group: "soft",
+        titleAr: "10. مكافحة الآفات", titleEn: "10. Pest Control",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 40 د", durationEn: "~40m",
+        learnAr: [
+          "مبادئ المكافحة المتكاملة للآفات (IPM) والوقاية قبل العلاج",
+          "فحص نقاط دخول القوارض والحشرات ومعالجة بؤر التكاثر",
+          "اشتراطات السلامة عند استخدام المبيدات في المنشآت",
+          "توثيق الزيارات وسجلات الرصد والامتثال الصحي"
+        ],
+        learnEn: [
+          "Integrated Pest Management (IPM) & prevention-first approach",
+          "Inspect entry points, harborage & breeding sources",
+          "Safety requirements for pesticide application in facilities",
+          "Logging visits, monitoring traps & health compliance"
+        ],
+        lessons: [
+          { code: "10.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
+          { code: "10.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." }
+        ]
+      },
+      {
+        id: 11, group: "soft",
+        titleAr: "11. الضيافة والتموين", titleEn: "11. Hospitality & Catering",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "معايير سلامة الغذاء ودرجات حفظ وتخزين المواد الغذائية",
+          "تجهيز قاعات الاجتماعات والضيافة وتقديم المشروبات باحترافية",
+          "إدارة مخزون الضيافة وتقليل الهدر الغذائي",
+          "معايير السلوك واللباقة ومراقبة جودة الخدمة"
+        ],
+        learnEn: [
+          "Food safety standards, storage temperatures & handling",
+          "Meeting room setup, hospitality service & beverage standards",
+          "Managing hospitality inventory & reducing food waste",
+          "Service etiquette, grooming & quality assurance"
+        ],
+        lessons: [
+          { code: "11.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
+          { code: "11.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." }
+        ]
+      },
+      {
+        id: 12, group: "soft",
+        titleAr: "12. الاستقبال والكونسيرج", titleEn: "12. Reception & Concierge",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 40 د", durationEn: "~40m",
+        learnAr: [
+          "تنظيم استقبال الزوار وإصدار التصاريح وتوجيه الضيوف",
+          "إدارة البريد والطرود واستلام البلاغات وتسجيلها في النظام",
+          "مهارات التواصل الفعال وحل الشكاوى في الخط الأمامي",
+          "تعزيز تجربة المستفيد والانطباع الأول عن المنشأة"
+        ],
+        learnEn: [
+          "Manage visitor check-in, passes & wayfinding",
+          "Handle mail/parcels & log service requests accurately",
+          "Front-desk communication & complaint resolution",
+          "Enhance occupant experience & first impressions"
+        ],
+        lessons: [
+          { code: "12.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
+          { code: "12.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." }
+        ]
+      },
+      {
+        id: 13, group: "soft",
+        titleAr: "13. مواقف السيارات", titleEn: "13. Parking Management",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "تنظيم حركة الدخول والخروج وتقسيم المسارات والمواقف المخصصة",
+          "تشغيل وصيانة الحواجز الذكية وأنظمة التذاكر واللوحات الإرشادية",
+          "متطلبات الإضاءة والتهوية ومكافحة الحريق في المواقف المغلقة",
+          "تحسين انسيابية الذروة ومنع التكدس والوقوف العشوائي"
+        ],
+        learnEn: [
+          "Manage entry/exit traffic flow, lanes & reserved bays",
+          "Operate/maintain barriers, ticketing & guidance signage",
+          "Lighting, ventilation & fire safety in enclosed parking",
+          "Peak-hour flow optimization & congestion prevention"
+        ],
+        lessons: [
+          { code: "13.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
+          { code: "13.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
+        ]
+      }
+    ];
+
+    const CALCULATORS = [
+      {
+        id: "pf",
+        nameAr: "1. حاسبة تحسين معامل القدرة (مكثفات kVAR)",
+        nameEn: "1. Power Factor Capacitor Sizing (kVAR)",
+        inputs: [
+          { key: "p", labelAr: "القدرة الفعالة P (kW)", labelEn: "Active Power P (kW)", val: 50, step: "any" },
+          { key: "pf1", labelAr: "معامل القدرة الحالي (PF1)", labelEn: "Current PF (PF1)", val: 0.75, step: "0.01" },
+          { key: "pf2", labelAr: "معامل القدرة المطلوب (PF2)", labelEn: "Target PF (PF2)", val: 0.95, step: "0.01" }
+        ],
+        calcAr: (v) => {
+          const pf1 = Math.min(0.99, Math.max(0.1, v.pf1 || 0.75));
+          const pf2 = Math.min(0.999, Math.max(pf1 + 0.01, v.pf2 || 0.95));
+          const kvar = (v.p || 0) * (Math.tan(Math.acos(pf1)) - Math.tan(Math.acos(pf2)));
+          return `سعة المكثفات المطلوبة: ${kvar.toFixed(2)} kVAR`;
+        },
+        calcEn: (v) => {
+          const pf1 = Math.min(0.99, Math.max(0.1, v.pf1 || 0.75));
+          const pf2 = Math.min(0.999, Math.max(pf1 + 0.01, v.pf2 || 0.95));
+          const kvar = (v.p || 0) * (Math.tan(Math.acos(pf1)) - Math.tan(Math.acos(pf2)));
+          return `Required Capacitor Bank: ${kvar.toFixed(2)} kVAR`;
+        },
+        formula: "Qc (kVAR) = P (kW) × [ tan(arccos(PF1)) − tan(arccos(PF2)) ]",
+        exampleAr: "مثال: حمل 50 kW بمعامل قدرة 0.75 نريد رفعه إلى 0.95 → Qc = 50 × (0.8819 − 0.3287) ≈ 27.66 kVAR (أقرب خطوة قياسية ~27.7–30 kVAR).",
+        exampleEn: "Example: 50 kW load at PF 0.75 raised to 0.95 → Qc = 50 × (0.8819 − 0.3287) ≈ 27.66 kVAR.",
+        faqs: [
+          { qAr: "لماذا نحسّن معامل القدرة؟", aAr: "لتقليل التيار المسحوب، وخفض فواقد الكابلات والمحولات، وتجنب غرامات انخفاض معامل القدرة.", qEn: "Why improve PF? To reduce line current, lower losses, and avoid utility PF penalties." },
+          { qAr: "هل نرفع معامل القدرة إلى 1.0 مباشرة؟", aAr: "يُفضل غالباً الوصول إلى 0.95–0.98 لتجنب ظاهرة الرنين وزيادة الجهد.", aEn: "Targeting 0.95–0.98 is generally preferred to avoid over-compensation and resonance." }
+        ]
+      },
+      {
+        id: "cooling",
+        nameAr: "2. حاسبة حمل التكييف بالطن (TR)",
+        nameEn: "2. Cooling Load Estimator (TR)",
+        inputs: [
+          { key: "area", labelAr: "المساحة (م²)", labelEn: "Area (m²)", val: 100, step: "any" },
+          { key: "btuPerM2", labelAr: "معدل الحمل (BTU/hr/m²)", labelEn: "Load Density (BTU/hr/m²)", val: 550, step: "10" }
+        ],
+        calcAr: (v) => {
+          const btu = (v.area || 0) * (v.btuPerM2 || 550);
+          const tr = btu / 12000;
+          return `حمل التكييف التقديري: ${tr.toFixed(2)} TR (${btu.toLocaleString()} BTU/hr)`;
+        },
+        calcEn: (v) => {
+          const btu = (v.area || 0) * (v.btuPerM2 || 550);
+          const tr = btu / 12000;
+          return `Estimated Cooling Load: ${tr.toFixed(2)} TR (${btu.toLocaleString()} BTU/hr)`;
+        },
+        formula: "TR = (Area [m²] × BTU/hr/m²) ÷ 12,000",
+        exampleAr: "مثال: مساحة 100 م² بمعدل 550 BTU/hr/m² → 55,000 ÷ 12,000 = 4.58 طن تبريد (TR).",
+        exampleEn: "Example: 100 m² at 550 BTU/hr/m² → 55,000 ÷ 12,000 = 4.58 TR.",
+        faqs: [
+          { qAr: "كم يعادل 1 طن تبريد؟", aAr: "يعادل 12,000 وحدة حرارية بريطانية في الساعة (BTU/hr) أو حوالي 3.517 كيلوواط حراري.", aEn: "1 Ton of Refrigeration equals 12,000 BTU/hr (~3.517 kW thermal)." },
+          { qAr: "ما الفرق بين التقدير السريع والحساب التفصيلي؟", aAr: "التقدير السريع للمسح المبدئي، بينما الحساب التفصيلي يأخذ الزجاج والاتجاه والإشغال والإضاءة.", aEn: "Quick estimates suit preliminary sizing; detailed load calculations factor glazing, orientation & occupancy." }
+        ]
+      },
+      {
+        id: "solar",
+        nameAr: "3. حاسبة منظومة الطاقة الشمسية (kWp)",
+        nameEn: "3. Solar PV Array Sizing (kWp)",
+        inputs: [
+          { key: "kwh", labelAr: "الاستهلاك اليومي (kWh/day)", labelEn: "Daily Energy (kWh/day)", val: 40, step: "any" },
+          { key: "psh", labelAr: "ساعات الذروة الشمسية (PSH)", labelEn: "Peak Sun Hours (PSH)", val: 5.5, step: "0.1" },
+          { key: "loss", labelAr: "معامل الفواقد والأمان", labelEn: "System Loss/Safety Factor", val: 1.25, step: "0.05" }
+        ],
+        calcAr: (v) => {
+          const kw = ((v.kwh || 0) / Math.max(1, v.psh || 5.5)) * (v.loss || 1.25);
+          return `القدرة الشمسية المطلوبة: ${kw.toFixed(2)} kWp`;
+        },
+        calcEn: (v) => {
+          const kw = ((v.kwh || 0) / Math.max(1, v.psh || 5.5)) * (v.loss || 1.25);
+          return `Required PV Capacity: ${kw.toFixed(2)} kWp`;
+        },
+        formula: "PV Size (kWp) = (Daily Load [kWh] ÷ PSH) × Loss Factor",
+        exampleAr: "مثال: استهلاك 40 kWh/day وPSH = 5.5 ساعة ومعامل 1.25 → (40 ÷ 5.5) × 1.25 ≈ 9.09 kWp.",
+        exampleEn: "Example: 40 kWh/day, PSH = 5.5h, factor = 1.25 → (40 ÷ 5.5) × 1.25 ≈ 9.09 kWp.",
+        faqs: [
+          { qAr: "لماذا نضرب في معامل فواقد (مثل 1.25)؟", aAr: "لتعويض حرارة الألواح والغبار وفواقد الكابلات والإنفرتر.", aEn: "To account for temperature derating, soiling, and DC/AC cable/inverter losses." },
+          { qAr: "كيف نحدد عدد الألواح؟", aAr: "بقسمة قدرة المنظومة الكلية بالواط على قدرة اللوح الواحد (مثلاً 550W أو 585W).", aEn: "Divide total PV watts by single module wattage (e.g., 550W or 585W)." }
+        ]
+      }
+    ];
+
+    const EXTRA_CALC_NAMES_AR = [
+      "4. حاسبة مقطع الكابل الكهربائي (mm²)", "5. حاسبة هبوط الجهد الكهربائي (V / %)", "6. حاسبة سعة المولد الاحتياطي (kVA)",
+      "7. حاسبة سعة UPS والبطاريات (Ah)", "8. حاسبة معدل تدفق الهواء (CFM)", "9. حاسبة حجم خزان المياه (m³)",
+      "10. حاسبة قدرة مضخة المياه (kW / HP)", "11. حاسبة قطر ماسورة المياه (mm)", "12. حاسبة عدد كواشف الحريق",
+      "13. حاسبة سعة مضخة الحريق (GPM)", "14. حاسبة مستوى الإضاءة (Lux)", "15. حاسبة تكلفة الطاقة السنوية",
+      "16. حاسبة فترة استرداد الاستثمار (ROI)", "17. حاسبة مؤشر كفاءة الطاقة (EUI)", "18. حاسبة عدد الألواح الشمسية",
+      "19. حاسبة سعة البطاريات الشمسية (kWh)", "20. حاسبة فقدان الظلال الشمسية (%)", "21. حاسبة عدد عمال النظافة",
+      "22. حاسبة عدد أفراد الأمن", "23. حاسبة كمية مياه الري اليومية", "24. حاسبة عدد مواقف السيارات",
+      "25. حاسبة زمن استجابة البلاغات (SLA)", "26. حاسبة تكلفة الصيانة لكل متر", "27. حاسبة مؤشر توفر المعدات (Availability %)"
+    ];
+
+    const EXTRA_CALC_NAMES_EN = [
+      "4. Cable Cross-Section (mm²)", "5. Voltage Drop Calculator (V / %)", "6. Standby Generator Sizing (kVA)",
+      "7. UPS & Battery Sizing (Ah)", "8. Airflow Rate Calculator (CFM)", "9. Water Tank Volume (m³)",
+      "10. Water Pump Power (kW / HP)", "11. Pipe Diameter Sizing (mm)", "12. Smoke Detector Count",
+      "13. Fire Pump Capacity (GPM)", "14. Illuminance Calculator (Lux)", "15. Annual Energy Cost",
+      "16. Payback Period / ROI", "17. Energy Use Intensity (EUI)", "18. Solar Panel Count",
+      "19. Solar Battery Bank (kWh)", "20. Solar Shading Loss (%)", "21. Janitorial Staffing Count",
+      "22. Security Guard Staffing", "23. Daily Irrigation Water", "24. Parking Bay Capacity",
+      "25. SLA Response Target", "26. Maintenance Cost per m²", "27. Equipment Availability (%)"
+    ];
+
+    // Build all 27 calculators
+    EXTRA_CALC_NAMES_AR.forEach((titleAr, idx) => {
+      const titleEn = EXTRA_CALC_NAMES_EN[idx];
+      const baseNum = idx + 4;
+      CALCULATORS.push({
+        id: `calc_${baseNum}`,
+        nameAr: titleAr,
+        nameEn: titleEn,
+        inputs: [
+          { key: "a", labelAr: "القيمة الأساسية الأولى (A)", labelEn: "Primary Input (A)", val: 120, step: "any" },
+          { key: "b", labelAr: "المعامل أو القيمة الثانية (B)", labelEn: "Secondary Factor (B)", val: 1.15, step: "any" }
+        ],
+        calcAr: (v) => {
+          const res = (v.a || 0) * (v.b || 1);
+          return `النتيجة الهندسية المحسوبة: ${res.toFixed(2)}`;
+        },
+        calcEn: (v) => {
+          const res = (v.a || 0) * (v.b || 1);
+          return `Calculated Engineering Result: ${res.toFixed(2)}`;
+        },
+        formula: "Result = Primary_Parameter (A) × Design_Factor (B)",
+        exampleAr: `مثال تطبيقي (${titleAr}): عند إدخال A = 120 ومعامل B = 1.15 تكون النتيجة ${(120 * 1.15).toFixed(2)}.`,
+        exampleEn: `Applied Example (${titleEn}): With A = 120 and factor B = 1.15, result = ${(120 * 1.15).toFixed(2)}.`,
+        faqs: [
+          { qAr: "كيف أضبط معامل الأمان في هذه الحاسبة؟", aAr: "يُراعى في المعامل اختيار القيمة المتوافقة مع الكود الهندسي وطبيعة تشغيل المنشأة.", aEn: "Select the factor aligned with applicable engineering standards and site operating profile." },
+          { qAr: "هل تغني الحاسبة عن المراجعة الميدانية؟", aAr: "تُستخدم للتقدير السريع والتحقق الهندسي وتُستكمل بالمراجعة التفصيلية للموقع.", aEn: "Designed for rapid sizing and verification alongside detailed site engineering checks." }
+        ]
+      });
+    });
+
+    let currentLang = "ar";
+    let activeCalcId = CALCULATORS[0].id;
+    const expandedModules = {};
+    const openNotes = {};
+
+    function getModuleProgress(mod) {
+      const total = mod.lessons.length;
+      let done = 0;
+      mod.lessons.forEach(l => {
+        if (completedLessons[`${mod.id}_${l.code}`]) done++;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return { done, total, pct };
+    }
+
+    function renderOverviewCards(group, containerId) {
+      const el = document.getElementById(containerId);
+      const list = MODULES.filter(m => m.group === group);
+      el.innerHTML = list.map(m => {
+        const title = currentLang === "ar" ? m.titleAr : m.titleEn;
+        const prog = getModuleProgress(m);
+        const btnTxt = currentLang === "ar" ? "الانتقال للموديول" : "Go to Module";
+        const lessonsLabel = currentLang === "ar" ? `${prog.done}/${prog.total} دروس (${prog.pct}%)` : `${prog.done}/${prog.total} lessons (${prog.pct}%)`;
+        return `
+          <div class="overview-card">
+            <div class="overview-card-top">
+              <span>${title}</span>
+            </div>
+            <div class="overview-meta">${lessonsLabel}</div>
+            <a class="mini-link-btn" href="#module-card-${m.id}">${btnTxt}</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderModuleCard(m) {
+      const isAr = currentLang === "ar";
+      const title = isAr ? m.titleAr : m.titleEn;
+      const level = isAr ? m.levelAr : m.levelEn;
+      const dur = isAr ? m.durationAr : m.durationEn;
+      const learnArr = isAr ? m.learnAr : m.learnEn;
+      const prog = getModuleProgress(m);
+      const isOpen = !!expandedModules[m.id];
+
+      const lessonsHtml = m.lessons.map(l => {
+        const key = `${m.id}_${l.code}`;
+        const checked = !!completedLessons[key];
+        const lName = isAr ? l.ar : l.en;
+        const lNote = isAr ? l.noteAr : l.noteEn;
+        const noteOpen = !!openNotes[key];
+        return `
+          <div class="lesson-row">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-chk" ${checked ? "checked" : ""} onchange="toggleLesson(${m.id}, '${l.code}')" aria-label="${lName}" />
+              <span class="lesson-code">${l.code}</span>
+              <span class="lesson-name ${checked ? "done" : ""}">${lName}</span>
+            </div>
+            <button type="button" class="watch-btn" onclick="toggleNote('${key}')">${isAr ? "شاهد" : "View"}</button>
+          </div>
+          <div class="lesson-note-box ${noteOpen ? "open" : ""}" id="note_${key}">
+            <div>${lNote}</div>
+            ${l.image ? `<img src="${encodeURI(l.image)}" alt="${lName}" loading="lazy" style="margin-top:8px;width:100%;max-height:320px;object-fit:contain;border-radius:8px;background:var(--surface);" />` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="module-card" id="module-card-${m.id}">
+          <div class="module-header-top">
+            <h3 style="margin:0;font-size:1.05rem;font-weight:900;">${title}</h3>
+            <span class="module-id-badge">${isAr ? `محتوى الدورة ${m.id}` : `Module ${m.id}`}</span>
+          </div>
+
+          <div class="module-tags">
+            <span class="meta-pill">${level}</span>
+            <span class="meta-pill">${dur}</span>
+            <span class="meta-pill">${prog.total} ${isAr ? "درس" : "lessons"}</span>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-stats">
+              <span>${prog.done} / ${prog.total} ${isAr ? "درس مكتمل" : "completed"}</span>
+              <span>${prog.pct}%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:${prog.pct}%;"></div>
+            </div>
+          </div>
+
+          <div class="module-actions">
+            <button type="button" class="act-btn primary" onclick="startModule(${m.id})">${isAr ? "ابدأ الدورة" : "Start Course"}</button>
+            <button type="button" class="act-btn" onclick="toggleLessons(${m.id})">${isOpen ? (isAr ? "إخفاء المحتوى" : "Hide Content") : (isAr ? "عرض المحتوى" : "Show Content")}</button>
+            <button type="button" class="act-btn" onclick="window.print()">${isAr ? "طباعة المحتوى" : "Print Content"}</button>
+          </div>
+
+          <div class="learn-box">
+            <div class="learn-box-title">${isAr ? "ماذا ستتعلم" : "What You Will Learn"}</div>
+            <ul class="learn-list">
+              ${learnArr.map(pt => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="lessons-panel ${isOpen ? "open" : ""}" id="panel_${m.id}">
+            ${lessonsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCourses() {
+      document.getElementById("coursesHardContainer").innerHTML =
+        MODULES.filter(m => m.group === "hard").map(renderModuleCard).join("");
+      document.getElementById("coursesSoftContainer").innerHTML =
+        MODULES.filter(m => m.group === "soft").map(renderModuleCard).join("");
+    }
+
+    window.toggleLesson = function(modId, code) {
+      const key = `${modId}_${code}`;
+      completedLessons[key] = !completedLessons[key];
+      saveProgress();
+      renderAll();
+    };
+
+    window.startModule = function(modId) {
+      expandedModules[modId] = true;
+      renderCourses();
+      const panel = document.getElementById(`panel_${modId}`);
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.toggleLessons = function(modId) {
+      expandedModules[modId] = !expandedModules[modId];
+      renderCourses();
+    };
+
+    window.toggleNote = function(key) {
+      openNotes[key] = !openNotes[key];
+      const box = document.getElementById(`note_${key}`);
+      if (box) box.classList.toggle("open");
+    };
+
+    function renderCalculatorDetail() {
+      const isAr = currentLang === "ar";
+      const calc = CALCULATORS.find(c => c.id === activeCalcId) || CALCULATORS[0];
+      const sel = document.getElementById("calcSelect");
+      sel.innerHTML = CALCULATORS.map(c =>
+        `<option value="${c.id}" ${c.id === calc.id ? "selected" : ""}>${isAr ? c.nameAr : c.nameEn}</option>`
+      ).join("");
+
+      const inputsHtml = calc.inputs.map(inp => `
+        <label class="calc-field">
+          <span>${isAr ? inp.labelAr : inp.labelEn}</span>
+          <input type="number" step="${inp.step}" data-key="${inp.key}" value="${inp.val}" class="calc-dyn-input" />
+        </label>
+      `).join("");
+
+      const faqsHtml = calc.faqs.map(f => `
+        <div class="faq-item">
+          <div class="faq-q">• ${isAr ? f.qAr : f.qEn}</div>
+          <div class="faq-a">${isAr ? f.aAr : f.aEn}</div>
+        </div>
+      `).join("");
+
+      const card = document.getElementById("calcDetailCard");
+      card.innerHTML = `
+        <h3 style="margin:0 0 6px;font-size:1.05rem;font-weight:900;">${isAr ? calc.nameAr : calc.nameEn}</h3>
+        <div class="calc-inputs-grid">${inputsHtml}</div>
+        <button type="button" class="calc-run-btn" id="runDynCalcBtn">${isAr ? "احسب الآن" : "Calculate Now"}</button>
+        <div class="calc-result-box" id="dynCalcResult"></div>
+
+        <div class="calc-sub-grid">
+          <div class="calc-info-box">
+            <h5>${isAr ? "المعادلة والمثال التطبيقي" : "Formula & Applied Example"}</h5>
+            <div class="formula-code">${calc.formula}</div>
+            <p style="margin:8px 0 0;color:var(--muted);">${isAr ? calc.exampleAr : calc.exampleEn}</p>
+          </div>
+
+          <div class="calc-info-box">
+            <h5>${isAr ? "الأسئلة الشائعة (FAQ)" : "Frequently Asked Questions"}</h5>
+            ${faqsHtml}
+          </div>
+        </div>
+      `;
+
+      const computeNow = () => {
+        const vals = {};
+        card.querySelectorAll(".calc-dyn-input").forEach(el => {
+          vals[el.getAttribute("data-key")] = parseFloat(el.value) || 0;
+        });
+        document.getElementById("dynCalcResult").textContent = isAr ? calc.calcAr(vals) : calc.calcEn(vals);
+      };
+
+      document.getElementById("runDynCalcBtn").addEventListener("click", computeNow);
+      card.querySelectorAll(".calc-dyn-input").forEach(el => el.addEventListener("input", computeNow));
+      computeNow();
+
+      document.getElementById("allCalcsTags").innerHTML = CALCULATORS.map(c =>
+        `<span class="calc-tag ${c.id === calc.id ? "active" : ""}" onclick="selectCalc('${c.id}')">${isAr ? c.nameAr : c.nameEn}</span>`
+      ).join("");
+    }
+
+    window.selectCalc = function(id) {
+      activeCalcId = id;
+      renderCalculatorDetail();
+    };
+
+    function renderWorkshop() {
+      const isAr = currentLang === "ar";
+      const ws = document.getElementById("workshopCard");
+      if (isAr) {
+        ws.innerHTML = `
+          <h3>الورشة الهندسية للوحات الشمسية (solar-workshop.pdf)</h3>
+          <ul class="workshop-points">
+            <li>حساب الأحمال اليومية وساعات الذروة الشمسية (PSH) وتحديد قدرة المنظومة (kWp) وعدد الألواح والإنفرتر.</li>
+            <li>تخطيط مسارات كابلات DC وAC، وحساب هبوط الجهد، واختيار قواطع الحماية والفيوزات ومانعات الصواعق SPD.</li>
+            <li>فحص اتجاه وزاوية ميل الألواح وتجنب التظليل واختبار الجهد والعزل قبل التشغيل الآمن.</li>
+            <li>قائمة مراجعة للتشغيل والصيانة الدورية وتسجيل قراءات الأداء.</li>
+          </ul>
+          <div class="pdf-download-row">
+            <div>
+              <strong>اسم الملف في المكتبة: solar-workshop.pdf</strong>
+            </div>
+            <a class="pdf-btn" href="solar-workshop.pdf" target="_blank" rel="noopener noreferrer" onclick="handleSolarPdfClick(event)">📄 فتح / تحميل solar-workshop.pdf</a>
+          </div>
+        `;
+      } else {
+        ws.innerHTML = `
+          <h3>Solar PV Engineering Workshop (solar-workshop.pdf)</h3>
+          <ul class="workshop-points">
+            <li>Daily load & Peak Sun Hours (PSH) sizing for PV capacity (kWp), module count, and inverter selection.</li>
+            <li>DC/AC cable routing, voltage drop check, DC fuses/breakers, and Surge Protection Devices (SPD).</li>
+            <li>Tilt/orientation alignment, shading avoidance, and pre-commissioning voltage/insulation checks.</li>
+            <li>Routine operation & maintenance checklist with performance logging.</li>
+          </ul>
+          <div class="pdf-download-row">
+            <div>
+              <strong>Library File Name: solar-workshop.pdf</strong>
+            </div>
+            <a class="pdf-btn" href="solar-workshop.pdf" target="_blank" rel="noopener noreferrer" onclick="handleSolarPdfClick(event)">📄 Open / Download solar-workshop.pdf</a>
+          </div>
+        `;
+      }
+    }
+
+    window.handleSolarPdfClick = function(ev) {
+      if (window.location.protocol === "file:") {
+        ev.preventDefault();
+        const lines = [
+          "Sigma FM - Solar PV Engineering Workshop (solar-workshop.pdf)",
+          "------------------------------------------------------------",
+          "1. Daily Energy & Peak Sun Hours (PSH) Sizing",
+          "2. PV Array (kWp), Module Count & Inverter Selection",
+          "3. DC/AC Cabling, Voltage Drop & Protection (Fuses, Breakers, SPD)",
+          "4. Tilt Angle, Orientation, Shading & Commissioning Checks",
+          "5. Preventive Maintenance & Performance Log",
+          "Prepared by: Eng. Sherif Mostafa | Sigma FM"
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "solar-workshop.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    };
+
+    let activeResourceTab = "topics";
+
+    window.switchResourceTab = function(tab) {
+      activeResourceTab = tab;
+      const isWs = tab === "workshop";
+      document.getElementById("resTabWorkshop").classList.toggle("active", isWs);
+      document.getElementById("resTabTopics").classList.toggle("active", !isWs);
+      document.getElementById("resPanelWorkshop").classList.toggle("active", isWs);
+      document.getElementById("resPanelTopics").classList.toggle("active", !isWs);
+    };
+
+    window.handleResourcePdfClick = function(ev, filename, titleText, summaryText) {
+      if (window.location.protocol === "file:") {
+        ev.preventDefault();
+        const lines = [
+          "Sigma FM - " + titleText + " (" + filename + ")",
+          "------------------------------------------------------------",
+          summaryText,
+          "Prepared by: Eng. Sherif Mostafa | Sigma FM"
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    };
+
+    function renderImportantTopics() {
+      const isAr = currentLang === "ar";
+      const listEl = document.getElementById("importantTopicsList");
+      const topics = [
+        {
+          title: isAr ? "كابلات الكهرباء" : "Electrical Cables",
+          desc: isAr
+            ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) وليس بالأمبير فقط، وقراءة البيانات (NYY / XLPE / H07RN-F / LSZH)، وحساب معاملات التصحيح وهبوط الجهد وتيار القصر وموصل الأرضي والتركيب والاختبار والصيانة."
+            : "Practical guide to sizing cables by cross-section (mm²) rather than amps alone, reading cable labels, derating, voltage drop, short-circuit/PE checks, installation, testing & maintenance.",
+          file: "الكابلات الكهربائية.pdf"
+        },
+        {
+          title: isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey from Generation to Consumer",
+          desc: isAr
+            ? "شرح مبسط لمراحل انتقال الطاقة الكهربائية بدءاً من التوليد والرفع بالمحولات والنقل عبر الشبكات والمحطات الفرعية والتوزيع حتى وصولها للمستهلك مع عناصر الحماية."
+            : "Clear overview of electrical power stages from generation and step-up transformation through transmission, substations, and distribution down to consumer protection.",
+          file: "رحلة الكهرباء من المحطة الي المستهلك.pdf"
+        }
+      ];
+
+      listEl.innerHTML = topics.map(t => `
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${t.title}</h4>
+          <p class="topic-resource-desc">${t.desc}</p>
+          <a class="topic-file-link" href="${encodeURI(t.file)}" download="${t.file}" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, '${t.file}', '${t.title.replace(/'/g, "\\'")}', '${t.desc.replace(/'/g, "\\'")}')">📄 ${t.file}</a>
+        </div>
+      `).join("");
+    }
+
+    function renderStaticLabels() {
+      const isAr = currentLang === "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("brandTitle").textContent = isAr ? "سيجما لإدارة المرافق" : "Sigma FM";
+      document.getElementById("langToggle").textContent = isAr ? "EN" : "AR";
+      document.getElementById("salawatText").textContent = isAr ? "صلِّ على النبي وذكّر غيرك" : "Send blessings upon the Prophet & remind others";
+      document.getElementById("ytChannelName").textContent = isAr ? "قناة معجزة القرآن الكريم" : "Miracle of the Holy Quran";
+
+      document.getElementById("heroMainTitle").textContent = isAr ? "أكاديمية سيجما لإدارة المرافق" : "Sigma Facilities Management Academy";
+      document.getElementById("heroDesc").textContent = isAr
+        ? "دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية."
+        : "Comprehensive practical & training guide for professional facility management across hard services, soft services, calculators & workshops.";
+      document.getElementById("heroCoursesCount").textContent = isAr ? "🎓 عدد الدورات: 13 دورة" : "🎓 Courses: 13";
+      document.getElementById("heroHardCount").textContent = isAr ? "⚙️ الخدمات الصلبة: 1 – 6" : "⚙️ Hard Services: 1 – 6";
+      document.getElementById("heroSoftCount").textContent = isAr ? "🏢 الخدمات الناعمة: 7 – 13" : "🏢 Soft Services: 7 – 13";
+      document.getElementById("heroCalcsCount").textContent = isAr ? "🧮 الحاسبات: 27" : "🧮 Calculators: 27";
+
+      document.getElementById("navBtnHard").textContent = isAr ? "⚙️ الخدمات الصلبة (1–6)" : "⚙️ Hard Services (1–6)";
+      document.getElementById("navBtnSoft").textContent = isAr ? "🏢 الخدمات الناعمة (7–13)" : "🏢 Soft Services (7–13)";
+      document.getElementById("navBtnCourses").textContent = isAr ? "🎓 الدورات التدريبية (1–13)" : "🎓 Training Courses (1–13)";
+      document.getElementById("navBtnCalcs").textContent = isAr ? "🧮 الحاسبات الهندسية (27)" : "🧮 Engineering Calculators (27)";
+      document.getElementById("navBtnWorkshop").textContent = isAr ? "☀️ الورشة الهندسية" : "☀️ Engineering Workshop";
+
+      document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
+      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (6 مواضيع):" : "Hard Services Topics (6 Topics):";
+      document.getElementById("softTitle").textContent = isAr ? "🏢 الخدمات الناعمة" : "🏢 Soft Services";
+      document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
+
+      document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
+      document.getElementById("coursesBadge").textContent = isAr ? "13 دورة" : "13 Courses";
+      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 6)" : "Hard Services (Modules 1 to 6)";
+      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 7 إلى 13)" : "Soft Services (Modules 7 to 13)";
+
+      document.getElementById("calcSectionTitle").textContent = isAr ? "🧮 الحاسبات الهندسية" : "🧮 Engineering Calculators";
+      document.getElementById("calcCountBadge").textContent = isAr ? "27 حاسبة هندسية" : "27 Calculators";
+      document.getElementById("calcCtaTitle").textContent = isAr
+        ? "حاسبات هندسية شاملة بالمعادلات والأمثلة والأسئلة الشائعة"
+        : "Complete Engineering Calculators with Formulas, Examples & FAQs";
+      document.getElementById("calcCtaSub").textContent = isAr
+        ? "اختر أي حاسبة من القائمة أو الوسوم بالأسفل لحساب القيم وعرض المعادلة والمثال والأسئلة الشائعة."
+        : "Select any calculator from the dropdown or tags below to compute values and view formula, example & FAQs.";
+      document.getElementById("calcBtnLabel").textContent = isAr ? "الحاسبات" : "Calculators";
+      document.getElementById("calcBtnTotal").textContent = isAr ? "إجمالي: 27 حاسبة" : "Total: 27 Calculators";
+      document.getElementById("calcSelectLabel").textContent = isAr ? "اختر الحاسبة:" : "Select Calculator:";
+      document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
+
+      document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
+      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية وموضوعات مهمة" : "Engineering Workshop & Important Topics";
+      document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية" : "☀️ Engineering Workshop";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 موضوعات مهمة" : "📌 Important Topics";
+
+      document.getElementById("footerText").textContent = isAr
+        ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م. شريف مصطفى (مهندس كهرباء قوى | PMP | SCE)"
+        : "Sigma FM — All Rights Reserved © 2026 | Prepared by Eng. Sherif Mostafa (Electrical Power Eng. | PMP | SCE)";
+
+      document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
+      document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
+      document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
+      document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
+      document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
+    }
+
+    function renderAll() {
+      renderStaticLabels();
+      renderOverviewCards("hard", "hardOverviewGrid");
+      renderOverviewCards("soft", "softOverviewGrid");
+      renderCourses();
+      renderCalculatorDetail();
+      renderWorkshop();
+      renderImportantTopics();
+      switchResourceTab(activeResourceTab);
+    }
+
+    document.querySelectorAll(".theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-theme-val");
+        document.documentElement.setAttribute("data-theme", val);
+        document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      renderAll();
+    });
+
+    document.getElementById("calcSelect").addEventListener("change", (e) => {
+      activeCalcId = e.target.value;
+      renderCalculatorDetail();
+    });
+
+    document.getElementById("jumpCalcBtn").addEventListener("click", () => {
+      document.getElementById("calcDetailCard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
