@@ -267,7 +267,7 @@
       min-width: 0;
     }
 
-    /* Academy Hero Intro Card */
+    /* Academy Hero Intro Card (Clean Interactive Buttons Only - Update 2) */
     .hero-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -625,44 +625,7 @@
       display: block;
     }
 
-    /* Separate Diagram Toggle Sections for Filters & Air Balancing */
-    .diagram-section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      margin-top: 10px;
-    }
-
-    .diagram-section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .diagram-toggle-btn {
-      background: var(--primary-grad);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .diagram-section-body {
-      display: none;
-      margin-top: 10px;
-    }
-
-    .diagram-section-body.open {
-      display: block;
-    }
-
-    /* Course Diagrams & Lightbox */
+    /* Electrical Course Diagrams & Lightbox (Update 3) */
     .lesson-diagram-wrap {
       margin-top: 10px;
       background: var(--surface);
@@ -1079,7 +1042,7 @@
       background: var(--surface-hover);
     }
 
-    /* MEP Preventive Maintenance Checklists Interactive Card */
+    /* MEP Preventive Maintenance Checklists Interactive Card (Update 1) */
     .mep-pm-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1419,7 +1382,7 @@
   </header>
 
   <main class="container">
-    <!-- Academy Intro -->
+    <!-- Academy Intro (Clean Interactive Buttons Only - Update 2) -->
     <section class="section-block" id="academy-intro">
       <div class="hero-card">
         <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
@@ -1428,8 +1391,8 @@
         </p>
 
         <div class="hero-nav-list">
-          <a class="hero-nav-btn" href="#hard-services" id="navBtnHard">⚙️ الخدمات الصلبة (1–7)</a>
-          <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft">🏢 الخدمات الناعمة (8–14)</a>
+          <a class="hero-nav-btn" href="#hard-services" id="navBtnHard">⚙️ الخدمات الصلبة (1–6)</a>
+          <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft">🏢 الخدمات الناعمة (7–13)</a>
           <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses">🎓 الدورات التدريبية (1–14)</a>
           <a class="hero-nav-btn" href="#calculators-section" id="navBtnCalcs">🧮 الحاسبات الهندسية (27)</a>
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</a>
@@ -1438,37 +1401,37 @@
       </div>
     </section>
 
-    <!-- Hard Services Topics Header (1 - 7) -->
+    <!-- Hard Services Topics Header (1 - 6) -->
     <section class="section-block" id="hard-services">
       <div class="section-banner banner-hard">
         <h2 id="hardTitle">⚙️ الخدمات الصلبة</h2>
-        <span class="badge-count" id="hardBadge">1 – 7</span>
+        <span class="badge-count" id="hardBadge">1 – 6</span>
       </div>
-      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (7 مواضيع):</div>
+      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (6 مواضيع):</div>
       <div class="overview-grid" id="hardOverviewGrid"></div>
     </section>
 
-    <!-- Soft Services Topics Header (8 - 14) -->
+    <!-- Soft Services Topics Header (7 - 13) -->
     <section class="section-block" id="soft-services">
       <div class="section-banner banner-soft">
         <h2 id="softTitle">🏢 الخدمات الناعمة</h2>
-        <span class="badge-count" id="softBadge">8 – 14</span>
+        <span class="badge-count" id="softBadge">7 – 13</span>
       </div>
       <div class="topics-heading" id="softTopicsHeading">أقسام الخدمات الناعمة (7 مواضيع):</div>
       <div class="overview-grid" id="softOverviewGrid"></div>
     </section>
 
-    <!-- Full Training Courses Modules (1 - 7 then 8 - 14) -->
+    <!-- Full Training Courses Modules (1 - 6 then 7 - 13) -->
     <section class="section-block" id="courses-section">
       <div class="section-banner banner-hard">
         <h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2>
         <span class="badge-count" id="coursesBadge">14 دورة</span>
       </div>
 
-      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 7)</div>
+      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 6)</div>
       <div id="coursesHardContainer"></div>
 
-      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 8 إلى 14)</div>
+      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 7 إلى 13)</div>
       <div id="coursesSoftContainer"></div>
     </section>
 
@@ -1525,13 +1488,13 @@
     </section>
   </main>
 
-  <!-- Lightbox Modal for Course Diagrams -->
+  <!-- Lightbox Modal for Electrical Course Diagrams (Update 3) -->
   <div class="lightbox-modal" id="diagramLightbox" onclick="closeDiagramLightbox(event)">
     <div class="lightbox-bar">
       <span id="lightboxCaption">المخطط الهندسي</span>
       <button type="button" class="lightbox-close" onclick="closeDiagramLightbox(event, true)">✕ إغلاق</button>
     </div>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="Diagram Preview" />
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Electrical Diagram Preview" />
   </div>
 
   <!-- Footer -->
@@ -1552,7 +1515,7 @@
     <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
       <span>📚</span>
       <span id="bWorkshopTxt">الموارد</span>
-      <span class="bottom-sub" id="bWorkshopSub">4 موضوعات</span>
+      <span class="bottom-sub" id="bWorkshopSub">3 موضوعات</span>
     </a>
     <a class="bottom-item" href="#calculators-section">
       <span>🧮</span>
@@ -1576,12 +1539,22 @@
       } catch (e) {}
     }
 
+    // Smart image path resolver: tries "./<same-dir-as-html>/<file>" first, then "./hvac course images/" or "./electrical course images/"
+    window.getDiagramSrc = function(moduleId, fileName) {
+      return encodeURI("./" + fileName);
+    };
+
+    window.getDiagramFallbackSrc = function(moduleId, fileName) {
+      const folder = Number(moduleId) === 1 ? "hvac course images" : "electrical course images";
+      return encodeURI("./" + folder + "/" + fileName);
+    };
+
     window.handleDiagramImgError = function(imgEl) {
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
       const fileName = imgEl.getAttribute("data-file") || "";
       const modId = Number(imgEl.getAttribute("data-module") || "2");
-      const folders = (modId === 1 || modId === 7)
-        ? ["hvac course images", "hvac-course-images", "bms course images", "Air Filters", "Air balance", "images", "assets"]
+      const folders = modId === 1
+        ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
         : ["electrical course images", "electrical-course-images", "images", "assets"];
       const candidates = [];
       folders.forEach(f => {
@@ -1615,6 +1588,7 @@
     };
 
     const MODULES = [
+      // Hard Services (1 - 6)
       {
         id: 1, group: "hard",
         titleAr: "1. التكييف والتهوية (HVAC)", titleEn: "1. HVAC Systems",
@@ -1671,31 +1645,206 @@
           "Apply IEC 60364, IEC 60947, IEC 61439, IEEE & NFPA standards, protection, earthing & controls"
         ],
         lessons: [
-          { code: "2.01", ar: "نظرة عامة على الأنظمة الكهربائية (01)", en: "Electrical Systems Overview (01)", imgFile: "01-electrical-overview.jpg", noteAr: "مدخل شامل لفهم مكونات الشبكة الكهربائية ومسار الطاقة من التوليد والنقل والتوزيع حتى لوحات التغذية بالمباني.", noteEn: "Comprehensive overview of electrical power network components and energy path from generation to building distribution." },
-          { code: "2.02", ar: "مفاهيم وأساسيات الكهرباء (02)", en: "Electrical Concepts & Basics (02)", imgFile: "02-electrical-concepts-basics.jpg", noteAr: "الكميات الكهربائية الأساسية (الجهد، التيار، المقاومة، القدرة، الطاقة) وقانون أوم والعلاقات الهندسية التطبيقية.", noteEn: "Core electrical quantities (Voltage, Current, Resistance, Power, Energy), Ohm's Law & practical formulas." },
-          { code: "2.03", ar: "الدرس 01: أساسيات الأنظمة الكهربائية (03)", en: "Lesson 01: Fundamentals of Electrical Systems (03)", imgFile: "03-lesson-01-fundamentals-of-electrical-systems.jpg", noteAr: "بنية أنظمة القوى الكهربائية في المنشآت والمرافق ومستويات الجهد المتوسط والمنخفض.", noteEn: "Structure of facility electrical power systems across medium and low voltage distribution levels." },
-          { code: "2.04", ar: "الدرس 02: أنظمة التيار المتردد والمستمر AC & DC (04)", en: "Lesson 02: AC and DC Systems (04)", imgFile: "04-lesson-02-ac-and-dc-systems.jpg", noteAr: "الفرق بين التيار المتردد (أحادي وثلاثي الأوجه Y/Δ) والتيار المستمر واستخداماتهما في أنظمة UPS والتحكم.", noteEn: "Comparison of single-phase/three-phase AC (Wye/Delta) and DC systems in UPS and control circuits." },
-          { code: "2.05", ar: "الدرس 03: الأحمال الكهربائية ومعامل القدرة (05)", en: "Lesson 03: Electrical Loads & Power Factor (05)", imgFile: "05-lesson-03-electrical-loads-and-power-factor.jpg", noteAr: "أنواع الأحمال (المقاومية، الحثية، السعوية)، مثلث القدرة (kW, kVAR, kVA)، وطرق تحسين معامل القدرة بالمكثفات.", noteEn: "Resistive, inductive & capacitive loads, power triangle (kW, kVAR, kVA) & capacitor bank PF correction." },
-          { code: "2.06", ar: "الدرس 04: المحولات والمحطات الفرعية (06)", en: "Lesson 04: Transformers & Substations (06)", imgFile: "06-lesson-04-transformers-and-substations.jpg", noteAr: "مبدأ عمل محولات التوزيع (Dyn11)، المحولات الجافة والزيتية، ومكونات المحطة الفرعية وأنظمة الحماية.", noteEn: "Distribution transformer principles (Dyn11), dry-type vs. oil-immersed transformers & substation protection." },
-          { code: "2.07", ar: "الدرس 05: اللوحات الرئيسية والفرعية MDB, SMDB & DB (07)", en: "Lesson 05: MDB, SMDB & Distribution Boards (07)", imgFile: "07-lesson-05-mdb-smdb-and-distribution-boards.jpg", noteAr: "التدرج الهرمي للوحات التوزيع الكهربائية، القواطع الرئيسية والفرعية، والانتقائية (Selectivity).", noteEn: "Distribution board hierarchy (MDB, SMDB, DB), main/branch breakers & protection selectivity." },
-          { code: "2.08", ar: "الدرس 06: الكابلات وحساب مقاطعها (08)", en: "Lesson 06: Cables & Cable Sizing (08)", imgFile: "08-lesson-06-cables-and-cable-sizing.jpg", noteAr: "خطوات اختيار مقطع الكابل (mm²) بناءً على التيار المقنن، معاملات التصحيح، هبوط الجهد، وتيار القصر.", noteEn: "Step-by-step cable cross-section (mm²) sizing based on ampacity, derating factors, voltage drop & short-circuit." },
-          { code: "2.09", ar: "حساب الأحمال التجارية - الجزء 01: الأساسيات (09)", en: "Commercial Load Calc - Part 01: Fundamentals (09)", imgFile: "09-commercial-load-part-01-fundamentals.jpg", noteAr: "منهجية تقدير وحساب الأحمال الكهربائية للمباني التجارية والإدارية وفق الأكواد الهندسية.", noteEn: "Methodology for estimating and calculating commercial building electrical loads per engineering codes." },
-          { code: "2.10", ar: "حساب الأحمال التجارية - الجزء 02: الحمل المتصل (10)", en: "Commercial Load Calc - Part 02: Connected Load (10)", imgFile: "10-commercial-load-part-02-connected-load.jpg", noteAr: "حصر الأحمال المتصلة (Connected Load) للإضاءة، المقابس، التكييف، والمحركات وتصنيفها.", noteEn: "Compiling total Connected Load across lighting, receptacles, HVAC & motor feeders." },
-          { code: "2.11", ar: "حساب الأحمال التجارية - الجزء 03: أقصى طلب ومعامل التنوع (11)", en: "Commercial Load Calc - Part 03: Demand & Diversity (11)", imgFile: "11-commercial-load-part-03-demand-and-diversity.jpg", noteAr: "تطبيق معاملات الطلب (Demand Factor) ومعاملات التنوع (Diversity Factor) للوصول للحمل الفعلي.", noteEn: "Applying Demand Factors and Diversity Factors to determine realistic Maximum Demand." },
-          { code: "2.12", ar: "حساب الأحمال التجارية - الجزء 04: اختيار سعة المحول والمولد واللوحات (12)", en: "Commercial Load Calc - Part 04: Transformer, DG & Panel Sizing (12)", imgFile: "12-commercial-load-part-04-transformer-dg-panel-sizing.jpg", noteAr: "تحديد السعات القياسية للمحول الكهربائي، المولد الاحتياطي (Standby DG)، واللوحات الرئيسية مع معامل التوسع.", noteEn: "Selecting standard capacities for power transformers, standby generators (DG) & main switchboards." },
-          { code: "2.13", ar: "حساب الأحمال التجارية - الجزء 05: دراسة حالة مشروع مبنى كامل (13)", en: "Commercial Load Calc - Part 05: Complete Building Project (13)", imgFile: "13-commercial-load-part-05-complete-building-project.jpg", noteAr: "تطبيق عملي متكامل لحسابات الأحمال وتوزيعها من لوحات الطوابق حتى المحول والمولد لمبنى تجاري.", noteEn: "End-to-end practical case study of load schedules from floor DBs up to transformer and generator." },
-          { code: "2.14", ar: "توزيع القدرة وتحديد سعات اللوحات (14)", en: "Power Distribution & Panel Sizing (14)", imgFile: "14-power-distribution-and-panel-sizing.jpg", noteAr: "موازنة الأحمال بين الفازات الثلاثة (Phase Balancing) واختيار القواطع والبارات المغذية للوحات.", noteEn: "Three-phase load balancing and sizing feeder breakers and busbars for distribution panels." },
-          { code: "2.15", ar: "قراءة المخططات الكهربائية - الجزء 01 (15)", en: "Reading Electrical Drawings - Part 01 (15)", imgFile: "15-reading-electrical-drawings-part-01.jpg", noteAr: "فهم الرموز الكهربائية القياسية، مفتاح اللوحة (Legend)، ومخططات الإنارة والقوى.", noteEn: "Understanding standard electrical symbols, drawing legends, and lighting/power layout plans." },
-          { code: "2.16", ar: "قراءة المخططات الكهربائية - الجزء 02 (16)", en: "Reading Electrical Drawings - Part 02 (16)", imgFile: "16-reading-electrical-drawings-part-02.jpg", noteAr: "قراءة المخطط الأحادي (Single Line Diagram - SLD)، جداول الأحمال (Load Schedules)، وتنسيق مسارات الكابلات.", noteEn: "Reading Single Line Diagrams (SLD), Panel Load Schedules & cable tray routing coordination." },
-          { code: "2.17", ar: "المعايير والأكواد - الجزء 01: مقدمة IEC, IS, IEEE, NFPA (17)", en: "Standards - Part 01: Intro to IEC, IS, IEEE & NFPA (17)", imgFile: "17-standards-part-01-intro-iec-is-ieee-nfpa.jpg", noteAr: "نظرة شاملة على الهيئات والمواصفات القياسية العالمية للكهرباء والسلامة ونطاق تطبيق كل كود.", noteEn: "Comprehensive overview of international electrical standards bodies (IEC, IEEE, NFPA, IS) and scopes." },
-          { code: "2.18", ar: "المعايير والأكواد - الجزء 02: التركيبات الكهربائية IEC 60364 (18)", en: "Standards - Part 02: IEC 60364 LV Installations (18)", imgFile: "18-standards-part-02-iec-60364-lv-installations.jpg", noteAr: "متطلبات الحماية من الصدمات الكهربائية، أنظمة التأريض (TN-S, TN-C-S, TT)، وحماية الكابلات وفق IEC 60364.", noteEn: "Protection against electric shock, earthing systems (TN-S, TN-C-S, TT) & cable protection per IEC 60364." },
-          { code: "2.19", ar: "المعايير والأكواد - الجزء 03: القواطع والتحكم IEC 60947 (19)", en: "Standards - Part 03: IEC 60947 Switchgear & Controlgear (19)", imgFile: "19-standards-iec-60947-switchgear.jpg", noteAr: "مواصفات القواطع الهوائية والمقولبة (ACB, MCCB) والكونتاكتورات وقدرات القطع (Icu, Ics) وفق IEC 60947.", noteEn: "Specifications of ACBs, MCCBs, contactors & breaking capacities (Icu, Ics) under IEC 60947." },
-          { code: "2.20", ar: "خريطة سلسلة المعايير الكهربائية الشاملة (20)", en: "Complete Electrical Standards Reference Series (20)", imgFile: "20-complete-30-part-electrical-standards-series.jpg", noteAr: "مرجع مترابط يجمع أهم المواصفات القياسية للمحولات، اللوحات، الكابلات، التأريض، والاختبارات.", noteEn: "Integrated reference map covering standards for transformers, switchgear, cables, earthing & testing." },
-          { code: "2.21", ar: "مواصفة اللوحات IEC 61439 - الجزء 04: التيار المقنن والبارات (21)", en: "IEC 61439 - Part 04: Rated Current & Busbar Sizing (21)", imgFile: "21-iec-61439-part-04-rated-current-and-busbar.jpg", noteAr: "تصميم وتجميع لوحات التوزيع ذات الجهد المنخفض، حساب مقاطع البارات النحاسية، ومعامل التنوع (RDF).", noteEn: "Low-voltage switchgear assemblies, copper busbar sizing & Rated Diversity Factor (RDF) per IEC 61439." },
-          { code: "2.22", ar: "مواصفة اللوحات IEC 61439 - الجزء 06: التحقق من ارتفاع الحرارة (22)", en: "IEC 61439 - Part 06: Temperature Rise Verification (22)", imgFile: "22-iec-61439-part-06-temperature-rise-verification.jpg", noteAr: "حدود ارتفاع درجات الحرارة المسموحة داخل اللوحات الكهربائية وطرق التهوية وتبديد الحرارة.", noteEn: "Permissible temperature-rise limits inside electrical enclosures and thermal dissipation verification." },
-          { code: "2.23", ar: "أعمال MEP الكهربائية - الجزء 01: الأساسيات التطبيقية (23)", en: "MEP Electrical - Part 01: Basic Fundamentals (23)", imgFile: "23-mep-electrical-part-01-basic-fundamentals.jpg", noteAr: "تطبيقات الهندسة الكهربائية في مشاريع المباني وإدارة المرافق والتنسيق مع الأنظمة الميكانيكية.", noteEn: "Applied electrical engineering in building MEP projects and coordination with mechanical systems." },
-          { code: "2.24", ar: "أعمال MEP الكهربائية - الجزء 02: أنظمة التوزيع الكهربائي (24)", en: "MEP Electrical - Part 02: Electrical Distribution Systems (24)", imgFile: "24-mep-electrical-part-02-electrical-distribution-systems.jpg", noteAr: "مسارات التغذية الرئيسية والاحتياطية (Normal & Emergency)، أنظمة ATS، وقضبان التوزيع (Busduct).", noteEn: "Normal & emergency power distribution paths, ATS transfer schemes & busduct risers." },
-          { code: "2.25", ar: "أعمال MEP الكهربائية - الجزء 03: الحماية والتأريض والإنارة والتحكم (25)", en: "MEP Electrical - Part 03: Protection, Earthing, Lighting & Control (25)", imgFile: "25-mep-electrical-part-03-protection-earthing-lighting-control.jpg", noteAr: "منظومة التأريض والحماية من الصواعق، تصميم الإنارة الداخلية والخارجية، ودوائر التحكم والاختبارات.", noteEn: "Earthing & lightning protection, indoor/outdoor lighting design, control circuits & commissioning tests." }
+          {
+            code: "2.01",
+            ar: "نظرة عامة على الأنظمة الكهربائية (01)",
+            en: "Electrical Systems Overview (01)",
+            imgFile: "01-electrical-overview.jpg",
+            noteAr: "مدخل شامل لفهم مكونات الشبكة الكهربائية ومسار الطاقة من التوليد والنقل والتوزيع حتى لوحات التغذية بالمباني.",
+            noteEn: "Comprehensive overview of electrical power network components and energy path from generation to building distribution."
+          },
+          {
+            code: "2.02",
+            ar: "مفاهيم وأساسيات الكهرباء (02)",
+            en: "Electrical Concepts & Basics (02)",
+            imgFile: "02-electrical-concepts-basics.jpg",
+            noteAr: "الكميات الكهربائية الأساسية (الجهد، التيار، المقاومة، القدرة، الطاقة) وقانون أوم والعلاقات الهندسية التطبيقية.",
+            noteEn: "Core electrical quantities (Voltage, Current, Resistance, Power, Energy), Ohm's Law & practical formulas."
+          },
+          {
+            code: "2.03",
+            ar: "الدرس 01: أساسيات الأنظمة الكهربائية (03)",
+            en: "Lesson 01: Fundamentals of Electrical Systems (03)",
+            imgFile: "03-lesson-01-fundamentals-of-electrical-systems.jpg",
+            noteAr: "بنية أنظمة القوى الكهربائية في المنشآت والمرافق ومستويات الجهد المتوسط والمنخفض.",
+            noteEn: "Structure of facility electrical power systems across medium and low voltage distribution levels."
+          },
+          {
+            code: "2.04",
+            ar: "الدرس 02: أنظمة التيار المتردد والمستمر AC & DC (04)",
+            en: "Lesson 02: AC and DC Systems (04)",
+            imgFile: "04-lesson-02-ac-and-dc-systems.jpg",
+            noteAr: "الفرق بين التيار المتردد (أحادي وثلاثي الأوجه Y/Δ) والتيار المستمر واستخداماتهما في أنظمة UPS والتحكم.",
+            noteEn: "Comparison of single-phase/three-phase AC (Wye/Delta) and DC systems in UPS and control circuits."
+          },
+          {
+            code: "2.05",
+            ar: "الدرس 03: الأحمال الكهربائية ومعامل القدرة (05)",
+            en: "Lesson 03: Electrical Loads & Power Factor (05)",
+            imgFile: "05-lesson-03-electrical-loads-and-power-factor.jpg",
+            noteAr: "أنواع الأحمال (المقاومية، الحثية، السعوية)، مثلث القدرة (kW, kVAR, kVA)، وطرق تحسين معامل القدرة بالمكثفات.",
+            noteEn: "Resistive, inductive & capacitive loads, power triangle (kW, kVAR, kVA) & capacitor bank PF correction."
+          },
+          {
+            code: "2.06",
+            ar: "الدرس 04: المحولات والمحطات الفرعية (06)",
+            en: "Lesson 04: Transformers & Substations (06)",
+            imgFile: "06-lesson-04-transformers-and-substations.jpg",
+            noteAr: "مبدأ عمل محولات التوزيع (Dyn11)، المحولات الجافة والزيتية، ومكونات المحطة الفرعية وأنظمة الحماية.",
+            noteEn: "Distribution transformer principles (Dyn11), dry-type vs. oil-immersed transformers & substation protection."
+          },
+          {
+            code: "2.07",
+            ar: "الدرس 05: اللوحات الرئيسية والفرعية MDB, SMDB & DB (07)",
+            en: "Lesson 05: MDB, SMDB & Distribution Boards (07)",
+            imgFile: "07-lesson-05-mdb-smdb-and-distribution-boards.jpg",
+            noteAr: "التدرج الهرمي للوحات التوزيع الكهربائية، القواطع الرئيسية والفرعية، والانتقائية (Selectivity).",
+            noteEn: "Distribution board hierarchy (MDB, SMDB, DB), main/branch breakers & protection selectivity."
+          },
+          {
+            code: "2.08",
+            ar: "الدرس 06: الكابلات وحساب مقاطعها (08)",
+            en: "Lesson 06: Cables & Cable Sizing (08)",
+            imgFile: "08-lesson-06-cables-and-cable-sizing.jpg",
+            noteAr: "خطوات اختيار مقطع الكابل (mm²) بناءً على التيار المقنن، معاملات التصحيح، هبوط الجهد، وتيار القصر.",
+            noteEn: "Step-by-step cable cross-section (mm²) sizing based on ampacity, derating factors, voltage drop & short-circuit."
+          },
+          {
+            code: "2.09",
+            ar: "حساب الأحمال التجارية - الجزء 01: الأساسيات (09)",
+            en: "Commercial Load Calc - Part 01: Fundamentals (09)",
+            imgFile: "09-commercial-load-part-01-fundamentals.jpg",
+            noteAr: "منهجية تقدير وحساب الأحمال الكهربائية للمباني التجارية والإدارية وفق الأكواد الهندسية.",
+            noteEn: "Methodology for estimating and calculating commercial building electrical loads per engineering codes."
+          },
+          {
+            code: "2.10",
+            ar: "حساب الأحمال التجارية - الجزء 02: الحمل المتصل (10)",
+            en: "Commercial Load Calc - Part 02: Connected Load (10)",
+            imgFile: "10-commercial-load-part-02-connected-load.jpg",
+            noteAr: "حصر الأحمال المتصلة (Connected Load) للإضاءة، المقابس، التكييف، والمحركات وتصنيفها.",
+            noteEn: "Compiling total Connected Load across lighting, receptacles, HVAC & motor feeders."
+          },
+          {
+            code: "2.11",
+            ar: "حساب الأحمال التجارية - الجزء 03: أقصى طلب ومعامل التنوع (11)",
+            en: "Commercial Load Calc - Part 03: Demand & Diversity (11)",
+            imgFile: "11-commercial-load-part-03-demand-and-diversity.jpg",
+            noteAr: "تطبيق معاملات الطلب (Demand Factor) ومعاملات التنوع (Diversity Factor) للوصول للحمل الفعلي.",
+            noteEn: "Applying Demand Factors and Diversity Factors to determine realistic Maximum Demand."
+          },
+          {
+            code: "2.12",
+            ar: "حساب الأحمال التجارية - الجزء 04: اختيار سعة المحول والمولد واللوحات (12)",
+            en: "Commercial Load Calc - Part 04: Transformer, DG & Panel Sizing (12)",
+            imgFile: "12-commercial-load-part-04-transformer-dg-panel-sizing.jpg",
+            noteAr: "تحديد السعات القياسية للمحول الكهربائي، المولد الاحتياطي (Standby DG)، واللوحات الرئيسية مع معامل التوسع.",
+            noteEn: "Selecting standard capacities for power transformers, standby generators (DG) & main switchboards."
+          },
+          {
+            code: "2.13",
+            ar: "حساب الأحمال التجارية - الجزء 05: دراسة حالة مشروع مبنى كامل (13)",
+            en: "Commercial Load Calc - Part 05: Complete Building Project (13)",
+            imgFile: "13-commercial-load-part-05-complete-building-project.jpg",
+            noteAr: "تطبيق عملي متكامل لحسابات الأحمال وتوزيعها من لوحات الطوابق حتى المحول والمولد لمبنى تجاري.",
+            noteEn: "End-to-end practical case study of load schedules from floor DBs up to transformer and generator."
+          },
+          {
+            code: "2.14",
+            ar: "توزيع القدرة وتحديد سعات اللوحات (14)",
+            en: "Power Distribution & Panel Sizing (14)",
+            imgFile: "14-power-distribution-and-panel-sizing.jpg",
+            noteAr: "موازنة الأحمال بين الفازات الثلاثة (Phase Balancing) واختيار القواطع والبارات المغذية للوحات.",
+            noteEn: "Three-phase load balancing and sizing feeder breakers and busbars for distribution panels."
+          },
+          {
+            code: "2.15",
+            ar: "قراءة المخططات الكهربائية - الجزء 01 (15)",
+            en: "Reading Electrical Drawings - Part 01 (15)",
+            imgFile: "15-reading-electrical-drawings-part-01.jpg",
+            noteAr: "فهم الرموز الكهربائية القياسية، مفتاح اللوحة (Legend)، ومخططات الإنارة والقوى.",
+            noteEn: "Understanding standard electrical symbols, drawing legends, and lighting/power layout plans."
+          },
+          {
+            code: "2.16",
+            ar: "قراءة المخططات الكهربائية - الجزء 02 (16)",
+            en: "Reading Electrical Drawings - Part 02 (16)",
+            imgFile: "16-reading-electrical-drawings-part-02.jpg",
+            noteAr: "قراءة المخطط الأحادي (Single Line Diagram - SLD)، جداول الأحمال (Load Schedules)، وتنسيق مسارات الكابلات.",
+            noteEn: "Reading Single Line Diagrams (SLD), Panel Load Schedules & cable tray routing coordination."
+          },
+          {
+            code: "2.17",
+            ar: "المعايير والأكواد - الجزء 01: مقدمة IEC, IS, IEEE, NFPA (17)",
+            en: "Standards - Part 01: Intro to IEC, IS, IEEE & NFPA (17)",
+            imgFile: "17-standards-part-01-intro-iec-is-ieee-nfpa.jpg",
+            noteAr: "نظرة شاملة على الهيئات والمواصفات القياسية العالمية للكهرباء والسلامة ونطاق تطبيق كل كود.",
+            noteEn: "Comprehensive overview of international electrical standards bodies (IEC, IEEE, NFPA, IS) and scopes."
+          },
+          {
+            code: "2.18",
+            ar: "المعايير والأكواد - الجزء 02: التركيبات الكهربائية IEC 60364 (18)",
+            en: "Standards - Part 02: IEC 60364 LV Installations (18)",
+            imgFile: "18-standards-part-02-iec-60364-lv-installations.jpg",
+            noteAr: "متطلبات الحماية من الصدمات الكهربائية، أنظمة التأريض (TN-S, TN-C-S, TT)، وحماية الكابلات وفق IEC 60364.",
+            noteEn: "Protection against electric shock, earthing systems (TN-S, TN-C-S, TT) & cable protection per IEC 60364."
+          },
+          {
+            code: "2.19",
+            ar: "المعايير والأكواد - الجزء 03: القواطع والتحكم IEC 60947 (19)",
+            en: "Standards - Part 03: IEC 60947 Switchgear & Controlgear (19)",
+            imgFile: "19-standards-part-03-iec-60947-switchgear-controlgear.jpg",
+            noteAr: "مواصفات القواطع الهوائية والمقولبة (ACB, MCCB) والكونتاكتورات وقدرات القطع (Icu, Ics) وفق IEC 60947.",
+            noteEn: "Specifications of ACBs, MCCBs, contactors & breaking capacities (Icu, Ics) under IEC 60947."
+          },
+          {
+            code: "2.20",
+            ar: "خريطة سلسلة المعايير الكهربائية الشاملة (20)",
+            en: "Complete Electrical Standards Reference Series (20)",
+            imgFile: "20-complete-30-part-electrical-standards-series.jpg",
+            noteAr: "مرجع مترابط يجمع أهم المواصفات القياسية للمحولات، اللوحات، الكابلات، التأريض، والاختبارات.",
+            noteEn: "Integrated reference map covering standards for transformers, switchgear, cables, earthing & testing."
+          },
+          {
+            code: "2.21",
+            ar: "مواصفة اللوحات IEC 61439 - الجزء 04: التيار المقنن والبارات (21)",
+            en: "IEC 61439 - Part 04: Rated Current & Busbar Sizing (21)",
+            imgFile: "21-iec-61439-part-04-rated-current-and-busbar.jpg",
+            noteAr: "تصميم وتجميع لوحات التوزيع ذات الجهد المنخفض، حساب مقاطع البارات النحاسية، ومعامل التنوع (RDF).",
+            noteEn: "Low-voltage switchgear assemblies, copper busbar sizing & Rated Diversity Factor (RDF) per IEC 61439."
+          },
+          {
+            code: "2.22",
+            ar: "مواصفة اللوحات IEC 61439 - الجزء 06: التحقق من ارتفاع الحرارة (22)",
+            en: "IEC 61439 - Part 06: Temperature Rise Verification (22)",
+            imgFile: "22-iec-61439-part-06-temperature-rise-verification.jpg",
+            noteAr: "حدود ارتفاع درجات الحرارة المسموحة داخل اللوحات الكهربائية وطرق التهوية وتبديد الحرارة.",
+            noteEn: "Permissible temperature-rise limits inside electrical enclosures and thermal dissipation verification."
+          },
+          {
+            code: "2.23",
+            ar: "أعمال MEP الكهربائية - الجزء 01: الأساسيات التطبيقية (23)",
+            en: "MEP Electrical - Part 01: Basic Fundamentals (23)",
+            imgFile: "23-mep-electrical-part-01-basic-fundamentals.jpg",
+            noteAr: "تطبيقات الهندسة الكهربائية في مشاريع المباني وإدارة المرافق والتنسيق مع الأنظمة الميكانيكية.",
+            noteEn: "Applied electrical engineering in building MEP projects and coordination with mechanical systems."
+          },
+          {
+            code: "2.24",
+            ar: "أعمال MEP الكهربائية - الجزء 02: أنظمة التوزيع الكهربائي (24)",
+            en: "MEP Electrical - Part 02: Electrical Distribution Systems (24)",
+            imgFile: "24-mep-electrical-part-02-electrical-distribution-systems.jpg",
+            noteAr: "مسارات التغذية الرئيسية والاحتياطية (Normal & Emergency)، أنظمة ATS، وقضبان التوزيع (Busduct).",
+            noteEn: "Normal & emergency power distribution paths, ATS transfer schemes & busduct risers."
+          },
+          {
+            code: "2.25",
+            ar: "أعمال MEP الكهربائية - الجزء 03: الحماية والتأريض والإنارة والتحكم (25)",
+            en: "MEP Electrical - Part 03: Protection, Earthing, Lighting & Control (25)",
+            imgFile: "25-mep-electrical-part-03-protection-earthing-lighting-control.jpg",
+            noteAr: "منظومة التأريض والحماية من الصواعق، تصميم الإنارة الداخلية والخارجية، ودوائر التحكم والاختبارات.",
+            noteEn: "Earthing & lightning protection, indoor/outdoor lighting design, control circuits & commissioning tests."
+          }
         ]
       },
       {
@@ -1769,29 +1918,185 @@
       },
       {
         id: 6, group: "hard",
-        titleAr: "6. الأعمال المدنية والإنشائية", titleEn: "6. Civil & Structural Works",
+        titleAr: "6. الإنشائي و BMS", titleEn: "6. Civil & BMS",
         levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
-        durationAr: "حوالي 55 د", durationEn: "~55m",
+        durationAr: "حوالي 1 س 15 د", durationEn: "~1h 15m",
         learnAr: [
-          "الفحص الدوري للعناصر الإنشائية والواجهات والأسطح والعزل المائي والحراري",
-          "معالجة التشققات والرطوبة وهبوط الأرضيات وفواصل التمدد",
-          "صيانة أعمال التشطيبات الداخلية والخارجية والدهانات والأسقف المستعارة",
-          "تقييم سلامة المبنى وإعداد تقارير الفحص الإنشائي الوقائي"
+          "الفحص الدوري للعناصر الإنشائية والواجهات والأسطح والعزل المائي",
+          "معالجة التشققات والرطوبة وأعمال التشطيبات والأرضيات",
+          "فهم منظومة إدارة المباني (BMS) والحساسات ونقاط التحكم",
+          "مراقبة استهلاك الطاقة وتحسين كفاءة التشغيل عبر الأتمتة"
         ],
         learnEn: [
-          "Periodic inspection of structural elements, facades, roofs & waterproofing",
-          "Treating cracks, dampness, floor settlement & expansion joints",
-          "Maintaining interior/exterior finishes, coatings & suspended ceilings",
-          "Assessing building structural integrity & preventive inspection reporting"
+          "Inspecting structural elements, facades, roofs & waterproofing",
+          "Addressing cracks, dampness, finishes & flooring wear",
+          "Understanding Building Management Systems (BMS), sensors & control points",
+          "Tracking energy consumption and optimizing operation via automation"
         ],
         lessons: [
-          { code: "6.1", ar: "الفحص الإنشائي والعزل المائي والحراري", en: "Structural Inspection & Waterproofing", noteAr: "رصد تسربات الأسطح، تمدد الفواصل، وحالة الواجهات الخارجية والعزل.", noteEn: "Monitoring roof leaks, expansion joints, external facades, and insulation." },
-          { code: "6.2", ar: "صيانة التشطيبات والأرضيات ومعالجة التشققات", en: "Finishes Maintenance, Flooring & Crack Repair", noteAr: "إصلاح الشروخ الخرسانية واللياسة والدهانات والأبواب والأسقف المستعارة.", noteEn: "Repairing concrete cracks, plastering, paints, doors, and false ceilings." }
+          { code: "6.1", ar: "الفحص الإنشائي والعزل المائي والحراري", en: "Structural Inspection & Waterproofing", noteAr: "رصد تسربات الأسطح، تمدد الفواصل، وحالة الواجهات الخارجية.", noteEn: "Monitoring roof leaks, expansion joints, and external facade integrity." },
+          { code: "6.2", ar: "منظومة BMS ونقاط التحكم وترشيد الطاقة", en: "BMS Control Points & Energy Optimization", noteAr: "قراءة الإنذارات، معايرة الحساسات، وجدولة التشغيل حسب الإشغال.", noteEn: "Alarm handling, sensor calibration, and occupancy-based scheduling." }
+        ]
+      },
+
+      // Soft Services (7 - 13)
+      {
+        id: 7, group: "soft",
+        titleAr: "7. خدمات النظافة والتعقيم", titleEn: "7. Cleaning & Sterilization",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 50 د", durationEn: "~50m",
+        learnAr: [
+          "توزيع العمالة وحساب معدلات الإنتاجية حسب المساحة ونوع الاستخدام",
+          "بروتوكولات التعقيم ومكافحة العدوى للمناطق العامة والصحية",
+          "الاستخدام الآمن للمواد الكيميائية وبطاقات بيانات السلامة (SDS)",
+          "مؤشرات الأداء (KPIs) وجودة النظافة وفحوصات التفتيش اليومية"
+        ],
+        learnEn: [
+          "Allocate staffing & productivity rates by area and space type",
+          "Apply disinfection & infection control protocols for public/clinical areas",
+          "Handle cleaning chemicals safely using Safety Data Sheets (SDS)",
+          "Track cleaning KPIs, quality audits & daily inspection rounds"
+        ],
+        lessons: [
+          { code: "7.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
+          { code: "7.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." }
         ]
       },
       {
-        id: 7, group: "hard",
-        titleAr: "7. أنظمة إدارة المباني المتقدمة (BMS)", titleEn: "7. Building Management Systems (BMS)",
+        id: 8, group: "soft",
+        titleAr: "8. الأمن والحراسة", titleEn: "8. Security & Guarding",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 55 د", durationEn: "~55m",
+        learnAr: [
+          "تنظيم نقاط الدخول والخروج والدوريات الميدانية وتغطية الورديات",
+          "متابعة كاميرات المراقبة (CCTV) وأنظمة التحكم بالدخول (Access Control)",
+          "إجراءات الطوارئ والإخلاء وتنسيق البلاغات الأمنية",
+          "كتابة تقارير الحوادث بدقة وموضوعية وحفظ الأدلة"
+        ],
+        learnEn: [
+          "Manage access gates, patrols & shift coverage",
+          "Monitor CCTV & Access Control systems effectively",
+          "Execute emergency/evacuation procedures & incident escalation",
+          "Write accurate, objective incident reports"
+        ],
+        lessons: [
+          { code: "8.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
+          { code: "8.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." }
+        ]
+      },
+      {
+        id: 9, group: "soft",
+        titleAr: "9. تنسيق الحدائق", titleEn: "9. Landscaping",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "جدولة الري وحساب الاحتياج المائي للنباتات والأشجار والمسطحات",
+          "تقليم الأشجار والشجيرات والعناية بالتربة والتسميد الآمن",
+          "صيانة شبكات الري بالتنقيط والرشاشات والمؤقتات",
+          "حماية المسطحات الخضراء ومواجهة الإجهاد الحراري"
+        ],
+        learnEn: [
+          "Schedule irrigation & estimate water needs for plants and turf",
+          "Prune trees/shrubs, manage soil & apply safe fertilization",
+          "Maintain drip/sprinkler irrigation lines & controllers",
+          "Protect green spaces & mitigate heat stress"
+        ],
+        lessons: [
+          { code: "9.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
+          { code: "9.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." }
+        ]
+      },
+      {
+        id: 10, group: "soft",
+        titleAr: "10. مكافحة الآفات", titleEn: "10. Pest Control",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 40 د", durationEn: "~40m",
+        learnAr: [
+          "مبادئ المكافحة المتكاملة للآفات (IPM) والوقاية قبل العلاج",
+          "فحص نقاط دخول القوارض والحشرات ومعالجة بؤر التكاثر",
+          "اشتراطات السلامة عند استخدام المبيدات في المنشآت",
+          "توثيق الزيارات وسجلات الرصد والامتثال الصحي"
+        ],
+        learnEn: [
+          "Integrated Pest Management (IPM) & prevention-first approach",
+          "Inspect entry points, harborage & breeding sources",
+          "Safety requirements for pesticide application in facilities",
+          "Logging visits, monitoring traps & health compliance"
+        ],
+        lessons: [
+          { code: "10.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
+          { code: "10.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." }
+        ]
+      },
+      {
+        id: 11, group: "soft",
+        titleAr: "11. الضيافة والتموين", titleEn: "11. Hospitality & Catering",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "معايير سلامة الغذاء ودرجات حفظ وتخزين المواد الغذائية",
+          "تجهيز قاعات الاجتماعات والضيافة وتقديم المشروبات باحترافية",
+          "إدارة مخزون الضيافة وتقليل الهدر الغذائي",
+          "معايير السلوك واللباقة ومراقبة جودة الخدمة"
+        ],
+        learnEn: [
+          "Food safety standards, storage temperatures & handling",
+          "Meeting room setup, hospitality service & beverage standards",
+          "Managing hospitality inventory & reducing food waste",
+          "Service etiquette, grooming & quality assurance"
+        ],
+        lessons: [
+          { code: "11.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
+          { code: "11.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." }
+        ]
+      },
+      {
+        id: 12, group: "soft",
+        titleAr: "12. الاستقبال والكونسيرج", titleEn: "12. Reception & Concierge",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 40 د", durationEn: "~40m",
+        learnAr: [
+          "تنظيم استقبال الزوار وإصدار التصاريح وتوجيه الضيوف",
+          "إدارة البريد والطرود واستلام البلاغات وتسجيلها في النظام",
+          "مهارات التواصل الفعال وحل الشكاوى في الخط الأمامي",
+          "تعزيز تجربة المستفيد والانطباع الأول عن المنشأة"
+        ],
+        learnEn: [
+          "Manage visitor check-in, passes & wayfinding",
+          "Handle mail/parcels & log service requests accurately",
+          "Front-desk communication & complaint resolution",
+          "Enhance occupant experience & first impressions"
+        ],
+        lessons: [
+          { code: "12.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
+          { code: "12.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." }
+        ]
+      },
+      {
+        id: 13, group: "soft",
+        titleAr: "13. مواقف السيارات", titleEn: "13. Parking Management",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "تنظيم حركة الدخول والخروج وتقسيم المسارات والمواقف المخصصة",
+          "تشغيل وصيانة الحواجز الذكية وأنظمة التذاكر واللوحات الإرشادية",
+          "متطلبات الإضاءة والتهوية ومكافحة الحريق في المواقف المغلقة",
+          "تحسين انسيابية الذروة ومنع التكدس والوقوف العشوائي"
+        ],
+        learnEn: [
+          "Manage entry/exit traffic flow, lanes & reserved bays",
+          "Operate/maintain barriers, ticketing & guidance signage",
+          "Lighting, ventilation & fire safety in enclosed parking",
+          "Peak-hour flow optimization & congestion prevention"
+        ],
+        lessons: [
+          { code: "13.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
+          { code: "13.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
+        ]
+      },
+      {
+        id: 14, group: "hard",
+        titleAr: "14. أنظمة إدارة المباني المتقدمة (BMS)", titleEn: "14. Building Management Systems (BMS)",
         levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
         durationAr: "حوالي 2 س 30 د", durationEn: "~2h 30m",
         learnAr: [
@@ -1809,173 +2114,110 @@
           "Configure graphics, alarms, trend logging, and execute Testing, Commissioning & Handover (T&C)"
         ],
         lessons: [
-          { code: "7.1", ar: "نظرة عامة على BMS ومعمارية النظام (01)", en: "BMS Overview & System Architecture (01)", imgFile: "bms-01-overview-and-architecture.jpg", noteAr: "التعرف على مفهوم نظام إدارة المباني، مستوياته الثلاثة (Field, Automation, Management)، وأنواعه، وأهميته في كفاءة الطاقة والراحة.", noteEn: "Overview of BMS fundamentals, 3-tier hierarchy, system types, and role in energy efficiency, comfort, and safety." },
-          { code: "7.2", ar: "مسار تدفق النظام ومعدات BMS الرئيسية (02)", en: "BMS System Flow & Major Equipment (02)", imgFile: "bms-02-system-flow-and-components.jpg", noteAr: "تتبع مسار الإشارات والبيانات بين الحساسات والمشغلات ووحدات DDC ومحطات المشغل والمعدات الرئيسية مثل الخادم وبوابات الربط.", noteEn: "Signal flow across field devices, DDC controllers, operator workstations, servers, gateways, and energy meters." },
-          { code: "7.3", ar: "وحدات التحكم الرقمي المباشر DDC ومنطق التحكم (03)", en: "DDC Controllers & HVAC Control Logic (03)", imgFile: "bms-03-ddc-controllers-and-control-logic.jpg", noteAr: "مكونات وحدات DDC (المعالج، وحدات I/O، الاتصال، الذاكرة، التغذية) ومخططات منطق التحكم للتكييف والإنارة والمحطات.", noteEn: "DDC hardware components, standalone/modular types, and control logic flowcharts for HVAC, lighting, and plants." },
-          { code: "7.4", ar: "الحساسات والمشغلات وإشارات التحكم (04)", en: "BMS Sensors, Actuators & Signal Scaling (04)", imgFile: "bms-04-sensors-and-actuators.jpg", noteAr: "أنواع حساسات الحرارة والرطوبة وثاني أكسيد الكربون والضغط التفاضلي والمشغلات وحساب النسبة المئوية والدرجات من إشارة 4-20mA.", noteEn: "Temperature, humidity, CO2, and differential pressure sensors, actuators, I/O types, and 4–20mA signal scaling." },
-          { code: "7.5", ar: "بروتوكول الاتصال BACnet وشبكاته (05)", en: "BACnet Communication Protocol & Topologies (05)", imgFile: "bms-05-bacnet-communication-protocol.jpg", noteAr: "خصائص بروتوكول BACnet القياسي المفتوح، الفروق بين BACnet/IP وBACnet MS/TP وBACnet/SC، وحساب أحمال الشبكة.", noteEn: "Open ASHRAE BACnet standard, BACnet/IP vs. MS/TP and BACnet/SC comparison, network topologies, and bandwidth sizing." },
-          { code: "7.6", ar: "بروتوكول الاتصال Modbus وأكواد الوظائف (06)", en: "Modbus Communication Protocol & Function Codes (06)", imgFile: "bms-06-modbus-communication-protocol.jpg", noteAr: "العمل بنظام Master-Slave في Modbus RTU وModbus TCP، قراءة السجلات (Holding/Input Registers)، ومقارنته مع BACnet.", noteEn: "Master-slave operation in Modbus RTU and TCP, function codes (01–16), register scaling examples, and Modbus vs. BACnet." },
-          { code: "7.7", ar: "ربط أنظمة التكييف HVAC مع نظام BMS (07)", en: "HVAC Equipment Integration with BMS (07)", imgFile: "bms-07-hvac-equipment-integration.jpg", noteAr: "ربط وحدات مناولة الهواء AHU والمراوح FCU والمبردات وأبراج التبريد والغلايات وصناديق VAV وحساب قدرة المروحة.", noteEn: "Integrating AHUs, FCUs, chillers, cooling towers, boilers, and VAV/CAV boxes with control logic and fan power calculation." },
-          { code: "7.8", ar: "ربط الأنظمة الكهربائية والإنذار والحريق وELV (08)", en: "Electrical, Fire Alarm & ELV Integration (08)", imgFile: "bms-08-electrical-fire-alarm-and-elv-integration.jpg", noteAr: "مراقبة القدرة والطاقة الكهربائية، تكامل إشارات لوحة إنذار الحريق وإيقاف AHU، وربط كاميرات المراقبة والتحكم بالدخول والنداء العام.", noteEn: "Electrical power/energy metering, fire alarm interlocks and AHU shutdown, and ELV integration (CCTV, access control, PA)." },
-          { code: "7.9", ar: "الشاشات الرسومية والإنذارات وتسجيل البيانات (09)", en: "BMS Graphics, Alarms & Trend Logging (09)", imgFile: "bms-09-bms-graphics-alarms-and-monitoring.jpg", noteAr: "تصميم الشاشات الرسومية للمخططات والمعدات، تصنيف أولويات الإنذارات، وضبط فترات تسجيل البيانات التاريخية Trend Logging.", noteEn: "Overview and equipment graphics, alarm priority tiers, monitoring parameters, and historical trend logging intervals." },
-          { code: "7.10", ar: "الاختبار والتشغيل الأولي والتسليم T&C (10)", en: "BMS Testing, Commissioning & Handover (10)", imgFile: "bms-10-testing-commissioning-and-handover.jpg", noteAr: "مراحل الفحص المسبق والاختبار الوظيفي واختبار الشبكات والإنذارات، وضبط نقاط التشغيل، ومخرجات التسليم والتدريب.", noteEn: "Pre-commissioning, functional and network/alarm tests, setpoint verification, as-built/O&M deliverables, and operator training." },
-          { code: "7.11", ar: "أنظمة المباني الذكية وهيكلة التصميم (11)", en: "Smart Building Systems & Architecture Design (11)", imgFile: "bms-11-smart-building-systems-overview.jpg", noteAr: "دمج BMS مع إنترنت الأشياء والتحليلات، وحساب إجمالي نقاط الإدخال والإخراج I/O لطابق يضم AHU والإنارة والحريق.", noteEn: "Smart building architecture combining BMS, IoT, and analytics, plus a worked floor I/O calculation example." },
-          { code: "7.12", ar: "معايير تصميم المباني الذكية ومؤشرات التشغيل (12)", en: "Smart Building Design Criteria & Setpoints (12)", imgFile: "bms-12-smart-building-design-and-kpis.jpg", noteAr: "معايير الدقة ونطاقات التحكم للحرارة والرطوبة وCO2 وحساب مجال التحكم مع التباطؤ Hysteresis ودقة الحساس.", noteEn: "Control accuracy, typical temperature/humidity/CO2 setpoints, and hysteresis control band calculation." },
-          { code: "7.13", ar: "وحدات DDC ولوحات التحكم وتوزيع I/O (13)", en: "DDC Controllers, Control Panels & I/O Sizing (13)", imgFile: "bms-13-ddc-controllers-and-control-panels.jpg", noteAr: "توزيع نقاط الإدخال والإخراج على الأنظمة المختلفة، اختيار سعة وحدة DDC، وحساب أبعاد لوحة التحكم مع هامش التوسع المستقبلي.", noteEn: "System I/O allocation, selecting DDC point capacity, and sizing control panels with expansion margin." }
-        ]
-      },
-      {
-        id: 8, group: "soft",
-        titleAr: "8. خدمات النظافة والتعقيم", titleEn: "8. Cleaning & Sterilization",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 50 د", durationEn: "~50m",
-        learnAr: [
-          "توزيع العمالة وحساب معدلات الإنتاجية حسب المساحة ونوع الاستخدام",
-          "بروتوكولات التعقيم ومكافحة العدوى للمناطق العامة والصحية",
-          "الاستخدام الآمن للمواد الكيميائية وبطاقات بيانات السلامة (SDS)",
-          "مؤشرات الأداء (KPIs) وجودة النظافة وفحوصات التفتيش اليومية"
-        ],
-        learnEn: [
-          "Allocate staffing & productivity rates by area and space type",
-          "Apply disinfection & infection control protocols for public/clinical areas",
-          "Handle cleaning chemicals safely using Safety Data Sheets (SDS)",
-          "Track cleaning KPIs, quality audits & daily inspection rounds"
-        ],
-        lessons: [
-          { code: "8.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
-          { code: "8.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." }
-        ]
-      },
-      {
-        id: 9, group: "soft",
-        titleAr: "9. الأمن والحراسة", titleEn: "9. Security & Guarding",
-        levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 55 د", durationEn: "~55m",
-        learnAr: [
-          "تنظيم نقاط الدخول والخروج والدوريات الميدانية وتغطية الورديات",
-          "متابعة كاميرات المراقبة (CCTV) وأنظمة التحكم بالدخول (Access Control)",
-          "إجراءات الطوارئ والإخلاء وتنسيق البلاغات الأمنية",
-          "كتابة تقارير الحوادث بدقة وموضوعية وحفظ الأدلة"
-        ],
-        learnEn: [
-          "Manage access gates, patrols & shift coverage",
-          "Monitor CCTV & Access Control systems effectively",
-          "Execute emergency/evacuation procedures & incident escalation",
-          "Write accurate, objective incident reports"
-        ],
-        lessons: [
-          { code: "9.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
-          { code: "9.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." }
-        ]
-      },
-      {
-        id: 10, group: "soft",
-        titleAr: "10. تنسيق الحدائق", titleEn: "10. Landscaping",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
-        learnAr: [
-          "جدولة الري وحساب الاحتياج المائي للنباتات والأشجار والمسطحات",
-          "تقليم الأشجار والشجيرات والعناية بالتربة والتسميد الآمن",
-          "صيانة شبكات الري بالتنقيط والرشاشات والمؤقتات",
-          "حماية المسطحات الخضراء ومواجهة الإجهاد الحراري"
-        ],
-        learnEn: [
-          "Schedule irrigation & estimate water needs for plants and turf",
-          "Prune trees/shrubs, manage soil & apply safe fertilization",
-          "Maintain drip/sprinkler irrigation lines & controllers",
-          "Protect green spaces & mitigate heat stress"
-        ],
-        lessons: [
-          { code: "10.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
-          { code: "10.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." }
-        ]
-      },
-      {
-        id: 11, group: "soft",
-        titleAr: "11. مكافحة الآفات", titleEn: "11. Pest Control",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 40 د", durationEn: "~40m",
-        learnAr: [
-          "مبادئ المكافحة المتكاملة للآفات (IPM) والوقاية قبل العلاج",
-          "فحص نقاط دخول القوارض والحشرات ومعالجة بؤر التكاثر",
-          "اشتراطات السلامة عند استخدام المبيدات في المنشآت",
-          "توثيق الزيارات وسجلات الرصد والامتثال الصحي"
-        ],
-        learnEn: [
-          "Integrated Pest Management (IPM) & prevention-first approach",
-          "Inspect entry points, harborage & breeding sources",
-          "Safety requirements for pesticide application in facilities",
-          "Logging visits, monitoring traps & health compliance"
-        ],
-        lessons: [
-          { code: "11.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
-          { code: "11.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." }
-        ]
-      },
-      {
-        id: 12, group: "soft",
-        titleAr: "12. الضيافة والتموين", titleEn: "12. Hospitality & Catering",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
-        learnAr: [
-          "معايير سلامة الغذاء ودرجات حفظ وتخزين المواد الغذائية",
-          "تجهيز قاعات الاجتماعات والضيافة وتقديم المشروبات باحترافية",
-          "إدارة مخزون الضيافة وتقليل الهدر الغذائي",
-          "معايير السلوك واللباقة ومراقبة جودة الخدمة"
-        ],
-        learnEn: [
-          "Food safety standards, storage temperatures & handling",
-          "Meeting room setup, hospitality service & beverage standards",
-          "Managing hospitality inventory & reducing food waste",
-          "Service etiquette, grooming & quality assurance"
-        ],
-        lessons: [
-          { code: "12.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
-          { code: "12.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." }
-        ]
-      },
-      {
-        id: 13, group: "soft",
-        titleAr: "13. الاستقبال والكونسيرج", titleEn: "13. Reception & Concierge",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 40 د", durationEn: "~40m",
-        learnAr: [
-          "تنظيم استقبال الزوار وإصدار التصاريح وتوجيه الضيوف",
-          "إدارة البريد والطرود واستلام البلاغات وتسجيلها في النظام",
-          "مهارات التواصل الفعال وحل الشكاوى في الخط الأمامي",
-          "تعزيز تجربة المستفيد والانطباع الأول عن المنشأة"
-        ],
-        learnEn: [
-          "Manage visitor check-in, passes & wayfinding",
-          "Handle mail/parcels & log service requests accurately",
-          "Front-desk communication & complaint resolution",
-          "Enhance occupant experience & first impressions"
-        ],
-        lessons: [
-          { code: "13.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
-          { code: "13.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." }
-        ]
-      },
-      {
-        id: 14, group: "soft",
-        titleAr: "14. مواقف السيارات", titleEn: "14. Parking Management",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
-        learnAr: [
-          "تنظيم حركة الدخول والخروج وتقسيم المسارات والمواقف المخصصة",
-          "تشغيل وصيانة الحواجز الذكية وأنظمة التذاكر واللوحات الإرشادية",
-          "متطلبات الإضاءة والتهوية ومكافحة الحريق في المواقف المغلقة",
-          "تحسين انسيابية الذروة ومنع التكدس والوقوف العشوائي"
-        ],
-        learnEn: [
-          "Manage entry/exit traffic flow, lanes & reserved bays",
-          "Operate/maintain barriers, ticketing & guidance signage",
-          "Lighting, ventilation & fire safety in enclosed parking",
-          "Peak-hour flow optimization & congestion prevention"
-        ],
-        lessons: [
-          { code: "14.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
-          { code: "14.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
+          {
+            code: "14.1",
+            ar: "نظرة عامة على BMS ومعمارية النظام (01)",
+            en: "BMS Overview & System Architecture (01)",
+            imgFile: "bms-01-overview-and-architecture.jpg",
+            noteAr: "التعرف على مفهوم نظام إدارة المباني، مستوياته الثلاثة (Field, Automation, Management)، وأنواعه، وأهميته في كفاءة الطاقة والراحة.",
+            noteEn: "Overview of BMS fundamentals, 3-tier hierarchy, system types, and role in energy efficiency, comfort, and safety."
+          },
+          {
+            code: "14.2",
+            ar: "مسار تدفق النظام ومعدات BMS الرئيسية (02)",
+            en: "BMS System Flow & Major Equipment (02)",
+            imgFile: "bms-02-system-flow-and-components.jpg",
+            noteAr: "تتبع مسار الإشارات والبيانات بين الحساسات والمشغلات ووحدات DDC ومحطات المشغل والمعدات الرئيسية مثل الخادم وبوابات الربط.",
+            noteEn: "Signal flow across field devices, DDC controllers, operator workstations, servers, gateways, and energy meters."
+          },
+          {
+            code: "14.3",
+            ar: "وحدات التحكم الرقمي المباشر DDC ومنطق التحكم (03)",
+            en: "DDC Controllers & HVAC Control Logic (03)",
+            imgFile: "bms-03-ddc-controllers-and-control-logic.jpg",
+            noteAr: "مكونات وحدات DDC (المعالج، وحدات I/O، الاتصال، الذاكرة، التغذية) ومخططات منطق التحكم للتكييف والإنارة والمحطات.",
+            noteEn: "DDC hardware components, standalone/modular types, and control logic flowcharts for HVAC, lighting, and plants."
+          },
+          {
+            code: "14.4",
+            ar: "الحساسات والمشغلات وإشارات التحكم (04)",
+            en: "BMS Sensors, Actuators & Signal Scaling (04)",
+            imgFile: "bms-04-sensors-and-actuators.jpg",
+            noteAr: "أنواع حساسات الحرارة والرطوبة وثاني أكسيد الكربون والضغط التفاضلي والمشغلات وحساب النسبة المئوية والدرجات من إشارة 4-20mA.",
+            noteEn: "Temperature, humidity, CO2, and differential pressure sensors, actuators, I/O types, and 4–20mA signal scaling."
+          },
+          {
+            code: "14.5",
+            ar: "بروتوكول الاتصال BACnet وشبكاته (05)",
+            en: "BACnet Communication Protocol & Topologies (05)",
+            imgFile: "bms-05-bacnet-communication-protocol.jpg",
+            noteAr: "خصائص بروتوكول BACnet القياسي المفتوح، الفروق بين BACnet/IP وBACnet MS/TP وBACnet/SC، وحساب أحمال الشبكة.",
+            noteEn: "Open ASHRAE BACnet standard, BACnet/IP vs. MS/TP and BACnet/SC comparison, network topologies, and bandwidth sizing."
+          },
+          {
+            code: "14.6",
+            ar: "بروتوكول الاتصال Modbus وأكواد الوظائف (06)",
+            en: "Modbus Communication Protocol & Function Codes (06)",
+            imgFile: "bms-06-modbus-communication-protocol.jpg",
+            noteAr: "العمل بنظام Master-Slave في Modbus RTU وModbus TCP، قراءة السجلات (Holding/Input Registers)، ومقارنته مع BACnet.",
+            noteEn: "Master-slave operation in Modbus RTU and TCP, function codes (01–16), register scaling examples, and Modbus vs. BACnet."
+          },
+          {
+            code: "14.7",
+            ar: "ربط أنظمة التكييف HVAC مع نظام BMS (07)",
+            en: "HVAC Equipment Integration with BMS (07)",
+            imgFile: "bms-07-hvac-equipment-integration.jpg",
+            noteAr: "ربط وحدات مناولة الهواء AHU والمراوح FCU والمبردات وأبراج التبريد والغلايات وصناديق VAV وحساب قدرة المروحة.",
+            noteEn: "Integrating AHUs, FCUs, chillers, cooling towers, boilers, and VAV/CAV boxes with control logic and fan power calculation."
+          },
+          {
+            code: "14.8",
+            ar: "ربط الأنظمة الكهربائية والإنذار والحريق وELV (08)",
+            en: "Electrical, Fire Alarm & ELV Integration (08)",
+            imgFile: "bms-08-electrical-fire-alarm-and-elv-integration.jpg",
+            noteAr: "مراقبة القدرة والطاقة الكهربائية، تكامل إشارات لوحة إنذار الحريق وإيقاف AHU، وربط كاميرات المراقبة والتحكم بالدخول والنداء العام.",
+            noteEn: "Electrical power/energy metering, fire alarm interlocks and AHU shutdown, and ELV integration (CCTV, access control, PA)."
+          },
+          {
+            code: "14.9",
+            ar: "الشاشات الرسومية والإنذارات وتسجيل البيانات (09)",
+            en: "BMS Graphics, Alarms & Trend Logging (09)",
+            imgFile: "bms-09-bms-graphics-alarms-and-monitoring.jpg",
+            noteAr: "تصميم الشاشات الرسومية للمخططات والمعدات، تصنيف أولويات الإنذارات، وضبط فترات تسجيل البيانات التاريخية Trend Logging.",
+            noteEn: "Overview and equipment graphics, alarm priority tiers, monitoring parameters, and historical trend logging intervals."
+          },
+          {
+            code: "14.10",
+            ar: "الاختبار والتشغيل الأولي والتسليم T&C (10)",
+            en: "BMS Testing, Commissioning & Handover (10)",
+            imgFile: "bms-10-testing-commissioning-and-handover.jpg",
+            noteAr: "مراحل الفحص المسبق والاختبار الوظيفي واختبار الشبكات والإنذارات، وضبط نقاط التشغيل، ومخرجات التسليم والتدريب.",
+            noteEn: "Pre-commissioning, functional and network/alarm tests, setpoint verification, as-built/O&M deliverables, and operator training."
+          },
+          {
+            code: "14.11",
+            ar: "أنظمة المباني الذكية وهيكلة التصميم (11)",
+            en: "Smart Building Systems & Architecture Design (11)",
+            imgFile: "bms-11-smart-building-systems-overview.jpg",
+            noteAr: "دمج BMS مع إنترنت الأشياء والتحليلات، وحساب إجمالي نقاط الإدخال والإخراج I/O لطابق يضم AHU والإنارة والحريق.",
+            noteEn: "Smart building architecture combining BMS, IoT, and analytics, plus a worked floor I/O calculation example."
+          },
+          {
+            code: "14.12",
+            ar: "معايير تصميم المباني الذكية ومؤشرات التشغيل (12)",
+            en: "Smart Building Design Criteria & Setpoints (12)",
+            imgFile: "bms-12-smart-building-design-and-kpis.jpg",
+            noteAr: "معايير الدقة ونطاقات التحكم للحرارة والرطوبة وCO2 وحساب مجال التحكم مع التباطؤ Hysteresis ودقة الحساس.",
+            noteEn: "Control accuracy, typical temperature/humidity/CO2 setpoints, and hysteresis control band calculation."
+          },
+          {
+            code: "14.13",
+            ar: "وحدات DDC ولوحات التحكم وتوزيع I/O (13)",
+            en: "DDC Controllers, Control Panels & I/O Sizing (13)",
+            imgFile: "bms-13-ddc-controllers-and-control-panels.jpg",
+            noteAr: "توزيع نقاط الإدخال والإخراج على الأنظمة المختلفة، اختيار سعة وحدة DDC، وحساب أبعاد لوحة التحكم مع هامش التوسع المستقبلي.",
+            noteEn: "System I/O allocation, selecting DDC point capacity, and sizing control panels with expansion margin."
+          }
         ]
       }
     ];
@@ -2121,8 +2363,6 @@
     let activeResourceTab = "topics";
     let selectedMepSystem = "EL-TR";
     let selectedMepPeriod = "1M";
-    let showFiltersDiagrams = false;
-    let showAirBalanceDiagrams = false;
 
     const MEP_PM_SYSTEMS = [
       {
@@ -3039,7 +3279,7 @@
             ]
           },
           "6M": {
-            formCode: "6-LC-SC", num: 43, titleAr: "نموذج صيانة وقائية: الكاميرات والتحكم بالدخول (نصف سنوي - 6M)", titleEn: "Backup Power & User Permissions (Semi-Annual - 6M)",
+            formCode: "LC-SC-6M", num: 43, titleAr: "نموذج صيانة وقائية: الكاميرات والتحكم بالدخول (نصف سنوي - 6M)", titleEn: "Backup Power & User Permissions (Semi-Annual - 6M)",
             safetyAr: "تنبيه تشغيلي: مراجعة قائمة الصلاحيات مع إدارة الموارد البشرية والأمن لإلغاء البطاقات غير النشطة.",
             safetyEn: "Operational Alert: Audit access permissions with HR & Security to revoke inactive/terminated badges.",
             readingsAr: ["فولتية بطاريات اللوحات (V)", "تحديث الصلاحيات والنسخ الاحتياطي"],
@@ -3467,11 +3707,11 @@
                 alt="${lessonTitle}"
                 loading="lazy"
                 onerror="handleDiagramImgError(this)"
-                onclick="openDiagramLightbox(this.src, '${lessonTitle.replace(/'/g, "\'")}')"
+                onclick="openDiagramLightbox(this.src, '${lessonTitle.replace(/'/g, "\\'")}')"
               />
               <div class="lesson-diagram-caption">
                 <span>🖼️ ${isAr ? "مخطط تعليمي:" : "Engineering Plate:"} ${lessonTitle}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${lessonTitle.replace(/'/g, "\'")}')">
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${lessonTitle.replace(/'/g, "\\'")}')">
                   🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}
                 </button>
               </div>
@@ -3587,15 +3827,6 @@
       renderOverviewCards("soft", "softOverviewGrid");
     };
 
-    window.toggleDiagramGroup = function(groupKey) {
-      if (groupKey === "filters") {
-        showFiltersDiagrams = !showFiltersDiagrams;
-      } else if (groupKey === "airBalance") {
-        showAirBalanceDiagrams = !showAirBalanceDiagrams;
-      }
-      renderImportantTopics();
-    };
-
     function renderCalculatorDetail() {
       const isAr = currentLang === "ar";
       const calc = CALCULATORS.find(c => c.id === activeCalcId) || CALCULATORS[0];
@@ -3706,7 +3937,7 @@
           "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
           "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj",
           "4 0 obj << /Length 165 >> stream",
-          "BT /F1 14 Tf 50 720 Td (Sigma FM Academy - Important Topic Resource) Tj 0 -24 Td /F1 11 Tf (" + filename.replace(/[^ -~]/g, "-") + ") Tj 0 -20 Td (" + descText.replace(/[^ -~]/g, " ") + ") Tj ET",
+          "BT /F1 14 Tf 50 720 Td (Sigma FM Academy - Important Topic Resource) Tj 0 -24 Td /F1 11 Tf (" + filename.replace(/[^\x20-\x7E]/g, "-") + ") Tj 0 -20 Td (" + descText.replace(/[^\x20-\x7E]/g, " ") + ") Tj ET",
           "endstream endobj",
           "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
           "xref",
@@ -3722,8 +3953,7 @@
           "514",
           "%%EOF"
         ];
-        const blob = new Blob([lines.join("
-")], { type: "application/pdf" });
+        const blob = new Blob([lines.join("\n")], { type: "application/pdf" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -3785,6 +4015,7 @@
       `).join("");
 
       listEl.innerHTML = `
+        <!-- الموضوع المهم 1: كابلات الكهرباء -->
         <div class="topic-resource-card">
           <h4 class="topic-resource-title">${isAr ? "1. كابلات الكهرباء" : "1. Electrical Cables"}</h4>
           <p class="topic-resource-desc">${isAr
@@ -3794,68 +4025,98 @@
           <a class="topic-file-link" href="${encodeURI("الكابلات الكهربائية.pdf")}" download="الكابلات الكهربائية.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'الكابلات الكهربائية.pdf', '${isAr ? "كابلات الكهرباء" : "Electrical Cables"}', '${isAr ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) واختبارها وصيانتها." : "Practical guide to cable sizing and testing."}')">📄 الكابلات الكهربائية.pdf</a>
         </div>
 
+        <!-- الموضوع المهم 2: رحلة الكهرباء من محطة التوليد إلى المستهلك -->
         <div class="topic-resource-card">
           <h4 class="topic-resource-title">${isAr ? "2. رحلة الكهرباء من محطة التوليد إلى المستهلك" : "2. Electricity Journey from Generation to Consumer"}</h4>
           <p class="topic-resource-desc">${isAr
             ? "شرح مبسط لمراحل انتقال الطاقة الكهربائية بدءاً من التوليد والرفع بالمحولات والنقل عبر الشبكات والمحطات الفرعية والتوزيع حتى وصولها للمستهلك مع عناصر الحماية."
-            : "Clear walkthrough of electrical power stages from generation, step-up transformers, transmission, substations, and distribution down to end-users and protection devices."
+            : "Clear overview of electrical power stages from generation and step-up transformation through transmission, substations, and distribution down to consumer protection."
           }</p>
-          <a class="topic-file-link" href="${encodeURI("رحلة الكهرباء من محطة التوليد إلى المستهلك.pdf")}" download="رحلة الكهرباء من محطة التوليد إلى المستهلك.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'رحلة الكهرباء من محطة التوليد إلى المستهلك.pdf', '${isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey"}', '${isAr ? "مراحل انتقال الطاقة الكهربائية من التوليد إلى المستهلك." : "Power delivery stages from generation to consumer."}')">📄 رحلة الكهرباء من محطة التوليد إلى المستهلك.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("رحلة الكهرباء من المحطة الي المستهلك.pdf")}" download="رحلة الكهرباء من المحطة الي المستهلك.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'رحلة الكهرباء من المحطة الي المستهلك.pdf', '${isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey"}', '${isAr ? "شرح مراحل انتقال الطاقة الكهربائية من التوليد حتى المستهلك." : "Power transmission and distribution stages."}')">📄 رحلة الكهرباء من المحطة الي المستهلك.pdf</a>
         </div>
 
-        <div class="mep-pm-card" id="mep-pm-checklists">
+        <!-- الموضوع المهم 3: نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية (Update 1) -->
+        <article class="mep-pm-card" id="mep-pm-topic">
           <div class="mep-pm-header">
-            <h4 class="topic-resource-title" style="margin:0;">${isAr ? "3. قوائم الصيانة الوقائية لأنظمة MEP" : "3. MEP Preventive Maintenance Checklists"}</h4>
-            <span class="mep-pm-badge">${isAr ? "15 نظاماً • 4 دوريات • 60 نموذجاً" : "15 Systems • 4 Frequencies • 60 Forms"}</span>
+            <h3 style="margin:0;font-size:1.08rem;font-weight:900;color:var(--primary);">
+              ${isAr ? "3. نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية (MEP-PM-SOP-2026)" : "3. Preventive Maintenance Checklists for MEP Systems (MEP-PM-SOP-2026)"}
+            </h3>
+            <span class="mep-pm-badge">${isAr ? "15 نظاماً رئيسياً • 60 نموذج فحص" : "15 Main Systems • 60 Checklists"}</span>
           </div>
 
-          <p class="topic-resource-desc" style="margin-bottom:8px;">${isAr
-            ? "منصة تفاعلية متكاملة لقوائم الصيانة الوقائية (PM Checklists) لأنظمة الميكانيكا والكهرباء والسباكة ومكافحة الحريق والتيار الخفيف والمصاعد — مصممة وفق الممارسات الهندسية المعتمدة (IEC / NFPA 25 / NFPA 72 / ASHRAE) وقابلة للطباعة أو التصدير كملف PDF."
-            : "Interactive Preventive Maintenance (PM) checklist suite covering Electrical, HVAC, Low Current/Fire Alarm, Plumbing/Fire Fighting & Vertical Transportation — aligned with IEC, NFPA 25, NFPA 72 & ASHRAE, with direct Print / Save as PDF."
-          }</p>
+          <p class="topic-resource-desc">
+            ${isAr
+              ? "الدليل الشامل لنماذج الصيانة الوقائية وقوائم الفحص الميداني والاختبارات الدورية (شهري 1M، ربع سنوي 3M، نصف سنوي 6M، سنوي 12M) لكافة الأصول الهندسية في إدارة التشغيل والصيانة والمرافق (قسم الهندسة الإلكتروميكانيكية MEP)."
+              : "Comprehensive Preventive Maintenance (PM) Checklists and periodic field inspection forms (Monthly 1M, Quarterly 3M, Semi-Annual 6M, Annual 12M) covering all 15 electromechanical (MEP) systems with 60 standardized SOP checklists."}
+          </p>
+
+          <div class="learn-box">
+            <div class="learn-box-title">${isAr ? "ماذا ستتعلم ومحتوى الدليل:" : "What You Will Learn & Guide Scope:"}</div>
+            <ul class="learn-list">
+              <li>${isAr ? "تطبيق قوائم الفحص الميداني والاختبارات الدورية لـ 15 نظاماً كهروميكانيكياً رئيسياً عبر 5 أقسام هندسية (الكهرباء، التكييف والتهوية، التيار الخفيف والإنذار، السباكة ومكافحة الحريق، المصاعد والأنظمة المساندة)." : "Execute standardized field inspection checklists across 15 main MEP systems in 5 engineering divisions (Electrical, HVAC, Low Current & FA, Plumbing & FF, VT & Auxiliaries)."}</li>
+              <li>${isAr ? "الالتزام بتنبيهات السلامة الحرجة وإجراءات العزل الآمن (LOTO) وتصاريح العمل (PTW) والاختبارات التخصصية (IR Thermography, Megger, CRM, DGA, NFPA 25/72)." : "Enforce critical safety alerts, LOTO isolation, Permit to Work (PTW) and specialized testing (IR Thermography, Megger, CRM, DGA, NFPA 25/72)."}</li>
+              <li>${isAr ? "توثيق القراءات الفنية الميدانية واعتماد النماذج بين منفذ الفحص، المراجعة الهندسية، وإدارة المرافق." : "Record technical field measurements and sign-off checklists across technician, engineering review, and FM approval."}</li>
+            </ul>
+          </div>
 
           <div class="mep-pm-download-bar">
             <div>
-              <strong>${isAr ? "ملف الدليل الكامل (60 نموذج صيانة وقائية - PDF):" : "Complete 60-Form MEP PM Handbook (PDF):"}</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">${isAr ? "ملف PDF جاهز أو طباعة النموذج المحدد مباشرة كـ PDF." : "Download handbook PDF or print the active checklist sheet directly as PDF."}</div>
+              <strong>${isAr ? "الدليل الشامل الكامل (PDF - 60 نموذج فحص):" : "Complete Master Manual (PDF - 60 Checklists):"}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf</div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="pdf-btn" onclick="printActiveMepSheet()">🖨️ ${isAr ? "طباعة / حفظ كـ PDF" : "Print / Save as PDF"}</button>
-              <a class="topic-file-link" href="${encodeURI("قوائم الصيانة الوقائية لأنظمة MEP.pdf")}" download="قوائم الصيانة الوقائية لأنظمة MEP.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'قوائم الصيانة الوقائية لأنظمة MEP.pdf', '${isAr ? "قوائم الصيانة الوقائية لأنظمة MEP" : "MEP PM Checklists"}', '${isAr ? "60 نموذج صيانة وقائية لأنظمة MEP." : "60 MEP PM checklist forms."}')">📥 ${isAr ? "تحميل ملف PDF" : "Download PDF"}</a>
-            </div>
+            <a class="pdf-btn" href="${encodeURI("دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf")}" download="دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf', '${isAr ? "نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية" : "MEP Preventive Maintenance Checklists"}', 'MEP-PM-SOP-2026 | 15 Main Systems - 60 Checklists (1M, 3M, 6M, 12M)')">
+              📥 ${isAr ? "تحميل الملف كاملاً (النماذج للتحميل)" : "Download Full Manual (PDF)"}
+            </a>
           </div>
 
+          <!-- شريطين تفاعليين للاختيار والتصفية الفورية -->
           <div class="mep-pm-selectors">
             <div class="mep-pm-select-group">
-              <label for="mepSystemSelect">${isAr ? "اختر النظام الهندسي (15 نظاماً):" : "Select MEP System (15 Systems):"}</label>
-              <select id="mepSystemSelect" onchange="selectMepSystem(this.value)">${systemsOptionsHtml}</select>
+              <label for="mepSystemSelect">1️⃣ ${isAr ? "اختر النظام الكهروميكانيكي (15 نظاماً رئيسياً):" : "Select MEP System (15 Main Systems):"}</label>
+              <select id="mepSystemSelect" onchange="selectMepSystem(this.value)">
+                ${systemsOptionsHtml}
+              </select>
             </div>
+
             <div class="mep-pm-select-group">
-              <label>${isAr ? "اختر دورية الصيانة الوقائية:" : "Select PM Frequency:"}</label>
-              <div class="mep-period-pills">${periodBtnsHtml}</div>
+              <label>2️⃣ ${isAr ? "اختر الفترة الزمنية الدورية:" : "Select Periodic Interval:"}</label>
+              <div class="mep-period-pills" role="group" aria-label="Maintenance Period">
+                ${periodBtnsHtml}
+              </div>
             </div>
           </div>
 
+          <!-- منطقة عرض التشيك ليست المحددة فقط القابلة للطباعة المعزولة -->
           <div class="mep-checklist-sheet" id="mepChecklistPrintable">
             <div class="mep-sheet-top">
               <div>
-                <div style="font-size:0.78rem;font-weight:800;color:var(--muted);">${isAr ? sysObj.deptAr : sysObj.deptEn}</div>
-                <h5 style="margin:3px 0 0;font-size:1rem;font-weight:900;">${isAr ? periodObj.titleAr : periodObj.titleEn}</h5>
+                <div style="font-size:0.78rem;font-weight:800;color:var(--muted);">
+                  ${isAr ? `إدارة التشغيل والصيانة والمرافق | ${sysObj.deptAr}` : `O&M & Facilities Management | ${sysObj.deptEn}`}
+                </div>
+                <h4 style="margin:4px 0;font-size:1rem;font-weight:900;">${isAr ? periodObj.titleAr : periodObj.titleEn}</h4>
+                <div style="font-size:0.8rem;font-weight:800;color:var(--primary);">
+                  ${isAr ? `رمز النموذج: ${periodObj.formCode} | نموذج ${periodObj.num} من 60 | كود الدليل: MEP-PM-SOP-2026` : `Form Code: ${periodObj.formCode} | Form ${periodObj.num} of 60 | SOP: MEP-PM-SOP-2026`}
+                </div>
               </div>
-              <div style="text-align:end;">
-                <span class="module-id-badge">${isAr ? `نموذج رقم ${periodObj.num} من 60` : `Form ${periodObj.num} of 60`}</span>
-                <div style="font-size:0.76rem;font-weight:800;color:var(--muted);margin-top:4px;">${isAr ? "كود النموذج" : "Form Code"}: ${periodObj.formCode}</div>
-              </div>
+              <button type="button" class="pdf-btn no-print" onclick="window.print()">
+                🖨️ ${isAr ? "طباعة التشيك ليست المحددة" : "Print Selected Checklist"}
+              </button>
             </div>
 
-            <div class="mep-safety-alert">⚠️ ${isAr ? periodObj.safetyAr : periodObj.safetyEn}</div>
+            <div class="mep-safety-alert">
+              ⚠️ ${isAr ? periodObj.safetyAr : periodObj.safetyEn}
+            </div>
 
             <div class="mep-meta-grid">
-              ${metaFieldsHtml}
               <div class="mep-meta-box">
-                <span>${isAr ? "التاريخ" : "Date"}:</span>
-                <input type="date" />
+                <span>${isAr ? "أمر العمل (Work Order):" : "Work Order #:"}</span>
+                <input type="text" placeholder="WO-2026-..." />
               </div>
+              <div class="mep-meta-box">
+                <span>${isAr ? "التاريخ (Date):" : "Date:"}</span>
+                <input type="text" placeholder="2026 /   /  " />
+              </div>
+              ${metaFieldsHtml}
             </div>
 
             <div class="mep-table-wrap">
@@ -3863,129 +4124,195 @@
                 <thead>
                   <tr>
                     <th class="center-cell">#</th>
-                    <th>${isAr ? "بند الفحص والصيانة الوقائية" : "Preventive Maintenance Inspection Item"}</th>
-                    <th class="center-cell">${isAr ? "سليم ✓" : "Pass ✓"}</th>
-                    <th class="center-cell">${isAr ? "ملاحظة !" : "Note !"}</th>
-                    <th class="center-cell">${isAr ? "غير منطبق" : "N/A"}</th>
-                    <th>${isAr ? "القراءات والملاحظات" : "Readings & Remarks"}</th>
+                    <th>${isAr ? "بند الفحص والإجراء الوقائي" : "Inspection Item & Preventive Action"}</th>
+                    <th class="center-cell">${isAr ? "مطابق" : "Pass"}</th>
+                    <th class="center-cell">${isAr ? "ملاحظة" : "Note"}</th>
+                    <th class="center-cell">N/A</th>
+                    <th>${isAr ? "القراءة / البيان" : "Reading / Remark"}</th>
                   </tr>
                 </thead>
-                <tbody>${rowsHtml}</tbody>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
               </table>
             </div>
 
-            <div style="font-size:0.82rem;font-weight:900;margin-bottom:6px;color:var(--primary);">
-              📊 ${isAr ? "سجل القراءات والقياسات الفنية:" : "Technical Readings & Measurements Log:"}
+            <div class="mep-readings-strip">
+              ${readingsHtml}
             </div>
-            <div class="mep-readings-strip">${readingsHtml}</div>
+
+            <div class="mep-meta-box" style="margin-bottom:10px;">
+              <span>${isAr ? "الملاحظات والأعطال وقطع الغيار:" : "Notes, Faults & Spare Parts:"}</span>
+              <input type="text" placeholder="..." />
+            </div>
 
             <div class="mep-sign-grid">
-              <div class="mep-sign-box"><strong>${isAr ? "الفني المنفذ:" : "Technician:"}</strong> ___________________</div>
-              <div class="mep-sign-box"><strong>${isAr ? "المشرف / المهندس:" : "Engineer / Supv:"}</strong> ___________________</div>
-              <div class="mep-sign-box"><strong>${isAr ? "الاعتماد / التاريخ:" : "Approved / Date:"}</strong> ___________________</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "4. أنظمة التكييف المركزية والموازنة" : "4. Central HVAC Systems & Air Balancing"}</h4>
-          <p class="topic-resource-desc">${isAr
-            ? "دليل عملي ومخططات هندسية لنظام الفلاتر (MERV / HEPA / كفاءة الترشيح) وموازنة الهواء (Air Balancing) في أنظمة التكييف المركزية."
-            : "Practical guide and engineering diagrams for air filtration (MERV / HEPA / filtration efficiency) and Air Balancing in central HVAC systems."
-          }</p>
-
-          <div class="diagram-section-box" id="filters-diagrams-box">
-            <div class="diagram-section-head">
-              <div>
-                <strong style="font-size:0.9rem;">🧹 ${isAr ? "مخططات نظام الفلاتر (4 لوحات)" : "Air Filters System Diagrams (4 Plates)"}</strong>
-                <div style="font-size:0.76rem;color:var(--muted);">${isAr ? "أدخلنا هذه الصور لتوضيح الفلاتر ومستويات الكفاءة في أنظمة التكييف." : "Included to illustrate HVAC filter stages and filtration efficiency levels."}</div>
+              <div class="mep-sign-box">
+                <strong>${isAr ? "منفذ الفحص (الفني / المهندس):" : "Executed By (Tech / Eng):"}</strong>
+                <div>${isAr ? "الاسم: ................." : "Name: ................."}</div>
+                <div>${isAr ? "التوقيع: ................" : "Sign: .................."}</div>
               </div>
-              <button type="button" class="diagram-toggle-btn" onclick="toggleDiagramGroup('filters')">
-                ${isAr ? (showFiltersDiagrams ? "إخفاء المخططات ▲" : "عرض المخططات ▼") : (showFiltersDiagrams ? "Hide Diagrams ▲" : "Show Diagrams ▼")}
-              </button>
-            </div>
-
-            <div class="diagram-section-body ${showFiltersDiagrams ? "open" : ""}">
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20Filters/01-air-filters-overview.jpg" data-file="01-air-filters-overview.jpg" data-module="1" data-stage="0" alt="Air Filters Overview" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '01 - نظرة عامة على فلاتر الهواء')" />
-                <div class="lesson-diagram-caption">
-                  <span>01 — ${isAr ? "نظرة عامة على فلاتر الهواء ومراحل الترشيح" : "Air Filters Overview & Filtration Stages"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20Filters/01-air-filters-overview.jpg', '01 - نظرة عامة على فلاتر الهواء')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
+              <div class="mep-sign-box">
+                <strong>${isAr ? "المراجعة الهندسية:" : "Engineering Review:"}</strong>
+                <div>${isAr ? "الاسم: ................." : "Name: ................."}</div>
+                <div>${isAr ? "التوقيع: ................" : "Sign: .................."}</div>
               </div>
-
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20Filters/02-merv-and-filtration-efficiency.jpg" data-file="02-merv-and-filtration-efficiency.jpg" data-module="1" data-stage="0" alt="MERV and Filtration Efficiency" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '02 - تصنيف MERV وكفاءة الترشيح')" />
-                <div class="lesson-diagram-caption">
-                  <span>02 — ${isAr ? "تصنيف MERV وكفاءة الترشيح" : "MERV Rating & Filtration Efficiency"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20Filters/02-merv-and-filtration-efficiency.jpg', '02 - تصنيف MERV وكفاءة الترشيح')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
-              </div>
-
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20Filters/03-pre-fine-hepa-filters.jpg" data-file="03-pre-fine-hepa-filters.jpg" data-module="1" data-stage="0" alt="Pre Fine HEPA Filters" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '03 - الفلاتر الابتدائية والثانوية وHEPA')" />
-                <div class="lesson-diagram-caption">
-                  <span>03 — ${isAr ? "الفلاتر الابتدائية والثانوية وHEPA" : "Pre-Filters, Fine Filters & HEPA"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20Filters/03-pre-fine-hepa-filters.jpg', '03 - الفلاتر الابتدائية والثانوية وHEPA')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
-              </div>
-
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20Filters/04-filter-maintenance-and-pressure-drop.jpg" data-file="04-filter-maintenance-and-pressure-drop.jpg" data-module="1" data-stage="0" alt="Filter Maintenance and Pressure Drop" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '04 - صيانة الفلاتر وهبوط الضغط')" />
-                <div class="lesson-diagram-caption">
-                  <span>04 — ${isAr ? "صيانة الفلاتر وهبوط الضغط (Pressure Drop)" : "Filter Maintenance & Pressure Drop"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20Filters/04-filter-maintenance-and-pressure-drop.jpg', '04 - صيانة الفلاتر وهبوط الضغط')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
+              <div class="mep-sign-box">
+                <strong>${isAr ? "اعتماد إدارة المرافق:" : "FM Approval:"}</strong>
+                <div>${isAr ? "الاسم: ................." : "Name: ................."}</div>
+                <div>${isAr ? "التوقيع: ................" : "Sign: .................."}</div>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="diagram-section-box" id="air-balance-diagrams-box">
-            <div class="diagram-section-head">
-              <div>
-                <strong style="font-size:0.9rem;">⚖️ ${isAr ? "مخططات موازنة الهواء (4 لوحات)" : "Air Balancing Diagrams (4 Plates)"}</strong>
-                <div style="font-size:0.76rem;color:var(--muted);">${isAr ? "أدخلنا هذه الصور لتوضيح خطوات موازنة تدفق الهواء (CFM) ومخارج الهواء." : "Included to illustrate airflow balancing (CFM) and diffuser/damper adjustment."}</div>
+        <!-- الموضوع المهم 4: فلاتر الهواء وموازنة الهواء (Air Filters & Air Balancing) -->
+        <article class="mep-pm-card" id="hvac-filters-air-balancing-topic">
+          <div class="mep-pm-header">
+            <h3 style="margin:0;font-size:1.08rem;font-weight:900;color:var(--primary);">
+              ${isAr ? "4. فلاتر الهواء وموازنة الهواء (Air Filters & Air Balancing)" : "4. HVAC Air Filters & Air Balancing"}
+            </h3>
+            <span class="mep-pm-badge">${isAr ? "فلاتر الهواء (3 مخططات) • موازنة الهواء (10 مخططات)" : "Air Filters (3 Plates) • Air Balancing (10 Plates)"}</span>
+          </div>
+
+          <p class="topic-resource-desc">
+            ${isAr
+              ? "مرجع هندسي متكامل يغطي أنواع فلاتر الهواء وطرق اختيارها والفرق بينها (MERV / ISO 16890 / HEPA / ULPA) ومراحلها داخل AHU، بالإضافة إلى منظومة موازنة الهواء (Air Balancing): ما هو، لماذا نعمله وأهميته، الأجهزة المستخدمة، طريقة الموازنة والقوانين، والأعطال الشائعة."
+              : "Comprehensive engineering reference covering HVAC air filter types, selection criteria, key differences (MERV / ISO 16890 / HEPA / ULPA), AHU filter stages, and Air Balancing: purpose & importance, instruments, formulas, step-by-step procedure & troubleshooting."}
+          </p>
+
+          <div class="learn-box">
+            <div class="learn-box-title">${isAr ? "أولاً: فلاتر الهواء — الأنواع، الفروق، طرق الاختيار، والمراحل" : "Part 1: HVAC Air Filters — Types, Differences, Selection & Stages"}</div>
+            <ul class="learn-list">
+              <li>${isAr ? "<strong>مبدأ العمل والتوازن الهندسي:</strong> حجز الغبار والأتربة وحبوب اللقاح والأدخنة عبر وسائط الترشيح لتحسين جودة الهواء (IAQ) وحماية الملفات والمراوح، مع موازنة كفاءة الترشيح مقابل هبوط الضغط (Pressure Drop) وطاقة المروحة." : "<strong>Working Principle & Trade-off:</strong> Captures dust, dirt, pollen & smoke to improve IAQ and protect coils/fans, balancing filtration efficiency against pressure drop and fan energy."}</li>
+              <li>${isAr ? "<strong>الأنواع والفرق بينها:</strong> (1) فلتر شبكي ألمنيوم قابل للغسيل Washable/Mesh للأتربة الخشنة MERV 1–3؛ (2) فلتر لوحي مطوي Panel/Pleated للعموم MERV 8–13؛ (3) فلتر أكياس/جيوب Bag/Pocket لسعة غبار عالية وعمر أطول MERV 8–14؛ (4) فلتر V-Bank بمساحة سطح كبيرة وهبوط ضغط منخفض MERV 11–16؛ (5) فلتر HEPA (≥99.97% عند 0.3 ميكرون) وULPA (≥99.999% عند 0.12 ميكرون) للغرف النظيفة والمستشفيات؛ (6) الكربون النشط Activated Carbon للروائح والغازات؛ (7) المرسب الكهروستاتيكي ESP للغبار الدقيق والأدخنة." : "<strong>Types & Key Differences:</strong> (1) Washable/Mesh (coarse dust, MERV 1–3); (2) Panel/Pleated (commercial/residential, MERV 8–13); (3) Bag/Pocket (high dust holding capacity & life, MERV 8–14); (4) V-Bank (large media area, low pressure drop, MERV 11–16); (5) HEPA (≥99.97% @ 0.3 µm) & ULPA (≥99.999% @ 0.12 µm) for cleanrooms/hospitals; (6) Activated Carbon for odors/gases; (7) Electrostatic Precipitator (ESP) for fine smoke/particulates."}</li>
+              <li>${isAr ? "<strong>طرق الاختيار ومراحل AHU:</strong> الاختيار وفق MERV (ASHRAE 52.2) وISO 16890 (ePM1 / ePM2.5 / ePM10 / Coarse) وسرعة الوجه (V = Q/A)، وتركيبها على مراحل داخل AHU (Pre-filter ثم Fine/Bag ثم ملف التبريد ثم HEPA عند الحاجة) مع تطبيق LOTO وإحكام الجوانات لمنع تسرب الهواء." : "<strong>Selection & AHU Staging:</strong> Select via MERV (ASHRAE 52.2), ISO 16890 (ePM1/ePM2.5/ePM10/Coarse) & face velocity (V = Q/A); stage across Pre-filter → Fine/Bag → Coil → HEPA (optional) under LOTO with tight gaskets to prevent bypass."}</li>
+            </ul>
+          </div>
+
+          <div class="learn-box">
+            <div class="learn-box-title">${isAr ? "ثانياً: موازنة الهواء (Air Balancing) — الأهمية، الأجهزة، الطريقة، والأعطال" : "Part 2: Air Balancing — Importance, Instruments, Procedure & Troubleshooting"}</div>
+            <ul class="learn-list">
+              <li>${isAr ? "<strong>ما هو ولماذا نعمله وأهميته:</strong> عملية منظمة للقياس والضبط والتحقق (Measure → Adjust → Verify) لتدفق هواء الإمداد والراجع والهواء النقي والعادم؛ لأن تساوي إجمالي CFM لا يعني توزيعه الصحيح لكل غرفة، وموازنته تضمن الراحة الحرارية (ASHRAE 55)، وتوزيعاً متجانساً، وجودة هواء جيدة، وخفض الضوضاء والطاقة (ضمن سماحية غالباً ±10%)." : "<strong>Definition & Importance:</strong> Systematic Measure → Adjust → Verify process across Supply, Return, Fresh/Outdoor & Exhaust air; matching total CFM does not guarantee individual room balance. Ensures thermal comfort (ASHRAE 55), uniform cooling/heating, IAQ, lower noise & energy efficiency (typically ±10% tolerance)."}</li>
+              <li>${isAr ? "<strong>الأجهزة والأدوات المستخدمة:</strong> بالوميتر Balometer (Airflow Hood) لقياس مخارج الهواء، أنيموميتر Anemometer لسرعة الهواء (m/s أو FPM)، مانوميتر رقمي Digital Manometer للضغط الاستاتيكي والتفاضلي، أنبوب بيتوت Pitot Tube للمجاري الرئيسية (ASHRAE / SMACNA traverse)، تاكوميتر Tachometer لسرعة المروحة (RPM)، ثيرموميتر رقمي Digital Thermometer للحرارة، وأدوات الضبط والـ PPE." : "<strong>Instruments & Tools:</strong> Balometer/Airflow Hood (diffusers/grilles), Anemometer (velocity m/s or FPM), Digital Manometer (static/differential pressure), Pitot Tube (duct traverse), Tachometer (fan RPM), Digital Thermometer (temperature), adjustment tools & PPE."}</li>
+              <li>${isAr ? "<strong>طريقة الموازنة والقوانين والأعطال:</strong> تطبيق القوانين Q = A × V، وتحويل الوحدات (1 CFM = 0.4719 L/s = 1.699 m³/h)، ونسبة الانحراف (% Deviation = [(Actual − Design) ÷ Design] × 100)، والموازنة التناسبية (Proportional Balancing) بدءاً من أقل نسبة تدفق (Index Terminal) عبر مخمدات VCD والمخارج (دون تعديل مخمدات الحريق/الدخان)، ثم إعادة التحقق الشامل ومعالجة أعطال انخفاض التدفق أو الضوضاء أو تفاوت التبريد." : "<strong>Procedure, Formulas & Troubleshooting:</strong> Use Q = A × V, unit conversions (1 CFM = 0.4719 L/s = 1.699 m³/h), % Deviation = [(Actual − Design) ÷ Design] × 100, and Proportional Balancing from the index terminal via VCDs/diffusers (never adjust fire/smoke dampers), recheck total airflow, and troubleshoot low flow, noise, or uneven cooling."}</li>
+            </ul>
+          </div>
+
+          <div class="lessons-panel open" style="margin-top:10px;">
+            <div class="learn-box-title" style="margin-bottom:8px;">
+              ${isAr ? "مخططات فلاتر الهواء (3 لوحات تعليمية)" : "HVAC Air Filters Diagrams (3 Plates)"}
+            </div>
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./hvac-air-filter-overview.jpg")}" data-file="hvac-air-filter-overview.jpg" data-module="1" data-stage="0" alt="What is HVAC Air Filter" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "لوحة 1: تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية" : "Plate 1: What is an HVAC Air Filter, Working Principle & Functions"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية" : "What is an HVAC Air Filter"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
               </div>
-              <button type="button" class="diagram-toggle-btn" onclick="toggleDiagramGroup('airBalance')">
-                ${isAr ? (showAirBalanceDiagrams ? "إخفاء المخططات ▲" : "عرض المخططات ▼") : (showAirBalanceDiagrams ? "Hide Diagrams ▲" : "Show Diagrams ▼")}
-              </button>
             </div>
 
-            <div class="diagram-section-body ${showAirBalanceDiagrams ? "open" : ""}">
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20balance/01-air-balancing-overview.jpg" data-file="01-air-balancing-overview.jpg" data-module="1" data-stage="0" alt="Air Balancing Overview" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '01 - نظرة عامة على موازنة الهواء')" />
-                <div class="lesson-diagram-caption">
-                  <span>01 — ${isAr ? "نظرة عامة على موازنة الهواء" : "Air Balancing Overview"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20balance/01-air-balancing-overview.jpg', '01 - نظرة عامة على موازنة الهواء')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./hvac-air-filter-types.jpg")}" data-file="hvac-air-filter-types.jpg" data-module="1" data-stage="0" alt="Types of HVAC Air Filters" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "لوحة 2: أنواع فلاتر الهواء (Mesh, Pleated, Bag, V-Bank, HEPA, Carbon, ESP, ULPA)" : "Plate 2: Types of HVAC Air Filters & Efficiency Ranges"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "أنواع فلاتر الهواء وكفاءتها" : "Types of HVAC Air Filters"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
               </div>
+            </div>
 
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20balance/02-airflow-cfm-and-measurement.jpg" data-file="02-airflow-cfm-and-measurement.jpg" data-module="1" data-stage="0" alt="Airflow CFM and Measurement" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '02 - معدل تدفق الهواء CFM وقياسه')" />
-                <div class="lesson-diagram-caption">
-                  <span>02 — ${isAr ? "معدل تدفق الهواء (CFM) وأدوات القياس" : "Airflow Rate (CFM) & Measurement Tools"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20balance/02-airflow-cfm-and-measurement.jpg', '02 - معدل تدفق الهواء CFM وقياسه')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:14px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./hvac-air-filter-merv-iso-stages.jpg")}" data-file="hvac-air-filter-merv-iso-stages.jpg" data-module="1" data-stage="0" alt="Filter Classification MERV ISO 16890 and AHU Stages" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "لوحة 3: تصنيف MERV وISO 16890 ومراحل فلاتر AHU والتركيب" : "Plate 3: MERV, ISO 16890 Classification & AHU Filter Stages"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "تصنيف MERV وISO 16890 ومراحل AHU" : "MERV, ISO 16890 & AHU Stages"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
               </div>
+            </div>
 
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20balance/03-balancing-steps-and-dampers.jpg" data-file="03-balancing-steps-and-dampers.jpg" data-module="1" data-stage="0" alt="Balancing Steps and Dampers" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '03 - خطوات الموازنة وضبط المخمدات')" />
-                <div class="lesson-diagram-caption">
-                  <span>03 — ${isAr ? "خطوات الموازنة وضبط المخمدات (Dampers)" : "Balancing Steps & Damper Adjustment"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20balance/03-balancing-steps-and-dampers.jpg', '03 - خطوات الموازنة وضبط المخمدات')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
+            <div class="learn-box-title" style="margin-bottom:8px;">
+              ${isAr ? "مخططات موازنة الهواء — Air Balancing (10 لوحات تعليمية)" : "Air Balancing Diagrams (10 Plates)"}
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-01-introduction.jpg")}" data-file="air-balancing-01-introduction.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 01 Introduction" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 01: مقدمة موازنة الهواء وأهميتها وأنواعها" : "Part 01: Air Balancing Introduction, Purpose & Types"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "مقدمة موازنة الهواء وأهميتها وأنواعها" : "Air Balancing Introduction"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
               </div>
+            </div>
 
-              <div class="lesson-diagram-wrap">
-                <img class="lesson-diagram-img" src="./Air%20balance/04-diffusers-and-tab-verification.jpg" data-file="04-diffusers-and-tab-verification.jpg" data-module="1" data-stage="0" alt="Diffusers and TAB Verification" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, '04 - مخارج الهواء والتحقق النهائي TAB')" />
-                <div class="lesson-diagram-caption">
-                  <span>04 — ${isAr ? "مخارج الهواء والتحقق النهائي (TAB Verification)" : "Diffusers & Final TAB Verification"}</span>
-                  <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox('./Air%20balance/04-diffusers-and-tab-verification.jpg', '04 - مخارج الهواء والتحقق النهائي TAB')">🔍 ${isAr ? "تكبير" : "Zoom"}</button>
-                </div>
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-02-instruments-tools.jpg")}" data-file="air-balancing-02-instruments-tools.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 02 Instruments and Tools" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 02: أجهزة قياس موازنة الهواء والأدوات المساعدة" : "Part 02: Air Balancing Instruments & Tools"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "أجهزة قياس موازنة الهواء والأدوات المساعدة" : "Air Balancing Instruments"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-03-units-formulas.jpg")}" data-file="air-balancing-03-units-formulas.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 03 Units and Formulas" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 03: وحدات القياس والتحويلات والقوانين الهندسية" : "Part 03: Airflow Units, Conversions & Formulas"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "وحدات القياس والتحويلات والقوانين الهندسية" : "Units & Formulas"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-04-precommissioning.jpg")}" data-file="air-balancing-04-precommissioning.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 04 Pre-Commissioning Checks" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 04: الفحوصات المسبقة قبل بدء موازنة الهواء" : "Part 04: Pre-Commissioning Checks Before Air Balancing"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "الفحوصات المسبقة قبل بدء موازنة الهواء" : "Pre-Commissioning Checks"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-05-step-by-step.jpg")}" data-file="air-balancing-05-step-by-step.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 05 Step-by-Step Procedure" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 05: خطوات تنفيذ موازنة الهواء خطوة بخطوة" : "Part 05: Step-by-Step Air Balancing Procedure"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "خطوات تنفيذ موازنة الهواء خطوة بخطوة" : "Step-by-Step Procedure"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-06-practical-calculation.jpg")}" data-file="air-balancing-06-practical-calculation.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 06 Practical Calculation" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 06: حسابات عملية وموازنة تناسبية على مثال موقعي" : "Part 06: Practical Site Calculation & Proportional Balancing"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "حسابات عملية وموازنة تناسبية على مثال موقعي" : "Practical Calculation"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-07-vcd-damper-diffuser.jpg")}" data-file="air-balancing-07-vcd-damper-diffuser.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 07 VCD Damper and Diffuser" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 07: موازنة مخمدات VCD والدمبرات ومخارج الهواء Diffusers" : "Part 07: VCD, Damper & Diffuser Air Balancing"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "موازنة مخمدات VCD والدمبرات ومخارج الهواء" : "VCD, Damper & Diffuser Balancing"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-08-troubleshooting.jpg")}" data-file="air-balancing-08-troubleshooting.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 08 Troubleshooting" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 08: تشخيص أعطال تدفق الهواء والضغط والضوضاء" : "Part 08: Air Balancing Troubleshooting"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "تشخيص أعطال تدفق الهواء والضغط والضوضاء" : "Air Balancing Troubleshooting"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-09-ductwork-accessories.jpg")}" data-file="air-balancing-09-ductwork-accessories.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 09 Ductwork and Accessories" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 09: مجاري الهواء والملحقات وحسابات الدكت والموازنة" : "Part 09: Ductwork, Fittings, Dampers & Sizing"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "مجاري الهواء والملحقات وحسابات الدكت" : "Ductwork & Accessories"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
+              </div>
+            </div>
+
+            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:0;">
+              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-10-testing-checklist.jpg")}" data-file="air-balancing-10-testing-checklist.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 10 Testing and Final Checklist" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
+              <div class="lesson-diagram-caption">
+                <span>🖼️ ${isAr ? "الجزء 10: الاختبارات والتقرير النهائي وقائمة الفحص والأكواد" : "Part 10: Testing, Final Report, Checklist & Standards"}</span>
+                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "الاختبارات والتقرير النهائي وقائمة الفحص" : "Testing & Final Checklist"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
               </div>
             </div>
           </div>
-        </div>
+        </article>
+
       `;
     }
 
@@ -3994,94 +4321,87 @@
       renderImportantTopics();
     };
 
-    window.selectMepPeriod = function(periodKey) {
-      selectedMepPeriod = periodKey;
+    window.selectMepPeriod = function(period) {
+      selectedMepPeriod = period;
       renderImportantTopics();
     };
 
-    window.printActiveMepSheet = function() {
-      window.print();
-    };
-
     window.downloadWorkshopPDF = function() {
-      const isAr = currentLang === "ar";
-      const lines = [
-        "%PDF-1.4",
-        "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
-        "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
-        "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj",
-        "4 0 obj << /Length 190 >> stream",
-        "BT /F1 16 Tf 50 720 Td (Sigma FM Academy - Engineering Workshop 1: Solar PV) Tj 0 -28 Td /F1 12 Tf (PV Size (kWp) = (Daily Load [kWh] / PSH) * Loss Factor) Tj 0 -22 Td (Prepared by Eng. Sherif Mostafa - PMP, SCE Member) Tj ET",
-        "endstream endobj",
-        "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
-        "xref",
-        "0 6",
-        "0000000000 65535 f ",
-        "0000000009 00000 n ",
-        "0000000058 00000 n ",
-        "0000000115 00000 n ",
-        "0000000229 00000 n ",
-        "0000000474 00000 n ",
-        "trailer << /Size 6 /Root 1 0 R >>",
-        "startxref",
-        "542",
-        "%%EOF"
-      ];
-      const blob = new Blob([lines.join("
-")], { type: "application/pdf" });
+      const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 178 >> stream
+BT /F1 16 Tf 50 720 Td (Sigma FM Academy - Engineering Workshop 1) Tj 0 -28 Td /F1 12 Tf (Integrated Solar PV Systems for Facilities Management) Tj 0 -22 Td (Sizing, Protection & Preventive Maintenance) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000229 00000 n 
+0000000459 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+527
+%%EOF`;
+      const blob = new Blob([pdfContent], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = isAr ? "الورشة_الهندسية_1_الطاقة_الشمسية.pdf" : "Engineering_Workshop_1_Solar_PV.pdf";
+      a.download = "Sigma-FM-Solar-Workshop-1.pdf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
-    function applyTranslations() {
+    function renderStaticLabels() {
       const isAr = currentLang === "ar";
       document.documentElement.lang = isAr ? "ar" : "en";
       document.documentElement.dir = isAr ? "rtl" : "ltr";
 
-      document.getElementById("brandTitle").textContent = isAr ? "سيجما لإدارة المرافق" : "Sigma Facilities Management";
+      document.getElementById("brandTitle").textContent = isAr ? "سيجما لإدارة المرافق" : "Sigma FM";
       document.getElementById("langToggle").textContent = isAr ? "EN" : "AR";
-      document.getElementById("salawatText").textContent = isAr ? "صلِّ على النبي وذكّر غيرك" : "Send blessings upon the Prophet ﷺ";
-      document.getElementById("ytChannelName").textContent = isAr ? "قناة معجزة القرآن الكريم" : "Miracle of the Holy Quran Channel";
+      document.getElementById("salawatText").textContent = isAr ? "صلِّ على النبي وذكّر غيرك" : "Send blessings upon the Prophet";
+      document.getElementById("salawatShort").textContent = isAr ? "ﷺ" : "PBUH";
+      document.getElementById("ytChannelName").textContent = isAr ? "قناة معجزة القرآن الكريم" : "Miracle of the Holy Quran";
 
-      document.getElementById("heroMainTitle").textContent = isAr ? "أكاديمية سيجما لإدارة المرافق" : "Sigma Facilities Management Academy";
+      document.getElementById("heroMainTitle").textContent = isAr ? "أكاديمية سيجما لإدارة المرافق" : "Sigma FM Academy";
       document.getElementById("heroDesc").textContent = isAr
         ? "دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية والموضوعات المهمة."
-        : "Comprehensive practical and training guide for professional facilities management across hard & soft services, calculators, engineering workshops, and key topics.";
+        : "Comprehensive practical training guide for professional Facilities Management covering Hard & Soft Services, Engineering Calculators, Workshop & Important Topics.";
 
-      document.getElementById("navBtnHard").textContent = isAr ? "⚙️ الخدمات الصلبة (1–7)" : "⚙️ Hard Services (1–7)";
-      document.getElementById("navBtnSoft").textContent = isAr ? "🏢 الخدمات الناعمة (8–14)" : "🏢 Soft Services (8–14)";
+      document.getElementById("navBtnHard").textContent = isAr ? "⚙️ الخدمات الصلبة (1–6)" : "⚙️ Hard Services (1–6)";
+      document.getElementById("navBtnSoft").textContent = isAr ? "🏢 الخدمات الناعمة (7–13)" : "🏢 Soft Services (7–13)";
       document.getElementById("navBtnCourses").textContent = isAr ? "🎓 الدورات التدريبية (1–14)" : "🎓 Training Courses (1–14)";
       document.getElementById("navBtnCalcs").textContent = isAr ? "🧮 الحاسبات الهندسية (27)" : "🧮 Engineering Calculators (27)";
       document.getElementById("navBtnWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
       document.getElementById("navBtnTopics").textContent = isAr ? "📌 الموضوعات المهمة (4)" : "📌 Important Topics (4)";
 
       document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
-      document.getElementById("hardBadge").textContent = isAr ? "1 – 7" : "1 – 7";
-      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (7 مواضيع):" : "Hard Services Topics (7 Topics):";
+      document.getElementById("hardBadge").textContent = "1 – 6";
+      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (6 مواضيع):" : "Hard Services Topics (6 Topics):";
 
       document.getElementById("softTitle").textContent = isAr ? "🏢 الخدمات الناعمة" : "🏢 Soft Services";
-      document.getElementById("softBadge").textContent = isAr ? "8 – 14" : "8 – 14";
+      document.getElementById("softBadge").textContent = "7 – 13";
       document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
 
       document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
       document.getElementById("coursesBadge").textContent = isAr ? "14 دورة" : "14 Courses";
-      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 7)" : "Hard Services (Modules 1 to 7)";
-      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 8 إلى 14)" : "Soft Services (Modules 8 to 14)";
+      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 6)" : "Hard Services (Modules 1 to 6)";
+      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 7 إلى 13)" : "Soft Services (Modules 7 to 13)";
 
       document.getElementById("calcSectionTitle").textContent = isAr ? "🧮 الحاسبات الهندسية" : "🧮 Engineering Calculators";
       document.getElementById("calcCountBadge").textContent = isAr ? "27 حاسبة هندسية" : "27 Calculators";
-      document.getElementById("calcCtaTitle").textContent = isAr ? "حاسبات هندسية شاملة بالمعادلات والأمثلة والأسئلة الشائعة" : "Complete Engineering Calculators with Formulas, Examples & FAQs";
-      document.getElementById("calcCtaSub").textContent = isAr ? "اختر أي حاسبة من القائمة أو الوسوم بالأسفل لحساب القيم وعرض المعادلة والمثال والأسئلة الشائعة." : "Select any calculator from the dropdown or tags below to calculate values and view formula, example & FAQs.";
+      document.getElementById("calcCtaTitle").textContent = isAr ? "حاسبات هندسية شاملة بالمعادلات والأمثلة والأسئلة الشائعة" : "Complete Calculators with Formulas, Examples & FAQs";
+      document.getElementById("calcCtaSub").textContent = isAr ? "اختر أي حاسبة من القائمة أو الوسوم بالأسفل لحساب القيم وعرض المعادلة والمثال والأسئلة الشائعة." : "Select any calculator below to compute values and inspect formulas, examples & FAQs.";
       document.getElementById("calcBtnLabel").textContent = isAr ? "الحاسبات" : "Calculators";
-      document.getElementById("calcBtnTotal").textContent = isAr ? "إجمالي: 27 حاسبة" : "Total: 27 Calcs";
+      document.getElementById("calcBtnTotal").textContent = isAr ? "إجمالي: 27 حاسبة" : "Total: 27";
       document.getElementById("calcSelectLabel").textContent = isAr ? "اختر الحاسبة:" : "Select Calculator:";
-      document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27 Calculators):";
+      document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
       document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (4)" : "Engineering Workshop (1) • Important Topics (4)";
@@ -4096,21 +4416,25 @@
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
       document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
       document.getElementById("bWorkshopSub").textContent = isAr ? "4 موضوعات" : "4 Topics";
-      document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calcs";
+      document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
       document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
+    }
 
+    function renderAll() {
+      renderStaticLabels();
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
       renderCourses();
       renderCalculatorDetail();
       renderWorkshop();
       renderImportantTopics();
+      switchResourceTab(activeResourceTab);
     }
 
     document.querySelectorAll(".theme-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        const themeVal = btn.getAttribute("data-theme-val");
-        document.documentElement.setAttribute("data-theme", themeVal);
+        const val = btn.getAttribute("data-theme-val");
+        document.documentElement.setAttribute("data-theme", val);
         document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
       });
@@ -4118,11 +4442,7 @@
 
     document.getElementById("langToggle").addEventListener("click", () => {
       currentLang = currentLang === "ar" ? "en" : "ar";
-      applyTranslations();
-    });
-
-    document.getElementById("jumpCalcBtn").addEventListener("click", () => {
-      document.getElementById("calcSelect").focus();
+      renderAll();
     });
 
     document.getElementById("calcSelect").addEventListener("change", (e) => {
@@ -4130,7 +4450,11 @@
       renderCalculatorDetail();
     });
 
-    applyTranslations();
+    document.getElementById("jumpCalcBtn").addEventListener("click", () => {
+      document.getElementById("calcDetailCard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
