@@ -553,11 +553,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 6px;
+      gap: 8px;
+      padding: 8px 4px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       min-width: 0;
     }
 
@@ -570,7 +569,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
-      flex: 1 1 240px;
+      flex: 1 1 auto;
     }
 
     .lesson-chk {
@@ -586,18 +585,11 @@
       color: var(--muted);
       font-size: 0.78rem;
       flex-shrink: 0;
-      white-space: nowrap;
     }
 
     .lesson-name {
       font-weight: 700;
-      flex: 1 1 auto;
-      min-width: 140px;
-      white-space: normal;
-      word-break: normal;
-      overflow-wrap: break-word;
-      line-height: 1.55;
-      writing-mode: horizontal-tb;
+      overflow-wrap: anywhere;
     }
 
     .lesson-name.done {
@@ -1485,7 +1477,7 @@
           <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses">🎓 الدورات التدريبية (1–14)</a>
           <a class="hero-nav-btn" href="#calculators-section" id="navBtnCalcs">🧮 الحاسبات الهندسية (27)</a>
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</a>
-          <a class="hero-nav-btn" href="#workshop-section" id="navBtnTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (5)</a>
+          <a class="hero-nav-btn" href="#workshop-section" id="navBtnTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (4)</a>
         </div>
       </div>
     </section>
@@ -1555,16 +1547,16 @@
       </div>
     </section>
 
-    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (5) -->
+    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (4) -->
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
         <h2 id="workshopTitle">📚 الموارد</h2>
-        <span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (5)</span>
+        <span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (4)</span>
       </div>
 
       <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
         <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</button>
-        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (5)</button>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (4)</button>
       </div>
 
       <div class="res-panel" id="resPanelWorkshop">
@@ -1588,7 +1580,7 @@
 
   <!-- Footer -->
   <footer class="site-footer" id="footer-section">
-    <p id="footerText">سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي | PMP | SCE Member</p>
+    <p id="footerText">سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member</p>
   </footer>
 
   <!-- Fixed Bottom Bar -->
@@ -1636,23 +1628,48 @@
     // Resolve primary image path based on module & exact archive folder
     window.getPrimaryImgSrc = function(moduleId, fileName) {
       if (!fileName) return "";
+      const cleanName = String(fileName).trim();
       if (Number(moduleId) === 1) {
-        return encodeURI("./hvac course images/" + fileName);
+        return encodeURI("./hvac course images/" + cleanName);
       }
-      return encodeURI("./" + fileName);
+      return encodeURI("./" + cleanName);
     };
 
     window.handleDiagramImgError = function(imgEl) {
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
-      const fileName = imgEl.getAttribute("data-file") || "";
+      const fileName = (imgEl.getAttribute("data-file") || "").trim();
       const modId = Number(imgEl.getAttribute("data-module") || "1");
-      const folders = modId === 1
-        ? ["hvac course images", "hvac-course-images", "hvac course نيوimages", "", "Air Filters", "Air balance", "images", "assets"]
-        : ["", "electrical course images", "hvac course images", "images", "assets"];
 
-      const variantNames = new Set([
+      const folders = modId === 1
+        ? [
+            "hvac course images",
+            "hvac-course-images",
+            "hvac_course_images",
+            "HVAC Course Images",
+            "hvac course نيوimages",
+            "hvac",
+            "HVAC",
+            "images",
+            "img",
+            "assets",
+            ""
+          ]
+        : [
+            "",
+            "electrical course images",
+            "hvac course images",
+            "images",
+            "img",
+            "assets"
+          ];
+
+      const rawVariants = new Set([
         fileName,
         fileName.toLowerCase(),
+        fileName.replace(/\s+/g, "-"),
+        fileName.replace(/\s+/g, "_"),
+        fileName.replace(/-/g, "_"),
+        fileName.replace(/_/g, "-"),
         fileName.startsWith("hvac-") ? fileName.slice(5) : ("hvac-" + fileName),
         fileName.replace("-and-pm.jpg", "-and-troubleshooting-and-preventive-maintenance.jpg"),
         fileName.replace("-troubleshooting-and-preventive-maintenance.jpg", "-and-pm.jpg"),
@@ -1661,13 +1678,16 @@
         fileName.replace("-and-execution.jpg", "-and-site-execution.jpg"),
         fileName.replace("-and-site-execution.jpg", "-and-execution.jpg"),
         fileName.replace("-and-control.jpg", "-and-electrical-and-control-system.jpg"),
-        fileName.replace("-and-electrical-and-control-system.jpg", "-and-control.jpg")
+        fileName.replace("-and-electrical-and-control-system.jpg", "-and-control.jpg"),
+        fileName.replace(/\.jpg$/i, ".png"),
+        fileName.replace(/\.jpg$/i, ".webp"),
+        fileName.replace(/\.jpg$/i, ".jpeg")
       ]);
 
       const candidates = [];
       folders.forEach(f => {
         const prefix = f ? ("./" + f + "/") : "./";
-        variantNames.forEach(vName => {
+        rawVariants.forEach(vName => {
           if (vName) {
             candidates.push(prefix + vName);
             candidates.push(prefix + vName.toLowerCase());
@@ -1690,6 +1710,10 @@
       const modal = document.getElementById("diagramLightbox");
       const img = document.getElementById("lightboxImg");
       const cap = document.getElementById("lightboxCaption");
+      img.onerror = function() {
+        img.onerror = null;
+        img.alt = caption || "Diagram";
+      };
       img.src = src;
       cap.textContent = caption;
       modal.classList.add("open");
@@ -1734,13 +1758,13 @@
           { code: "1.09", ar: "أنظمة VRF / VRV - الجزء 05: التركيب والتنفيذ الموقعي (09)", en: "VRF / VRV Part 05: Installation & Execution (09)", imgFile: "hvac-09-vrf-vrv-part05-installation-and-site-execution.jpg", noteAr: "خطوات التركيب الميكانيكي، اللحام بالنيتروجين، الدعامات، العزل الحراري، والكبس والاختبار.", noteEn: "Site installation steps, nitrogen brazing, supports, insulation, pressure holding & evacuation." },
           { code: "1.10", ar: "أنظمة VRF / VRV - الجزء 06: الاختبار والتشغيل الأولي (10)", en: "VRF / VRV Part 06: Testing & Commissioning (10)", imgFile: "hvac-10-vrf-vrv-part06-testing-and-commissioning.jpg", noteAr: "إجراءات الفاكيوم، شحن الفريون، العنونة (Addressing)، واختبارات التشغيل الأولي (Commissioning).", noteEn: "Deep vacuum, refrigerant charging, system addressing, and commissioning checklists." },
           { code: "1.11", ar: "أنظمة VRF / VRV - الجزء 07: التوصيلات الكهربائية والتحكم (11)", en: "VRF / VRV Part 07: Electrical & Control (11)", imgFile: "hvac-11-vrf-vrv-part07-electrical-and-control-system.jpg", noteAr: "أسلاك القوى والتحكم، كابلات الاتصال (Communication Bus)، والثرموستات والربط المركزي.", noteEn: "Power wiring, shielded communication bus wiring, controllers & central management." },
-          { code: "1.12", ar: "أنظمة VRF / VRV - الجزء 08: التصميم والحسابات الهندسية (12)", en: "VRF / VRV Part 08: Design & Calculations (12)", imgFile: "12-vrf-vrv-part08-design-and-calculations.jpg", noteAr: "حسابات الأحمال، معامل التنوع (Diversity Ratio)، وحدود الأطوال والارتفاعات المسموحة.", noteEn: "Cooling load calculations, diversity ratios, and equivalent piping length/height limits." },
-          { code: "1.13", ar: "أنظمة VRF / VRV - الجزء 09: تشخيص الأعطال والصيانة الوقائية (13)", en: "VRF / VRV Part 09: Troubleshooting & PM (13)", imgFile: "13-vrf-vrv-part09-troubleshooting-and-pm.jpg", noteAr: "قراءة رموز الأعطال، تشخيص مشكلات الضغط والحرارة، وجداول الصيانة الوقائية الدورية.", noteEn: "Error codes, fault diagnostics, and preventive maintenance schedules for VRF/VRV." },
-          { code: "1.14", ar: "أنظمة VRF / VRV - الجزء 10: التنفيذ المتكامل للمشروع (14)", en: "VRF / VRV Part 10: Complete Project Execution (14)", imgFile: "14-vrf-vrv-part10-complete-project-execution.jpg", noteAr: "دورة تنفيذ مشروع VRF متكاملة من مراجعة المخططات والتوريد والتركيب حتى التسليم والتشغيل.", noteEn: "End-to-end VRF project lifecycle from submittal review and installation to handover." },
-          { code: "1.15", ar: "معايير التصميم والاختيار لأنظمة التكييف HVAC (15)", en: "HVAC Design & Selection Criteria (15)", imgFile: "15-hvac-design-and-selection-criteria.jpg", noteAr: "مقارنة واختيار أنظمة التكييف المناسبة للمنشآت وفق الأحمال، المساحات، كفاءة الطاقة، والتكلفة.", noteEn: "Selecting optimal HVAC systems based on loads, building type, efficiency & lifecycle cost." },
-          { code: "1.16", ar: "دليل التركيب والتنفيذ الموقعي لأنظمة VRF (16)", en: "VRF Installation & Site Execution Guide (16)", imgFile: "16-vrf-installation-and-site-execution-guide.jpg", noteAr: "إرشادات عملية للتركيب الموقعي، فحص الجودة، وتجنب الأخطاء الشائعة في الميدان.", noteEn: "Practical field execution guide, QA checks, and avoiding common installation pitfalls." },
-          { code: "1.17", ar: "مقدمة ومقارنة بين أنظمة VRF وأنظمة DX (17)", en: "VRF & DX Intro and Comparison (17)", imgFile: "17-vrf-dx-intro-and-comparison.jpg", noteAr: "مقارنة فنية وتشغيلية بين أنظمة VRF وأنظمة التمدد المباشر التقليدية (DX) من حيث التحكم والكفاءة.", noteEn: "Technical and operational comparison between VRF systems and conventional DX systems." },
-          { code: "1.18", ar: "تصميم مواسير وسيط التبريد لأنظمة VRF (18)", en: "VRF Refrigerant Piping Design (18)", imgFile: "18-vrf-refrigerant-piping-design.jpg", noteAr: "مخططات تفصيلية لتصميم وتوزيع مواسير وسيط التبريد في أنظمة VRF وضمان اتزان التدفق.", noteEn: "Detailed refrigerant piping design schematics and flow balancing practices for VRF." }
+          { code: "1.12", ar: "أنظمة VRF / VRV - الجزء 08: التصميم والحسابات الهندسية (12)", en: "VRF / VRV Part 08: Design & Calculations (12)", imgFile: "hvac-12-vrf-vrv-part08-design-and-engineering-calculations.jpg", noteAr: "حسابات الأحمال، معامل التنوع (Diversity Ratio)، وحدود الأطوال والارتفاعات المسموحة.", noteEn: "Cooling load calculations, diversity ratios, and equivalent piping length/height limits." },
+          { code: "1.13", ar: "أنظمة VRF / VRV - الجزء 09: تشخيص الأعطال والصيانة الوقائية (13)", en: "VRF / VRV Part 09: Troubleshooting & PM (13)", imgFile: "hvac-13-vrf-vrv-part09-troubleshooting-and-preventive-maintenance.jpg", noteAr: "قراءة رموز الأعطال، تشخيص مشكلات الضغط والحرارة، وجداول الصيانة الوقائية الدورية.", noteEn: "Error codes, fault diagnostics, and preventive maintenance schedules for VRF/VRV." },
+          { code: "1.14", ar: "أنظمة VRF / VRV - الجزء 10: التنفيذ المتكامل للمشروع (14)", en: "VRF / VRV Part 10: Complete Project Execution (14)", imgFile: "hvac-14-vrf-vrv-part10-complete-project-execution.jpg", noteAr: "دورة تنفيذ مشروع VRF متكاملة من مراجعة المخططات والتوريد والتركيب حتى التسليم والتشغيل.", noteEn: "End-to-end VRF project lifecycle from submittal review and installation to handover." },
+          { code: "1.15", ar: "معايير التصميم والاختيار لأنظمة التكييف HVAC (15)", en: "HVAC Design & Selection Criteria (15)", imgFile: "hvac-15-design-and-selection-criteria.jpg", noteAr: "مقارنة واختيار أنظمة التكييف المناسبة للمنشآت وفق الأحمال، المساحات، كفاءة الطاقة، والتكلفة.", noteEn: "Selecting optimal HVAC systems based on loads, building type, efficiency & lifecycle cost." },
+          { code: "1.16", ar: "دليل التركيب والتنفيذ الموقعي لأنظمة VRF (16)", en: "VRF Installation & Site Execution Guide (16)", imgFile: "hvac-16-vrf-installation-and-site-execution-guide.jpg", noteAr: "إرشادات عملية للتركيب الموقعي، فحص الجودة، وتجنب الأخطاء الشائعة في الميدان.", noteEn: "Practical field execution guide, QA checks, and avoiding common installation pitfalls." },
+          { code: "1.17", ar: "مقدمة ومقارنة بين أنظمة VRF وأنظمة DX (17)", en: "VRF & DX Intro and Comparison (17)", imgFile: "hvac-17-vrf-and-dx-intro-and-comparison.jpg", noteAr: "مقارنة فنية وتشغيلية بين أنظمة VRF وأنظمة التمدد المباشر التقليدية (DX) من حيث التحكم والكفاءة.", noteEn: "Technical and operational comparison between VRF systems and conventional DX systems." },
+          { code: "1.18", ar: "تصميم مواسير وسيط التبريد لأنظمة VRF (18)", en: "VRF Refrigerant Piping Design (18)", imgFile: "hvac-18-vrf-refrigerant-piping-design.jpg", noteAr: "مخططات تفصيلية لتصميم وتوزيع مواسير وسيط التبريد في أنظمة VRF وضمان اتزان التدفق.", noteEn: "Detailed refrigerant piping design schematics and flow balancing practices for VRF." }
         ]
       },
       {
@@ -3904,70 +3928,7 @@
         </div>
       `).join("");
 
-      const filterPlates = [
-        { file: "hvac-air-filter-overview.jpg", alt: "What is HVAC Air Filter", arCap: "لوحة 1: تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية", enCap: "Plate 1: What is an HVAC Air Filter, Working Principle & Functions" },
-        { file: "hvac-air-filter-types.jpg", alt: "Types of HVAC Air Filters", arCap: "لوحة 2: أنواع فلاتر الهواء ومقارنة الفلاتر المطوية والجيوب والـ HEPA", enCap: "Plate 2: Types of HVAC Air Filters — Pleated, Pocket/Bag, HEPA & Carbon" },
-        { file: "hvac-air-filter-merv-hepa.jpg", alt: "MERV vs HEPA Efficiency Standards", arCap: "لوحة 3: كفاءة الترشيح وتصنيف MERV وHEPA والغبار والملوثات", enCap: "Plate 3: Filtration Efficiency — MERV Ratings, HEPA & Particulates" },
-        { file: "hvac-air-filter-airflow-pressure.jpg", alt: "Airflow vs Filter Pressure Drop", arCap: "لوحة 4: العلاقة بين معدل تدفق الهواء (CFM) وفقد الضغط عبر الفلتر (Pa)", enCap: "Plate 4: Airflow Rate (CFM) vs. Filter Pressure Drop (Pa / in. w.g.)" },
-        { file: "hvac-air-filter-maintenance.jpg", alt: "Filter Maintenance & Replacement", arCap: "لوحة 5: الصيانة والتنظيف والاستبدال (ΔP النهائي، الجداول، التخلص الآمن)", enCap: "Plate 5: Maintenance, Cleaning & Replacement — Terminal ΔP & Schedules" },
-        { file: "hvac-air-filter-selection-iaq.jpg", alt: "Filter Selection & Indoor Air Quality", arCap: "لوحة 6: اختيار الفلتر المناسب وجودة الهواء الداخلي (IAQ) وتطبيقات المباني", enCap: "Plate 6: Filter Selection, Indoor Air Quality (IAQ) & Building Applications" }
-      ];
-
-      const balancePlates = [
-        { file: "hvac-air-balancing-overview.jpg", alt: "What is Air Balancing", arCap: "لوحة 7: تعريف موازنة الهواء وأهدافها (راحة شاغلين، كفاءة، اتزان التدفق)", enCap: "Plate 7: What is Air Balancing & Core Objectives" },
-        { file: "hvac-air-balancing-instruments.jpg", alt: "Air Balancing Instruments", arCap: "لوحة 8: أجهزة قياس موازنة الهواء (Anemometer، Hood، Manometer)", enCap: "Plate 8: Air Balancing Instruments — Anemometer, Flow Hood & Manometer" },
-        { file: "hvac-air-balancing-methods.jpg", alt: "Air Balancing Methods", arCap: "لوحة 9: طرق موازنة الهواء للمجاري والمخارج ونسب التدفق", enCap: "Plate 9: Air Balancing Methods — Duct Traversing, Diffusers & Ratio Method" },
-        { file: "hvac-air-balancing-steps.jpg", alt: "Step-by-Step Air Balancing Procedure", arCap: "لوحة 10: خطوات إجراء موازنة الهواء عملياً في الموقع", enCap: "Plate 10: Step-by-Step Field Air Balancing Procedure" },
-        { file: "hvac-air-balancing-dampers-vav.jpg", alt: "Dampers, VAV Boxes & Airflow Control", arCap: "لوحة 11: الدمبرات وصناديق VAV وضبط معدلات الهواء", enCap: "Plate 11: Dampers, VAV Boxes & Airflow Regulation" },
-        { file: "hvac-air-balancing-troubleshooting.jpg", alt: "Air Balancing Troubleshooting", arCap: "لوحة 12: تشخيص ومعالجة مشكلات موازنة الهواء والضوضاء والضغط", enCap: "Plate 12: Troubleshooting Air Balancing, Noise & Pressure Issues" },
-        { file: "hvac-air-balancing-standards-tab.jpg", alt: "TAB Standards & Commissioning", arCap: "لوحة 13: المعايير المعتمدة (ASHRAE / NEBB / SMACNA) وتوثيق الاختبار والتشغيل TAB", enCap: "Plate 13: TAB Standards (ASHRAE / NEBB / SMACNA) & Commissioning Records" }
-      ];
-
-      const filterPlatesHtml = filterPlates.map(p => `
-        <div class="lesson-diagram-wrap ${!showFilterDiagrams ? "hidden-by-user" : ""}">
-          <img
-            class="lesson-diagram-img"
-            src="./${p.file}"
-            data-file="${p.file}"
-            data-module="1"
-            data-stage="0"
-            alt="${p.alt}"
-            loading="lazy"
-            onerror="handleDiagramImgError(this)"
-            onclick="openDiagramLightbox(this.src, '${(isAr ? p.arCap : p.enCap).replace(/'/g, "\'")}')"
-          />
-          <div class="lesson-diagram-caption">
-            <span>${isAr ? p.arCap : p.enCap}</span>
-            <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${(isAr ? p.arCap : p.enCap).replace(/'/g, "\'")}')">
-              🔍 ${isAr ? "تكبير" : "Zoom"}
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      const balancePlatesHtml = balancePlates.map(p => `
-        <div class="lesson-diagram-wrap ${!showBalanceDiagrams ? "hidden-by-user" : ""}">
-          <img
-            class="lesson-diagram-img"
-            src="./${p.file}"
-            data-file="${p.file}"
-            data-module="1"
-            data-stage="0"
-            alt="${p.alt}"
-            loading="lazy"
-            onerror="handleDiagramImgError(this)"
-            onclick="openDiagramLightbox(this.src, '${(isAr ? p.arCap : p.enCap).replace(/'/g, "\'")}')"
-          />
-          <div class="lesson-diagram-caption">
-            <span>${isAr ? p.arCap : p.enCap}</span>
-            <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${(isAr ? p.arCap : p.enCap).replace(/'/g, "\'")}')">
-              🔍 ${isAr ? "تكبير" : "Zoom"}
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      const allVisibleCount = (showFilterDiagrams ? filterPlates.length : 0) + (showBalanceDiagrams ? balancePlates.length : 0);
+      const allVisibleCount = (showFilterDiagrams ? 6 : 0) + (showBalanceDiagrams ? 7 : 0);
 
       listEl.innerHTML = `
         <div class="topic-resource-card" id="electrical-cables-topic">
@@ -3988,6 +3949,11 @@
             <li>${isAr ? "مسارات التمديد (الصواني والكوابل ترينش والدفن المباشر)، نصف قطر الانحناء، والتأريض الميكانيكي للدروع (SWA)." : "Routing (cable trays, trenches, direct burial), minimum bending radius, and SWA armour earthing."}</li>
             <li>${isAr ? "فحص العزل (Insulation Resistance / Megger)، اختبار استمرارية المسار، وفحص نقاط الربط الحراري." : "Insulation resistance (Megger) testing, continuity verification, and thermographic connection checks."}</li>
           </ul>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="topic-file-link" href="./Electrical_Cables_Reference.pdf" download="Electrical_Cables_Reference.pdf" onclick="handleResourcePdfClick(event, 'Electrical_Cables_Reference.pdf', 'Electrical Cables Reference', 'مرجع الكابلات الكهربائية')">
+              📥 ${isAr ? "تحميل ملف الكابلات الكهربائية (PDF)" : "Download Electrical Cables File (PDF)"}
+            </a>
+          </div>
         </div>
 
         <div class="topic-resource-card" id="journey-of-electricity-topic">
@@ -4008,6 +3974,11 @@
             <li>${isAr ? "التوزيع الرئيسي والفرعي: اللوحات العمومية (MDB / MSB)، قواطع الحماية والتنسيق الانتقائي، ولوحات التوزيع الفرعية (SMDB / DB)." : "Main & sub-distribution: MDB/MSB switchboards, selective protection coordination, and SMDB/DB panels."}</li>
             <li>${isAr ? "نقاط الاستهلاك والمراقبة: أحمال التكييف والإنارة والمصاعد والمضخات، وأنظمة القياس ومراقبة جودة القدرة." : "End loads (HVAC, lighting, elevators, pumps), energy metering, and power quality monitoring."}</li>
           </ul>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="topic-file-link" href="./Journey_of_Electricity_Guide.pdf" download="Journey_of_Electricity_Guide.pdf" onclick="handleResourcePdfClick(event, 'Journey_of_Electricity_Guide.pdf', 'Journey of Electricity', 'دليل رحلة الكهرباء من المصدر حتى المستهلك')">
+              📥 ${isAr ? "تحميل ملف رحلة الكهرباء (PDF)" : "Download Journey of Electricity File (PDF)"}
+            </a>
+          </div>
         </div>
 
         <div class="topic-resource-card" id="mep-pm-checklists-topic">
@@ -4132,7 +4103,7 @@
         <div class="topics-media-toolbar">
           <div>
             <strong style="font-size:0.86rem;">
-              🖼️ ${isAr ? "التحكم في صور فلاتر الهواء وموازنة الهواء" : "Air Filters & Air Balancing Images Controls"}
+              🖼️ ${isAr ? "التحكم في صور فلاتر الهواء وموازنة الهواء (إظهار الصور فقط)" : "Air Filters & Air Balancing Images Controls (Images Only)"}
             </strong>
             <div style="font-size:0.76rem;color:var(--muted);">
               ${isAr ? `الصور الظاهرة حالياً: ${allVisibleCount} من 13 لوحة هندسية` : `Currently visible: ${allVisibleCount} of 13 engineering plates`}
@@ -4140,16 +4111,16 @@
           </div>
           <div class="media-ctrl-group">
             <button type="button" class="media-ctrl-btn primary" onclick="toggleAllImportantImages(true)">
-              👁️ ${isAr ? "عرض جميع الصور" : "Show All Images"}
+              👁️ ${isAr ? "إظهار جميع الصور" : "Show All Images"}
             </button>
             <button type="button" class="media-ctrl-btn warn" onclick="toggleAllImportantImages(false)">
               🙈 ${isAr ? "إخفاء جميع الصور" : "Hide All Images"}
             </button>
             <button type="button" class="media-ctrl-btn" onclick="toggleFilterDiagrams()">
-              ${showFilterDiagrams ? (isAr ? "إخفاء صور الفلاتر (6)" : "Hide Filters (6)") : (isAr ? "عرض صور الفلاتر (6)" : "Show Filters (6)")}
+              ${showFilterDiagrams ? (isAr ? "إخفاء صور الفلاتر (6)" : "Hide Filters (6)") : (isAr ? "إظهار صور الفلاتر (6)" : "Show Filters (6)")}
             </button>
             <button type="button" class="media-ctrl-btn" onclick="toggleBalanceDiagrams()">
-              ${showBalanceDiagrams ? (isAr ? "إخفاء صور الموازنة (7)" : "Hide Balancing (7)") : (isAr ? "عرض صور الموازنة (7)" : "Show Balancing (7)")}
+              ${showBalanceDiagrams ? (isAr ? "إخفاء صور الموازنة (7)" : "Hide Balancing (7)") : (isAr ? "إظهار صور الموازنة (7)" : "Show Balancing (7)")}
             </button>
           </div>
         </div>
@@ -4161,16 +4132,29 @@
             </h4>
             <div class="media-ctrl-group">
               <button type="button" class="media-ctrl-btn" onclick="toggleFilterDiagrams()">
-                ${showFilterDiagrams ? (isAr ? "🙈 إخفاء صور الفلاتر (6)" : "🙈 Hide Filters (6)") : (isAr ? "👁️ عرض صور الفلاتر (6)" : "👁️ Show Filters (6)")}
+                ${showFilterDiagrams ? (isAr ? "🙈 إخفاء صور الفلاتر (6)" : "🙈 Hide Filters (6)") : (isAr ? "👁️ إظهار صور الفلاتر (6)" : "👁️ Show Filters (6)")}
               </button>
             </div>
           </div>
           <p class="topic-resource-desc">
             ${isAr
-              ? "مرجع هندسي متكامل (6 لوحات ومخططات توضيحية) يغطي فلاتر الهواء في أنظمة التكييف المركزي: أنواع الفلاتر، تصنيفات الكفاءة MERV وHEPA، علاقة معدل التدفق (CFM) بفقد الضغط (ΔP)، ومواعيد الصيانة والاستبدال."
-              : "Comprehensive engineering reference (6 plates & diagrams) covering central HVAC air filters: filter types, MERV & HEPA efficiency ratings, airflow (CFM) vs. pressure drop (ΔP), and replacement schedules."}
+              ? "مرجع هندسي منظم حول فلاتر الهواء في أنظمة التكييف المركزي (أنواع الفلاتر، تصنيفات الكفاءة MERV وHEPA، علاقة معدل التدفق CFM بفقد الضغط ΔP، ومواعيد الصيانة والاستبدال)."
+              : "Structured engineering reference on central HVAC air filters (filter types, MERV & HEPA efficiency ratings, airflow CFM vs. pressure drop ΔP, and maintenance/replacement intervals)."}
           </p>
-          ${filterPlatesHtml}
+          <div class="topics-heading" style="margin-top:8px;">
+            ${isAr ? "المحاور الرئيسية لفلاتر الهواء في المرافق:" : "Key Pillars of Central HVAC Air Filters:"}
+          </div>
+          <ul class="learn-list">
+            <li>${isAr ? "أنواع الفلاتر: الفلاتر الأولية (Pre-filters)، الفلاتر المطوية (Pleated)، فلاتر الجيوب (Bag/Pocket)، وفلاتر HEPA والكربون المنشط." : "Filter types: Pre-filters, pleated filters, bag/pocket filters, and HEPA / activated carbon filters."}</li>
+            <li>${isAr ? "تصنيفات الكفاءة (MERV & HEPA): اختيار درجة الترشيح المناسبة لجودة الهواء الداخلي وحماية الملفات والمراوح." : "MERV & HEPA efficiency ratings: selecting filtration levels for indoor air quality and coil/fan protection."}</li>
+            <li>${isAr ? "معدل التدفق (CFM) وفقد الضغط (ΔP): مراقبة فرق الضغط عبر الفلتر وتأثيره على أداء المروحة واستهلاك الطاقة." : "Airflow (CFM) & pressure drop (ΔP): monitoring filter differential pressure and fan/energy impact."}</li>
+            <li>${isAr ? "الصيانة والاستبدال: تحديد حد الاستبدال النهائي (Final ΔP) وجدولة التنظيف والاستبدال الآمن." : "Maintenance & replacement: terminal ΔP thresholds and scheduled inspection/replacement cycles."}</li>
+          </ul>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="topic-file-link" href="./HVAC_Air_Filters_Reference.pdf" download="HVAC_Air_Filters_Reference.pdf" onclick="handleResourcePdfClick(event, 'HVAC_Air_Filters_Reference.pdf', 'Central HVAC Air Filters', 'مرجع فلاتر الهواء بأنظمة التكييف المركزي')">
+              📥 ${isAr ? "تحميل ملف فلاتر الهواء (PDF)" : "Download Air Filters File (PDF)"}
+            </a>
+          </div>
         </div>
 
         <div class="topic-resource-card" id="hvac-air-balancing-topic">
@@ -4180,16 +4164,53 @@
             </h4>
             <div class="media-ctrl-group">
               <button type="button" class="media-ctrl-btn" onclick="toggleBalanceDiagrams()">
-                ${showBalanceDiagrams ? (isAr ? "🙈 إخفاء صور الموازنة (7)" : "🙈 Hide Balancing (7)") : (isAr ? "👁️ عرض صور الموازنة (7)" : "👁️ Show Balancing (7)")}
+                ${showBalanceDiagrams ? (isAr ? "🙈 إخفاء صور الموازنة (7)" : "🙈 Hide Balancing (7)") : (isAr ? "👁️ إظهار صور الموازنة (7)" : "👁️ Show Balancing (7)")}
               </button>
             </div>
           </div>
           <p class="topic-resource-desc">
             ${isAr
-              ? "مرجع هندسي متكامل (7 لوحات ومخططات توضيحية) يغطي موازنة الهواء TAB في أنظمة التكييف: الأجهزة (Anemometer، Flow Hood، Manometer)، طرق الموازنة، خطوات التنفيذ الميداني، الدمبرات وصناديق VAV، معالجة الأعطال، والمعايير المعتمدة."
-              : "Comprehensive engineering reference (7 plates & diagrams) covering HVAC air balancing (TAB): instruments, balancing methods, field procedure steps, dampers & VAV boxes, troubleshooting, and TAB standards."}
+              ? "مرجع هندسي منظم حول موازنة الهواء TAB في أنظمة التكييف (أجهزة القياس، طرق الموازنة، خطوات التنفيذ الميداني، الدمبرات وصناديق VAV، معالجة الأعطال، والمعايير المعتمدة)."
+              : "Structured engineering reference on HVAC air balancing (TAB): measurement instruments, balancing methods, field procedures, dampers & VAV boxes, troubleshooting, and TAB standards."}
           </p>
-          ${balancePlatesHtml}
+          <div class="topics-heading" style="margin-top:8px;">
+            ${isAr ? "المحاور الرئيسية لموازنة الهواء (TAB) في المرافق:" : "Key Pillars of HVAC Air Balancing (TAB):"}
+          </div>
+          <ul class="learn-list">
+            <li>${isAr ? "أجهزة القياس: استخدام Anemometer وFlow Hood وManometer بدقة للتحقق من السرعات والتدفقات والضغوط." : "Measurement instruments: using anemometers, capture/flow hoods & manometers for velocity, airflow & pressure."}</li>
+            <li>${isAr ? "طرق الموازنة وخطوات التنفيذ الميداني: فحص المجاري والمخارج، تطبيق نسب التدفق، وضبط المخارج تدريجياً." : "Balancing methods & field steps: duct/outlet checks, proportional balancing ratios & sequential adjustment."}</li>
+            <li>${isAr ? "الدمبرات وصناديق VAV ومعالجة الأعطال: ضبط دمبرات التوازن وصناديق VAV ومعالجة نقص التدفق أو الضوضاء." : "Dampers, VAV boxes & troubleshooting: adjusting volume dampers/VAVs and resolving airflow or noise issues."}</li>
+            <li>${isAr ? "المعايير المعتمدة وتوثيق TAB: الالتزام بمرجعيات ASHRAE / NEBB / SMACNA وتوثيق قراءات التسليم." : "TAB standards & documentation: aligning with ASHRAE / NEBB / SMACNA and recording commissioning logs."}</li>
+          </ul>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="topic-file-link" href="./HVAC_Air_Balancing_TAB_Guide.pdf" download="HVAC_Air_Balancing_TAB_Guide.pdf" onclick="handleResourcePdfClick(event, 'HVAC_Air_Balancing_TAB_Guide.pdf', 'HVAC Air Balancing TAB', 'دليل موازنة الهواء بأنظمة التكييف TAB')">
+              📥 ${isAr ? "تحميل ملف موازنة الهواء TAB (PDF)" : "Download Air Balancing File (PDF)"}
+            </a>
+          </div>
+        </div>
+
+        <div class="topic-resource-card" id="thermal-units-topic">
+          <h4 class="topic-resource-title">
+            ${isAr ? "6. الوحدات الحرارية (Thermal Units & HVAC Conversions)" : "6. Thermal Units & HVAC Conversions"}
+          </h4>
+          <p class="topic-resource-desc">
+            ${isAr
+              ? "مرجع عملي لتحويل الوحدات الحرارية والقدرة والتدفق والضغط في أنظمة التكييف والتهوية والمرافق (BTU/hr، طن التبريد TR، كيلوواط حراري kWth، السعرات الحرارية kcal/hr، CFM، L/s، وBar/Pa)."
+              : "Practical conversion reference for thermal energy, cooling capacity, airflow, and pressure units in HVAC and facility engineering (BTU/hr, TR, kWth, kcal/hr, CFM, L/s & Bar/Pa)."}
+          </p>
+          <div class="topics-heading" style="margin-top:8px;">
+            ${isAr ? "المحاور الرئيسية للوحدات الحرارية في المرافق:" : "Key Pillars of Thermal Units in Facilities:"}
+          </div>
+          <ul class="learn-list">
+            <li>${isAr ? "وحدات القدرة التبريدية والحرارية: التحويل الدقيق بين طن التبريد (1 TR = 12,000 BTU/hr ≈ 3.517 kWth) والكيلوواط والسعرات الحرارية." : "Cooling & thermal power units: converting between Ton of Refrigeration (1 TR = 12,000 BTU/hr ≈ 3.517 kWth), kW & kcal/hr."}</li>
+            <li>${isAr ? "وحدات معدل تدفق الهواء والمياه: التحويل بين CFM وL/s وm³/h ومعدلات التدفق الهيدروليكي (GPM وL/s)." : "Air & water flow units: converting CFM, L/s & m³/h alongside hydraulic flow rates (GPM & L/s)."}</li>
+            <li>${isAr ? "وحدات الضغط ودرجات الحرارة: التحويل بين Bar وPSI وPa وin. w.g وبين الدرجة المئوية (°C) والفهرنهايت (°F)." : "Pressure & temperature units: converting Bar, PSI, Pa & in. w.g as well as °C and °F scales."}</li>
+          </ul>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="topic-file-link" href="./Thermal_Units_Conversion_Guide.pdf" download="Thermal_Units_Conversion_Guide.pdf" onclick="handleResourcePdfClick(event, 'Thermal_Units_Conversion_Guide.pdf', 'Thermal Units Conversion Guide', 'ملف تحويل الوحدات الحرارية في التكييف والمرافق')">
+              📥 ${isAr ? "تحميل ملف الوحدات الحرارية (PDF)" : "Download Thermal Units File (PDF)"}
+            </a>
+          </div>
         </div>
       `;
     }
@@ -4240,7 +4261,7 @@
       document.getElementById("navBtnCourses").textContent = isAr ? "🎓 الدورات التدريبية (1–14)" : "🎓 Training Courses (1–14)";
       document.getElementById("navBtnCalcs").textContent = isAr ? "🧮 الحاسبات الهندسية (27)" : "🧮 Engineering Calculators (27)";
       document.getElementById("navBtnWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
-      document.getElementById("navBtnTopics").textContent = isAr ? "📌 الموضوعات المهمة (5)" : "📌 Important Topics (5)";
+      document.getElementById("navBtnTopics").textContent = isAr ? "📌 الموضوعات المهمة (4)" : "📌 Important Topics (4)";
 
       document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
       document.getElementById("hardBadge").textContent = "1 – 7";
@@ -4265,13 +4286,13 @@
       document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
-      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (5)" : "Engineering Workshop (1) • Important Topics (5)";
+      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (4)" : "Engineering Workshop (1) • Important Topics (4)";
       document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
-      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (5)" : "📌 Important Topics (5)";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (4)" : "📌 Important Topics (4)";
 
       document.getElementById("footerText").textContent = isAr
-        ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي | PMP | SCE Member"
-        : "Sigma Facilities Management — All Rights Reserved © 2026 | Prepared by Eng. Sherif Mostafa | PMP | SCE Member";
+        ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member"
+        : "Sigma Facilities Management — All Rights Reserved © 2026 | Prepared by Eng. Sherif Mostafa, Electrical Engineer | PMP | SCE Member";
 
       document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
