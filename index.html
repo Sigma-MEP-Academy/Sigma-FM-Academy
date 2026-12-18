@@ -1680,6 +1680,14 @@
     .lesson-flash { animation:lessonFlash 1.8s ease; }
     @keyframes lessonFlash { 0%,60% { background:color-mix(in srgb, var(--primary) 22%, transparent); } 100% { background:transparent; } }
     html { scroll-padding-bottom: 90px; }
+      .hero-proof { cursor:pointer; text-decoration:none; transition:transform .2s ease, border-color .2s ease; }
+    .hero-proof:hover { transform:translateY(-2px); border-color:var(--primary); }
+    .overview-card { cursor:pointer; }
+    .overview-card:focus-visible, .hero-nav-btn:focus-visible, .bottom-item:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+    .bottom-item.active { color:var(--primary); background:color-mix(in srgb, var(--primary) 14%, transparent); }
+    .to-top { position:fixed; inset-inline-start:14px; bottom:84px; z-index:940; width:42px; height:42px; border:1px solid var(--border); border-radius:50%; background:var(--primary-grad); color:#fff; font-size:1.2rem; font-weight:900; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.35); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease; }
+    .to-top.show { opacity:1; pointer-events:auto; transform:none; }
+    .section-block { scroll-margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -1724,9 +1732,9 @@
         <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
         <p class="hero-desc" id="heroDesc">من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق.</p>
         <div class="hero-proof-row">
-          <span class="hero-proof" id="heroProof1">🎓 14 مساراً تدريبياً</span>
-          <span class="hero-proof" id="heroProof2">🧮 27 حاسبة هندسية</span>
-          <span class="hero-proof" id="heroProof3">🛠️ تطبيقات ومراجع عملية</span>
+          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 14 مساراً تدريبياً</a>
+          <a class="hero-proof" href="#calculators-section" id="heroProof2">🧮 27 حاسبة هندسية</a>
+          <a class="hero-proof" href="#workshop-section" id="heroProof3" onclick="switchResourceTab('topics')">🛠️ تطبيقات ومراجع عملية</a>
         </div>
         <div class="hero-nav-list">
           <a class="hero-nav-btn" href="#hard-services" id="navBtnHard"><span class="nav-icon">⚙️</span><span class="nav-label">الخدمات الصلبة</span><span class="nav-sub">أنظمة MEP والبنية التحتية</span></a>
@@ -1915,6 +1923,8 @@
     </a>
   </nav>
 
+  <button type="button" class="to-top" id="toTopBtn" aria-label="العودة للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
   <script src="./sigma_videos_Video_1_to_16.js"></script>
   <script>
     const STORAGE_KEY = "sigma_fm_v5_progress";
@@ -1949,6 +1959,8 @@
       const modId = Number(imgEl.getAttribute("data-module") || "2");
       const folders = modId === 1
         ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
+        : modId === 4
+          ? ["fire-course-images", "fire course images", "images", "assets"]
         : modId === 14
           ? ["bms course images", "bms-course-images", "electrical course images", "electrical-course-images", "images", "assets"]
           : ["electrical course images", "electrical-course-images", "images", "assets"];
@@ -2276,18 +2288,35 @@
           "مكونات أنظمة الإنذار المبكر والكواشف واللوحات المعنونة",
           "شبكات الرش الآلي (Sprinklers) ومضخات الحريق (Jockey/Main/Diesel)",
           "الطفايات اليدوية، خراطيم الحريق، مسارات الهروب، وأبواب الطوارئ",
-          "الفحوصات الدورية واختبارات الجاهزية وسجلات السلامة المعتمدة"
+          "الفحوصات الدورية واختبارات الجاهزية وسجلات السلامة المعتمدة",
+          "أنظمة FAS وPA: الأجهزة واللوحة FACP وحلقات Class A/B وهبوط الجهد",
+          "حساب سماعات PA والمضخم والبطاريات والتكامل مع السبب والنتيجة والاختبار والتسليم"
         ],
         learnEn: [
           "Fire alarm panels, detectors, call points & addressable loops",
           "Sprinkler networks & fire pump sets (Jockey, Electric, Diesel)",
           "Fire extinguishers, hose reels, exit routes & fire-rated doors",
-          "Periodic inspections, readiness tests & compliance logs"
+          "Periodic inspections, readiness tests & compliance logs",
+          "FAS & PA systems: devices, FACP, Class A/B loops and voltage drop",
+          "PA speaker, amplifier & battery calculations, cause & effect integration, testing and handover"
         ],
+        coverImg: "sigma-hard-services.webp",
         lessons: [
           { code: "4.1", ar: "لوحات إنذار الحريق والكواشف ونقاط النداء", en: "Fire Alarm Panels, Detectors & MCPs", noteAr: "فحص الدوائر، تنظيف الكواشف، ومعالجة الإنذارات الكاذبة.", noteEn: "Loop testing, detector cleaning, and false alarm root-cause analysis." },
           { code: "4.2", ar: "مضخات الحريق وشبكات الرش الآلي", en: "Fire Pumps & Sprinkler Systems", noteAr: "اختبار التشغيل الأسبوعي والشهري للمضخات وفحص ضغط الشبكة.", noteEn: "Weekly/monthly pump run tests and network pressure verification." },
-          { code: "4.3", ar: "الطفايات، مخارج الطوارئ، وسجلات الفحص", en: "Extinguishers, Egress & Inspection Logs", noteAr: "توزيع الطفايات حسب نوع الخطر وخلو مسارات الإخلاء من العوائق.", noteEn: "Hazard-based extinguisher placement and obstruction-free egress paths." }
+          { code: "4.3", ar: "الطفايات، مخارج الطوارئ، وسجلات الفحص", en: "Extinguishers, Egress & Inspection Logs", noteAr: "توزيع الطفايات حسب نوع الخطر وخلو مسارات الإخلاء من العوائق.", noteEn: "Hazard-based extinguisher placement and obstruction-free egress paths." },
+          { code: "4.4", ar: "مدخل إلى نظامي إنذار الحريق FAS والنداء العام PA (ملخص حسابي)", en: "FAS & PA Basics & Quick Design Summary", imgFile: "fire-01-fas-pa-basics.jpg", noteAr: "نظام الإنذار FAS (كواشف + نقاط نداء MCP + لوحة FACP + صفارات وفلاشات) ونظام النداء PA (ميكروفون + مضخم + سماعات) من أنظمة التيار المنخفض ELV. مثال اللوحة: مبنى تجاري 10,000 م² بتغطية 100 م² لكل سماعة = 100 سماعة، وهبوط الجهد في حلقة 500 م بكابل 1.5 مم² ≈ 1.2 فولت وهو ضمن الحد المقبول (≤ 10% من الجهد المقنن). المراجع: NFPA 72 وBS 5839 وكود البناء السعودي SBC 801 ومتطلبات الدفاع المدني.", noteEn: "FAS (detectors, MCPs, FACP, sounders and strobes) and PA (microphone, amplifier, speakers) are low-current ELV systems. Worked example: a 10,000 m2 commercial building at 100 m2 per speaker needs 100 speakers; a 500 m loop in 1.5 mm2 cable drops about 1.2 V, within the 10% limit. References: NFPA 72, BS 5839, Saudi Building Code SBC 801 and Civil Defense requirements." },
+          { code: "4.5", ar: "أنواع أنظمة إنذار الحريق (تقليدي / معنون / ذكي) وأنواع أنظمة PA", en: "Types of Fire Alarm (Conventional / Addressable / Intelligent) & PA Systems", imgFile: "fire-02-fas-pa-types.jpg", noteAr: "النظام التقليدي يعمل بالمناطق Zone-wise ولا يحدد الكاشف المتأثر بدقة، أما المعنون Addressable فيعطي عنواناً لكل جهاز فيسهل تحديد العطل والتوسعة وهو الأنسب للمباني الكبيرة. أنواع PA: عام، طوارئ، إخلاء صوتي VES، وموسيقى خلفية. يجب ربط مخرجات اللوحة بالمضخات وفصل التكييف وفتح الأبواب عبر مصفوفة السبب والنتيجة. المراجع: NFPA 72 وBS 5839 وEN 54.", noteEn: "Conventional systems wire by zone and cannot pinpoint the device; addressable systems give each device an address, simplifying fault finding and expansion in large buildings. PA types: general, emergency, voice evacuation (VES) and background music. Panel outputs drive pumps, HVAC shutdown and door release through the cause-and-effect matrix. References: NFPA 72, BS 5839, EN 54." },
+          { code: "4.6", ar: "أجهزة ومكونات نظام إنذار الحريق (كواشف، MCP، صفارات، وحدات المراقبة)", en: "Fire Alarm Devices & Components", imgFile: "fire-03-fas-devices.jpg", noteAr: "كاشف الدخان (تأيين أو ضوئي) وكاشف الحرارة (ثابت 57/70°م أو معدل ارتفاع) ونقطة النداء اليدوي MCP ولوحة FACP وصافرة Hooter وفلاش Strobe ووحدات المراقبة والتحكم وعازل قصر الدائرة Isolator الذي يفصل المقطع المعيب فقط. قيم نموذجية: خرج الصافرة ≥ 90 dB(A) عند 1 م، وشدة الفلاش ≥ 15 cd، وجهد MCP 24 فولت DC. يراعى التوزيع وفق المخططات المعتمدة وNFPA 72 وBS 5839 وEN 54.", noteEn: "Smoke detectors (ionization or photoelectric), heat detectors (fixed 57/70 C or rate-of-rise), manual call points, FACP, hooters, strobes, monitor/control modules and short-circuit isolators that cut off only the faulty section. Typical values: sounder output 90 dB(A) or more at 1 m, strobe 15 cd or more, MCP 24 V DC. Place devices per approved layouts, NFPA 72, BS 5839 and EN 54." },
+          { code: "4.7", ar: "لوحة التحكم FACP: الوظائف والمكونات والبطارية", en: "Fire Alarm Control Panel (FACP): Functions, Components & Backup", imgFile: "fire-04-facp-panel.jpg", noteAr: "لوحة FACP هي عقل النظام: تستقبل إشارات الكواشف وتعالجها وتشغل الصفارات والمرحلات وتسجل الأحداث. أنواعها: تقليدية ومعنونة وهجينة. مكوناتها: معالج، وحدات إدخال وإخراج، مصدر طاقة SMPS وبطاريات (احتياطي 24 ساعة كحد أدنى)، وشاشة ولوحة مفاتيح. مثال: مبنى 5000 م² وكل منطقة 1000 م² = 5 مناطق. تحقق من جهد وتردد المصدر المحلي (60 هرتز في السعودية) عند اختيار اللوحة، والمرجع NFPA 72 وBS 5839.", noteEn: "The FACP is the brain of the system: it receives detector signals, processes them, drives sounders and relays and logs events. Types: conventional, addressable, hybrid. Components: processor, input/output modules, SMPS and batteries (24 h standby minimum), display and keypad. Example: 5000 m2 building with 1000 m2 zones needs 5 zones. Verify the local supply voltage and frequency (60 Hz in Saudi Arabia) when selecting the panel. Reference: NFPA 72, BS 5839." },
+          { code: "4.8", ar: "مخطط نظام لوحة الإنذار: المداخل والمخارج وربط الإطفاء بالغاز", en: "FACP System Diagram: Inputs, Outputs & Gas Suppression Interface", imgFile: "fire-05-facp-system-diagram.jpg", noteAr: "المداخل: مناطق الكشف ومفاتيح التحكم (Silence وReset وFault وغيرها) ووحدات تحكم عن بعد. المخارج: مرحلات (Fire وStage 1 وStage 2 وFault) وخرج طاقة 24 فولت DC ودوائر صافرات. واجهة الإطفاء بالغاز: مفتاح ضغط منخفض وكاشف تدفق وملف تشغيل الأسطوانة ومفتاح مروحة الشفط. المخطط توضيحي فقط، والمرجع الفعلي لأطراف التوصيل هو دليل الشركة المصنعة، مع NFPA 72 وNFPA 2001 للغازات النظيفة.", noteEn: "Inputs: detection zones, control switches (Silence, Reset, Fault, etc.) and remote units. Outputs: relays (Fire, Stage 1, Stage 2, Fault), 24 V DC power output and sounder circuits. Gas suppression interface: low-pressure switch, flow switch, solenoid actuation and extract fan switch. The diagram is illustrative only; always follow the manufacturer terminal manual, plus NFPA 72 and NFPA 2001 for clean agents." },
+          { code: "4.9", ar: "تمديد حلقات إنذار الحريق Class A / Class B وحساب هبوط الجهد", en: "FAS Loop Wiring (Class A / Class B) & Voltage Drop", imgFile: "fire-06-fas-loop-wiring.jpg", noteAr: "حلقة Class B (Style B) ذات مسار واحد: القطع يفقد ما بعد نقطة القطع، وتصلح للمشاريع الصغيرة. حلقة Class A (Ring) ذات مسارين: تستمر بالعمل عند القطع وتناسب المباني الكبيرة. الكابل المقاوم للحريق FRLS بمقطع 1.0–1.5 مم² (2.5 مم² للمشاريع الكبيرة) ومقاومة نهاية الخط EOL حسب المصنّع. هبوط الجهد VD = I × R × L / 1000 ويجب ألا يتجاوز 10%. تنبيه: قيمة R تتغير بالمقطع (نحو 12.1 أوم/كم لنحاس 1.5 مم²) فاستخدم قيمة الكابل الفعلية.", noteEn: "Class B (Style B) is a single path: an open circuit loses devices beyond the break, suited to small projects. Class A (Ring) has two paths and keeps working after a break, suited to large buildings. Use fire-rated FRLS cable, 1.0-1.5 mm2 (2.5 mm2 for large projects), with the EOL element per manufacturer. Voltage drop VD = I x R x L / 1000, kept under 10%. Note: resistance depends on cross-section (about 12.1 ohm/km for 1.5 mm2 copper), so use the actual cable data." },
+          { code: "4.10", ar: "نظام النداء العام PA: المكونات والمعمارية وتخطيط المناطق", en: "PA System Components, Architecture & Zoning", imgFile: "fire-07-pa-components.jpg", noteAr: "مكونات PA: ميكروفون، مضخم، متحكم صوتي للمناطق، سماعات، متحكم صوت، لوحة نداء Paging وكابلات. معايير التصميم: مستوى الضغط الصوتي SPL من 65 إلى 75 ديسيبل كحد أدنى، تغطية 100–150 م² للسماعة، قدرة 6–15 وات، خط 100 فولت، وارتفاع تركيب 2.5–3.5 م. عدد السماعات N = A / C (مثال: 600 / 100 = 6 ويفضل 7 لتغطية أفضل). في الحالات الطارئة يطبق BS 5839-8 وEN 54-16 وNFPA 72 (الاتصالات الطارئة).", noteEn: "PA components: microphone, amplifier, audio zone controller, speakers, volume controller, paging console and cables. Design criteria: SPL 65-75 dB minimum, 100-150 m2 per speaker, 6-15 W, 100 V line, mounting height 2.5-3.5 m. Speaker count N = A / C (example: 600 / 100 = 6, use 7 for better coverage). For emergency use apply BS 5839-8, EN 54-16 and NFPA 72 (emergency communications)." },
+          { code: "4.11", ar: "حساب سماعات PA وتقسيم المناطق Zoning واختيار المضخم والكابل", en: "PA Speaker Calculation, Zoning & Amplifier Sizing", imgFile: "fire-08-pa-speaker-zoning.jpg", noteAr: "عدد السماعات N = (A × E) / C حيث E معامل الحواف 1.1–1.3. مثال: 300 م² × 1.2 / 25 = 14.4 فنقرب إلى 15 سماعة. القدرة الكلية 15 × 10 وات = 150 وات، ثم المضخم = 150 × 1.2 = 180 وات فنختار 250 وات. يوصى بأن تضم كل منطقة 10–20 سماعة. في اختيار الكابل: التيار I = P / V = 150 / 100 = 1.5 أمبير، ثم يحدد المقطع بحسب هبوط الجهد المسموح وتصنيف الكابل. تنبيه: المعادلة المبسطة المكتوبة على اللوحة لا تعطي الناتج المذكور (1.5 مم²) رياضياً، فلا تعتمد عليها دون تحقق.", noteEn: "Speaker count N = (A x E) / C with edge factor E of 1.1-1.3. Example: 300 m2 x 1.2 / 25 = 14.4, rounded up to 15 speakers. Total load 15 x 10 W = 150 W; amplifier = 150 x 1.2 = 180 W, select 250 W. Keep 10-20 speakers per zone. For cable sizing: I = P / V = 150 / 100 = 1.5 A, then choose the cross-section from the allowed voltage drop and cable rating. Note: the shortcut formula printed on the plate does not mathematically give the stated 1.5 mm2, so verify before relying on it." },
+          { code: "4.12", ar: "تكامل FAS مع PA ومصفوفة السبب والنتيجة (Cause & Effect)", en: "FAS-PA Integration & Cause & Effect Matrix", imgFile: "fire-09-fas-pa-integration.jpg", noteAr: "عند إنذار كاشف أو MCP تفعّل اللوحة الصفارات وتبث رسالة الإخلاء المسجلة عبر PA، وتفصل التكييف وتفتح أبواب المخارج وتستدعي المصاعد، وعند All Clear تعيد التشغيل الطبيعي. طرق الربط: مباشر FACP إلى متحكم PA، أو عبر BMS، أو عبر مرحل. مثال: مبنى 10,000 م² بسماعة لكل 25 م² = 400 سماعة × 6 وات = 2,400 وات (≈ 2.4 كيلوواط) قبل هامش الأمان. يختبر النظام دورياً (كل 6 أشهر وفق الجدول). المراجع: NFPA 72 وBS 5839-8 وEN 54-16.", noteEn: "On a detector or MCP alarm the panel activates sounders, plays the pre-recorded evacuation message over PA, shuts down HVAC, unlocks egress doors and recalls lifts; All Clear restores normal operation. Integration methods: direct FACP to PA controller, through BMS, or by relay. Example: 10,000 m2 at one speaker per 25 m2 = 400 speakers x 6 W = 2,400 W (about 2.4 kW) before safety margin. Test periodically (every 6 months per the table). References: NFPA 72, BS 5839-8, EN 54-16." },
+          { code: "4.13", ar: "اختبار وتشغيل FAS وPA: الفحص المسبق واختبار الحلقات وقياس SPL", en: "FAS & PA Testing & Commissioning", imgFile: "fire-10-testing-commissioning.jpg", noteAr: "التسلسل: فحص مسبق بصري، اختبار وظيفي للأجهزة والنظام، اختبار الحلقات، اختبار الصوت، ثم التسليم النهائي. مقاومة الحلقة النموذجية 20–40 أوم (R = ρ × L / A). مستوى الصوت المطلوب 65–75 ديسيبل في كل المناطق. ملاحظة علمية: SPL = 20 × log10(p / p0) حيث p الضغط الصوتي وp0 = 20 ميكرو باسكال، أما بدلالة القدرة أو الشدة فتستخدم 10 × log10 مع مرجع 10^-12 واط/م². مثال: 1000 م² / 100 = 10 سماعات × 15 وات = 150 وات. المراجع: NFPA 72 (الفحص والاختبار والصيانة) وBS 5839-1.", noteEn: "Sequence: visual pre-commissioning, functional test of devices and system, loop testing, audio test, final handover. Typical loop resistance 20-40 ohm (R = rho x L / A). Required SPL 65-75 dB in all zones. Technical note: SPL = 20 x log10(p / p0) with p0 = 20 micropascals; in terms of power or intensity use 10 x log10 with a 10^-12 W/m2 reference. Example: 1000 m2 / 100 = 10 speakers x 15 W = 150 W. References: NFPA 72 (inspection, testing and maintenance), BS 5839-1." },
+          { code: "4.14", ar: "التركيب بالموقع ومراقبة الجودة QA/QC وإصلاح الأعطال والتسليم", en: "Site Installation, QA/QC, Troubleshooting & Handover", imgFile: "fire-11-site-installation-qaqc.jpg", noteAr: "إرشادات التركيب: ارتفاعات صحيحة، كابلات مقاومة للحريق، مسارات واضحة، البعد عن الجهد العالي، وطاقة احتياطية. جدول الأعطال: لا إنذار (افحص التوصيل والجهاز واللوحة)، إنذار كاذب (الغبار والحساسية)، لا صوت (المضخم والكابلات)، صوت منخفض (الكسب والسماعة)، عطل حلقة (قصر أو فتح). الصيانة: اختبار وظيفي كل 3 أشهر وتنظيف الكواشف والسماعات وفحص البطاريات. مثال: 500 م² / 100 = 5 سماعات × 20 وات = 100 وات فنختار مضخماً 120 وات. وثائق التسليم: As-built وشهادات الاختبار وتقرير التشغيل ودليل المستخدم وجدول الصيانة.", noteEn: "Installation guidelines: correct heights, fire-rated cables, clear routes, separation from high voltage and backup power. Troubleshooting: no alarm (check wiring, device, panel), false alarm (dust, sensitivity), no sound (amplifier, cabling), low volume (gain, speaker), loop fault (short or open circuit). Maintenance: functional test every 3 months, clean detectors and speakers, check batteries. Example: 500 m2 / 100 = 5 speakers x 20 W = 100 W, select a 120 W amplifier. Handover: as-built drawings, test certificates, commissioning report, user manual and maintenance schedule." },
+          { code: "4.15", ar: "حساب بطاريات أنظمة إنذار الحريق (NFPA 72)", en: "Fire Alarm Battery Calculation (NFPA 72)", imgFile: "fire-12-battery-calculation.jpg", noteAr: "المتطلب: استعداد 24 ساعة ثم إنذار 5 دقائق، أو 15 دقيقة للإخلاء الصوتي، وقد تكفي 4 ساعات استعداد عند وجود مولد احتياطي معتمد (NFPA 110). المعادلات: Standby Ah = Isb × 24، وAlarm Ah = Ialm × 0.083 (5 دقائق) أو × 0.25 (15 دقيقة)، والسعة المطلوبة = (Standby + Alarm) × 1.25 لتعويض التقادم. مثال توضيحي: Isb = 0.5 أمبير فتكون 12 Ah، وIalm = 1.5 أمبير فتكون 0.125 Ah، والمجموع × 1.25 ≈ 15.2 Ah فنختار بطارية قياسية 18 Ah (تُوصَّل 12 فولت في التوالي مع أخرى لنظام 24 فولت).", noteEn: "Requirement: 24 h standby plus 5 min alarm, or 15 min alarm for voice evacuation; 4 h standby may be accepted with a certified backup generator (NFPA 110). Formulas: Standby Ah = Isb x 24; Alarm Ah = Ialm x 0.083 (5 min) or x 0.25 (15 min); required Ah = (Standby + Alarm) x 1.25 for aging. Illustrative example: Isb = 0.5 A gives 12 Ah; Ialm = 1.5 A gives 0.125 Ah; total x 1.25 = about 15.2 Ah, so choose the next standard size, 18 Ah (two 12 V batteries in series for a 24 V system)." }
         ]
       },
       {
@@ -4437,12 +4466,12 @@
       container.innerHTML = items.map(m => {
         const doneCount = m.lessons.filter(l => completedLessons[l.code]).length;
         return `
-          <div class="overview-card">
+          <div class="overview-card" role="button" tabindex="0" onclick="jumpToModule(${m.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToModule(${m.id})}">
             <div class="overview-card-top">
               <span>${isAr ? m.titleAr : m.titleEn}</span>
             </div>
             <div class="overview-meta">${isAr ? m.durationAr : m.durationEn} • ${doneCount}/${m.lessons.length}</div>
-            <button type="button" class="mini-link-btn" onclick="jumpToModule(${m.id})">
+            <button type="button" class="mini-link-btn" onclick="event.stopPropagation();jumpToModule(${m.id})">
               ${isAr ? "عرض الدورة ←" : "Open Module →"}
             </button>
           </div>
@@ -4511,7 +4540,7 @@
         }).join("");
 
         const firstImage = m.lessons.find(l => l.imgFile);
-        const moduleCover = firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
+        const moduleCover = m.coverImg ? `./${m.coverImg}` : firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
         const fallbackCover = m.group === "soft" ? "./sigma-soft-services.webp" : "./sigma-hard-services.webp";
         return `
           <article class="module-card" id="module-${m.id}">
@@ -5492,6 +5521,37 @@ startxref
     document.getElementById("jumpCalcBtn").addEventListener("click", () => {
       document.getElementById("calculators-section").scrollIntoView({ behavior: "smooth" });
     });
+
+    // ===== Page-contents navigation: reliable smooth jump + active highlight + back-to-top =====
+    (function initPageNav() {
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const hash = a.getAttribute("href");
+        const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+        if (!target) return;
+        e.preventDefault();
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          try { history.replaceState(null, "", hash); } catch (err) { /* file:// or sandboxed */ }
+        }, 60);
+      });
+
+      const items = Array.from(document.querySelectorAll(".bottom-item[href^='#']"));
+      const sections = items.map(i => document.getElementById(i.getAttribute("href").slice(1))).filter(Boolean);
+      const topBtn = document.getElementById("toTopBtn");
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const probe = window.innerHeight * 0.35;
+        let current = null;
+        sections.forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) current = s.id; });
+        items.forEach(i => i.classList.toggle("active", i.getAttribute("href").slice(1) === current));
+        if (topBtn) topBtn.classList.toggle("show", window.scrollY > 600);
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    })();
 
     renderAll();
   </script>
