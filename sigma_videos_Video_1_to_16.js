@@ -148,7 +148,7 @@
       descEn: "Addressable heat detectors, smoke exhaust, stairwell pressurization, sprinklers, and standpipes.",
       file: "Vedio_14.mp4", thumb: "./sigma-soft-services.webp",
       topicAr: "إدارة الدخان والتهوية والرشاشات في المواقف المغلقة", topicEn: "Smoke Control, Ventilation & Sprinklers in Parking",
-      lessons: ["7.2", "4.1", "4.2", "4.6"]
+      lessons: ["16.2", "4.1", "4.2", "4.6"]
     },
     {
       id: "vid-15", n: 15, cat: "fire", catAr: "الحريق والسلامة", catEn: "Fire & Safety",
@@ -168,7 +168,7 @@
       descEn: "Integrating access control with fire alarm signals to release egress doors and close fire barriers.",
       file: "Vedio_16.mp4", thumb: "./sigma-calculators.webp",
       topicAr: "الأنظمة الذكية وELV والتحكم بالدخول وقت الطوارئ", topicEn: "Smart Systems, ELV & Emergency Access Control",
-      lessons: ["9.1", "7.1", "7.8", "4.12"]
+      lessons: ["11.1", "16.1", "7.8", "4.12"]
     }
   ];
 

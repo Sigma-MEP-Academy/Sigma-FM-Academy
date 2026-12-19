@@ -1748,47 +1748,38 @@
       </div>
     </section>
 
-    <!-- Hard Services Topics Header (1 - 6) -->
+    <!-- Hard Services Topics Header (1 - 9) -->
     <section class="section-block" id="hard-services">
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-hard-services.webp" alt="أنظمة التكييف والكهرباء والمعدات الميكانيكية" loading="lazy"></div>
         <div class="section-banner-copy"><span class="section-banner-kicker">HARD SERVICES • MEP SYSTEMS</span><h2 id="hardTitle">⚙️ الخدمات الصلبة</h2><span class="section-banner-desc" id="hardBannerDesc">منظومات المبنى الحيوية: كهرباء، تكييف، مياه، حريق وصيانة.</span><span class="badge-count" id="hardBadge">1 – 6، 15، 16</span></div>
       </div>
-      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (8 مواضيع):</div>
+      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (9 مواضيع):</div>
       <div class="overview-grid" id="hardOverviewGrid"></div>
     </section>
 
-    <!-- Soft Services Topics Header (7 - 13) -->
+    <!-- Soft Services Topics Header (10 - 16) -->
     <section class="section-block" id="soft-services">
       <div class="section-banner banner-soft">
         <div class="section-banner-media"><img src="./sigma-soft-services.webp" alt="إدارة خدمات المباني والضيافة والنظافة" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">SOFT SERVICES • WORKPLACE EXPERIENCE</span><h2 id="softTitle">🏢 الخدمات الناعمة</h2><span class="section-banner-desc" id="softBannerDesc">خدمات النظافة والأمن والضيافة وإدارة تجربة شاغلي المبنى.</span><span class="badge-count" id="softBadge">7 – 13</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">SOFT SERVICES • WORKPLACE EXPERIENCE</span><h2 id="softTitle">🏢 الخدمات الناعمة</h2><span class="section-banner-desc" id="softBannerDesc">خدمات النظافة والأمن والضيافة وإدارة تجربة شاغلي المبنى.</span><span class="badge-count" id="softBadge">10 – 16</span></div>
       </div>
       <div class="topics-heading" id="softTopicsHeading">أقسام الخدمات الناعمة (7 مواضيع):</div>
       <div class="overview-grid" id="softOverviewGrid"></div>
     </section>
 
-    <!-- Smart Systems (14) -->
-    <section class="section-block" id="smart-services">
-      <div class="topics-heading" id="smartTopicsHeading">الأنظمة الذكية BMS (موضوع واحد):</div>
-      <div class="overview-grid" id="smartOverviewGrid"></div>
-    </section>
-
-    <!-- Full Training Courses Modules (1 - 6, 7 - 13, then 14) -->
+    <!-- Full Training Courses Modules (Hard 1 - 9, Soft 10 - 16) -->
     <section class="section-block" id="courses-section">
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مهندس يراجع المخططات الكهربائية في الموقع" loading="lazy"></div>
         <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">16 دورة</span></div>
       </div>
 
-      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 6 و15 و16)</div>
+      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 9)</div>
       <div id="coursesHardContainer"></div>
 
-      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 7 إلى 13)</div>
+      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 10 إلى 16)</div>
       <div id="coursesSoftContainer"></div>
-
-      <div class="courses-group-title" id="coursesGroup3Title">الأنظمة الذكية BMS (الموديول 14)</div>
-      <div id="coursesSmartContainer"></div>
     </section>
 
     <!-- Videos Library Section (16 MP4 Videos: Video_1.mp4 - Video_16.mp4) -->
@@ -1959,11 +1950,11 @@
       const modId = Number(imgEl.getAttribute("data-module") || "2");
       const folders = modId === 1
         ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
-        : (modId === 3 || modId === 15 || modId === 16)
+        : (modId === 3 || modId === 8 || modId === 9)
           ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
         : modId === 4
           ? ["fire-course-images", "fire course images", "images", "assets"]
-        : modId === 14
+        : modId === 7
           ? ["bms course images", "bms-course-images", "electrical course images", "electrical-course-images", "images", "assets"]
           : ["electrical course images", "electrical-course-images", "images", "assets"];
       const candidates = [];
@@ -1998,7 +1989,7 @@
     };
 
     const MODULES = [
-      // Hard Services (1 - 6)
+      // Hard Services (1 - 9)
       {
         id: 1, group: "hard",
         titleAr: "1. التكييف والتهوية (HVAC)", titleEn: "1. HVAC Systems",
@@ -2263,132 +2254,68 @@
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 1 س 05 د", durationEn: "~1h 05m",
         learnAr: [
-          "حساب سعات خزانات المياه وقدرات المضخات وأقطار المواسير",
-          "تشغيل وصيانة شبكات التغذية والصرف الصحي ومصائد الشحوم",
-          "معالجة المياه وتنقيحها وفحص جودة المياه والكلور والـ pH",
-          "كشف التسربات ومنع التلوث العكسي وإدارة حالات الطوارئ",
-          "مخططات السباكة ورموزها ومواد المواسير والوصلات والمحابس وترميز الألوان",
-          "حسابات الاحتياج المائي ووحدات التركيبات والصرف والتهوية وتصميم STP"
+          "أساسيات السباكة والمصطلحات والرموز وقراءة المخططات",
+          "مواد المواسير والوصلات والمحابس والمضخات وترميز الألوان",
+          "حسابات الاحتياج المائي وسعات الخزانات والمضخات وأقطار المواسير",
+          "تصميم شبكات التغذية والماء الساخن والصرف والتهوية وتصريف الأمطار",
+          "تصميم محطات STP وWTP وتجميع مياه الأمطار",
+          "رسومات السباكة التنفيذية: Shop وIsometric وRiser وغرف الخزانات والتنسيق بين الخدمات"
         ],
         learnEn: [
-          "Size water tanks, pump power/head, and pipe diameters",
-          "Operate and maintain supply networks, drainage, and grease traps",
-          "Monitor water treatment, chlorine levels, pH, and water quality",
-          "Detect leaks, prevent backflow, and handle water emergencies",
-          "Plumbing drawings, symbols, pipe materials, fittings, valves and colour coding",
-          "Water demand, fixture units, drainage and venting, and STP design"
+          "Plumbing fundamentals, terminology, symbols and reading drawings",
+          "Pipe materials, fittings, valves, pumps and colour coding",
+          "Water demand, tank and pump sizing, and pipe diameters",
+          "Designing supply, hot water, drainage, venting and stormwater systems",
+          "STP and WTP design and rainwater harvesting",
+          "Execution drawings: shop, isometric, riser, tank-room and coordination drawings"
         ],
         coverImg: "sigma-hard-services.webp",
         lessons: [
-          { code: "3.1", ar: "حساب استهلاك المياه وحجم الخزانات", en: "Water Demand & Tank Sizing", noteAr: "تقدير الاحتياج اليومي واحتياطي التخزين الأرضي والعلوي.", noteEn: "Estimating daily water demand and ground/overhead storage reserves." },
-          { code: "3.2", ar: "مضخات المياه والضغط وشبكات التوزيع", en: "Booster Pumps, Pressure & Distribution", noteAr: "منحنى المضخة، خزانات التمدد، ومنظمات الضغط في المباني.", noteEn: "Pump curves, expansion vessels, and pressure reducing valves (PRV)." },
-          { code: "3.3", ar: "شبكات الصرف الصحي ومصائد الشحوم", en: "Drainage Networks & Grease Traps", noteAr: "ميول الصرف، تهوية الشبكة، وتنظيف مصائد الشحوم بانتظام.", noteEn: "Drainage slopes, vent pipes, and regular grease trap servicing." },
-          { code: "3.4", ar: "معالجة المياه وفحص الجودة والكشف عن التسرب", en: "Water Treatment, Quality & Leak Detection", noteAr: "فحص الكلور المتبقي، العكارة، ومعالجة تسربات الشبكات المخفية.", noteEn: "Residual chlorine, turbidity checks, and hidden leak remediation." },
-          { code: "3.5", ar: "سلسلة ملاحظات السباكة 1: مقدمة ومفاهيم أساسية", en: "Plumbing Notes 1: Introduction & Basic Concepts", imgFile: "plumb-notes-01.jpg", noteAr: "تعريف السباكة ووظائفها: توريد المياه الباردة والساخنة وتصريف المخلفات وتهوية الصرف وتصريف الأمطار، مع مخطط تدفق النظام ومكوناته الرئيسية. المصدر: BuildTech MEP Academy.", noteEn: "Defines plumbing and its functions: cold/hot water supply, wastewater removal, drainage venting and rainwater, with the typical system flow and main components. Source: BuildTech MEP Academy." },
-          { code: "3.6", ar: "سلسلة ملاحظات السباكة 2: المصطلحات الأساسية", en: "Plumbing Notes 2: Basic Terminology", imgFile: "plumb-notes-02.jpg", noteAr: "الأنابيب والوصلات والمحابس والأدوات الصحية، ومصطلحات Riser وStack وBranch وHeader وTrap وVent وCleanout وSleeve وInvert Level مع الاختصارات الشائعة. المصدر: BuildTech MEP Academy.", noteEn: "Pipes, fittings, valves and fixtures, plus Riser, Stack, Branch, Header, Trap, Vent, Cleanout, Sleeve and Invert Level terminology with common abbreviations. Source: BuildTech MEP Academy." },
-          { code: "3.7", ar: "سلسلة ملاحظات السباكة 3: المخططات والرموز", en: "Plumbing Notes 3: Drawings & Symbols", imgFile: "plumb-notes-03.jpg", noteAr: "أنواع المخططات (Layout وIsometric وRiser وSchematic وDetail) ورموز السباكة وترميز الألوان وخطوات قراءة المخطط ونقاط الموقع العملية. المصدر: BuildTech MEP Academy.", noteEn: "Drawing types (layout, isometric, riser, schematic, detail), plumbing symbols, colour coding and a step-by-step method for reading drawings. Source: BuildTech MEP Academy." },
-          { code: "3.8", ar: "سلسلة ملاحظات السباكة 4: نظام التغذية بالمياه", en: "Plumbing Notes 4: Water Supply System", imgFile: "plumb-notes-04.jpg", noteAr: "مصادر المياه والعداد والخزان الأرضي ومضخة النقل والخزان العلوي والرايزر والمحابس وسخان المياه، مع معادلة التدفق Q = A × V ومثال قطر 50 مم وسرعة 1 م/ث. المصدر: BuildTech MEP Academy.", noteEn: "Water source, meter, underground tank, transfer pump, overhead tank, riser, valves and heaters, with the flow equation Q = A x V and a 50 mm / 1 m/s example. Source: BuildTech MEP Academy." },
-          { code: "3.9", ar: "سلسلة ملاحظات السباكة 5: مواد المواسير", en: "Plumbing Notes 5: Pipe Materials", imgFile: "plumb-notes-05.jpg", noteAr: "مقارنة CPVC وUPVC وPPR وHDPE وGI والنحاس والحديد الزهر والصلب من حيث الحرارة والضغط والمزايا والعيوب وطرق الوصل، مع قائمة فحص جودة المواد. المصدر: BuildTech MEP Academy.", noteEn: "Compares CPVC, UPVC, PPR, HDPE, GI, copper, cast iron and steel by temperature, pressure, pros/cons and joining methods, with a material QA/QC checklist. Source: BuildTech MEP Academy." },
-          { code: "3.10", ar: "سلسلة ملاحظات السباكة 6: وصلات المواسير", en: "Plumbing Notes 6: Pipe Fittings", imgFile: "plumb-notes-06.jpg", noteAr: "الكوع والتي والمخفض (متحد المركز ومنحرف) والوصلة والاتحاد والفلنجة والغطاء والنيبل والبوشنج والمحول، مع أنواعها وموادها واستخداماتها ونقاط الموقع. المصدر: BuildTech MEP Academy.", noteEn: "Elbow, tee, reducer (concentric/eccentric), coupling, union, flange, end cap, nipple, bush and adapter with types, materials, uses and site points. Source: BuildTech MEP Academy." },
-          { code: "3.11", ar: "سلسلة ملاحظات السباكة 7: المحابس والمضخات والملحقات", en: "Plumbing Notes 7: Valves, Pumps & Accessories", imgFile: "plumb-notes-07.jpg", noteAr: "أنواع المحابس (Gate وBall وGlobe وButterfly وNRV)، أجزاء المضخة الطاردة المركزية، عوامل اختيار المضخة، منحنى الأداء ونقطة التشغيل، والمعلقات والدعامات. المصدر: BuildTech MEP Academy.", noteEn: "Gate, ball, globe, butterfly and check valves, centrifugal pump parts, pump selection factors, performance curve and operating point, plus pipe supports. Source: BuildTech MEP Academy." },
-          { code: "3.12", ar: "سلسلة ملاحظات السباكة 8: تمييز المواسير بالألوان", en: "Plumbing Notes 8: Pipe Identification (Colour Coding)", imgFile: "plumb-notes-08.jpg", noteAr: "ترميز ألوان الخدمات (CW وHW وHWR وWP وSVP وRWP والحريق والغاز)، وعلامات اتجاه التدفق على المواسير، ورموز الاختصارات، مع التنبيه أن الألوان تختلف بين المشاريع فيُتبع الـ Legend المعتمد. المصدر: BuildTech MEP Academy.", noteEn: "Colour coding of services (CW, HW, HWR, WP, SVP, RWP, fire, gas), flow-direction labels and abbreviations; colours vary by project, so follow the approved legend. Source: BuildTech MEP Academy." },
-          { code: "3.13", ar: "سلسلة ملاحظات السباكة 9: الصرف الصحي", en: "Plumbing Notes 9: Sanitary & Drainage System", imgFile: "plumb-notes-09.jpg", noteAr: "المياه السوداء والرمادية، الأدوات الصحية، مواد مواسير الصرف، مصيدة الشحوم، خزان التحليل، تصريف الأمطار، منع الرجوع، ونقاط الميل والتهوية. المصدر: BuildTech MEP Academy.", noteEn: "Black and grey water, fixtures, drainage pipe materials, grease trap, septic tank, rainwater drainage, backflow prevention, slope and venting points. Source: BuildTech MEP Academy." },
-          { code: "3.14", ar: "حساب الاحتياج المائي 1: المعلومات الأساسية وخطوات الحساب", en: "Water Demand 1: Basics & Step-by-Step Calculation", imgFile: "plumb-demand-01.jpg", noteAr: "مبنى تجاري G+5 بـ 300 شخص: معدل الاستهلاك × العدد ثم معامل الذروة ثم سعة الخزان والمضخة. تنبيه حسابي: معادلة V = Qp × T / 1000 بالساعات في هذه اللوحة تعطي سعة كبيرة جداً (نحو 648 م³ لاستهلاك 40.5 م³/يوم)، والمرجع العملي تخزين من ثلث إلى يوم كامل من الاستهلاك اليومي (راجع الجزء 3 والجزء 4). تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية. المصدر: BuildTech MEP Academy.", noteEn: "A G+5 commercial building with 300 occupants: demand rate x population, then peak factor, tank and pump sizing. Calculation caution: V = Qp x T / 1000 with T in hours gives an oversized tank (about 648 m3 for 40.5 m3/day); practical storage is one third to one full day of daily demand (see Parts 3 and 4). Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements. Source: BuildTech MEP Academy." },
-          { code: "3.15", ar: "حساب الاحتياج المائي 2: أنواع الاستهلاك والمعادلات", en: "Water Demand 2: Demand Types & Key Formulas", imgFile: "plumb-demand-02.jpg", noteAr: "أنواع الطلب (منزلي وشطف وري وحريق)، معاملات الاستهلاك، ومعادلات Q = N × q وQp = Q × Pf وسعة المضخة P = Q × H / (η × 1000) مع مثال محلول وجدول ملخص. تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية. المصدر: BuildTech MEP Academy.", noteEn: "Demand types (domestic, flushing, irrigation, fire), demand factors, and the formulas Q = N x q, Qp = Q x Pf and P = Q x H / (eta x 1000), with a worked example and summary table. Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements. Source: BuildTech MEP Academy." },
-          { code: "3.16", ar: "حساب الاحتياج المائي 3: طريقة وحدات التركيبات (FU)", en: "Water Demand 3: Fixture Unit Method", imgFile: "plumb-demand-03.jpg", noteAr: "جدول وحدات التركيبات وتحويل مجموع الوحدات إلى تدفق التصميم (360 وحدة × 0.40 = 144 لتر/د = 2.4 لتر/ث)، وسعة الخزان الأرضي والعلوي، وقدرة المضخة لرفع إجمالي 40 م (نحو 0.137 كيلوواط). تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية. المصدر: BuildTech MEP Academy.", noteEn: "Fixture-unit table and conversion of total FU to design flow (360 FU x 0.40 = 144 L/min = 2.4 L/s), underground/overhead tank sizing, and pump power for a 40 m total head (about 0.137 kW). Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements. Source: BuildTech MEP Academy." },
-          { code: "3.17", ar: "حساب الاحتياج المائي 4: الماء الساخن والتخزين والضغط", en: "Water Demand 4: Hot Water, Storage, Pump, Pipe & Pressure", imgFile: "plumb-demand-04.jpg", noteAr: "طلب الماء الساخن 30–50% من الإجمالي، معادلة التخزين V = Q × T، اختيار المضخة، قطر الماسورة D = √(4Q / πV) بسرعة 1.0–2.0 م/ث، وحساب الضغط P = ρ g H / 1000. تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية. المصدر: BuildTech MEP Academy.", noteEn: "Hot water demand at 30-50% of total, storage V = Q x T, pump selection, pipe diameter D = sqrt(4Q / pi V) at 1.0-2.0 m/s, and pressure P = rho g H / 1000. Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements. Source: BuildTech MEP Academy." },
-          { code: "3.18", ar: "حساب الاحتياج المائي 5: مكونات النظام والخزانات ومياه الحريق", en: "Water Demand 5: System Components, Tanks & Fire Demand", imgFile: "plumb-demand-05.jpg", noteAr: "أنواع الخزانات UGT وOHT، الرفع الكلي TDH وقدرة المضخة، اختيار قطر الماسورة، وطلب الحريق (30 لتر/ث) وقدرة مضخة الحريق مع فصل خطوط الشرب والحريق. تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية. المصدر: BuildTech MEP Academy.", noteEn: "UGT and OHT tank types, total dynamic head and pump power, pipe diameter selection, and fire demand (30 L/s) with fire pump power, keeping domestic and fire lines separate. Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements. Source: BuildTech MEP Academy." },
-          { code: "3.19", ar: "تصميم وحسابات السباكة 1: أساسيات السباكة", en: "Plumbing Design 1: Plumbing Fundamentals", imgFile: "plumb-design-01.jpg", noteAr: "نظام الأنابيب والتركيبات والمعدات للتغذية والصرف والتهوية، وأنواع الأنظمة (تغذية، صرف SWV، أمطار، ماء ساخن، حريق) وأهداف التصميم. المصدر: BuildTech MEP Academy.", noteEn: "Pipes, fixtures and equipment for supply, drainage and venting; system types (supply, SWV drainage, rainwater, hot water, fire) and design objectives. Source: BuildTech MEP Academy." },
-          { code: "3.20", ar: "تصميم وحسابات السباكة 2: الاستهلاك والتخزين", en: "Plumbing Design 2: Water Demand & Storage", imgFile: "plumb-design-02.jpg", noteAr: "حساب الاستهلاك اليومي ومعامل الذروة وسعات الخزانات الأرضية والعلوية مع أمثلة حسابية وأهمية الضغط والتخزين الكافي. المصدر: BuildTech MEP Academy.", noteEn: "Daily demand, peak factor and underground/overhead tank capacities with worked examples. Source: BuildTech MEP Academy." },
-          { code: "3.21", ar: "تصميم وحسابات السباكة 3: الأقطار والتدفق والسرعة وفقد الاحتكاك", en: "Plumbing Design 3: Pipe Sizing, Flow, Velocity & Friction Loss", imgFile: "plumb-design-03.jpg", noteAr: "معادلة التدفق Q = A × V ومساحة المقطع، والبارامترات الأساسية (التدفق والسرعة والقطر وفقد الاحتكاك) واختيار القطر المناسب. المصدر: BuildTech MEP Academy.", noteEn: "Flow equation Q = A x V and pipe area, key parameters (flow, velocity, diameter, friction loss) and diameter selection. Source: BuildTech MEP Academy." },
-          { code: "3.22", ar: "تصميم وحسابات السباكة 4: تصميم شبكة المياه المنزلية", en: "Plumbing Design 4: Domestic Water Supply Design", imgFile: "plumb-design-04.jpg", noteAr: "أنظمة التغذية المباشرة وغير المباشرة (خزان أرضي وعلوي ومضخات)، رايزرات المياه الباردة والساخنة، ونقاط التصميم للمباني العالية. المصدر: BuildTech MEP Academy.", noteEn: "Direct and indirect supply systems (underground/overhead tanks and pumps), cold and hot water risers, and design points for high-rise buildings. Source: BuildTech MEP Academy." },
-          { code: "3.23", ar: "تصميم وحسابات السباكة 5: المضخات والضغط", en: "Plumbing Design 5: Pumps & Pressure", imgFile: "plumb-design-05.jpg", noteAr: "أنواع المضخات (رفع ضغط ونقل وحريق)، مبدأ عمل المضخة الطاردة، وحساب الرفع والقدرة والضغط. المصدر: BuildTech MEP Academy.", noteEn: "Pump types (booster, transfer, fire), centrifugal pump working principle, and head, power and pressure calculations. Source: BuildTech MEP Academy." },
-          { code: "3.24", ar: "تصميم وحسابات السباكة 6: تصميم الصرف وحساباته", en: "Plumbing Design 6: Drainage Design & Calculations", imgFile: "plumb-design-06.jpg", noteAr: "أنواع أنظمة الصرف (صحي ومطر)، مواد مواسير الصرف (uPVC وPVC وHDPE والحديد الزهر)، الميول ووحدات التركيبات. المصدر: BuildTech MEP Academy.", noteEn: "Drainage system types (sanitary and storm), drainage pipe materials (uPVC, PVC, HDPE, cast iron), slopes and fixture units. Source: BuildTech MEP Academy." },
-          { code: "3.25", ar: "تصميم وحسابات السباكة 7: أنظمة الصرف والتهوية (SWV)", en: "Plumbing Design 7: Soil, Waste & Vent Systems", imgFile: "plumb-design-07.jpg", noteAr: "نظام العمود الواحد ونظام الماسورتين، مواسير الصرف والتهوية، وحماية ختم المصيدة (Trap Seal) من السحب. المصدر: BuildTech MEP Academy.", noteEn: "Single-stack and two-pipe systems, soil/waste/vent pipes, and protecting trap seals from siphonage. Source: BuildTech MEP Academy." },
-          { code: "3.26", ar: "تصميم وحسابات السباكة 8: أنظمة الماء الساخن وحساباتها", en: "Plumbing Design 8: Hot Water Systems & Calculations", imgFile: "plumb-design-08.jpg", noteAr: "السخانات الفورية والتخزينية، طرق التوليد (كهربائي وغاز وطاقة شمسية ومضخات حرارية)، الدوران وحساب أحمال الماء الساخن. المصدر: BuildTech MEP Academy.", noteEn: "Instantaneous and storage heaters, generation methods (electric, gas, solar, heat pump), recirculation and hot water load calculation. Source: BuildTech MEP Academy." },
-          { code: "3.27", ar: "تصميم وحسابات السباكة 9: محطات STP وWTP وتجميع مياه الأمطار", en: "Plumbing Design 9: STP, WTP & Rainwater Harvesting", imgFile: "plumb-design-09.jpg", noteAr: "معالجة مياه الصرف STP ومراحل المعالجة الأولية والثانوية، بارامترات التصميم (HRT وMLSS وBOD وCOD)، وتجميع مياه الأمطار وإعادة الاستخدام. المصدر: BuildTech MEP Academy.", noteEn: "Sewage treatment (primary/secondary stages), design parameters (HRT, MLSS, BOD, COD), and rainwater harvesting and reuse. Source: BuildTech MEP Academy." },
-          { code: "3.28", ar: "تصميم وحسابات السباكة 10: مشروع سباكة متكامل", en: "Plumbing Design 10: Complete Plumbing Design Project", imgFile: "plumb-design-10.jpg", noteAr: "مشروع مبنى تجاري (G+10 ومساحة نحو 2000 م²): أنظمة التغذية والحريق والصرف وSTP وWTP ومخطط النظام ومخرجات المشروع وجدول الكميات. المصدر: BuildTech MEP Academy.", noteEn: "A commercial project (G+10, about 2000 m2): supply, fire, drainage, STP and WTP systems, system layout, deliverables and BOQ. Source: BuildTech MEP Academy." },
-          { code: "3.29", ar: "تصميم الصرف الصحي 1: أساسيات نظام الصرف", en: "Drainage Design 1: Drainage System Fundamentals", imgFile: "plumb-drain-01.jpg", noteAr: "وظيفة نظام الصرف في تجميع مياه الصرف والأمطار والتخلص منها بأمان، والأدوات الصحية والمصائد وساقط الأرضية (Floor Drain). المصدر: BuildTech MEP Academy.", noteEn: "Role of the drainage system in collecting and disposing of wastewater and rainwater safely; fixtures, traps and floor drains. Source: BuildTech MEP Academy." },
-          { code: "3.30", ar: "تصميم الصرف الصحي 2: أنظمة مواسير الصرف (Soil & Waste)", en: "Drainage Design 2: Soil & Waste Pipe Systems", imgFile: "plumb-drain-02.jpg", noteAr: "مواسير الصرف الصحي ومياه الغسيل من الأدوات (Lavatory وWC وShower) وأعمدة الـ Soil Stack وأسس التصميم الصحي. المصدر: BuildTech MEP Academy.", noteEn: "Soil and waste pipes serving fixtures (lavatory, WC, shower), soil stacks and hygienic design principles. Source: BuildTech MEP Academy." },
-          { code: "3.31", ar: "تصميم الصرف الصحي 3: حساب ميل المواسير", en: "Drainage Design 3: Pipe Slope Calculation", imgFile: "plumb-drain-03.jpg", noteAr: "أهمية ميل المواسير لتدفق ذاتي وتجنب الانسداد، ومثال ميل 1 في 50 بين غرف التفتيش، وربط الميل بالقطر والسرعة. المصدر: BuildTech MEP Academy.", noteEn: "Why slope matters for self-cleansing flow and avoiding blockage; a 1-in-50 slope example between manholes, linking slope to diameter and velocity. Source: BuildTech MEP Academy." },
-          { code: "3.32", ar: "تصميم الصرف الصحي 4: حساب وحدات التركيبات (FU)", en: "Drainage Design 4: Fixture Unit Calculation", imgFile: "plumb-drain-04.jpg", noteAr: "وحدة التركيبات للتعبير عن حمل الصرف: WC = 4 وحدات، Urinal = 2، Lavatory = 1، Shower = 2، وتستخدم لتحديد أقطار المواسير والأعمدة. المصدر: BuildTech MEP Academy.", noteEn: "Fixture units express drainage load: WC = 4 FU, urinal = 2, lavatory = 1, shower = 2; used to size drains and stacks. Source: BuildTech MEP Academy." },
-          { code: "3.33", ar: "تصميم الصرف الصحي 5: تحديد قطر عمود الصرف (Stack)", en: "Drainage Design 5: Stack Pipe Sizing", imgFile: "plumb-drain-05.jpg", noteAr: "عمود الصرف الرأسي الذي يستقبل من طوابق متعددة وتحديد قطره حسب مجموع وحدات التركيبات والتهوية المرتبطة به. المصدر: BuildTech MEP Academy.", noteEn: "The vertical stack receiving flow from several floors and its sizing from total fixture units and associated venting. Source: BuildTech MEP Academy." },
-          { code: "3.34", ar: "تصميم الصرف الصحي 6: تصميم مواسير التهوية (Vent)", en: "Drainage Design 6: Vent Pipe Design", imgFile: "plumb-drain-06.jpg", noteAr: "ماسورة التهوية للسماح بدخول الهواء ومنع سحب ختم الماء في المصائد، وحد أدنى للقطر 50 مم، وتمديدها فوق السطح. المصدر: BuildTech MEP Academy.", noteEn: "Vent pipes admit air and prevent trap siphonage; minimum diameter 50 mm, extended above the roof. Source: BuildTech MEP Academy." },
-          { code: "3.35", ar: "تصميم الصرف الصحي 7: غرف التفتيش والمانهول", en: "Drainage Design 7: Manhole & Inspection Chamber", imgFile: "plumb-drain-07.jpg", noteAr: "غرف التفتيش والمانهول للفحص والتنظيف والصيانة، ومواقعها عند تغيّر الاتجاه والميل والتقاطعات وعمقها وغطاؤها. المصدر: BuildTech MEP Academy.", noteEn: "Manholes and inspection chambers for inspection, cleaning and maintenance, located at changes of direction, slope and junctions, with depth and cover details. Source: BuildTech MEP Academy." },
-          { code: "3.36", ar: "تصميم الصرف الصحي 8: تصميم تصريف مياه الأمطار", en: "Drainage Design 8: Stormwater Drainage Design", imgFile: "plumb-drain-08.jpg", noteAr: "تجميع مياه الأمطار من الأسطح والطرق والمساحات المفتوحة، وملحقاتها (Catch Basin وGrating) ومخطط تصريف نموذجي. المصدر: BuildTech MEP Academy.", noteEn: "Collecting rainwater from roofs, roads and open areas, with catch basins, gratings and a typical stormwater layout. Source: BuildTech MEP Academy." },
-          { code: "3.37", ar: "تصميم الصرف الصحي 9: تصميم محطة معالجة الصرف STP", en: "Drainage Design 9: Sewage Treatment Plant (STP) Design", imgFile: "plumb-drain-09.jpg", noteAr: "مخطط تدفق عملية المعالجة: Screen Chamber ثم Grit Chamber ثم خزان التعادل ثم خزان التهوية ثم المروق الثانوي ثم المياه المعالجة، ومراحل المعالجة وبارامتراتها. المصدر: BuildTech MEP Academy.", noteEn: "STP process flow: screen chamber, grit chamber, equalization tank, aeration tank, secondary clarifier and treated water, with stages and parameters. Source: BuildTech MEP Academy." },
-          { code: "3.38", ar: "رسومات السباكة (المستوى 7): الرموز والملحقات", en: "Plumbing Drawings (Level 7): Symbols & Legend", imgFile: "plumb-l7-symbols.jpg", noteAr: "رموز المواسير (CWS وHWS والصرف والتهوية والحريق) والمحابس (Gate وBall وNRV وPRV) والأدوات الصحية والخزانات والمعدات، مع مثال مخطط دورة مياه صغيرة. المصدر: BuildTech MEP Academy.", noteEn: "Pipe symbols (CWS, HWS, drainage, vent, fire), valve symbols (gate, ball, NRV, PRV), fixtures, tanks and equipment, with a small toilet plan example. Source: BuildTech MEP Academy." },
-          { code: "3.39", ar: "رسومات السباكة (المستوى 7): مخطط الترتيب العام (GA)", en: "Plumbing Drawings (Level 7): General Arrangement (GA)", imgFile: "plumb-l7-ga-drawing.jpg", noteAr: "يوضح GA المواقع العامة للخزانات والمضخات والرايزرات والمواسير الرئيسية على الطوابق، ويُستخدم للاعتماد وحصر الكميات، ويتضمن لوحة العنوان وملاحظات عامة. المصدر: BuildTech MEP Academy.", noteEn: "The GA drawing shows tanks, pumps, risers and main pipes across floors; used for approvals and BOQ, with title block and general notes. Source: BuildTech MEP Academy." },
-          { code: "3.40", ar: "رسومات السباكة (المستوى 7): مخطط شبكة التغذية بالمياه", en: "Plumbing Drawings (Level 7): Water-Supply Layout", imgFile: "plumb-l7-supply-layout.jpg", noteAr: "مسار مواسير CWS وHWS من الخزان أو المضخات إلى الأدوات الصحية، مخطط الرايزر والمنظور الأيزومتري، ودليل أقطار المواسير للأدوات. المصدر: BuildTech MEP Academy.", noteEn: "Routing of CWS and HWS from tank or pumps to fixtures, riser diagram, isometric view and a typical pipe-size guide. Source: BuildTech MEP Academy." },
-          { code: "3.41", ar: "رسومات السباكة (المستوى 7): الرسم الأيزومتري", en: "Plumbing Drawings (Level 7): Isometric Drawings", imgFile: "plumb-l7-isometric.jpg", noteAr: "تمثيل ثلاثي الأبعاد لمسار المواسير والتركيبات والمناسيب، وخصائصه ورموزه، وأمثلة لتغذية الأدوات الصحية. المصدر: BuildTech MEP Academy.", noteEn: "A 3D representation of pipe routes, fittings and levels, its features and symbols, with fixture supply examples. Source: BuildTech MEP Academy." },
-          { code: "3.42", ar: "رسومات السباكة (المستوى 7): مخططات الرايزر", en: "Plumbing Drawings (Level 7): Riser Diagrams", imgFile: "plumb-l7-riser.jpg", noteAr: "مخطط رأسي للمواسير عبر الطوابق: رايزر المياه الباردة والساخنة والصرف والتهوية والحريق، مع الأقطار والمحابس وجدول لوحة العنوان. المصدر: BuildTech MEP Academy.", noteEn: "Vertical schematic of pipes across floors: cold/hot water, drainage, vent and fire risers, with sizes, valves and a title block. Source: BuildTech MEP Academy." },
-          { code: "3.43", ar: "رسومات السباكة (المستوى 7): رسومات غرفة الخزانات والمضخات", en: "Plumbing Drawings (Level 7): Tank-Room Drawings", imgFile: "plumb-l7-tank-room.jpg", noteAr: "ترتيب الخزانات ومجموعة المضخات والمواسير والمحابس داخل الغرفة، والمناسيب والفواصل، ومنظور أيزومتري لغرفة المضخات. المصدر: BuildTech MEP Academy.", noteEn: "Layout of tanks, pump sets, pipes and valves inside the room, with levels, clearances and an isometric view. Source: BuildTech MEP Academy." },
-          { code: "3.44", ar: "رسومات السباكة (المستوى 7): الرسومات التفصيلية", en: "Plumbing Drawings (Level 7): Detail Drawings", imgFile: "plumb-l7-detail.jpg", noteAr: "تفاصيل تركيب مرحاض وحوض غسيل ومصرف أرضي ومصيدة وغرفة تفتيش وعبور المواسير للجدران والأسقف ودعاماتها. المصدر: BuildTech MEP Academy.", noteEn: "Installation details for WC, wash basin, floor drain, trap, inspection chamber, pipe sleeves through walls/slabs and supports. Source: BuildTech MEP Academy." },
-          { code: "3.45", ar: "رسومات السباكة (المستوى 7): رسومات الورشة (Shop Drawings)", en: "Plumbing Drawings (Level 7): Shop Drawings", imgFile: "plumb-l7-shop-dwg.jpg", noteAr: "رسومات يعدها المقاول للتنفيذ بالتفصيل: المواسير والأقطار والمناسيب والفواصل، تُعتمد من الاستشاري قبل التركيب. المصدر: BuildTech MEP Academy.", noteEn: "Contractor-prepared execution drawings with pipes, sizes, levels and clearances, approved by the consultant before installation. Source: BuildTech MEP Academy." },
-          { code: "3.46", ar: "رسومات السباكة (المستوى 7): رسومات التنسيق بين الخدمات", en: "Plumbing Drawings (Level 7): Coordination Drawings", imgFile: "plumb-l7-coordination.jpg", noteAr: "تنسيق مسارات السباكة مع التكييف والكهرباء والحريق والإنشائي لتجنب التعارضات قبل التنفيذ، مع مثال مخطط سقف منسق ورموز الخدمات. المصدر: BuildTech MEP Academy.", noteEn: "Coordinating plumbing with HVAC, electrical, fire and structure to avoid clashes before execution, with a coordinated ceiling layout and service legend. Source: BuildTech MEP Academy." },
-          { code: "3.47", ar: "A–Z السباكة: النقاط الرئيسية", en: "A-Z Plumbing System: Key Points", imgFile: "plumb-az-key-points.jpg", noteAr: "ملخص من A إلى Z لعناصر السباكة: الفجوة الهوائية، مضخة الرفع، المياه الباردة، الصرف، وصلات التمدد، الحريق، مصيدة الشحوم، الماء الساخن، غرف التفتيش، مضخة الجوكي، وحتى هدف التسرب الصفري. المصدر: BuildTech MEP Academy.", noteEn: "A-to-Z summary of plumbing topics: air gap, booster pump, cold water, drainage, expansion joints, fire fighting, grease trap, hot water, inspection chambers, jockey pump, up to the zero-leakage goal. Source: BuildTech MEP Academy." },
-          { code: "3.48", ar: "A–Z السباكة: النقاط الرئيسية – الجزء الثاني (تفصيل)", en: "A-Z Plumbing System: Key Points - Part 2 (Details)", imgFile: "plumb-az-part02.jpg", noteAr: "تفصيل لكل حرف: فجوة هوائية لا تقل عن 25 مم، سرعة تنظيف ذاتي 0.6 م/ث كحد أدنى، ضغط الماء 1.5–3.5 كجم/سم²، وماء ساخن بين 50 و60°م. للتحكم في الليجيونيلا يُخزَّن الماء الساخن عادة عند 60°م فأكثر (راجع ASHRAE 188 والكود المحلي). المصدر: BuildTech MEP Academy.", noteEn: "Per-letter details: minimum 25 mm air gap, 0.6 m/s minimum self-cleansing velocity, water pressure 1.5-3.5 kg/cm2, hot water 50-60 C. For Legionella control, hot water is usually stored at 60 C or above (see ASHRAE 188 and local code). Source: BuildTech MEP Academy." },
-          { code: "3.49", ar: "قواعد عملية في السباكة: فتحات الصيانة وتغذية دورة المياه", en: "Plumbing Rules of Thumb: Access Panels & Toilet Inlet", imgFile: "plumb-rule-of-thumb.jpg", noteAr: "مقاس فتحة الصيانة 600 × 600 مم لسخانات المياه و300 × 300 مم للمحابس فقط، وقطر ماسورة تغذية دورة المياه الخاصة 32 مم. المصدر: BuildTech MEP Academy.", noteEn: "Access panel size 600 x 600 mm for heaters and 300 x 300 mm for valves only; private toilet water inlet pipe 32 mm. Source: BuildTech MEP Academy." }
-        ]
-      },
-      {
-        id: 15, group: "hard",
-        titleAr: "15. محطات التناضح العكسي (RO)", titleEn: "15. Reverse Osmosis (RO) Plants",
-        levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 50 د", durationEn: "~50m",
-        learnAr: [
-          "مبدأ التناضح العكسي والضغط الأسموزي ومكونات المحطة",
-          "أنواع أنظمة RO وأغشية TFC ومعايير الاختيار",
-          "مخطط تدفق العملية PFD وحسابات الاسترجاع ومساحة الغشاء وقدرة المضخة",
-          "المشكلات الشائعة وجدول الأسباب والحلول والتنظيف CIP والصيانة الوقائية"
-        ],
-        learnEn: [
-          "RO principle, osmotic pressure and plant components",
-          "RO system types, TFC membranes and selection criteria",
-          "PFD, recovery, membrane area and pump power calculations",
-          "Common problems, cause/solution table, CIP cleaning and preventive maintenance"
-        ],
-        coverImg: "sigma-hard-services.webp",
-        lessons: [
-          { code: "15.1", ar: "محطة RO 1: مقدمة التناضح العكسي", en: "RO Plant 1: Introduction to Reverse Osmosis", imgFile: "ro-plant-01.jpg", noteAr: "محطة معالجة تستخدم غشاء شبه منفذ وضغطاً عالياً لإزالة الأملاح والشوائب، ومجرى المياه المنتجة (Permeate) والمرفوضة (Reject)، ومكونات المحطة وحسابات الاسترجاع ونسبة طرد الأملاح. المصدر: BuildTech MEP Academy.", noteEn: "A treatment plant using a semi-permeable membrane and high pressure to remove salts and impurities; permeate and reject streams, main components, recovery and salt-rejection calculations. Source: BuildTech MEP Academy." },
-          { code: "15.2", ar: "محطة RO 2: مبدأ العمل والضغط الأسموزي", en: "RO Plant 2: Working Principle & Osmotic Pressure", imgFile: "ro-plant-02.jpg", noteAr: "الفرق بين الأسموزية الطبيعية والتناضح العكسي، وتأثير الضغط الأسموزي، وكيف يُطبَّق ضغط أعلى منه لدفع الماء عبر الغشاء وترك الأملاح. المصدر: BuildTech MEP Academy.", noteEn: "Difference between natural osmosis and reverse osmosis, osmotic pressure, and applying higher pressure to push water through the membrane and leave salts behind. Source: BuildTech MEP Academy." },
-          { code: "15.3", ar: "محطة RO 3: مكونات نظام RO", en: "RO Plant 3: RO System Components", imgFile: "ro-plant-03.jpg", noteAr: "المرشح المسبق ومرشح الكربون ومانع الترسبات والمضخة عالية الضغط وأغشية RO والكربون اللاحق والمعقم UV وخزان المياه النقية. المصدر: BuildTech MEP Academy.", noteEn: "Pre-filter, carbon filter, anti-scalant dosing, high-pressure pump, RO membranes, post carbon, UV steriliser and pure water tank. Source: BuildTech MEP Academy." },
-          { code: "15.4", ar: "محطة RO 4: أنواع أنظمة RO", en: "RO Plant 4: Types of RO Systems", imgFile: "ro-plant-04.jpg", noteAr: "أنظمة منزلية وتجارية وصناعية ومياه مالحة ومياه بحر، مع السعات والتطبيقات وجدول مقارنة ومعايير الاختيار. المصدر: BuildTech MEP Academy.", noteEn: "Domestic, commercial, industrial, brackish-water and seawater RO systems with capacities, applications, comparison table and selection criteria. Source: BuildTech MEP Academy." },
-          { code: "15.5", ar: "محطة RO 5: أغشية RO", en: "RO Plant 5: RO Membranes", imgFile: "ro-plant-05.jpg", noteAr: "تركيب الغشاء الحلزوني (TFC) ومكوناته، أنواع الأغشية ومواصفاتها ومعايير اختيارها، وتلوث الأغشية وطرق التنظيف. المصدر: BuildTech MEP Academy.", noteEn: "Spiral-wound TFC membrane structure, membrane types and specifications, selection criteria, fouling and cleaning methods. Source: BuildTech MEP Academy." },
-          { code: "15.6", ar: "محطة RO 6: مخطط تدفق العملية (PFD)", en: "RO Plant 6: Process Flow Diagram (PFD)", imgFile: "ro-plant-06.jpg", noteAr: "مخطط PFD لمحطة RO من المياه الخام حتى المياه النقية، مع رموز P&ID والأجهزة والصمامات وخطوات التشغيل. المصدر: BuildTech MEP Academy.", noteEn: "PFD of an RO plant from raw water to pure water, with P&ID symbols, instruments, valves and operation steps. Source: BuildTech MEP Academy." },
-          { code: "15.7", ar: "محطة RO 7: معايير التصميم والحسابات الهندسية", en: "RO Plant 7: Design Parameters & Engineering Calculations", imgFile: "ro-plant-07.jpg", noteAr: "بارامترات التصميم: ملوحة المياه TDS، الاسترجاع 40–85%، ضغط التشغيل 10–70 بار، التدفق Flux من 10 إلى 40 لتر/م²/ساعة، ومعادلات الاسترجاع ومساحة الغشاء وقدرة المضخة. المصدر: BuildTech MEP Academy.", noteEn: "Design parameters: feed TDS, recovery 40-85%, operating pressure 10-70 bar, flux 10-40 LMH, and formulas for recovery, membrane area and pump power. Source: BuildTech MEP Academy." },
-          { code: "15.8", ar: "محطة RO 8: المشكلات الشائعة والتشغيل والصيانة", en: "RO Plant 8: Common Problems, Troubleshooting & Maintenance", imgFile: "ro-plant-08.jpg", noteAr: "انخفاض التدفق وارتفاع TDS وهبوط الضغط والترسبات والتلوث، مع جدول الأسباب والحلول وإجراء التنظيف الكيميائي CIP والصيانة الوقائية. المصدر: BuildTech MEP Academy.", noteEn: "Low flow, high TDS, pressure drop, scaling and fouling, with a cause/solution table, CIP cleaning procedure and preventive maintenance. Source: BuildTech MEP Academy." }
-        ]
-      },
-      {
-        id: 16, group: "hard",
-        titleAr: "16. حمامات السباحة (MEP)", titleEn: "16. Swimming Pool MEP Systems",
-        levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 1 س 05 د", durationEn: "~1h 05m",
-        learnAr: [
-          "التصميم الهيدروليكي والدوران والترشيح واختيار المضخات",
-          "مواسير الحمام ومعالجة المياه والمعايرة الكيميائية",
-          "الأنظمة الكهربائية والتيار المنخفض والتسخين والتكييف ونزع الرطوبة",
-          "التركيب والاختبار والتشغيل وتنفيذ المشروع من التصميم إلى التسليم"
-        ],
-        learnEn: [
-          "Hydraulic design, circulation, filtration and pump selection",
-          "Pool piping, water treatment and chemical dosing",
-          "Electrical and ELV, heating, HVAC and dehumidification",
-          "Installation, testing, commissioning and project execution to handover"
-        ],
-        coverImg: "sigma-hard-services.webp",
-        lessons: [
-          { code: "16.1", ar: "حمام السباحة (MEP) 1: أساسيات حمام السباحة ومتطلبات المشروع", en: "Swimming Pool MEP 1: Pool Fundamentals & Project Requirements", imgFile: "pool-01.jpg", noteAr: "تعريف حمام السباحة والغرفة الفنية للمعدات ومتطلبات المشروع الأساسية لتصميم أنظمة الـ MEP. المصدر: BuildTech MEP Academy.", noteEn: "Defines the pool, the equipment room and the basic project requirements for MEP design. Source: BuildTech MEP Academy." },
-          { code: "16.2", ar: "حمام السباحة (MEP) 2: التصميم الهيدروليكي والحسابات الهندسية", en: "Swimming Pool MEP 2: Hydraulic Design & Engineering Calculations", imgFile: "pool-02.jpg", noteAr: "دورة المياه عبر Skimmer ومدخل الإرجاع وحسابات التدفق والدوران والمضخات. المصدر: BuildTech MEP Academy.", noteEn: "Water circulation through skimmers and return inlets, with flow, turnover and pump calculations. Source: BuildTech MEP Academy." },
-          { code: "16.3", ar: "حمام السباحة (MEP) 3: نظام الترشيح واختيار المعدات", en: "Swimming Pool MEP 3: Filtration System: Design & Equipment Selection", imgFile: "pool-03.jpg", noteAr: "الترشيح قلب نظام الحمام: أنواع المرشحات ومعدلات الترشيح واختيار المعدات وخطوط الإرجاع والغسيل العكسي. المصدر: BuildTech MEP Academy.", noteEn: "Filtration is the heart of the pool system: filter types, filtration rates, equipment selection, return lines and backwash. Source: BuildTech MEP Academy." },
-          { code: "16.4", ar: "حمام السباحة (MEP) 4: اختيار المضخات والمعدات", en: "Swimming Pool MEP 4: Pump & Equipment Selection", imgFile: "pool-04.jpg", noteAr: "مضخة الحمام تدوّر الماء بين الحمام والمرشح: التدفق والرفع والمصفاة وخط السحب والتصريف. المصدر: BuildTech MEP Academy.", noteEn: "The pool pump circulates water through the filter: flow, head, strainer, suction and discharge lines. Source: BuildTech MEP Academy." },
-          { code: "16.5", ar: "حمام السباحة (MEP) 5: المواسير ونظام السباكة لحمام السباحة", en: "Swimming Pool MEP 5: Piping & Plumbing System", imgFile: "pool-05.jpg", noteAr: "المواسير أساس نظام الحمام: مخطط تمديدات نموذجي من Main Drain وSkimmer إلى Return Inlet، والأقطار والمحابس. المصدر: BuildTech MEP Academy.", noteEn: "Piping is the backbone of the system: a typical layout from main drain and skimmer to return inlet, with sizes and valves. Source: BuildTech MEP Academy." },
-          { code: "16.6", ar: "حمام السباحة (MEP) 6: معالجة المياه والمعايرة الكيميائية", en: "Swimming Pool MEP 6: Water Treatment & Chemical Dosing", imgFile: "pool-06.jpg", noteAr: "تحافظ المعالجة على نظافة المياه وصحتها: مخطط المعالجة، الكلور ومنظم pH، وأجهزة المعايرة والتحكم. المصدر: BuildTech MEP Academy.", noteEn: "Treatment keeps water clean and safe: treatment diagram, chlorine and pH control, dosing and control equipment. Source: BuildTech MEP Academy." },
-          { code: "16.7", ar: "حمام السباحة (MEP) 7: الأنظمة الكهربائية والتيار المنخفض", en: "Swimming Pool MEP 7: Electrical & ELV Systems", imgFile: "pool-07.jpg", noteAr: "لوحات التحكم والمضخات والإضاءة وأجهزة السلامة والربط مع BMS والأتمتة، ومخطط النظام الكهربائي. المصدر: BuildTech MEP Academy.", noteEn: "Control panels, pumps, lighting and safety devices with BMS/automation integration, and the electrical layout. Source: BuildTech MEP Academy." },
-          { code: "16.8", ar: "حمام السباحة (MEP) 8: التسخين والتكييف والتهوية", en: "Swimming Pool MEP 8: Pool Heating, HVAC & Ventilation", imgFile: "pool-08.jpg", noteAr: "تسخين المياه (مضخة حرارية أو مبادل أو مرجل) وتكييف القاعة (AHU/FCU) ونزع الرطوبة؛ درجة حرارة الماء 26–30°م ورطوبة القاعة 50–65%. المصدر: BuildTech MEP Academy.", noteEn: "Water heating (heat pump, exchanger or boiler), hall HVAC (AHU/FCU) and dehumidification; water temperature 26-30 C and hall RH 50-65%. Source: BuildTech MEP Academy." },
-          { code: "16.9", ar: "حمام السباحة (MEP) 9: التركيب والاختبار والتشغيل", en: "Swimming Pool MEP 9: Installation, Testing & Commissioning", imgFile: "pool-09.jpg", noteAr: "خطوات التركيب والاختبار والتشغيل لضمان نظام آمن وفعال، مع مخطط MEP نموذجي لإضاءة الحمام والـ Skimmer ومدخل الإرجاع. المصدر: BuildTech MEP Academy.", noteEn: "Installation, testing and commissioning steps for a safe, efficient system, with a typical MEP layout showing pool lights, skimmer and return inlet. Source: BuildTech MEP Academy." },
-          { code: "16.10", ar: "حمام السباحة (MEP) 10: تنفيذ مشروع MEP متكامل من التصميم إلى التسليم", en: "Swimming Pool MEP 10: Complete Pool MEP Project: Design to Handover", imgFile: "pool-10.jpg", noteAr: "سير المشروع: التصميم وجدول الكميات ثم التوريد والتركيب والاختبار والتشغيل والتسليم. المصدر: BuildTech MEP Academy.", noteEn: "Project flow: design and BOQ, procurement, installation, testing and commissioning, handover. Source: BuildTech MEP Academy." }
+          { code: "3.1", ar: "سلسلة ملاحظات السباكة 1: مقدمة ومفاهيم أساسية", en: "Plumbing Notes 1: Introduction & Basic Concepts", imgFile: "plumb-notes-01.jpg", noteAr: "تعريف السباكة ووظائفها: توريد المياه الباردة والساخنة وتصريف المخلفات وتهوية الصرف وتصريف الأمطار، مع مخطط تدفق النظام ومكوناته الرئيسية.", noteEn: "Defines plumbing and its functions: cold/hot water supply, wastewater removal, drainage venting and rainwater, with the typical system flow and main components." },
+          { code: "3.2", ar: "سلسلة ملاحظات السباكة 2: المصطلحات الأساسية", en: "Plumbing Notes 2: Basic Terminology", imgFile: "plumb-notes-02.jpg", noteAr: "الأنابيب والوصلات والمحابس والأدوات الصحية، ومصطلحات Riser وStack وBranch وHeader وTrap وVent وCleanout وSleeve وInvert Level مع الاختصارات الشائعة.", noteEn: "Pipes, fittings, valves and fixtures, plus Riser, Stack, Branch, Header, Trap, Vent, Cleanout, Sleeve and Invert Level terminology with common abbreviations." },
+          { code: "3.3", ar: "سلسلة ملاحظات السباكة 3: المخططات والرموز", en: "Plumbing Notes 3: Drawings & Symbols", imgFile: "plumb-notes-03.jpg", noteAr: "أنواع المخططات (Layout وIsometric وRiser وSchematic وDetail) ورموز السباكة وترميز الألوان وخطوات قراءة المخطط ونقاط الموقع العملية.", noteEn: "Drawing types (layout, isometric, riser, schematic, detail), plumbing symbols, colour coding and a step-by-step method for reading drawings." },
+          { code: "3.4", ar: "سلسلة ملاحظات السباكة 4: نظام التغذية بالمياه", en: "Plumbing Notes 4: Water Supply System", imgFile: "plumb-notes-04.jpg", noteAr: "مصادر المياه والعداد والخزان الأرضي ومضخة النقل والخزان العلوي والرايزر والمحابس وسخان المياه، مع معادلة التدفق Q = A × V ومثال قطر 50 مم وسرعة 1 م/ث.", noteEn: "Water source, meter, underground tank, transfer pump, overhead tank, riser, valves and heaters, with the flow equation Q = A x V and a 50 mm / 1 m/s example." },
+          { code: "3.5", ar: "سلسلة ملاحظات السباكة 5: مواد المواسير", en: "Plumbing Notes 5: Pipe Materials", imgFile: "plumb-notes-05.jpg", noteAr: "مقارنة CPVC وUPVC وPPR وHDPE وGI والنحاس والحديد الزهر والصلب من حيث الحرارة والضغط والمزايا والعيوب وطرق الوصل، مع قائمة فحص جودة المواد.", noteEn: "Compares CPVC, UPVC, PPR, HDPE, GI, copper, cast iron and steel by temperature, pressure, pros/cons and joining methods, with a material QA/QC checklist." },
+          { code: "3.6", ar: "سلسلة ملاحظات السباكة 6: وصلات المواسير", en: "Plumbing Notes 6: Pipe Fittings", imgFile: "plumb-notes-06.jpg", noteAr: "الكوع والتي والمخفض (متحد المركز ومنحرف) والوصلة والاتحاد والفلنجة والغطاء والنيبل والبوشنج والمحول، مع أنواعها وموادها واستخداماتها ونقاط الموقع.", noteEn: "Elbow, tee, reducer (concentric/eccentric), coupling, union, flange, end cap, nipple, bush and adapter with types, materials, uses and site points." },
+          { code: "3.7", ar: "سلسلة ملاحظات السباكة 7: المحابس والمضخات والملحقات", en: "Plumbing Notes 7: Valves, Pumps & Accessories", imgFile: "plumb-notes-07.jpg", noteAr: "أنواع المحابس (Gate وBall وGlobe وButterfly وNRV)، أجزاء المضخة الطاردة المركزية، عوامل اختيار المضخة، منحنى الأداء ونقطة التشغيل، والمعلقات والدعامات.", noteEn: "Gate, ball, globe, butterfly and check valves, centrifugal pump parts, pump selection factors, performance curve and operating point, plus pipe supports." },
+          { code: "3.8", ar: "سلسلة ملاحظات السباكة 8: تمييز المواسير بالألوان", en: "Plumbing Notes 8: Pipe Identification (Colour Coding)", imgFile: "plumb-notes-08.jpg", noteAr: "ترميز ألوان الخدمات (CW وHW وHWR وWP وSVP وRWP والحريق والغاز)، وعلامات اتجاه التدفق على المواسير، ورموز الاختصارات، مع التنبيه أن الألوان تختلف بين المشاريع فيُتبع الـ Legend المعتمد.", noteEn: "Colour coding of services (CW, HW, HWR, WP, SVP, RWP, fire, gas), flow-direction labels and abbreviations; colours vary by project, so follow the approved legend." },
+          { code: "3.9", ar: "سلسلة ملاحظات السباكة 9: الصرف الصحي", en: "Plumbing Notes 9: Sanitary & Drainage System", imgFile: "plumb-notes-09.jpg", noteAr: "المياه السوداء والرمادية، الأدوات الصحية، مواد مواسير الصرف، مصيدة الشحوم، خزان التحليل، تصريف الأمطار، منع الرجوع، ونقاط الميل والتهوية.", noteEn: "Black and grey water, fixtures, drainage pipe materials, grease trap, septic tank, rainwater drainage, backflow prevention, slope and venting points." },
+          { code: "3.10", ar: "حساب الاحتياج المائي 1: المعلومات الأساسية وخطوات الحساب", en: "Water Demand 1: Basics & Step-by-Step Calculation", imgFile: "plumb-demand-01.jpg", noteAr: "مبنى تجاري G+5 بـ 300 شخص: معدل الاستهلاك × العدد ثم معامل الذروة ثم سعة الخزان والمضخة. تنبيه حسابي: معادلة V = Qp × T / 1000 بالساعات في هذه اللوحة تعطي سعة كبيرة جداً (نحو 648 م³ لاستهلاك 40.5 م³/يوم)، والمرجع العملي تخزين من ثلث إلى يوم كامل من الاستهلاك اليومي (راجع الجزء 3 والجزء 4). تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية.", noteEn: "A G+5 commercial building with 300 occupants: demand rate x population, then peak factor, tank and pump sizing. Calculation caution: V = Qp x T / 1000 with T in hours gives an oversized tank (about 648 m3 for 40.5 m3/day); practical storage is one third to one full day of daily demand (see Parts 3 and 4). Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements." },
+          { code: "3.11", ar: "حساب الاحتياج المائي 2: أنواع الاستهلاك والمعادلات", en: "Water Demand 2: Demand Types & Key Formulas", imgFile: "plumb-demand-02.jpg", noteAr: "أنواع الطلب (منزلي وشطف وري وحريق)، معاملات الاستهلاك، ومعادلات Q = N × q وQp = Q × Pf وسعة المضخة P = Q × H / (η × 1000) مع مثال محلول وجدول ملخص. تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية.", noteEn: "Demand types (domestic, flushing, irrigation, fire), demand factors, and the formulas Q = N x q, Qp = Q x Pf and P = Q x H / (eta x 1000), with a worked example and summary table. Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements." },
+          { code: "3.12", ar: "حساب الاحتياج المائي 3: طريقة وحدات التركيبات (FU)", en: "Water Demand 3: Fixture Unit Method", imgFile: "plumb-demand-03.jpg", noteAr: "جدول وحدات التركيبات وتحويل مجموع الوحدات إلى تدفق التصميم (360 وحدة × 0.40 = 144 لتر/د = 2.4 لتر/ث)، وسعة الخزان الأرضي والعلوي، وقدرة المضخة لرفع إجمالي 40 م (نحو 0.137 كيلوواط). تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية.", noteEn: "Fixture-unit table and conversion of total FU to design flow (360 FU x 0.40 = 144 L/min = 2.4 L/s), underground/overhead tank sizing, and pump power for a 40 m total head (about 0.137 kW). Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements." },
+          { code: "3.13", ar: "حساب الاحتياج المائي 4: الماء الساخن والتخزين والضغط", en: "Water Demand 4: Hot Water, Storage, Pump, Pipe & Pressure", imgFile: "plumb-demand-04.jpg", noteAr: "طلب الماء الساخن 30–50% من الإجمالي، معادلة التخزين V = Q × T، اختيار المضخة، قطر الماسورة D = √(4Q / πV) بسرعة 1.0–2.0 م/ث، وحساب الضغط P = ρ g H / 1000. تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية.", noteEn: "Hot water demand at 30-50% of total, storage V = Q x T, pump selection, pipe diameter D = sqrt(4Q / pi V) at 1.0-2.0 m/s, and pressure P = rho g H / 1000. Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements." },
+          { code: "3.14", ar: "حساب الاحتياج المائي 5: مكونات النظام والخزانات ومياه الحريق", en: "Water Demand 5: System Components, Tanks & Fire Demand", imgFile: "plumb-demand-05.jpg", noteAr: "أنواع الخزانات UGT وOHT، الرفع الكلي TDH وقدرة المضخة، اختيار قطر الماسورة، وطلب الحريق (30 لتر/ث) وقدرة مضخة الحريق مع فصل خطوط الشرب والحريق. تنبيه: الأرقام والمراجع في هذه اللوحة هندية (NBC / IS 1172)، وفي السعودية يُرجع إلى SBC 701 ومتطلبات شركة المياه الوطنية.", noteEn: "UGT and OHT tank types, total dynamic head and pump power, pipe diameter selection, and fire demand (30 L/s) with fire pump power, keeping domestic and fire lines separate. Note: figures and references on this plate follow Indian codes (NBC / IS 1172); in Saudi Arabia refer to SBC 701 and National Water Company requirements." },
+          { code: "3.15", ar: "تصميم وحسابات السباكة 1: أساسيات السباكة", en: "Plumbing Design 1: Plumbing Fundamentals", imgFile: "plumb-design-01.jpg", noteAr: "نظام الأنابيب والتركيبات والمعدات للتغذية والصرف والتهوية، وأنواع الأنظمة (تغذية، صرف SWV، أمطار، ماء ساخن، حريق) وأهداف التصميم.", noteEn: "Pipes, fixtures and equipment for supply, drainage and venting; system types (supply, SWV drainage, rainwater, hot water, fire) and design objectives." },
+          { code: "3.16", ar: "تصميم وحسابات السباكة 2: الاستهلاك والتخزين", en: "Plumbing Design 2: Water Demand & Storage", imgFile: "plumb-design-02.jpg", noteAr: "حساب الاستهلاك اليومي ومعامل الذروة وسعات الخزانات الأرضية والعلوية مع أمثلة حسابية وأهمية الضغط والتخزين الكافي.", noteEn: "Daily demand, peak factor and underground/overhead tank capacities with worked examples." },
+          { code: "3.17", ar: "تصميم وحسابات السباكة 3: الأقطار والتدفق والسرعة وفقد الاحتكاك", en: "Plumbing Design 3: Pipe Sizing, Flow, Velocity & Friction Loss", imgFile: "plumb-design-03.jpg", noteAr: "معادلة التدفق Q = A × V ومساحة المقطع، والبارامترات الأساسية (التدفق والسرعة والقطر وفقد الاحتكاك) واختيار القطر المناسب.", noteEn: "Flow equation Q = A x V and pipe area, key parameters (flow, velocity, diameter, friction loss) and diameter selection." },
+          { code: "3.18", ar: "تصميم وحسابات السباكة 4: تصميم شبكة المياه المنزلية", en: "Plumbing Design 4: Domestic Water Supply Design", imgFile: "plumb-design-04.jpg", noteAr: "أنظمة التغذية المباشرة وغير المباشرة (خزان أرضي وعلوي ومضخات)، رايزرات المياه الباردة والساخنة، ونقاط التصميم للمباني العالية.", noteEn: "Direct and indirect supply systems (underground/overhead tanks and pumps), cold and hot water risers, and design points for high-rise buildings." },
+          { code: "3.19", ar: "تصميم وحسابات السباكة 5: المضخات والضغط", en: "Plumbing Design 5: Pumps & Pressure", imgFile: "plumb-design-05.jpg", noteAr: "أنواع المضخات (رفع ضغط ونقل وحريق)، مبدأ عمل المضخة الطاردة، وحساب الرفع والقدرة والضغط.", noteEn: "Pump types (booster, transfer, fire), centrifugal pump working principle, and head, power and pressure calculations." },
+          { code: "3.20", ar: "تصميم وحسابات السباكة 6: تصميم الصرف وحساباته", en: "Plumbing Design 6: Drainage Design & Calculations", imgFile: "plumb-design-06.jpg", noteAr: "أنواع أنظمة الصرف (صحي ومطر)، مواد مواسير الصرف (uPVC وPVC وHDPE والحديد الزهر)، الميول ووحدات التركيبات.", noteEn: "Drainage system types (sanitary and storm), drainage pipe materials (uPVC, PVC, HDPE, cast iron), slopes and fixture units." },
+          { code: "3.21", ar: "تصميم وحسابات السباكة 7: أنظمة الصرف والتهوية (SWV)", en: "Plumbing Design 7: Soil, Waste & Vent Systems", imgFile: "plumb-design-07.jpg", noteAr: "نظام العمود الواحد ونظام الماسورتين، مواسير الصرف والتهوية، وحماية ختم المصيدة (Trap Seal) من السحب.", noteEn: "Single-stack and two-pipe systems, soil/waste/vent pipes, and protecting trap seals from siphonage." },
+          { code: "3.22", ar: "تصميم وحسابات السباكة 8: أنظمة الماء الساخن وحساباتها", en: "Plumbing Design 8: Hot Water Systems & Calculations", imgFile: "plumb-design-08.jpg", noteAr: "السخانات الفورية والتخزينية، طرق التوليد (كهربائي وغاز وطاقة شمسية ومضخات حرارية)، الدوران وحساب أحمال الماء الساخن.", noteEn: "Instantaneous and storage heaters, generation methods (electric, gas, solar, heat pump), recirculation and hot water load calculation." },
+          { code: "3.23", ar: "تصميم وحسابات السباكة 9: محطات STP وWTP وتجميع مياه الأمطار", en: "Plumbing Design 9: STP, WTP & Rainwater Harvesting", imgFile: "plumb-design-09.jpg", noteAr: "معالجة مياه الصرف STP ومراحل المعالجة الأولية والثانوية، بارامترات التصميم (HRT وMLSS وBOD وCOD)، وتجميع مياه الأمطار وإعادة الاستخدام.", noteEn: "Sewage treatment (primary/secondary stages), design parameters (HRT, MLSS, BOD, COD), and rainwater harvesting and reuse." },
+          { code: "3.24", ar: "تصميم وحسابات السباكة 10: مشروع سباكة متكامل", en: "Plumbing Design 10: Complete Plumbing Design Project", imgFile: "plumb-design-10.jpg", noteAr: "مشروع مبنى تجاري (G+10 ومساحة نحو 2000 م²): أنظمة التغذية والحريق والصرف وSTP وWTP ومخطط النظام ومخرجات المشروع وجدول الكميات.", noteEn: "A commercial project (G+10, about 2000 m2): supply, fire, drainage, STP and WTP systems, system layout, deliverables and BOQ." },
+          { code: "3.25", ar: "تصميم الصرف الصحي 1: أساسيات نظام الصرف", en: "Drainage Design 1: Drainage System Fundamentals", imgFile: "plumb-drain-01.jpg", noteAr: "وظيفة نظام الصرف في تجميع مياه الصرف والأمطار والتخلص منها بأمان، والأدوات الصحية والمصائد وساقط الأرضية (Floor Drain).", noteEn: "Role of the drainage system in collecting and disposing of wastewater and rainwater safely; fixtures, traps and floor drains." },
+          { code: "3.26", ar: "تصميم الصرف الصحي 2: أنظمة مواسير الصرف (Soil & Waste)", en: "Drainage Design 2: Soil & Waste Pipe Systems", imgFile: "plumb-drain-02.jpg", noteAr: "مواسير الصرف الصحي ومياه الغسيل من الأدوات (Lavatory وWC وShower) وأعمدة الـ Soil Stack وأسس التصميم الصحي.", noteEn: "Soil and waste pipes serving fixtures (lavatory, WC, shower), soil stacks and hygienic design principles." },
+          { code: "3.27", ar: "تصميم الصرف الصحي 3: حساب ميل المواسير", en: "Drainage Design 3: Pipe Slope Calculation", imgFile: "plumb-drain-03.jpg", noteAr: "أهمية ميل المواسير لتدفق ذاتي وتجنب الانسداد، ومثال ميل 1 في 50 بين غرف التفتيش، وربط الميل بالقطر والسرعة.", noteEn: "Why slope matters for self-cleansing flow and avoiding blockage; a 1-in-50 slope example between manholes, linking slope to diameter and velocity." },
+          { code: "3.28", ar: "تصميم الصرف الصحي 4: حساب وحدات التركيبات (FU)", en: "Drainage Design 4: Fixture Unit Calculation", imgFile: "plumb-drain-04.jpg", noteAr: "وحدة التركيبات للتعبير عن حمل الصرف: WC = 4 وحدات، Urinal = 2، Lavatory = 1، Shower = 2، وتستخدم لتحديد أقطار المواسير والأعمدة.", noteEn: "Fixture units express drainage load: WC = 4 FU, urinal = 2, lavatory = 1, shower = 2; used to size drains and stacks." },
+          { code: "3.29", ar: "تصميم الصرف الصحي 5: تحديد قطر عمود الصرف (Stack)", en: "Drainage Design 5: Stack Pipe Sizing", imgFile: "plumb-drain-05.jpg", noteAr: "عمود الصرف الرأسي الذي يستقبل من طوابق متعددة وتحديد قطره حسب مجموع وحدات التركيبات والتهوية المرتبطة به.", noteEn: "The vertical stack receiving flow from several floors and its sizing from total fixture units and associated venting." },
+          { code: "3.30", ar: "تصميم الصرف الصحي 6: تصميم مواسير التهوية (Vent)", en: "Drainage Design 6: Vent Pipe Design", imgFile: "plumb-drain-06.jpg", noteAr: "ماسورة التهوية للسماح بدخول الهواء ومنع سحب ختم الماء في المصائد، وحد أدنى للقطر 50 مم، وتمديدها فوق السطح.", noteEn: "Vent pipes admit air and prevent trap siphonage; minimum diameter 50 mm, extended above the roof." },
+          { code: "3.31", ar: "تصميم الصرف الصحي 7: غرف التفتيش والمانهول", en: "Drainage Design 7: Manhole & Inspection Chamber", imgFile: "plumb-drain-07.jpg", noteAr: "غرف التفتيش والمانهول للفحص والتنظيف والصيانة، ومواقعها عند تغيّر الاتجاه والميل والتقاطعات وعمقها وغطاؤها.", noteEn: "Manholes and inspection chambers for inspection, cleaning and maintenance, located at changes of direction, slope and junctions, with depth and cover details." },
+          { code: "3.32", ar: "تصميم الصرف الصحي 8: تصميم تصريف مياه الأمطار", en: "Drainage Design 8: Stormwater Drainage Design", imgFile: "plumb-drain-08.jpg", noteAr: "تجميع مياه الأمطار من الأسطح والطرق والمساحات المفتوحة، وملحقاتها (Catch Basin وGrating) ومخطط تصريف نموذجي.", noteEn: "Collecting rainwater from roofs, roads and open areas, with catch basins, gratings and a typical stormwater layout." },
+          { code: "3.33", ar: "تصميم الصرف الصحي 9: تصميم محطة معالجة الصرف STP", en: "Drainage Design 9: Sewage Treatment Plant (STP) Design", imgFile: "plumb-drain-09.jpg", noteAr: "مخطط تدفق عملية المعالجة: Screen Chamber ثم Grit Chamber ثم خزان التعادل ثم خزان التهوية ثم المروق الثانوي ثم المياه المعالجة، ومراحل المعالجة وبارامتراتها.", noteEn: "STP process flow: screen chamber, grit chamber, equalization tank, aeration tank, secondary clarifier and treated water, with stages and parameters." },
+          { code: "3.34", ar: "رسومات السباكة (المستوى 7): الرموز والملحقات", en: "Plumbing Drawings (Level 7): Symbols & Legend", imgFile: "plumb-l7-symbols.jpg", noteAr: "رموز المواسير (CWS وHWS والصرف والتهوية والحريق) والمحابس (Gate وBall وNRV وPRV) والأدوات الصحية والخزانات والمعدات، مع مثال مخطط دورة مياه صغيرة.", noteEn: "Pipe symbols (CWS, HWS, drainage, vent, fire), valve symbols (gate, ball, NRV, PRV), fixtures, tanks and equipment, with a small toilet plan example." },
+          { code: "3.35", ar: "رسومات السباكة (المستوى 7): مخطط الترتيب العام (GA)", en: "Plumbing Drawings (Level 7): General Arrangement (GA)", imgFile: "plumb-l7-ga-drawing.jpg", noteAr: "يوضح GA المواقع العامة للخزانات والمضخات والرايزرات والمواسير الرئيسية على الطوابق، ويُستخدم للاعتماد وحصر الكميات، ويتضمن لوحة العنوان وملاحظات عامة.", noteEn: "The GA drawing shows tanks, pumps, risers and main pipes across floors; used for approvals and BOQ, with title block and general notes." },
+          { code: "3.36", ar: "رسومات السباكة (المستوى 7): مخطط شبكة التغذية بالمياه", en: "Plumbing Drawings (Level 7): Water-Supply Layout", imgFile: "plumb-l7-supply-layout.jpg", noteAr: "مسار مواسير CWS وHWS من الخزان أو المضخات إلى الأدوات الصحية، مخطط الرايزر والمنظور الأيزومتري، ودليل أقطار المواسير للأدوات.", noteEn: "Routing of CWS and HWS from tank or pumps to fixtures, riser diagram, isometric view and a typical pipe-size guide." },
+          { code: "3.37", ar: "رسومات السباكة (المستوى 7): الرسم الأيزومتري", en: "Plumbing Drawings (Level 7): Isometric Drawings", imgFile: "plumb-l7-isometric.jpg", noteAr: "تمثيل ثلاثي الأبعاد لمسار المواسير والتركيبات والمناسيب، وخصائصه ورموزه، وأمثلة لتغذية الأدوات الصحية.", noteEn: "A 3D representation of pipe routes, fittings and levels, its features and symbols, with fixture supply examples." },
+          { code: "3.38", ar: "رسومات السباكة (المستوى 7): مخططات الرايزر", en: "Plumbing Drawings (Level 7): Riser Diagrams", imgFile: "plumb-l7-riser.jpg", noteAr: "مخطط رأسي للمواسير عبر الطوابق: رايزر المياه الباردة والساخنة والصرف والتهوية والحريق، مع الأقطار والمحابس وجدول لوحة العنوان.", noteEn: "Vertical schematic of pipes across floors: cold/hot water, drainage, vent and fire risers, with sizes, valves and a title block." },
+          { code: "3.39", ar: "رسومات السباكة (المستوى 7): رسومات غرفة الخزانات والمضخات", en: "Plumbing Drawings (Level 7): Tank-Room Drawings", imgFile: "plumb-l7-tank-room.jpg", noteAr: "ترتيب الخزانات ومجموعة المضخات والمواسير والمحابس داخل الغرفة، والمناسيب والفواصل، ومنظور أيزومتري لغرفة المضخات.", noteEn: "Layout of tanks, pump sets, pipes and valves inside the room, with levels, clearances and an isometric view." },
+          { code: "3.40", ar: "رسومات السباكة (المستوى 7): الرسومات التفصيلية", en: "Plumbing Drawings (Level 7): Detail Drawings", imgFile: "plumb-l7-detail.jpg", noteAr: "تفاصيل تركيب مرحاض وحوض غسيل ومصرف أرضي ومصيدة وغرفة تفتيش وعبور المواسير للجدران والأسقف ودعاماتها.", noteEn: "Installation details for WC, wash basin, floor drain, trap, inspection chamber, pipe sleeves through walls/slabs and supports." },
+          { code: "3.41", ar: "رسومات السباكة (المستوى 7): رسومات الورشة (Shop Drawings)", en: "Plumbing Drawings (Level 7): Shop Drawings", imgFile: "plumb-l7-shop-dwg.jpg", noteAr: "رسومات يعدها المقاول للتنفيذ بالتفصيل: المواسير والأقطار والمناسيب والفواصل، تُعتمد من الاستشاري قبل التركيب.", noteEn: "Contractor-prepared execution drawings with pipes, sizes, levels and clearances, approved by the consultant before installation." },
+          { code: "3.42", ar: "رسومات السباكة (المستوى 7): رسومات التنسيق بين الخدمات", en: "Plumbing Drawings (Level 7): Coordination Drawings", imgFile: "plumb-l7-coordination.jpg", noteAr: "تنسيق مسارات السباكة مع التكييف والكهرباء والحريق والإنشائي لتجنب التعارضات قبل التنفيذ، مع مثال مخطط سقف منسق ورموز الخدمات.", noteEn: "Coordinating plumbing with HVAC, electrical, fire and structure to avoid clashes before execution, with a coordinated ceiling layout and service legend." },
+          { code: "3.43", ar: "A–Z السباكة: النقاط الرئيسية", en: "A-Z Plumbing System: Key Points", imgFile: "plumb-az-key-points.jpg", noteAr: "ملخص من A إلى Z لعناصر السباكة: الفجوة الهوائية، مضخة الرفع، المياه الباردة، الصرف، وصلات التمدد، الحريق، مصيدة الشحوم، الماء الساخن، غرف التفتيش، مضخة الجوكي، وحتى هدف التسرب الصفري.", noteEn: "A-to-Z summary of plumbing topics: air gap, booster pump, cold water, drainage, expansion joints, fire fighting, grease trap, hot water, inspection chambers, jockey pump, up to the zero-leakage goal." },
+          { code: "3.44", ar: "A–Z السباكة: النقاط الرئيسية – الجزء الثاني (تفصيل)", en: "A-Z Plumbing System: Key Points - Part 2 (Details)", imgFile: "plumb-az-part02.jpg", noteAr: "تفصيل لكل حرف: فجوة هوائية لا تقل عن 25 مم، سرعة تنظيف ذاتي 0.6 م/ث كحد أدنى، ضغط الماء 1.5–3.5 كجم/سم²، وماء ساخن بين 50 و60°م. للتحكم في الليجيونيلا يُخزَّن الماء الساخن عادة عند 60°م فأكثر (راجع ASHRAE 188 والكود المحلي).", noteEn: "Per-letter details: minimum 25 mm air gap, 0.6 m/s minimum self-cleansing velocity, water pressure 1.5-3.5 kg/cm2, hot water 50-60 C. For Legionella control, hot water is usually stored at 60 C or above (see ASHRAE 188 and local code)." },
+          { code: "3.45", ar: "قواعد عملية في السباكة: فتحات الصيانة وتغذية دورة المياه", en: "Plumbing Rules of Thumb: Access Panels & Toilet Inlet", imgFile: "plumb-rule-of-thumb.jpg", noteAr: "مقاس فتحة الصيانة 600 × 600 مم لسخانات المياه و300 × 300 مم للمحابس فقط، وقطر ماسورة تغذية دورة المياه الخاصة 32 مم.", noteEn: "Access panel size 600 x 600 mm for heaters and 300 x 300 mm for valves only; private toilet water inlet pipe 32 mm." }
         ]
       },
       {
@@ -2475,165 +2402,9 @@
           { code: "6.2", ar: "منظومة BMS ونقاط التحكم وترشيد الطاقة", en: "BMS Control Points & Energy Optimization", noteAr: "قراءة الإنذارات، معايرة الحساسات، وجدولة التشغيل حسب الإشغال.", noteEn: "Alarm handling, sensor calibration, and occupancy-based scheduling." }
         ]
       },
-
-      // Soft Services (7 - 13)
       {
-        id: 7, group: "soft",
-        titleAr: "7. خدمات النظافة والتعقيم", titleEn: "7. Cleaning & Sterilization",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 50 د", durationEn: "~50m",
-        learnAr: [
-          "توزيع العمالة وحساب معدلات الإنتاجية حسب المساحة ونوع الاستخدام",
-          "بروتوكولات التعقيم ومكافحة العدوى للمناطق العامة والصحية",
-          "الاستخدام الآمن للمواد الكيميائية وبطاقات بيانات السلامة (SDS)",
-          "مؤشرات الأداء (KPIs) وجودة النظافة وفحوصات التفتيش اليومية"
-        ],
-        learnEn: [
-          "Allocate staffing & productivity rates by area and space type",
-          "Apply disinfection & infection control protocols for public/clinical areas",
-          "Handle cleaning chemicals safely using Safety Data Sheets (SDS)",
-          "Track cleaning KPIs, quality audits & daily inspection rounds"
-        ],
-        lessons: [
-          { code: "7.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
-          { code: "7.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." }
-        ]
-      },
-      {
-        id: 8, group: "soft",
-        titleAr: "8. الأمن والحراسة", titleEn: "8. Security & Guarding",
-        levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 55 د", durationEn: "~55m",
-        learnAr: [
-          "تنظيم نقاط الدخول والخروج والدوريات الميدانية وتغطية الورديات",
-          "متابعة كاميرات المراقبة (CCTV) وأنظمة التحكم بالدخول (Access Control)",
-          "إجراءات الطوارئ والإخلاء وتنسيق البلاغات الأمنية",
-          "كتابة تقارير الحوادث بدقة وموضوعية وحفظ الأدلة"
-        ],
-        learnEn: [
-          "Manage access gates, patrols & shift coverage",
-          "Monitor CCTV & Access Control systems effectively",
-          "Execute emergency/evacuation procedures & incident escalation",
-          "Write accurate, objective incident reports"
-        ],
-        lessons: [
-          { code: "8.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
-          { code: "8.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." }
-        ]
-      },
-      {
-        id: 9, group: "soft",
-        titleAr: "9. تنسيق الحدائق", titleEn: "9. Landscaping",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
-        learnAr: [
-          "جدولة الري وحساب الاحتياج المائي للنباتات والأشجار والمسطحات",
-          "تقليم الأشجار والشجيرات والعناية بالتربة والتسميد الآمن",
-          "صيانة شبكات الري بالتنقيط والرشاشات والمؤقتات",
-          "حماية المسطحات الخضراء ومواجهة الإجهاد الحراري"
-        ],
-        learnEn: [
-          "Schedule irrigation & estimate water needs for plants and turf",
-          "Prune trees/shrubs, manage soil & apply safe fertilization",
-          "Maintain drip/sprinkler irrigation lines & controllers",
-          "Protect green spaces & mitigate heat stress"
-        ],
-        lessons: [
-          { code: "9.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
-          { code: "9.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." }
-        ]
-      },
-      {
-        id: 10, group: "soft",
-        titleAr: "10. مكافحة الآفات", titleEn: "10. Pest Control",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 40 د", durationEn: "~40m",
-        learnAr: [
-          "مبادئ المكافحة المتكاملة للآفات (IPM) والوقاية قبل العلاج",
-          "فحص نقاط دخول القوارض والحشرات ومعالجة بؤر التكاثر",
-          "اشتراطات السلامة عند استخدام المبيدات في المنشآت",
-          "توثيق الزيارات وسجلات الرصد والامتثال الصحي"
-        ],
-        learnEn: [
-          "Integrated Pest Management (IPM) & prevention-first approach",
-          "Inspect entry points, harborage & breeding sources",
-          "Safety requirements for pesticide application in facilities",
-          "Logging visits, monitoring traps & health compliance"
-        ],
-        lessons: [
-          { code: "10.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
-          { code: "10.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." }
-        ]
-      },
-      {
-        id: 11, group: "soft",
-        titleAr: "11. الضيافة والتموين", titleEn: "11. Hospitality & Catering",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
-        learnAr: [
-          "معايير سلامة الغذاء ودرجات حفظ وتخزين المواد الغذائية",
-          "تجهيز قاعات الاجتماعات والضيافة وتقديم المشروبات باحترافية",
-          "إدارة مخزون الضيافة وتقليل الهدر الغذائي",
-          "معايير السلوك واللباقة ومراقبة جودة الخدمة"
-        ],
-        learnEn: [
-          "Food safety standards, storage temperatures & handling",
-          "Meeting room setup, hospitality service & beverage standards",
-          "Managing hospitality inventory & reducing food waste",
-          "Service etiquette, grooming & quality assurance"
-        ],
-        lessons: [
-          { code: "11.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
-          { code: "11.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." }
-        ]
-      },
-      {
-        id: 12, group: "soft",
-        titleAr: "12. الاستقبال والكونسيرج", titleEn: "12. Reception & Concierge",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 40 د", durationEn: "~40m",
-        learnAr: [
-          "تنظيم استقبال الزوار وإصدار التصاريح وتوجيه الضيوف",
-          "إدارة البريد والطرود واستلام البلاغات وتسجيلها في النظام",
-          "مهارات التواصل الفعال وحل الشكاوى في الخط الأمامي",
-          "تعزيز تجربة المستفيد والانطباع الأول عن المنشأة"
-        ],
-        learnEn: [
-          "Manage visitor check-in, passes & wayfinding",
-          "Handle mail/parcels & log service requests accurately",
-          "Front-desk communication & complaint resolution",
-          "Enhance occupant experience & first impressions"
-        ],
-        lessons: [
-          { code: "12.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
-          { code: "12.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." }
-        ]
-      },
-      {
-        id: 13, group: "soft",
-        titleAr: "13. مواقف السيارات", titleEn: "13. Parking Management",
-        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
-        learnAr: [
-          "تنظيم حركة الدخول والخروج وتقسيم المسارات والمواقف المخصصة",
-          "تشغيل وصيانة الحواجز الذكية وأنظمة التذاكر واللوحات الإرشادية",
-          "متطلبات الإضاءة والتهوية ومكافحة الحريق في المواقف المغلقة",
-          "تحسين انسيابية الذروة ومنع التكدس والوقوف العشوائي"
-        ],
-        learnEn: [
-          "Manage entry/exit traffic flow, lanes & reserved bays",
-          "Operate/maintain barriers, ticketing & guidance signage",
-          "Lighting, ventilation & fire safety in enclosed parking",
-          "Peak-hour flow optimization & congestion prevention"
-        ],
-        lessons: [
-          { code: "13.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
-          { code: "13.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
-        ]
-      },
-      {
-        id: 14, group: "smart",
-        titleAr: "14. أنظمة إدارة المباني المتقدمة (BMS)", titleEn: "14. Building Management Systems (BMS)",
+        id: 7, group: "hard",
+        titleAr: "7. أنظمة إدارة المباني المتقدمة (BMS)", titleEn: "7. Building Management Systems (BMS)",
         levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
         durationAr: "حوالي 2 س 30 د", durationEn: "~2h 30m",
         learnAr: [
@@ -2652,7 +2423,7 @@
         ],
         lessons: [
           {
-            code: "14.1",
+            code: "7.1",
             ar: "نظرة عامة على BMS ومعمارية النظام (01)",
             en: "BMS Overview & System Architecture (01)",
             imgFile: "bms-01-overview-and-architecture.jpg",
@@ -2660,7 +2431,7 @@
             noteEn: "Overview of BMS fundamentals, 3-tier hierarchy, system types, and role in energy efficiency, comfort, and safety."
           },
           {
-            code: "14.2",
+            code: "7.2",
             ar: "مسار تدفق النظام ومعدات BMS الرئيسية (02)",
             en: "BMS System Flow & Major Equipment (02)",
             imgFile: "bms-02-system-flow-and-components.jpg",
@@ -2668,7 +2439,7 @@
             noteEn: "Signal flow across field devices, DDC controllers, operator workstations, servers, gateways, and energy meters."
           },
           {
-            code: "14.3",
+            code: "7.3",
             ar: "وحدات التحكم الرقمي المباشر DDC ومنطق التحكم (03)",
             en: "DDC Controllers & HVAC Control Logic (03)",
             imgFile: "bms-03-ddc-controllers-and-control-logic.jpg",
@@ -2676,7 +2447,7 @@
             noteEn: "DDC hardware components, standalone/modular types, and control logic flowcharts for HVAC, lighting, and plants."
           },
           {
-            code: "14.4",
+            code: "7.4",
             ar: "الحساسات والمشغلات وإشارات التحكم (04)",
             en: "BMS Sensors, Actuators & Signal Scaling (04)",
             imgFile: "bms-04-sensors-and-actuators.jpg",
@@ -2684,7 +2455,7 @@
             noteEn: "Temperature, humidity, CO2, and differential pressure sensors, actuators, I/O types, and 4–20mA signal scaling."
           },
           {
-            code: "14.5",
+            code: "7.5",
             ar: "بروتوكول الاتصال BACnet وشبكاته (05)",
             en: "BACnet Communication Protocol & Topologies (05)",
             imgFile: "bms-05-bacnet-communication-protocol.jpg",
@@ -2692,7 +2463,7 @@
             noteEn: "Open ASHRAE BACnet standard, BACnet/IP vs. MS/TP and BACnet/SC comparison, network topologies, and bandwidth sizing. Correction: 65,535 is the network-number limit, not a device limit. The Device Instance goes up to 4,194,302, and one MS/TP segment supports up to 128 addresses (32 unit loads without a repeater)."
           },
           {
-            code: "14.6",
+            code: "7.6",
             ar: "بروتوكول الاتصال Modbus وأكواد الوظائف (06)",
             en: "Modbus Communication Protocol & Function Codes (06)",
             imgFile: "bms-06-modbus-communication-protocol.jpg",
@@ -2700,7 +2471,7 @@
             noteEn: "Master-slave operation in Modbus RTU and TCP, function codes (01–16), register scaling examples, and Modbus vs. BACnet."
           },
           {
-            code: "14.7",
+            code: "7.7",
             ar: "ربط أنظمة التكييف HVAC مع نظام BMS (07)",
             en: "HVAC Equipment Integration with BMS (07)",
             imgFile: "bms-07-hvac-equipment-integration.jpg",
@@ -2708,7 +2479,7 @@
             noteEn: "Integrating AHUs, FCUs, chillers, cooling towers, boilers, and VAV/CAV boxes with control logic and fan power calculation. Correction: fan power = Q × ΔP ÷ η. For 10,000 CFM (4.72 m³/s), 50 mmWC (490 Pa) and η = 0.7 the power is about 3.3 kW, not 15 kW."
           },
           {
-            code: "14.8",
+            code: "7.8",
             ar: "ربط الأنظمة الكهربائية والإنذار والحريق وELV (08)",
             en: "Electrical, Fire Alarm & ELV Integration (08)",
             imgFile: "bms-08-electrical-fire-alarm-elv.jpg",
@@ -2716,7 +2487,7 @@
             noteEn: "Electrical power/energy metering, fire alarm interlocks and AHU shutdown, and ELV integration (CCTV, access control, PA). Correction: P = √3 × 400 × 50 × 0.9 = 31.2 kW (not 62.35 kW), so daily energy ≈ 748 kWh. Life-safety actions (AHU shutdown, door release) are hardwired from the fire alarm panel per NFPA 72, NFPA 90A and SBC 801; the BMS only monitors."
           },
           {
-            code: "14.9",
+            code: "7.9",
             ar: "الشاشات الرسومية والإنذارات وتسجيل البيانات (09)",
             en: "BMS Graphics, Alarms & Trend Logging (09)",
             imgFile: "bms-09-bms-graphics-alarms-and-monitoring.jpg",
@@ -2724,7 +2495,7 @@
             noteEn: "Overview and equipment graphics, alarm priority tiers, monitoring parameters, and historical trend logging intervals."
           },
           {
-            code: "14.10",
+            code: "7.10",
             ar: "الاختبار والتشغيل الأولي والتسليم T&C (10)",
             en: "BMS Testing, Commissioning & Handover (10)",
             imgFile: "bms-10-testing-commissioning-and-handover.jpg",
@@ -2732,7 +2503,7 @@
             noteEn: "Pre-commissioning, functional and network/alarm tests, setpoint verification, as-built/O&M deliverables, and operator training."
           },
           {
-            code: "14.11",
+            code: "7.11",
             ar: "أنظمة المباني الذكية وهيكلة التصميم (11)",
             en: "Smart Building Systems & Architecture Design (11)",
             imgFile: "bms-11-smart-building-systems-overview.jpg",
@@ -2740,7 +2511,7 @@
             noteEn: "Smart building architecture combining BMS, IoT, and analytics, plus a worked floor I/O calculation example."
           },
           {
-            code: "14.12",
+            code: "7.12",
             ar: "معايير تصميم المباني الذكية ومؤشرات التشغيل (12)",
             en: "Smart Building Design Criteria & Setpoints (12)",
             imgFile: "bms-12-smart-building-design-kpis.jpg",
@@ -2748,7 +2519,7 @@
             noteEn: "Control accuracy, typical temperature/humidity/CO2 setpoints, and hysteresis control band calculation."
           },
           {
-            code: "14.13",
+            code: "7.13",
             ar: "وحدات DDC ولوحات التحكم وتوزيع I/O (13)",
             en: "DDC Controllers, Control Panels & I/O Sizing (13)",
             imgFile: "bms-13-ddc-controllers-and-control-panels.jpg",
@@ -2756,8 +2527,247 @@
             noteEn: "System I/O allocation, selecting DDC point capacity, and sizing control panels with expansion margin. Note: a 24-point DDC for a 24-point load leaves no spare; keep 20–30% spare points (a 30–32 point controller)."
           }
         ]
+      },
+      {
+        id: 8, group: "hard",
+        titleAr: "8. محطات التناضح العكسي (RO)", titleEn: "8. Reverse Osmosis (RO) Plants",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 50 د", durationEn: "~50m",
+        learnAr: [
+          "مبدأ التناضح العكسي والضغط الأسموزي ومكونات المحطة",
+          "أنواع أنظمة RO وأغشية TFC ومعايير الاختيار",
+          "مخطط تدفق العملية PFD وحسابات الاسترجاع ومساحة الغشاء وقدرة المضخة",
+          "المشكلات الشائعة وجدول الأسباب والحلول والتنظيف CIP والصيانة الوقائية"
+        ],
+        learnEn: [
+          "RO principle, osmotic pressure and plant components",
+          "RO system types, TFC membranes and selection criteria",
+          "PFD, recovery, membrane area and pump power calculations",
+          "Common problems, cause/solution table, CIP cleaning and preventive maintenance"
+        ],
+        coverImg: "sigma-hard-services.webp",
+        lessons: [
+          { code: "8.1", ar: "محطة RO 1: مقدمة التناضح العكسي", en: "RO Plant 1: Introduction to Reverse Osmosis", imgFile: "ro-plant-01.jpg", noteAr: "محطة معالجة تستخدم غشاء شبه منفذ وضغطاً عالياً لإزالة الأملاح والشوائب، ومجرى المياه المنتجة (Permeate) والمرفوضة (Reject)، ومكونات المحطة وحسابات الاسترجاع ونسبة طرد الأملاح.", noteEn: "A treatment plant using a semi-permeable membrane and high pressure to remove salts and impurities; permeate and reject streams, main components, recovery and salt-rejection calculations." },
+          { code: "8.2", ar: "محطة RO 2: مبدأ العمل والضغط الأسموزي", en: "RO Plant 2: Working Principle & Osmotic Pressure", imgFile: "ro-plant-02.jpg", noteAr: "الفرق بين الأسموزية الطبيعية والتناضح العكسي، وتأثير الضغط الأسموزي، وكيف يُطبَّق ضغط أعلى منه لدفع الماء عبر الغشاء وترك الأملاح.", noteEn: "Difference between natural osmosis and reverse osmosis, osmotic pressure, and applying higher pressure to push water through the membrane and leave salts behind." },
+          { code: "8.3", ar: "محطة RO 3: مكونات نظام RO", en: "RO Plant 3: RO System Components", imgFile: "ro-plant-03.jpg", noteAr: "المرشح المسبق ومرشح الكربون ومانع الترسبات والمضخة عالية الضغط وأغشية RO والكربون اللاحق والمعقم UV وخزان المياه النقية.", noteEn: "Pre-filter, carbon filter, anti-scalant dosing, high-pressure pump, RO membranes, post carbon, UV steriliser and pure water tank." },
+          { code: "8.4", ar: "محطة RO 4: أنواع أنظمة RO", en: "RO Plant 4: Types of RO Systems", imgFile: "ro-plant-04.jpg", noteAr: "أنظمة منزلية وتجارية وصناعية ومياه مالحة ومياه بحر، مع السعات والتطبيقات وجدول مقارنة ومعايير الاختيار.", noteEn: "Domestic, commercial, industrial, brackish-water and seawater RO systems with capacities, applications, comparison table and selection criteria." },
+          { code: "8.5", ar: "محطة RO 5: أغشية RO", en: "RO Plant 5: RO Membranes", imgFile: "ro-plant-05.jpg", noteAr: "تركيب الغشاء الحلزوني (TFC) ومكوناته، أنواع الأغشية ومواصفاتها ومعايير اختيارها، وتلوث الأغشية وطرق التنظيف.", noteEn: "Spiral-wound TFC membrane structure, membrane types and specifications, selection criteria, fouling and cleaning methods." },
+          { code: "8.6", ar: "محطة RO 6: مخطط تدفق العملية (PFD)", en: "RO Plant 6: Process Flow Diagram (PFD)", imgFile: "ro-plant-06.jpg", noteAr: "مخطط PFD لمحطة RO من المياه الخام حتى المياه النقية، مع رموز P&ID والأجهزة والصمامات وخطوات التشغيل.", noteEn: "PFD of an RO plant from raw water to pure water, with P&ID symbols, instruments, valves and operation steps." },
+          { code: "8.7", ar: "محطة RO 7: معايير التصميم والحسابات الهندسية", en: "RO Plant 7: Design Parameters & Engineering Calculations", imgFile: "ro-plant-07.jpg", noteAr: "بارامترات التصميم: ملوحة المياه TDS، الاسترجاع 40–85%، ضغط التشغيل 10–70 بار، التدفق Flux من 10 إلى 40 لتر/م²/ساعة، ومعادلات الاسترجاع ومساحة الغشاء وقدرة المضخة.", noteEn: "Design parameters: feed TDS, recovery 40-85%, operating pressure 10-70 bar, flux 10-40 LMH, and formulas for recovery, membrane area and pump power." },
+          { code: "8.8", ar: "محطة RO 8: المشكلات الشائعة والتشغيل والصيانة", en: "RO Plant 8: Common Problems, Troubleshooting & Maintenance", imgFile: "ro-plant-08.jpg", noteAr: "انخفاض التدفق وارتفاع TDS وهبوط الضغط والترسبات والتلوث، مع جدول الأسباب والحلول وإجراء التنظيف الكيميائي CIP والصيانة الوقائية.", noteEn: "Low flow, high TDS, pressure drop, scaling and fouling, with a cause/solution table, CIP cleaning procedure and preventive maintenance." }
+        ]
+      },
+      {
+        id: 9, group: "hard",
+        titleAr: "9. حمامات السباحة (MEP)", titleEn: "9. Swimming Pool MEP Systems",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 1 س 05 د", durationEn: "~1h 05m",
+        learnAr: [
+          "التصميم الهيدروليكي والدوران والترشيح واختيار المضخات",
+          "مواسير الحمام ومعالجة المياه والمعايرة الكيميائية",
+          "الأنظمة الكهربائية والتيار المنخفض والتسخين والتكييف ونزع الرطوبة",
+          "التركيب والاختبار والتشغيل وتنفيذ المشروع من التصميم إلى التسليم"
+        ],
+        learnEn: [
+          "Hydraulic design, circulation, filtration and pump selection",
+          "Pool piping, water treatment and chemical dosing",
+          "Electrical and ELV, heating, HVAC and dehumidification",
+          "Installation, testing, commissioning and project execution to handover"
+        ],
+        coverImg: "sigma-hard-services.webp",
+        lessons: [
+          { code: "9.1", ar: "حمام السباحة (MEP) 1: أساسيات حمام السباحة ومتطلبات المشروع", en: "Swimming Pool MEP 1: Pool Fundamentals & Project Requirements", imgFile: "pool-01.jpg", noteAr: "تعريف حمام السباحة والغرفة الفنية للمعدات ومتطلبات المشروع الأساسية لتصميم أنظمة الـ MEP.", noteEn: "Defines the pool, the equipment room and the basic project requirements for MEP design." },
+          { code: "9.2", ar: "حمام السباحة (MEP) 2: التصميم الهيدروليكي والحسابات الهندسية", en: "Swimming Pool MEP 2: Hydraulic Design & Engineering Calculations", imgFile: "pool-02.jpg", noteAr: "دورة المياه عبر Skimmer ومدخل الإرجاع وحسابات التدفق والدوران والمضخات.", noteEn: "Water circulation through skimmers and return inlets, with flow, turnover and pump calculations." },
+          { code: "9.3", ar: "حمام السباحة (MEP) 3: نظام الترشيح واختيار المعدات", en: "Swimming Pool MEP 3: Filtration System: Design & Equipment Selection", imgFile: "pool-03.jpg", noteAr: "الترشيح قلب نظام الحمام: أنواع المرشحات ومعدلات الترشيح واختيار المعدات وخطوط الإرجاع والغسيل العكسي.", noteEn: "Filtration is the heart of the pool system: filter types, filtration rates, equipment selection, return lines and backwash." },
+          { code: "9.4", ar: "حمام السباحة (MEP) 4: اختيار المضخات والمعدات", en: "Swimming Pool MEP 4: Pump & Equipment Selection", imgFile: "pool-04.jpg", noteAr: "مضخة الحمام تدوّر الماء بين الحمام والمرشح: التدفق والرفع والمصفاة وخط السحب والتصريف.", noteEn: "The pool pump circulates water through the filter: flow, head, strainer, suction and discharge lines." },
+          { code: "9.5", ar: "حمام السباحة (MEP) 5: المواسير ونظام السباكة لحمام السباحة", en: "Swimming Pool MEP 5: Piping & Plumbing System", imgFile: "pool-05.jpg", noteAr: "المواسير أساس نظام الحمام: مخطط تمديدات نموذجي من Main Drain وSkimmer إلى Return Inlet، والأقطار والمحابس.", noteEn: "Piping is the backbone of the system: a typical layout from main drain and skimmer to return inlet, with sizes and valves." },
+          { code: "9.6", ar: "حمام السباحة (MEP) 6: معالجة المياه والمعايرة الكيميائية", en: "Swimming Pool MEP 6: Water Treatment & Chemical Dosing", imgFile: "pool-06.jpg", noteAr: "تحافظ المعالجة على نظافة المياه وصحتها: مخطط المعالجة، الكلور ومنظم pH، وأجهزة المعايرة والتحكم.", noteEn: "Treatment keeps water clean and safe: treatment diagram, chlorine and pH control, dosing and control equipment." },
+          { code: "9.7", ar: "حمام السباحة (MEP) 7: الأنظمة الكهربائية والتيار المنخفض", en: "Swimming Pool MEP 7: Electrical & ELV Systems", imgFile: "pool-07.jpg", noteAr: "لوحات التحكم والمضخات والإضاءة وأجهزة السلامة والربط مع BMS والأتمتة، ومخطط النظام الكهربائي.", noteEn: "Control panels, pumps, lighting and safety devices with BMS/automation integration, and the electrical layout." },
+          { code: "9.8", ar: "حمام السباحة (MEP) 8: التسخين والتكييف والتهوية", en: "Swimming Pool MEP 8: Pool Heating, HVAC & Ventilation", imgFile: "pool-08.jpg", noteAr: "تسخين المياه (مضخة حرارية أو مبادل أو مرجل) وتكييف القاعة (AHU/FCU) ونزع الرطوبة؛ درجة حرارة الماء 26–30°م ورطوبة القاعة 50–65%.", noteEn: "Water heating (heat pump, exchanger or boiler), hall HVAC (AHU/FCU) and dehumidification; water temperature 26-30 C and hall RH 50-65%." },
+          { code: "9.9", ar: "حمام السباحة (MEP) 9: التركيب والاختبار والتشغيل", en: "Swimming Pool MEP 9: Installation, Testing & Commissioning", imgFile: "pool-09.jpg", noteAr: "خطوات التركيب والاختبار والتشغيل لضمان نظام آمن وفعال، مع مخطط MEP نموذجي لإضاءة الحمام والـ Skimmer ومدخل الإرجاع.", noteEn: "Installation, testing and commissioning steps for a safe, efficient system, with a typical MEP layout showing pool lights, skimmer and return inlet." },
+          { code: "9.10", ar: "حمام السباحة (MEP) 10: تنفيذ مشروع MEP متكامل من التصميم إلى التسليم", en: "Swimming Pool MEP 10: Complete Pool MEP Project: Design to Handover", imgFile: "pool-10.jpg", noteAr: "سير المشروع: التصميم وجدول الكميات ثم التوريد والتركيب والاختبار والتشغيل والتسليم.", noteEn: "Project flow: design and BOQ, procurement, installation, testing and commissioning, handover." }
+        ]
+      },
+      // Soft Services (10 - 16)
+      {
+        id: 10, group: "soft",
+        titleAr: "10. خدمات النظافة والتعقيم", titleEn: "10. Cleaning & Sterilization",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 50 د", durationEn: "~50m",
+        learnAr: [
+          "توزيع العمالة وحساب معدلات الإنتاجية حسب المساحة ونوع الاستخدام",
+          "بروتوكولات التعقيم ومكافحة العدوى للمناطق العامة والصحية",
+          "الاستخدام الآمن للمواد الكيميائية وبطاقات بيانات السلامة (SDS)",
+          "مؤشرات الأداء (KPIs) وجودة النظافة وفحوصات التفتيش اليومية"
+        ],
+        learnEn: [
+          "Allocate staffing & productivity rates by area and space type",
+          "Apply disinfection & infection control protocols for public/clinical areas",
+          "Handle cleaning chemicals safely using Safety Data Sheets (SDS)",
+          "Track cleaning KPIs, quality audits & daily inspection rounds"
+        ],
+        lessons: [
+          { code: "10.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
+          { code: "10.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." }
+        ]
+      },
+      {
+        id: 11, group: "soft",
+        titleAr: "11. الأمن والحراسة", titleEn: "11. Security & Guarding",
+        levelAr: "متوسط", levelEn: "Intermediate",
+        durationAr: "حوالي 55 د", durationEn: "~55m",
+        learnAr: [
+          "تنظيم نقاط الدخول والخروج والدوريات الميدانية وتغطية الورديات",
+          "متابعة كاميرات المراقبة (CCTV) وأنظمة التحكم بالدخول (Access Control)",
+          "إجراءات الطوارئ والإخلاء وتنسيق البلاغات الأمنية",
+          "كتابة تقارير الحوادث بدقة وموضوعية وحفظ الأدلة"
+        ],
+        learnEn: [
+          "Manage access gates, patrols & shift coverage",
+          "Monitor CCTV & Access Control systems effectively",
+          "Execute emergency/evacuation procedures & incident escalation",
+          "Write accurate, objective incident reports"
+        ],
+        lessons: [
+          { code: "11.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
+          { code: "11.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." }
+        ]
+      },
+      {
+        id: 12, group: "soft",
+        titleAr: "12. تنسيق الحدائق", titleEn: "12. Landscaping",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "جدولة الري وحساب الاحتياج المائي للنباتات والأشجار والمسطحات",
+          "تقليم الأشجار والشجيرات والعناية بالتربة والتسميد الآمن",
+          "صيانة شبكات الري بالتنقيط والرشاشات والمؤقتات",
+          "حماية المسطحات الخضراء ومواجهة الإجهاد الحراري"
+        ],
+        learnEn: [
+          "Schedule irrigation & estimate water needs for plants and turf",
+          "Prune trees/shrubs, manage soil & apply safe fertilization",
+          "Maintain drip/sprinkler irrigation lines & controllers",
+          "Protect green spaces & mitigate heat stress"
+        ],
+        lessons: [
+          { code: "12.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
+          { code: "12.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." }
+        ]
+      },
+      {
+        id: 13, group: "soft",
+        titleAr: "13. مكافحة الآفات", titleEn: "13. Pest Control",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 40 د", durationEn: "~40m",
+        learnAr: [
+          "مبادئ المكافحة المتكاملة للآفات (IPM) والوقاية قبل العلاج",
+          "فحص نقاط دخول القوارض والحشرات ومعالجة بؤر التكاثر",
+          "اشتراطات السلامة عند استخدام المبيدات في المنشآت",
+          "توثيق الزيارات وسجلات الرصد والامتثال الصحي"
+        ],
+        learnEn: [
+          "Integrated Pest Management (IPM) & prevention-first approach",
+          "Inspect entry points, harborage & breeding sources",
+          "Safety requirements for pesticide application in facilities",
+          "Logging visits, monitoring traps & health compliance"
+        ],
+        lessons: [
+          { code: "13.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
+          { code: "13.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." }
+        ]
+      },
+      {
+        id: 14, group: "soft",
+        titleAr: "14. الضيافة والتموين", titleEn: "14. Hospitality & Catering",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "معايير سلامة الغذاء ودرجات حفظ وتخزين المواد الغذائية",
+          "تجهيز قاعات الاجتماعات والضيافة وتقديم المشروبات باحترافية",
+          "إدارة مخزون الضيافة وتقليل الهدر الغذائي",
+          "معايير السلوك واللباقة ومراقبة جودة الخدمة"
+        ],
+        learnEn: [
+          "Food safety standards, storage temperatures & handling",
+          "Meeting room setup, hospitality service & beverage standards",
+          "Managing hospitality inventory & reducing food waste",
+          "Service etiquette, grooming & quality assurance"
+        ],
+        lessons: [
+          { code: "14.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
+          { code: "14.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." }
+        ]
+      },
+      {
+        id: 15, group: "soft",
+        titleAr: "15. الاستقبال والكونسيرج", titleEn: "15. Reception & Concierge",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 40 د", durationEn: "~40m",
+        learnAr: [
+          "تنظيم استقبال الزوار وإصدار التصاريح وتوجيه الضيوف",
+          "إدارة البريد والطرود واستلام البلاغات وتسجيلها في النظام",
+          "مهارات التواصل الفعال وحل الشكاوى في الخط الأمامي",
+          "تعزيز تجربة المستفيد والانطباع الأول عن المنشأة"
+        ],
+        learnEn: [
+          "Manage visitor check-in, passes & wayfinding",
+          "Handle mail/parcels & log service requests accurately",
+          "Front-desk communication & complaint resolution",
+          "Enhance occupant experience & first impressions"
+        ],
+        lessons: [
+          { code: "15.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
+          { code: "15.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." }
+        ]
+      },
+      {
+        id: 16, group: "soft",
+        titleAr: "16. مواقف السيارات", titleEn: "16. Parking Management",
+        levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
+        durationAr: "حوالي 45 د", durationEn: "~45m",
+        learnAr: [
+          "تنظيم حركة الدخول والخروج وتقسيم المسارات والمواقف المخصصة",
+          "تشغيل وصيانة الحواجز الذكية وأنظمة التذاكر واللوحات الإرشادية",
+          "متطلبات الإضاءة والتهوية ومكافحة الحريق في المواقف المغلقة",
+          "تحسين انسيابية الذروة ومنع التكدس والوقوف العشوائي"
+        ],
+        learnEn: [
+          "Manage entry/exit traffic flow, lanes & reserved bays",
+          "Operate/maintain barriers, ticketing & guidance signage",
+          "Lighting, ventilation & fire safety in enclosed parking",
+          "Peak-hour flow optimization & congestion prevention"
+        ],
+        lessons: [
+          { code: "16.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
+          { code: "16.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
+        ]
       }
     ];
+
+    // ===== Saved-progress migration (previous numbering -> current numbering) =====
+    // Current numbering: Hard 1-9 (HVAC, Electrical, Plumbing, Fire, Elevators, Civil, BMS, RO, Pool), Soft 10-16.
+    const LEGACY_MODULE_OF = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 14, 8: 15, 9: 16, 10: 7, 11: 8, 12: 9, 13: 10, 14: 11, 15: 12, 16: 13 };
+    function legacyLessonCode(code) {
+      const parts = String(code).split(".");
+      const oldMod = LEGACY_MODULE_OF[Number(parts[0])];
+      if (!oldMod || parts[1] === undefined) return code;
+      return oldMod + "." + (Number(parts[0]) === 3 ? String(Number(parts[1]) + 4) : parts[1]);
+    }
+    const LEGACY_TO_NEW_CODE = {};
+    MODULES.forEach(m => m.lessons.forEach(l => { LEGACY_TO_NEW_CODE[legacyLessonCode(l.code)] = l.code; }));
+    // One-time migration of saved progress from the previous lesson codes to the new ones
+    (function migrateProgress() {
+      const FLAG = "sigma_fm_numbering_v2";
+      try {
+        if (localStorage.getItem(FLAG)) return;
+        const migrated = {};
+        Object.keys(completedLessons).forEach(k => { if (completedLessons[k] && LEGACY_TO_NEW_CODE[k]) migrated[LEGACY_TO_NEW_CODE[k]] = true; });
+        completedLessons = migrated;
+        saveProgress();
+        localStorage.setItem(FLAG, "1");
+      } catch (e) {}
+    })();
 
     const CALCULATORS = [
       {
@@ -4595,7 +4605,6 @@
       const isAr = currentLang === "ar";
       const hardBox = document.getElementById("coursesHardContainer");
       const softBox = document.getElementById("coursesSoftContainer");
-      const smartBox = document.getElementById("coursesSmartContainer");
 
       const buildModuleHTML = (m) => {
         const total = m.lessons.length;
@@ -4710,7 +4719,6 @@
 
       hardBox.innerHTML = MODULES.filter(m => m.group === "hard").map(buildModuleHTML).join("");
       softBox.innerHTML = MODULES.filter(m => m.group === "soft").map(buildModuleHTML).join("");
-      smartBox.innerHTML = MODULES.filter(m => m.group === "smart").map(buildModuleHTML).join("");
     }
 
     window.jumpToModule = function(id) {
@@ -4745,7 +4753,6 @@
       renderCourses();
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
-      renderOverviewCards("smart", "smartOverviewGrid");
     };
 
     window.toggleNote = function(code) {
@@ -4764,7 +4771,6 @@
       renderCourses();
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
-      renderOverviewCards("smart", "smartOverviewGrid");
     };
 
     // ===== Calculators: card grid + detail view with illustration =====
@@ -5549,19 +5555,17 @@ startxref
       document.getElementById("topicsVisualDesc").textContent = isAr ? "مراجع مختارة وملفات عملية تساعدك على مراجعة المواصفات وفهم الرسومات وتحسين جودة التنفيذ." : "Curated references and practical files to review standards, read drawings and improve execution quality.";
 
       document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
-      document.getElementById("hardBadge").textContent = "1 – 6، 15، 16";
-      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (8 مواضيع):" : "Hard Services Topics (8 Topics):";
+      document.getElementById("hardBadge").textContent = "1 – 9";
+      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (9 مواضيع):" : "Hard Services Topics (9 Topics):";
 
       document.getElementById("softTitle").textContent = isAr ? "🏢 الخدمات الناعمة" : "🏢 Soft Services";
-      document.getElementById("softBadge").textContent = "7 – 13";
+      document.getElementById("softBadge").textContent = "10 – 16";
       document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
 
       document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
       document.getElementById("coursesBadge").textContent = isAr ? "16 دورة" : "16 Courses";
-      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 6 و15 و16)" : "Hard Services (Modules 1 to 6, 15 and 16)";
-      document.getElementById("coursesGroup3Title").textContent = isAr ? "الأنظمة الذكية BMS (الموديول 14)" : "Smart Systems & BMS (Module 14)";
-      document.getElementById("smartTopicsHeading").textContent = isAr ? "الأنظمة الذكية BMS (موضوع واحد):" : "Smart Systems & BMS (1 topic):";
-      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 7 إلى 13)" : "Soft Services (Modules 7 to 13)";
+      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 9)" : "Hard Services (Modules 1 to 9)";
+      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 10 إلى 16)" : "Soft Services (Modules 10 to 16)";
 
       document.getElementById("calcSectionTitle").textContent = isAr ? "🧮 الحاسبات الهندسية" : "🧮 Engineering Calculators";
       document.getElementById("calcCountBadge").textContent = isAr ? "27 حاسبة هندسية" : "27 Calculators";
@@ -5603,7 +5607,6 @@ startxref
       renderStaticLabels();
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
-      renderOverviewCards("smart", "smartOverviewGrid");
       renderCourses();
       if (window.renderVideos) window.renderVideos();
       renderCalculatorDetail();
