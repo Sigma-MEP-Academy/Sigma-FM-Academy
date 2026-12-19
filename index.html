@@ -859,6 +859,8 @@
       color: var(--primary);
     }
 
+    .formula-line { direction: ltr; text-align: left; padding: 6px 0; border-bottom: 1px dashed var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .formula-line:last-child { border-bottom: 0; }
     .formula-code {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1732,7 +1734,7 @@
         <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
         <p class="hero-desc" id="heroDesc">من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق.</p>
         <div class="hero-proof-row">
-          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 16 مساراً تدريبياً</a>
+          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 17 مساراً تدريبياً</a>
           <a class="hero-proof" href="#calculators-section" id="heroProof2">🧮 27 حاسبة هندسية</a>
           <a class="hero-proof" href="#workshop-section" id="heroProof3" onclick="switchResourceTab('topics')">🛠️ تطبيقات ومراجع عملية</a>
         </div>
@@ -1772,7 +1774,7 @@
     <section class="section-block" id="courses-section">
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مهندس يراجع المخططات الكهربائية في الموقع" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">16 دورة</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">17 دورة</span></div>
       </div>
 
       <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 9)</div>
@@ -1780,6 +1782,9 @@
 
       <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 10 إلى 16)</div>
       <div id="coursesSoftContainer"></div>
+
+      <div class="courses-group-title" id="coursesGroup3Title">الوحدات التكاملية لجميع الخدمات (الموديول 17)</div>
+      <div id="coursesIntegratedContainer"></div>
     </section>
 
     <!-- Videos Library Section (16 MP4 Videos: Video_1.mp4 - Video_16.mp4) -->
@@ -1948,7 +1953,7 @@
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
       const fileName = imgEl.getAttribute("data-file") || "";
       const modId = Number(imgEl.getAttribute("data-module") || "2");
-      const folders = modId === 1
+      const folders = modId >= 10 ? ["soft-services-images", "images", "assets"] : modId === 1
         ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
         : (modId === 3 || modId === 8 || modId === 9)
           ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
@@ -2322,7 +2327,7 @@
         id: 4, group: "hard",
         titleAr: "4. السلامة من الحرائق", titleEn: "4. Fire Safety & Life Safety",
         levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 1 س 10 د", durationEn: "~1h 10m",
+        durationAr: "حوالي 2 س 15 د (29 درساً ولوحة)", durationEn: "~2h 15m (29 lessons & plates)",
         learnAr: [
           "مكونات أنظمة الإنذار المبكر والكواشف واللوحات المعنونة",
           "شبكات الرش الآلي (Sprinklers) ومضخات الحريق (Jockey/Main/Diesel)",
@@ -2355,7 +2360,21 @@
           { code: "4.12", ar: "تكامل FAS مع PA ومصفوفة السبب والنتيجة (Cause & Effect)", en: "FAS-PA Integration & Cause & Effect Matrix", imgFile: "fire-09-fas-pa-integration.jpg", noteAr: "عند إنذار كاشف أو MCP تفعّل اللوحة الصفارات وتبث رسالة الإخلاء المسجلة عبر PA، وتفصل التكييف وتفتح أبواب المخارج وتستدعي المصاعد، وعند All Clear تعيد التشغيل الطبيعي. طرق الربط: مباشر FACP إلى متحكم PA، أو عبر BMS، أو عبر مرحل. مثال: مبنى 10,000 م² بسماعة لكل 25 م² = 400 سماعة × 6 وات = 2,400 وات (≈ 2.4 كيلوواط) قبل هامش الأمان. يختبر النظام دورياً (كل 6 أشهر وفق الجدول). المراجع: NFPA 72 وBS 5839-8 وEN 54-16.", noteEn: "On a detector or MCP alarm the panel activates sounders, plays the pre-recorded evacuation message over PA, shuts down HVAC, unlocks egress doors and recalls lifts; All Clear restores normal operation. Integration methods: direct FACP to PA controller, through BMS, or by relay. Example: 10,000 m2 at one speaker per 25 m2 = 400 speakers x 6 W = 2,400 W (about 2.4 kW) before safety margin. Test periodically (every 6 months per the table). References: NFPA 72, BS 5839-8, EN 54-16." },
           { code: "4.13", ar: "اختبار وتشغيل FAS وPA: الفحص المسبق واختبار الحلقات وقياس SPL", en: "FAS & PA Testing & Commissioning", imgFile: "fire-10-testing-commissioning.jpg", noteAr: "التسلسل: فحص مسبق بصري، اختبار وظيفي للأجهزة والنظام، اختبار الحلقات، اختبار الصوت، ثم التسليم النهائي. مقاومة الحلقة النموذجية 20–40 أوم (R = ρ × L / A). مستوى الصوت المطلوب 65–75 ديسيبل في كل المناطق. ملاحظة علمية: SPL = 20 × log10(p / p0) حيث p الضغط الصوتي وp0 = 20 ميكرو باسكال، أما بدلالة القدرة أو الشدة فتستخدم 10 × log10 مع مرجع 10^-12 واط/م². مثال: 1000 م² / 100 = 10 سماعات × 15 وات = 150 وات. المراجع: NFPA 72 (الفحص والاختبار والصيانة) وBS 5839-1.", noteEn: "Sequence: visual pre-commissioning, functional test of devices and system, loop testing, audio test, final handover. Typical loop resistance 20-40 ohm (R = rho x L / A). Required SPL 65-75 dB in all zones. Technical note: SPL = 20 x log10(p / p0) with p0 = 20 micropascals; in terms of power or intensity use 10 x log10 with a 10^-12 W/m2 reference. Example: 1000 m2 / 100 = 10 speakers x 15 W = 150 W. References: NFPA 72 (inspection, testing and maintenance), BS 5839-1." },
           { code: "4.14", ar: "التركيب بالموقع ومراقبة الجودة QA/QC وإصلاح الأعطال والتسليم", en: "Site Installation, QA/QC, Troubleshooting & Handover", imgFile: "fire-11-site-installation-qaqc.jpg", noteAr: "إرشادات التركيب: ارتفاعات صحيحة، كابلات مقاومة للحريق، مسارات واضحة، البعد عن الجهد العالي، وطاقة احتياطية. جدول الأعطال: لا إنذار (افحص التوصيل والجهاز واللوحة)، إنذار كاذب (الغبار والحساسية)، لا صوت (المضخم والكابلات)، صوت منخفض (الكسب والسماعة)، عطل حلقة (قصر أو فتح). الصيانة: اختبار وظيفي كل 3 أشهر وتنظيف الكواشف والسماعات وفحص البطاريات. مثال: 500 م² / 100 = 5 سماعات × 20 وات = 100 وات فنختار مضخماً 120 وات. وثائق التسليم: As-built وشهادات الاختبار وتقرير التشغيل ودليل المستخدم وجدول الصيانة.", noteEn: "Installation guidelines: correct heights, fire-rated cables, clear routes, separation from high voltage and backup power. Troubleshooting: no alarm (check wiring, device, panel), false alarm (dust, sensitivity), no sound (amplifier, cabling), low volume (gain, speaker), loop fault (short or open circuit). Maintenance: functional test every 3 months, clean detectors and speakers, check batteries. Example: 500 m2 / 100 = 5 speakers x 20 W = 100 W, select a 120 W amplifier. Handover: as-built drawings, test certificates, commissioning report, user manual and maintenance schedule." },
-          { code: "4.15", ar: "حساب بطاريات أنظمة إنذار الحريق (NFPA 72)", en: "Fire Alarm Battery Calculation (NFPA 72)", imgFile: "fire-12-battery-calculation.jpg", noteAr: "المتطلب: استعداد 24 ساعة ثم إنذار 5 دقائق، أو 15 دقيقة للإخلاء الصوتي، وقد تكفي 4 ساعات استعداد عند وجود مولد احتياطي معتمد (NFPA 110). المعادلات: Standby Ah = Isb × 24، وAlarm Ah = Ialm × 0.083 (5 دقائق) أو × 0.25 (15 دقيقة)، والسعة المطلوبة = (Standby + Alarm) × 1.25 لتعويض التقادم. مثال توضيحي: Isb = 0.5 أمبير فتكون 12 Ah، وIalm = 1.5 أمبير فتكون 0.125 Ah، والمجموع × 1.25 ≈ 15.2 Ah فنختار بطارية قياسية 18 Ah (تُوصَّل 12 فولت في التوالي مع أخرى لنظام 24 فولت).", noteEn: "Requirement: 24 h standby plus 5 min alarm, or 15 min alarm for voice evacuation; 4 h standby may be accepted with a certified backup generator (NFPA 110). Formulas: Standby Ah = Isb x 24; Alarm Ah = Ialm x 0.083 (5 min) or x 0.25 (15 min); required Ah = (Standby + Alarm) x 1.25 for aging. Illustrative example: Isb = 0.5 A gives 12 Ah; Ialm = 1.5 A gives 0.125 Ah; total x 1.25 = about 15.2 Ah, so choose the next standard size, 18 Ah (two 12 V batteries in series for a 24 V system)." }
+          { code: "4.15", ar: "حساب بطاريات أنظمة إنذار الحريق (NFPA 72)", en: "Fire Alarm Battery Calculation (NFPA 72)", imgFile: "fire-12-battery-calculation.jpg", noteAr: "المتطلب: استعداد 24 ساعة ثم إنذار 5 دقائق، أو 15 دقيقة للإخلاء الصوتي، وقد تكفي 4 ساعات استعداد عند وجود مولد احتياطي معتمد (NFPA 110). المعادلات: Standby Ah = Isb × 24، وAlarm Ah = Ialm × 0.083 (5 دقائق) أو × 0.25 (15 دقيقة)، والسعة المطلوبة = (Standby + Alarm) × 1.25 لتعويض التقادم. مثال توضيحي: Isb = 0.5 أمبير فتكون 12 Ah، وIalm = 1.5 أمبير فتكون 0.125 Ah، والمجموع × 1.25 ≈ 15.2 Ah فنختار بطارية قياسية 18 Ah (تُوصَّل 12 فولت في التوالي مع أخرى لنظام 24 فولت).", noteEn: "Requirement: 24 h standby plus 5 min alarm, or 15 min alarm for voice evacuation; 4 h standby may be accepted with a certified backup generator (NFPA 110). Formulas: Standby Ah = Isb x 24; Alarm Ah = Ialm x 0.083 (5 min) or x 0.25 (15 min); required Ah = (Standby + Alarm) x 1.25 for aging. Illustrative example: Isb = 0.5 A gives 12 Ah; Ialm = 1.5 A gives 0.125 Ah; total x 1.25 = about 15.2 Ah, so choose the next standard size, 18 Ah (two 12 V batteries in series for a 24 V system)." },
+          { code: "4.16", ar: "خريطة منظومات مكافحة الحريق وأكوادها", en: "Fire Fighting Systems Map & Governing Codes", imgFile: "fire-17-systems-map-codes.jpg", noteAr: "تتبّع المياه ثم الإشارات: خزان (NFPA 22) ثم غرفة المضخات (NFPA 20) ثم الشبكة الرئيسية والهيدرانت (NFPA 24) ثم الرايزر والخراطيم (NFPA 14) ثم رشاشات (NFPA 13). ويضاف الإنذار (NFPA 72) والطفايات (NFPA 10) والغازات النظيفة (NFPA 2001) والفحص والصيانة (NFPA 25). في السعودية الكود النظامي هو SBC 801 وNFPA هو الطريقة. اعتمد نسخة الكود المذكورة في العقد لا الأحدث.", noteEn: "Follow the water, then the signals: tank (NFPA 22), pump room (NFPA 20), mains and hydrants (NFPA 24), risers and hose (NFPA 14), sprinklers (NFPA 13). Add alarm (NFPA 72), extinguishers (NFPA 10), clean agents (NFPA 2001) and inspection/testing (NFPA 25). In KSA the legal code is SBC 801 and NFPA is the method. Use the edition named in the contract, not the newest one." },
+          { code: "4.17", ar: "الفرق بين NFPA 72 وNFPA 13 وNFPA 25 وملف تدريب NFPA 72", en: "NFPA 72 vs 13 vs 25 & NFPA 72 Training Deck", imgFile: "fire-19-nfpa-72-13-25.jpg", pdfFile: "nfpa72-fire-alarm-signaling-2022.pdf", noteAr: "NFPA 72 للإنذار والإشارات (الكشف والتنبيه)، وNFPA 13 لتصميم وتركيب الرشاشات الآلية، وNFPA 25 لفحص واختبار وصيانة الأنظمة المائية. ملف NFPA 72 المرفق (34 شريحة) يشرح الإشارات الثلاث (إنذار، إشراف، عطل) والدوائر والأجهزة والتنبيه والتوثيق والفحص والاستجابة للأعطال. هو ملخص تعليمي ولا يغني عن نص الكود الكامل وتعليمات الجهة المختصة.", noteEn: "NFPA 72 covers alarm and signaling (detection and notification), NFPA 13 sprinkler design and installation, NFPA 25 inspection, testing and maintenance of water-based systems. The attached 34-slide NFPA 72 deck explains the three signals (alarm, supervisory, trouble), circuits, devices, notification, records, inspection and impairment response. It is an educational summary, not a replacement for the full code or the authority having jurisdiction." },
+          { code: "4.18", ar: "نظام الرش المسبق التشغيل Pre-action", en: "Pre-Action Sprinkler System", imgFile: "fire-20-preaction-sprinkler.jpg", noteAr: "ماسورة جافة (هواء أو نيتروجين) والرشاشات مغلقة، والفتح يتطلب شرطين: إشارة كاشف من لوحة الإنذار ثم انصهار رشاش بالحرارة. التسلسل: 1) إشارة الكشف 2) فتح صمام Pre-action 3) امتلاء الشبكة بالماء 4) تنشيط الرشاش الحراري 5) التفريغ. يقلل التفريغ العرضي للمياه، ويناسب مراكز البيانات وغرف الخوادم والمتاحف والأرشيف. تُراقب ضغوط الهواء والماء عند الفحص الدوري.", noteEn: "The pipe is dry (air or nitrogen) with closed sprinklers; discharge needs two events: a detector signal from the alarm panel and a heat-activated sprinkler. Sequence: 1) detection signal 2) pre-action valve opens 3) pipe fills 4) heated sprinkler activates 5) water discharges. It reduces accidental water release and suits data centres, server rooms, museums and archives. Check air and water pressure during periodic inspections." },
+          { code: "4.19", ar: "المباني العالية: صمامات التحكم بالمناطق ZCV وخفض الضغط PRV", en: "High-Rise: Zone Control Valves (ZCV) & PRVs", imgFile: "fire-21-highrise-zcv-prv.jpg", noteAr: "تُصمم مضخة الحريق لتلبية احتياج أعلى دور، فيرتفع الضغط الساكن في الأدوار السفلى. يوضع صمام تحكم بالمنطقة ZCV في كل دور للعزل والمراقبة، ويضاف صمام خفض الضغط PRV مع الـZCV في الأدوار السفلى ذات الضغط العالي فقط. يتضمن التركيب عداد ضغط بعد الصمام.", noteEn: "The fire pump is sized for the top floor, so static pressure is high on lower floors. A zone control valve (ZCV) on every floor gives isolation and monitoring, and a pressure reducing valve (PRV) is added with the ZCV only on high-pressure lower floors. A pressure gauge follows the valve." },
+          { code: "4.20", ar: "قواعد استخدام PRV وZCV في المباني العالية", en: "PRV & ZCV Design Rules for High-Rise", imgFile: "fire-27-highrise-prv-rules.jpg", noteAr: "ضغط المضخة = الضغط الساكن + الضغط المتبقي عند أعلى دور. تحدد الأكواد حداً أقصى لضغط المخرج عند محابس الخراطيم (نحو 7 بار)، وتُركّب الرشاشات حسب قيم الاعتماد (Listing). لذلك لا تُستخدم PRV إلا حيث يتجاوز الضغط الحد المسموح: الأدوار السفلى ومحابس الخراطيم وأحياناً مناطق الرشاشات. القاعدة: ZCV في كل دور وPRV حيث الضغط عالٍ فقط. تحقق من الحدود في الكود المعتمد.", noteEn: "Pump pressure = static head + residual pressure at the top floor. Codes cap outlet pressure at hose valves (about 7 bar) and sprinklers follow their listing, so PRVs are used only where pressure exceeds the limit: lower floors, hose valves and sometimes sprinkler zones. Rule: ZCV on every floor, PRV only where pressure is too high. Verify limits in the adopted code." },
+          { code: "4.21", ar: "أنظمة الإطفاء بالغاز: Inergen وCO2 وFM-200", en: "Gas Suppression: Inergen, CO2 & FM-200", noteAr: "الإطفاء بالغاز للأماكن الحساسة (خوادم، لوحات كهرباء، أرشيف). Inergen غاز خامل (نيتروجين وأرجون وCO2) يخفض الأكسجين دون حد الاحتراق مع بقائه قابلاً للتنفس عند التصميم، ويُفرَّغ في نحو دقيقة. FM-200 عامل كيميائي نظيف يوقف التفاعل بالامتصاص الحراري ويُفرَّغ خلال 10 ثوانٍ تقريباً (NFPA 2001). CO2 يخنق الحريق وهو خطر على الحياة، فيُستخدم في أماكن غير مأهولة أو بقفل وإنذار قبل التفريغ (NFPA 12). يلزم كشف مزدوج (Cross-zone) وإنذار تحذيري ومفتاح إيقاف وتفريغ يدوي وتهوية بعد التفريغ واختبار إحكام الغرفة وتعبئة دورية للأسطوانات.", noteEn: "Gas suppression protects sensitive spaces (servers, switchgear, archives). Inergen is an inert gas (nitrogen, argon, CO2) that lowers oxygen below combustion level yet stays breathable at design, discharging in about a minute. FM-200 is a clean chemical agent that stops the reaction by absorbing heat, discharging in about 10 seconds (NFPA 2001). CO2 smothers fire and is life-threatening, so it is used in unoccupied spaces or with lockout and pre-discharge alarms (NFPA 12). Required: cross-zone detection, pre-discharge alarm, abort and manual release, post-discharge ventilation, room integrity test and periodic cylinder checks." },
+          { code: "4.22", ar: "لوحة التحكم بالإطفاء بالغاز المعنونة", en: "Addressable Gas Extinguishing Control Panel", imgFile: "fire-29-gas-extinguishing-panel.jpg", noteAr: "تربط اللوحة حلقة معنونة بكواشف دخان وحرارة ونقاط نداء يدوية ووحدات دخل وخرج وعازل Isolator، وتتحكم بأسطوانات الغاز ولافتة تحذير التفريغ (Gas Release) ومروحة الشفط وباب الإغلاق الكهربائي ومضخات الحريق. مثال من الكتالوج: أربع مناطق إطفاء، كل منطقة 100 نقطة عنوان، وسجل 8000 حدث. الأرقام لموديل معين وتُراجع من بيانات المصنّع.", noteEn: "The panel links an addressable loop of smoke and heat detectors, manual call points, I/O modules and isolators and controls gas cylinders, the Gas Release warning sign, exhaust fan, electric rolling door and fire pumps. Catalogue example: four extinguishing zones, 100 address points per zone and an 8,000-event log. Figures belong to one model; check the manufacturer data." },
+          { code: "4.23", ar: "أنواع الطفايات وفئات الحريق", en: "Extinguisher Types & Fire Classes", imgFile: "fire-22-extinguisher-types.jpg", noteAr: "ماء للفئة A (مواد صلبة)، رغوة للفئتين A وB، وCO2 للسوائل القابلة للاشتعال والمعدات الكهربائية ولا يترك أثراً، ومسحوق جاف متعدد الأغراض (A وB وC) ولا يصلح لحرائق المعادن، وكيماويات رطبة لزيوت المطابخ (F)، وعامل نظيف للإلكترونيات وغرف الخوادم. اختر النوع المطابق لفئة الحريق، وتختلف تسمية الفئات بين المعايير فراجع ملصق الطفاية والكود المعتمد.", noteEn: "Water for Class A solids; foam for A and B; CO2 for flammable liquids and electrical equipment, leaving no residue; multi-purpose dry powder (A, B, C), unsuitable for metal fires; wet chemical for kitchen oils (F); clean agent for electronics and server rooms. Pick the type matching the fire class; class labelling differs between standards, so check the extinguisher label and adopted code." },
+          { code: "4.24", ar: "طريقة استخدام الطفاية PASS وقائمة فحص الطفايات", en: "Using an Extinguisher (PASS) & Inspection Checklist", imgFile: "fire-23-pass-technique.jpg", pdfFile: "fire-extinguisher-checklist.pdf", noteAr: "PASS: اسحب مسمار الأمان، وجّه نحو قاعدة النار، اضغط المقبض، حرّك يميناً ويساراً، وابقَ بظهرك نحو المخرج. أبلغ الإخلاء والإطفاء إذا لزم. القائمة المرفقة ثنائية اللغة تفحص: التثبيت والوضوح وسهولة الوصول وتطابق النوع مع الفئة وشحن الطفاية وعداد الضغط والصدأ وتلف الجسم والخرطوم وبطاقة الفحص، مع جرد CO2 وDCP لكل طابق.", noteEn: "PASS: pull the pin, aim at the base of the fire, squeeze the handle, sweep side to side, keeping your back to an exit. Evacuate and call emergency services if needed. The attached bilingual checklist covers mounting, visibility, access, type versus fire class, charge, pressure gauge, rust, shell and hose damage and the inspection tag, with a CO2 and DCP inventory per level." },
+          { code: "4.25", ar: "الطفايات المتنقلة على عجلات", en: "Wheeled (Cart) Extinguishers", imgFile: "fire-26-wheeled-extinguishers.jpg", noteAr: "طفايات كبيرة السعة بخرطوم وعجلات للمخازن والمصانع والمناطق الخطرة والمهابط، يتحرك بها شخص واحد لمسافات أطول وتغطي حرائق أكبر من الطفاية اليدوية. تُفحص مثل الطفايات المحمولة: الضغط والمسمار والخرطوم والعجلات وسهولة الحركة وعدم وجود عوائق. الاختيار والتوزيع وفق NFPA 10 والدفاع المدني.", noteEn: "Large-capacity extinguishers with hose and wheels for warehouses, plants, hazardous areas and heliports; one person can move them farther and tackle bigger fires than a portable unit. Inspect like portable units: pressure, pin, hose, wheels, mobility and clear access. Selection and placement follow NFPA 10 and civil defence." },
+          { code: "4.26", ar: "مكونات نظام الإنذار وربط محطة الاستقبال", en: "Alarm System Components & Receiving Station Link", imgFile: "fire-16-fas-system-overview.jpg", noteAr: "نقاط نداء يدوية وكواشف دخان وحرارة تتصل بلوحة الإنذار FACP بسلكين لكل دائرة. تتصل اللوحة بشاشة LCD بعيدة وبوحدة مرحل ذكية لتشغيل الأحمال، وبخطي هاتف ومودم إلى محطة الاستقبال أو حاسب محلي لنقل الإشارات. راعِ ثلاث إشارات: إنذار وإشراف وعطل، واختبر قنوات الإبلاغ دورياً.", noteEn: "Manual call points, smoke and heat detectors connect to the FACP on two wires per circuit. The panel also feeds a remote LCD annunciator and a smart relay module for controlled loads, and reaches a receiving station or local PC through telephone lines and a modem. Handle three signals (alarm, supervisory, trouble) and test reporting channels periodically." },
+          { code: "4.27", ar: "نظام الإنذار التقليدي (Conventional)", en: "Conventional Fire Alarm System", imgFile: "fire-24-conventional-panels.jpg", noteAr: "كل دائرة (منطقة) تحمل عدة كواشف ونقاط نداء، وتحدد اللوحة المنطقة فقط لا الجهاز. مثال من كتالوج: 1-4 مناطق أو حتى 32، حتى 20 جهازاً لكل منطقة، مقاومة نهاية الخط 4.7 كيلو أوم لمراقبة الدائرة، تغذية 110-240 فولت وبطارية 12 فولت، وخرج مرحل وصفارات. يناسب المباني الصغيرة والمتوسطة. تُراجع القيم من بيانات الجهاز.", noteEn: "Each circuit (zone) carries several detectors and call points, and the panel identifies the zone, not the device. Catalogue example: 1-4 zones or up to 32, up to 20 devices per zone, 4.7 kilo-ohm end-of-line resistor to supervise the circuit, 110-240 V supply with 12 V batteries, relay and sounder outputs. Suits small and medium buildings. Check values against the device datasheet." },
+          { code: "4.28", ar: "نظام الإنذار المعنون (Addressable)", en: "Addressable Fire Alarm System", imgFile: "fire-28-addressable-fas.jpg", noteAr: "كل جهاز له عنوان مستقل على حلقة فتحدد اللوحة الجهاز المنفعل بدقة. تشمل الحلقة كواشف ونقاط نداء ووحدات دخل وخرج ووحدات منطقة وصفارات معنونة وعوازل Isolator تحصر العطل في المقطع المعيب، وتتصل بحاسب عبر RS-485 وبمكررات. يمكن ربط مروحة الشفط والباب الكهربائي ومضخات الحريق وإذاعة النداء.", noteEn: "Each device has its own address on a loop, so the panel pinpoints the device that activated. The loop carries detectors, call points, I/O modules, zone modules, addressable sounders and isolators that confine a fault to the faulty section, with a PC over RS-485 and repeater panels. It can drive an exhaust fan, electric rolling door, fire pumps and PA broadcast." },
+          { code: "4.29", ar: "مثال مرئي لمنطق السبب والنتيجة", en: "Visual Cause & Effect Logic", imgFile: "fire-18-cause-effect-logic.jpg", noteAr: "عند إشارة حريق (مثل كاشف دخان) تنفذ اللوحة منطق السبب والنتيجة: تشغيل الصفارات والفلاشات، إيقاف التكييف، تشغيل شفط الدخان، استدعاء المصاعد، إبلاغ BMS، وتفعيل النداء العام. الخطوات: اتباع NFPA 72، التنسيق مع كل التخصصات، الاختبار والتحقق، وضمان سلامة الأرواح. وثّق المصفوفة واختبرها كاملة عند التسليم.", noteEn: "On a fire signal (e.g. a smoke detector) the panel runs cause and effect logic: activate sounders and strobes, shut down HVAC, start smoke extraction, recall elevators, notify BMS and activate the PA system. Follow NFPA 72, coordinate all disciplines, test and verify, and ensure life safety. Document the matrix and test it fully at handover." }
         ]
       },
       {
@@ -2593,7 +2612,7 @@
         id: 10, group: "soft",
         titleAr: "10. خدمات النظافة والتعقيم", titleEn: "10. Cleaning & Sterilization",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 50 د", durationEn: "~50m",
+        durationAr: "حوالي 1 س 15 د", durationEn: "~1h 15m",
         learnAr: [
           "توزيع العمالة وحساب معدلات الإنتاجية حسب المساحة ونوع الاستخدام",
           "بروتوكولات التعقيم ومكافحة العدوى للمناطق العامة والصحية",
@@ -2608,14 +2627,17 @@
         ],
         lessons: [
           { code: "10.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
-          { code: "10.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." }
+          { code: "10.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." },
+          { code: "10.3", ar: "حساب العمالة بقياس العمل", en: "Staffing Calculation by Work Measurement", noteAr: "إجمالي دقائق العمل = مجموع (الكمية × الزمن المقاس للوحدة)، والعدد = الدقائق ÷ دقائق الإنتاجية للفرد (360 دقيقة). مثال تدريبي: مكاتب 8,000 م² × 0.15 = 1,200 د، 20 دورة مياه × 20 = 400 د، ممرات 4,000 م² × 0.10 = 400 د، قاعتان × 60 = 120 د؛ المجموع 2,120 د ÷ 360 = 5.9 ≈ 6 عمال لكل وردية. الأرقام تقديرية وتُقاس ميدانياً حسب العقد والموقع.", noteEn: "Total work minutes = sum of (quantity x measured time per unit); staff = minutes / productive minutes per person (360). Training example: offices 8,000 m2 x 0.15 = 1,200 min, 20 restrooms x 20 = 400, corridors 4,000 m2 x 0.10 = 400, 2 meeting rooms x 60 = 120; total 2,120 / 360 = 5.9, about 6 staff per shift. Figures are illustrative and must be measured on site per contract." },
+          { code: "10.4", ar: "تسليم الورديات ومنع التلوث المتبادل", en: "Shift Handoff & Cross-Contamination Control", noteAr: "قائمة تسليم موحدة وموقعة بين الوردية الصباحية والمسائية بوقت ثابت تمنع تراكم المهام. استخدم أدوات مخصصة أو نظام ألوان لكل منطقة، والتزم بزمن التلامس والتخفيف حسب الملصق وSDS، ولا تخلط الكلور مع الأمونيا أبداً. المؤشر: نسبة التسليم في الوقت.", noteEn: "A unified, signed handoff checklist with a fixed handoff time stops tasks piling up between shifts. Use dedicated tools or colour coding per area, follow contact time and dilution on the label and SDS, and never mix chlorine with ammonia. KPI: on-time handoff rate." },
+          { code: "10.5", ar: "قيادة فريق النظافة وخفض دوران العمالة", en: "Leading the Cleaning Team & Reducing Turnover", noteAr: "التوقع غير المكتوب غير موجود: أعطِ كل عامل بطاقة مهمة (المهمة، المعيار، الوقت، الموارد). النمط التوجيهي للعامل الجديد وفي الطوارئ، والمشارك عند تحسين الجداول. من أسباب الدوران غياب الوضوح والتقدير وتدريب المشرفين. أهداف تدريبية تُحدد محلياً: دوران ≤ 10%، غياب ≤ 5%، التزام بالإجراءات ≥ 95%.", noteEn: "An unwritten expectation does not exist: give each worker a task card (task, standard, time, resources). Use a directive style for new staff and emergencies, participative when improving schedules. Turnover often stems from unclear expectations, no recognition and untrained supervisors. Training targets, set locally: turnover 10% or less, absence 5% or less, SOP compliance 95% or more." }
         ]
       },
       {
         id: 11, group: "soft",
         titleAr: "11. الأمن والحراسة", titleEn: "11. Security & Guarding",
         levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 55 د", durationEn: "~55m",
+        durationAr: "حوالي 1 س 10 د", durationEn: "~1h 10m",
         learnAr: [
           "تنظيم نقاط الدخول والخروج والدوريات الميدانية وتغطية الورديات",
           "متابعة كاميرات المراقبة (CCTV) وأنظمة التحكم بالدخول (Access Control)",
@@ -2630,14 +2652,16 @@
         ],
         lessons: [
           { code: "11.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
-          { code: "11.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." }
+          { code: "11.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." },
+          { code: "11.3", ar: "نقطة التسليم أمن ← استقبال: التحقق من الهوية", en: "Security-to-Reception Handoff: Identity Verification", noteAr: "نقطة تسليم تسلسلية: الأمن يتحقق من الهوية وفق السياسة المعتمدة ثم يُشعر الاستقبال ليسجل الزائر. معيار القبول: تحقق مكتمل وزائر مصرّح وإشعار فوري للاستقبال. RACI: الأمن R/A للتحقق، والاستقبال R/A للتسجيل، وA واحد فقط لكل مهمة. عند الفشل يُبلَّغ مشرفا الأمن والاستقبال، والمرجع عند التعارض مدير المرافق.", noteEn: "A sequential handoff: security verifies identity per approved policy, then notifies reception to register the visitor. Acceptance: verification complete, visitor authorised, reception notified at once. RACI: security R/A for verification, reception R/A for registration, one A per task. On failure both supervisors are notified; the facility manager resolves conflicts." },
+          { code: "11.4", ar: "السلامة أولاً: قواعد القرار والاستجابة للطوارئ", en: "Safety First: Decision Rules & Emergency Response", noteAr: "ترتيب قواعد القرار: السلامة ثم الامتثال ثم المستخدم ثم التعاقد ثم الكفاءة. مثال: لا يُغلق ممر الإخلاء كاملاً للتنظيف العميق، بل يُقسَّم مع مسار بديل وإبلاغ الأمن قبل 24 ساعة. دورة الاستجابة: إبلاغ، تقييم، احتواء، استجابة، تعافٍ، توثيق. الأمن خدمة شديدة الحرجية وزمن تعافيه المستهدف فوري مع حراس احتياطيين.", noteEn: "Decision rule order: safety, compliance, user, contract, efficiency. Example: an evacuation corridor is never fully closed for deep cleaning; split it, provide an alternative route and notify security 24 hours ahead. Response cycle: report, assess, contain, respond, recover, document. Security is a highly critical service with an immediate recovery target and reserve guards." }
         ]
       },
       {
         id: 12, group: "soft",
         titleAr: "12. تنسيق الحدائق", titleEn: "12. Landscaping",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
+        durationAr: "حوالي 1 س", durationEn: "~1h",
         learnAr: [
           "جدولة الري وحساب الاحتياج المائي للنباتات والأشجار والمسطحات",
           "تقليم الأشجار والشجيرات والعناية بالتربة والتسميد الآمن",
@@ -2652,14 +2676,16 @@
         ],
         lessons: [
           { code: "12.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
-          { code: "12.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." }
+          { code: "12.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." },
+          { code: "12.3", ar: "نقاط التلامس مع النظافة والآفات والفعاليات", en: "Touchpoints with Cleaning, Pest Control & Events", noteAr: "حدّد لكل تلامس معيار قبول ووقتاً ومسؤولاً: تسليم مخلفات التقليم للنظافة، تنسيق رش المبيدات مع مكافحة الآفات وتأمين المنطقة من الأمن، وتزيين الفعاليات بالتنسيق مع الضيافة. أي تفاعل غير مصمم يتحول إلى شكوى.", noteEn: "Define an acceptance standard, time and owner for each touchpoint: pruning waste handed to cleaning, pesticide spraying coordinated with pest control and area security, and event decoration coordinated with hospitality. Any undesigned interaction turns into a complaint." },
+          { code: "12.4", ar: "مؤشرات الحدائق وصيانة شبكة الري", en: "Landscaping KPIs & Irrigation Repairs", noteAr: "المؤشرات: استهلاك المياه، نسبة بقاء النباتات، جاهزية الري، ونتيجة تفتيش المناظر الطبيعية. عند إصلاح الري يُعزل مصدر المياه وفق الإجراء ثم يُعاد الفحص ويُسجَّل الاستهلاك. يُنفَّذ التقليم والتسميد والري بواسطة مختصين وفق خطة زراعية تناسب المناخ والموقع.", noteEn: "KPIs: water consumption, plant survival rate, irrigation readiness and landscape inspection score. When repairing irrigation, isolate the water source per procedure, re-inspect and log consumption. Pruning, fertilising and irrigation are done by competent staff under a planting plan suited to climate and site." }
         ]
       },
       {
         id: 13, group: "soft",
         titleAr: "13. مكافحة الآفات", titleEn: "13. Pest Control",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 40 د", durationEn: "~40m",
+        durationAr: "حوالي 55 د", durationEn: "~55m",
         learnAr: [
           "مبادئ المكافحة المتكاملة للآفات (IPM) والوقاية قبل العلاج",
           "فحص نقاط دخول القوارض والحشرات ومعالجة بؤر التكاثر",
@@ -2674,14 +2700,16 @@
         ],
         lessons: [
           { code: "13.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
-          { code: "13.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." }
+          { code: "13.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." },
+          { code: "13.3", ar: "دورة معالجة بلاغ الآفات", en: "Pest Report Handling Cycle", noteAr: "استلام البلاغ وتحديد الموقع، ثم التفتيش وتحديد الآفة ومستوى النشاط، ثم الوقاية أولاً (النفايات وسد الفتحات)، ثم معالجة تعتمدها جهة مختصة وفق الملصق وSDS وفترة إعادة الدخول، وأخيراً التحقق وإغلاق البلاغ. لا يُرش قبل التفتيش ولا يُتجاهل بلاغ صغير. الخدمة منخفضة الحرجية بزمن تعافٍ نحو 72 ساعة مع مقاول بديل.", noteEn: "Receive the report and locate it, inspect and identify the pest and activity level, apply prevention first (waste, sealing gaps), then treatment approved by a competent party per label, SDS and re-entry interval, and finally verify and close. Never spray before inspection or ignore a minor report. Low-criticality service with about a 72-hour recovery target and a backup contractor." },
+          { code: "13.4", ar: "التنسيق مع النظافة والضيافة والأمن", en: "Coordination with Cleaning, Hospitality & Security", noteAr: "نظافة دورات المياه تُبلّغ بؤر الآفات للمكافحة، والضيافة تتقاطع معها في سلامة الغذاء، والأمن يؤمّن مناطق الرش، والاستقبال يحوّل الشكاوى. المؤشرات: معدل نشاط الآفات، تكرار البلاغات، الالتزام بالزيارات، وزمن إغلاق الإجراء.", noteEn: "Restroom cleaning reports harbourage points to pest control, hospitality shares food-safety concerns, security secures spray zones and reception routes complaints. KPIs: pest activity rate, report recurrence, visit compliance and action closure time." }
         ]
       },
       {
         id: 14, group: "soft",
         titleAr: "14. الضيافة والتموين", titleEn: "14. Hospitality & Catering",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
+        durationAr: "حوالي 1 س", durationEn: "~1h",
         learnAr: [
           "معايير سلامة الغذاء ودرجات حفظ وتخزين المواد الغذائية",
           "تجهيز قاعات الاجتماعات والضيافة وتقديم المشروبات باحترافية",
@@ -2696,14 +2724,16 @@
         ],
         lessons: [
           { code: "14.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
-          { code: "14.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." }
+          { code: "14.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." },
+          { code: "14.3", ar: "مصفوفة تنسيق الفعاليات (T-24h إلى T+2h)", en: "Event Coordination Matrix (T-24h to T+2h)", noteAr: "فعالية بحضور 50 زائراً: T-24h تأكيد العدد وتخصيص المواقف، T-4h تنظيف القاعة، T-2h تجهيز الضيافة وفق العدد، T-1h تأمين المداخل، T-0 الاستقبال والتقديم، T+30min التنظيف بعد الحدث، T+2h تقرير الفعالية. التسليم تسلسلي: النظافة ثم الضيافة، ومنسق حدث واحد.", noteEn: "Event with 50 guests: T-24h confirm headcount and allocate parking, T-4h clean the hall, T-2h set up hospitality for the headcount, T-1h secure entrances, T-0 reception and service, T+30min post-event cleaning, T+2h event report. The handoff is sequential, cleaning then hospitality, with one event coordinator." },
+          { code: "14.4", ar: "HACCP وإجراءات الاستلام والتقديم", en: "HACCP, Receiving & Service Procedures", noteAr: "افحص عند الاستلام درجة الحرارة والتغليف وتاريخ الصلاحية، وافصل المناطق والأدوات لمنع التلوث المتبادل، وأكّد متطلبات الحساسية الغذائية، وراقب الوقت والحرارة أثناء التقديم، ثم نظّف وتخلّص من المتبقيات ووثّق. عند اشتباه تلوث: أوقف التقديم وعزل الغذاء وأبلغ ووثّق. الحدود الحرجة تُحدد وفق متطلبات الجهة المختصة.", noteEn: "At receiving check temperature, packaging and expiry date; separate areas and tools to prevent cross-contamination; confirm allergy requirements; monitor time and temperature during service; then clean, dispose of leftovers and record. If contamination is suspected: stop service, isolate the food, report and document. Critical limits follow the competent authority's requirements." }
         ]
       },
       {
         id: 15, group: "soft",
         titleAr: "15. الاستقبال والكونسيرج", titleEn: "15. Reception & Concierge",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 40 د", durationEn: "~40m",
+        durationAr: "حوالي 55 د", durationEn: "~55m",
         learnAr: [
           "تنظيم استقبال الزوار وإصدار التصاريح وتوجيه الضيوف",
           "إدارة البريد والطرود واستلام البلاغات وتسجيلها في النظام",
@@ -2718,14 +2748,16 @@
         ],
         lessons: [
           { code: "15.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
-          { code: "15.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." }
+          { code: "15.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." },
+          { code: "15.3", ar: "وصول زائر لاجتماع: RACI ومعايير الخدمة", en: "Visitor Arrival for a Meeting: RACI & Service Standards", noteAr: "الأمن يتحقق من الهوية (R/A)، والاستقبال يسجل الزائر ويُبلغ المستضيف ويرشده للقاعة (R/A)، والمواقف تخصص موقفاً (R/A)، والنظافة تجهز القاعة (R/A)، ومدير المرافق A لمتابعة الرضا. أهداف تدريبية: تسجيل ≤ 2 دقيقة وتوجيه ≤ 5 دقائق. يُعالج ضياع الزوار بإرشاد واضح بعد التفتيش ونقطة استقبال موحدة.", noteEn: "Security verifies identity (R/A); reception registers the visitor, notifies the host and guides them to the room (R/A); parking assigns a bay (R/A); cleaning prepares the room (R/A); the facility manager is A for satisfaction follow-up. Training targets: registration within 2 min, guidance within 5 min. Lost visitors are fixed with clear guidance after screening and one unified reception point." },
+          { code: "15.4", ar: "الشكاوى والبلاغ الموحد والتحول الرقمي", en: "Complaints, Unified Reporting & Digital Roadmap", noteAr: "سجّل كل شكوى وتابعها حتى الإغلاق عبر قناة موحدة (تذكرة بدل واتساب). ابدأ بتوحيد SOP ثم الرقمنة: المرحلة 1 (0-3 أشهر) تفتيش إلكتروني ونظام تذاكر وتدريب، المرحلة 2 (3-6) جدولة ولوحة مؤشرات، المرحلة 3 (6-12) تحليلات وإنترنت الأشياء. مؤشرات: نسبة الطلبات الرقمية وزمن معالجة الشكوى.", noteEn: "Log every complaint and follow it to closure through one channel (a ticket, not WhatsApp). Standardise SOPs first, then digitise: phase 1 (0-3 months) e-inspection, ticketing and training; phase 2 (3-6) scheduling and dashboard; phase 3 (6-12) analytics and IoT. KPIs: digital request share and complaint resolution time." }
         ]
       },
       {
         id: 16, group: "soft",
         titleAr: "16. مواقف السيارات", titleEn: "16. Parking Management",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 45 د", durationEn: "~45m",
+        durationAr: "حوالي 1 س", durationEn: "~1h",
         learnAr: [
           "تنظيم حركة الدخول والخروج وتقسيم المسارات والمواقف المخصصة",
           "تشغيل وصيانة الحواجز الذكية وأنظمة التذاكر واللوحات الإرشادية",
@@ -2740,7 +2772,34 @@
         ],
         lessons: [
           { code: "16.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
-          { code: "16.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." }
+          { code: "16.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." },
+          { code: "16.3", ar: "تنسيق الذروة والفعاليات مع الأمن", en: "Peak-Hour & Event Coordination with Security", noteAr: "يُعالج ازدحام مواقف الزوار صباحاً بتنسيق المواقف مع الأمن: تخصيص المواقف قبل الحدث بـ 24 ساعة (مثال 20 موقفاً لفعالية 50 زائراً)، وتنظيم الدخول وقت الذروة (7-9 صباحاً)، وأولوية الزائر في المواعيد المحددة. هدف تدريبي: انتظار ≤ 3 دقائق. معدل الإشغال = السيارات ÷ السعة × 100، مثال 150 ÷ 200 = 75%.", noteEn: "Morning visitor-parking congestion is solved by parking-security coordination: allocate bays 24 hours before an event (example 20 bays for 50 guests), manage entry in the 7-9 am peak, and give visitors priority for scheduled appointments. Training target: wait of 3 min or less. Occupancy = cars / capacity x 100, e.g. 150 / 200 = 75%." },
+          { code: "16.4", ar: "استمرارية التشغيل عند تعطل البوابات", en: "Continuity When Gates or Ticketing Fail", noteAr: "خطة الاستمرارية: إدارة يدوية وفق خطة معتمدة وبوابات بديلة، بزمن تعافٍ مستهدف نحو 4 ساعات. افحص البوابات والإضاءة واللوحات قبل التشغيل، وأبلغ عن الحوادث وأمّن الموقع. اختبر الخطة بتمرين مكتبي ربع سنوي وتمرين كامل سنوي. المؤشرات: الإشغال، زمن الدخول والخروج، توافر النظام، الشكاوى.", noteEn: "Continuity plan: manual operation under an approved plan with alternative gates, recovery target about 4 hours. Check gates, lighting and signs before operation, report incidents and secure the site. Test the plan with a quarterly tabletop and an annual full exercise. KPIs: occupancy, entry/exit time, system availability, complaints." }
+        ]
+      }
+      ,{
+        id: 17, group: "integrated",
+        titleAr: "17. الوحدات التكاملية لجميع الخدمات", titleEn: "17. Integrated Units for All Services",
+        levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
+        durationAr: "حوالي 1 س 30 د", durationEn: "~1h 30m",
+        learnAr: [
+          "تصميم نموذج تشغيل متكامل ومصفوفة RACI ونقاط تسليم بمعايير قبول",
+          "إدارة نقاط التلامس الحرجة وحل التعارضات بقواعد قرار مكتوبة",
+          "بناء خطط التغيير والاستمرارية والطوارئ وتحديد RTO لكل خدمة",
+          "قيادة الفرق وتنفيذ خارطة طريق رقمية وقياس الأداء بمؤشرات"
+        ],
+        learnEn: [
+          "Design an integrated operating model, RACI and handoffs with acceptance criteria",
+          "Manage critical touchpoints and resolve conflicts with written decision rules",
+          "Build change, continuity and emergency plans and set an RTO per service",
+          "Lead teams, run a digital roadmap and measure performance with KPIs"
+        ],
+        lessons: [
+          { code: "17.1", ar: "نموذج التشغيل المتكامل وRACI", en: "Integrated Operating Model & RACI", imgFile: "soft-services-images/17-operating-model.jpg", noteAr: "نموذج التشغيل يجيب عن كيف تعمل الخدمة ككل، والخطة عن ماذا سنفعل في فترة، والإجراء SOP عن كيف تُنفذ مهمة؛ ابدأ بالنموذج ثم الخطة ثم الإجراء. خطوات التنفيذ: 1) حدّد الخدمات ونطاق كل منها والمستثنى. 2) صنّف المستخدمين (شاغلون، زوار، إدارة، جهات رقابية) واحتياجاتهم. 3) حدّد الموارد البشرية والمادية والرقمية. 4) وثّق دورة العملية: طلب، تصنيف، إسناد، تنفيذ، تسليم، تفتيش، تصحيح، إبلاغ. 5) ابنِ الحوكمة: مصفوفة RACI بمحاسب A واحد فقط لكل مهمة، ومؤشرات أداء، ومراجعة أسبوعية وشهرية. لكل نقطة تسليم دوّن: الخدمة المُسلِّمة والمُستلِمة، معيار القبول، وقت التسليم، آلية الإبلاغ عند الفشل، والمسؤول عند التعارض. مثال: النظافة تسلّم القاعة للضيافة قبل الاجتماع بساعة بمعيار أرضية جافة ولا روائح ومستهلكات مكتملة.", noteEn: "The operating model answers how the service works as a whole, the plan what we will do in a period, and the SOP how a task is done; start with the model, then the plan, then the SOP. Steps: 1) define services, scope and exclusions; 2) classify users (occupants, visitors, management, regulators) and needs; 3) define human, physical and digital resources; 4) document the process cycle: request, classify, assign, execute, handoff, inspect, correct, report; 5) build governance: a RACI with exactly one A per task, KPIs and weekly/monthly reviews. For every handoff record: delivering and receiving service, acceptance criteria, handoff time, failure escalation and conflict owner. Example: cleaning hands the meeting room to hospitality one hour before the meeting, with a dry floor, no odours and full consumables." },
+          { code: "17.2", ar: "إدارة التفاعلات ونقاط التلامس", en: "Service Interactions & Critical Touchpoints", imgFile: "soft-services-images/17-touchpoints-map.jpg", noteAr: "التفاعل بين خدمتين إما مُصمَّم أو مُهمَل، والمهمل يتحول إلى شكوى. الأنواع: تسلسلي (نظافة ثم ضيافة)، متوازٍ (أمن + مواقف)، تعاوني (استقبال + ضيافة لوفد)، تنافسي (عمالة أو معدات مشتركة). نقطة التلامس الحرجة هي ما يكون فشله مرئياً للمستخدم أو خطراً أو مكلفاً أو متكرراً. التنفيذ: ارسم مصفوفة بين الخدمات، علّم الخلايا المهمة، ووثّق 8 نقاط حرجة على الأقل بمعيار قبول ووقت وآلية تصعيد. حل التعارضات بقواعد مكتوبة بالترتيب: السلامة، الامتثال، المستخدم، التعاقد، الكفاءة؛ وما بقي يُرفع لمدير المرافق. للفعاليات استخدم مصفوفة زمنية (T-24h تأكيد العدد والمواقف، T-4h تنظيف القاعة، T-2h الضيافة، T-1h تأمين المداخل، T+2h التقرير) ومنسق حدث واحد. المؤشرات: التسليم في الوقت ≥ 95% وزمن حل التعارض ≤ ساعتين (أهداف تدريبية).", noteEn: "An interaction between two services is either designed or neglected, and the neglected one becomes a complaint. Types: sequential (cleaning then hospitality), parallel (security + parking), collaborative (reception + hospitality for a delegation), competitive (shared labour or equipment). A critical touchpoint is one whose failure is visible to users, dangerous, costly or recurring. Implementation: draw the service-by-service matrix, mark key cells, and document at least 8 critical points with acceptance criteria, time and escalation. Resolve conflicts with written rules in order: safety, compliance, user, contract, efficiency; anything left goes to the facility manager. For events use a timeline matrix (T-24h headcount and parking, T-4h room cleaning, T-2h hospitality, T-1h entrances, T+2h report) with one coordinator. KPIs: on-time handoff 95% or more, conflict resolution 2 hours or less (training targets)." },
+          { code: "17.3", ar: "إدارة التغيير واستمرارية الأعمال والطوارئ", en: "Change, Business Continuity & Emergency Management", imgFile: "soft-services-images/17-bia-continuity.jpg", noteAr: "التغيير مخطط، والاستمرارية لحالات الانقطاع، والطوارئ للاستجابة الفورية؛ والاستمرارية تُبنى قبل الأزمة. التغيير: بسيط (جدول وردية)، معياري (تغيير مقاول)، حرج (تغيير نظام CAFM)، ودورته: تحديد، تقييم أثر، اعتماد مع خطة تراجع، تنفيذ مع تدريب وفترة تجريبية، ثم مراجعة. مثال CAFM: انتقال 6 أسابيع بتشغيل مزدوج 4 أسابيع وإبلاغ المستخدمين قبل شهر. تحليل الأثر BIA يحدد RTO لكل خدمة (تدريبياً): الأمن فوري، دورات المياه 4 ساعات، المواقف 4 ساعات، الاستقبال ساعتان، الضيافة 8 ساعات، الآفات 72 ساعة. لكل خدمة حرجة خطة: سيناريوهات، إجراء بديل (نماذج ورقية عند تعطل CAFM، إدارة يدوية للبوابات)، موارد احتياطية، مسؤول، آلية تنشيط. اختبرها بتمرين مكتبي ربع سنوي وكامل سنوي. دورة الطوارئ: إبلاغ، تقييم، احتواء، استجابة، تعافٍ، توثيق. للمنشآت الحرجة طبّق ISO 22301.", noteEn: "Change is planned, continuity covers disruption, and emergency management is the immediate response; continuity is built before the crisis. Change types: minor (shift roster), standard (contractor change), critical (CAFM replacement); the cycle is identify, assess impact, approve with a rollback plan, implement with training and a pilot, then review. CAFM example: 6-week transition with 4 weeks of dual running and users notified a month ahead. The BIA sets an RTO per service (illustrative): security immediate, restrooms 4 h, parking 4 h, reception 2 h, hospitality 8 h, pest control 72 h. Each critical service gets a plan: scenarios, workaround (paper forms if CAFM fails, manual gate control), reserve resources, owner and activation trigger. Test with a quarterly tabletop and an annual full exercise. Emergency cycle: report, assess, contain, respond, recover, document. Critical facilities should apply ISO 22301." },
+          { code: "17.4", ar: "التحول الرقمي في الخدمات الناعمة", en: "Digital Transformation in Soft Services", imgFile: "soft-services-images/17-digital-roadmap.jpg", noteAr: "الرقمنة تحويل الورقي إلى رقمي، والأتمتة تنفيذ تلقائي، والتحول الرقمي إعادة تصميم العمل حول البيانات؛ ولا تبدأ بالأتمتة قبل توحيد SOP. قيّم النضج على 4 مستويات (ورقي، رقمي أساسي، متكامل، ذكي) عبر 5 أبعاد: الإجراءات، الأدوات، البيانات، المهارات، الدعم. خارطة الطريق: المرحلة 1 (0-3 أشهر) توحيد SOP وتفتيش إلكتروني ونظام تذاكر وتدريب؛ المرحلة 2 (3-6) جدولة رقمية ولوحة مؤشرات وسجل أصول؛ المرحلة 3 (6-12) تحليلات وحساسات IoT وصيانة تنبؤية. وظائف CAFM: الطلبات، الجدولة، التفتيش بالصور، الأصول، المخزون، العقود، الشكاوى. خفّف مقاومة الفرق بالإشراك المبكر والتدريب المتدرج وقدوة المدير، وخفّف المخاطر بتشغيل مزدوج ونسخ احتياطي وعقد دعم محلي. المؤشرات: الطلبات الرقمية ≥ 95%، استخدام النظام ≥ 90%، انخفاض زمن الاستجابة 30% (أهداف تدريبية).", noteEn: "Digitisation turns paper into digital, automation executes tasks automatically, and digital transformation redesigns work around data; do not automate before standardising SOPs. Assess maturity on 4 levels (paper, basic digital, integrated, intelligent) across 5 dimensions: procedures, tools, data, skills, support. Roadmap: phase 1 (0-3 months) SOP standardisation, e-inspection, ticketing, training; phase 2 (3-6) digital scheduling, dashboard, asset register; phase 3 (6-12) analytics, IoT sensors, predictive maintenance. CAFM functions: requests, scheduling, photo inspections, assets, inventory, contracts, complaints. Reduce resistance with early involvement, staged training and manager role-modelling; reduce risk with dual running, backups and local support. KPIs: digital requests 95% or more, system usage 90% or more, response time down 30% (training targets)." },
+          { code: "17.5", ar: "القيادة وإدارة الفرق", en: "Leadership & Team Management", imgFile: "soft-services-images/17-leadership-cycle.jpg", noteAr: "الإدارة تنفذ بشكل صحيح والقيادة تفعل الصحيح، والمشرف الناجح يحتاج الاثنين. اختر النمط حسب الموقف: توجيهي للطوارئ والعمالة الجديدة، مشارك لتحسين الجداول، مفوّض للمشرف الخبير، تحويلي للتغيير الرقمي، خدمي لفريق محبط. دورة الأداء: تخطيط ببطاقة مهمة (المهمة، المعيار، الوقت، الموارد، السلوك)، متابعة بجولة ميدانية واجتماع قصير قبل الوردية، تقييم موثق (مثال أوزان: الجودة 40%، الإجراءات 20%، السلامة 15%، التعاون 15%، المبادرة 10%)، ثم خطة تطوير فردية. إدارة النزاع في 5 خطوات: استماع، تحديد السبب الجذري، حلول، اتفاق مكتوب، متابعة. ابنِ الثقافة بالتقدير العلني والأمان النفسي والتدريب. قِس: الدوران ≤ 10%، الغياب ≤ 5%، الالتزام بالإجراءات ≥ 95%، رضا الفريق ≥ 4/5. الأوزان والأهداف تدريبية وتُحدد محلياً.", noteEn: "Management does things right and leadership does the right things; a good supervisor needs both. Pick the style by situation: directive for emergencies and new staff, participative for improving rosters, delegative for an expert supervisor, transformational for digital change, servant for a discouraged team. Performance cycle: plan with a task card (task, standard, time, resources, behaviour), monitor with field rounds and a short pre-shift briefing, evaluate with documented criteria (example weights: quality 40%, procedures 20%, safety 15%, teamwork 15%, initiative 10%), then an individual development plan. Conflict handling in 5 steps: listen, find the root cause, options, written agreement, follow-up. Build culture through public recognition, psychological safety and training. Measure: turnover 10% or less, absence 5% or less, SOP compliance 95% or more, team satisfaction 4/5 or more. Weights and targets are illustrative and set locally." }
         ]
       }
     ];
@@ -2768,6 +2827,12 @@
         localStorage.setItem(FLAG, "1");
       } catch (e) {}
     })();
+
+    function fmtFormula(f) {
+      const eqs = [];
+      String(f).split(" · ").forEach(p => { if (!eqs.length || /[=≤≥≈]/.test(p)) eqs.push(p); else eqs[eqs.length - 1] += " · " + p; });
+      return eqs.map(e => `<div class="formula-line">${e}</div>`).join("");
+    }
 
     const CALCULATORS = [
       {
@@ -4605,6 +4670,7 @@
       const isAr = currentLang === "ar";
       const hardBox = document.getElementById("coursesHardContainer");
       const softBox = document.getElementById("coursesSoftContainer");
+      const intBox = document.getElementById("coursesIntegratedContainer");
 
       const buildModuleHTML = (m) => {
         const total = m.lessons.length;
@@ -4654,6 +4720,7 @@
               <div class="lesson-note-box ${noteOpen ? "open" : ""}">
                 <div>${isAr ? l.noteAr : l.noteEn}</div>
                 ${diagramHtml}
+                ${l.pdfFile ? `<a class="topic-file-link" href="${encodeURI("./" + l.pdfFile)}" download target="_blank" rel="noopener noreferrer">📄 ${l.pdfFile}</a>` : ""}
                 ${window.getLessonVideosHTML ? window.getLessonVideosHTML(l.code, isAr) : ""}
               </div>
             </div>
@@ -4662,7 +4729,7 @@
 
         const firstImage = m.lessons.find(l => l.imgFile);
         const moduleCover = m.coverImg ? `./${m.coverImg}` : firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
-        const fallbackCover = m.group === "soft" ? "./sigma-soft-services.webp" : "./sigma-hard-services.webp";
+        const fallbackCover = m.group !== "hard" ? "./sigma-soft-services.webp" : "./sigma-hard-services.webp";
         return `
           <article class="module-card" id="module-${m.id}">
             <div class="module-cover">
@@ -4719,6 +4786,7 @@
 
       hardBox.innerHTML = MODULES.filter(m => m.group === "hard").map(buildModuleHTML).join("");
       softBox.innerHTML = MODULES.filter(m => m.group === "soft").map(buildModuleHTML).join("");
+      intBox.innerHTML = MODULES.filter(m => m.group === "integrated").map(buildModuleHTML).join("");
     }
 
     window.jumpToModule = function(id) {
@@ -4880,7 +4948,7 @@
           <div class="calc-hero-body">
             <h3 class="calc-hero-title">${title}</h3>
             <p class="calc-hero-desc">${isAr ? meta[2] : meta[3]}</p>
-            <div class="formula-code">${calc.formula}</div>
+            <div class="formula-code">${fmtFormula(calc.formula)}</div>
           </div>
         </div>
         <div class="calc-inputs-grid">${inputsHtml}</div>
@@ -4889,7 +4957,7 @@
         <div class="calc-sub-grid">
           <div class="calc-info-box">
             <h5>📐 ${isAr ? "المعادلة ومثال تطبيقي" : "Formula & Worked Example"}</h5>
-            <div class="formula-code">${calc.formula}</div>
+            <div class="formula-code">${fmtFormula(calc.formula)}</div>
             <p style="margin:8px 0 0;color:var(--muted);">${isAr ? calc.exampleAr : calc.exampleEn}</p>
           </div>
           <div class="calc-info-box">
@@ -5532,7 +5600,7 @@ startxref
       document.getElementById("heroDesc").textContent = isAr
         ? "من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق من خلال مسارات تدريبية وأدوات عملية متخصصة."
         : "From engineering knowledge to operational excellence — learn, calculate and apply with focused training paths and practical tools.";
-      document.getElementById("heroProof1").textContent = isAr ? "🎓 16 مساراً تدريبياً" : "🎓 16 Learning Paths";
+      document.getElementById("heroProof1").textContent = isAr ? "🎓 17 مساراً تدريبياً" : "🎓 17 Learning Paths";
       document.getElementById("heroProof2").textContent = isAr ? "🧮 27 حاسبة هندسية" : "🧮 27 Engineering Calculators";
       setVideoLabels(isAr);
       document.getElementById("heroProof3").textContent = isAr ? "🛠️ تطبيقات ومراجع عملية" : "🛠️ Practical Guides & References";
@@ -5563,9 +5631,10 @@ startxref
       document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
 
       document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
-      document.getElementById("coursesBadge").textContent = isAr ? "16 دورة" : "16 Courses";
+      document.getElementById("coursesBadge").textContent = isAr ? "17 دورة" : "17 Courses";
       document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 9)" : "Hard Services (Modules 1 to 9)";
       document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 10 إلى 16)" : "Soft Services (Modules 10 to 16)";
+      document.getElementById("coursesGroup3Title").textContent = isAr ? "الوحدات التكاملية لجميع الخدمات (الموديول 17)" : "Integrated Units for All Services (Module 17)";
 
       document.getElementById("calcSectionTitle").textContent = isAr ? "🧮 الحاسبات الهندسية" : "🧮 Engineering Calculators";
       document.getElementById("calcCountBadge").textContent = isAr ? "27 حاسبة هندسية" : "27 Calculators";
