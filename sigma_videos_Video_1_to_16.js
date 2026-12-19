@@ -18,7 +18,7 @@
       descEn: "Walkthrough of central HVAC cooling, air handling, and distribution in large buildings.",
       file: "Vedio_1.mp4", thumb: "./sigma-hard-services.webp",
       topicAr: "التكييف المركزي (HVAC) وموازنة الهواء", topicEn: "Central HVAC & Air Balancing",
-      lessons: ["1.01", "1.02", "1.15", "14.7"]
+      lessons: ["1.01", "1.02", "1.15", "7.7"]
     },
     {
       id: "vid-02", n: 2, cat: "elec", catAr: "الكهرباء", catEn: "Electrical",
@@ -128,7 +128,7 @@
       descEn: "Coordinated operation of jockey, main electric, and diesel fire pumps.",
       file: "Vedio_12.mp4", thumb: "./sigma-topics.webp",
       topicAr: "السلامة من الحرائق وغرفة طلمبات الحريق", topicEn: "Fire Safety & Fire Pump Room",
-      lessons: ["4.2", "4.14", "14.8"]
+      lessons: ["4.2", "4.14", "7.8"]
     },
     {
       id: "vid-13", n: 13, cat: "fire", catAr: "الحريق والسلامة", catEn: "Fire & Safety",
@@ -138,7 +138,7 @@
       descEn: "Cause-and-effect sequences for HVAC shutdown, elevator recall, and evacuation.",
       file: "Vedio_13.mp4", thumb: "./sigma-topics.webp",
       topicAr: "لوحة إنذار الحريق ومنطق السبب والنتيجة", topicEn: "Fire Alarm Panel & Cause-and-Effect Logic",
-      lessons: ["4.1", "4.7", "4.12", "14.8"]
+      lessons: ["4.1", "4.7", "4.12", "7.8"]
     },
     {
       id: "vid-14", n: 14, cat: "fire", catAr: "الحريق والسلامة", catEn: "Fire & Safety",
@@ -148,7 +148,7 @@
       descEn: "Addressable heat detectors, smoke exhaust, stairwell pressurization, sprinklers, and standpipes.",
       file: "Vedio_14.mp4", thumb: "./sigma-soft-services.webp",
       topicAr: "إدارة الدخان والتهوية والرشاشات في المواقف المغلقة", topicEn: "Smoke Control, Ventilation & Sprinklers in Parking",
-      lessons: ["13.2", "4.1", "4.2", "4.6"]
+      lessons: ["7.2", "4.1", "4.2", "4.6"]
     },
     {
       id: "vid-15", n: 15, cat: "fire", catAr: "الحريق والسلامة", catEn: "Fire & Safety",
@@ -158,7 +158,7 @@
       descEn: "Pinpointing fire locations via digital device addresses and automated emergency response.",
       file: "Vedio_15.mp4", thumb: "./sigma-hard-services.webp",
       topicAr: "أنظمة إنذار الحريق المعنونة والاستجابة الآلية", topicEn: "Addressable Fire Alarm & Automated Response",
-      lessons: ["4.1", "4.5", "4.9", "14.8"]
+      lessons: ["4.1", "4.5", "4.9", "7.8"]
     },
     {
       id: "vid-16", n: 16, cat: "bms", catAr: "الأنظمة الذكية", catEn: "Smart Systems",
@@ -168,7 +168,7 @@
       descEn: "Integrating access control with fire alarm signals to release egress doors and close fire barriers.",
       file: "Vedio_16.mp4", thumb: "./sigma-calculators.webp",
       topicAr: "الأنظمة الذكية وELV والتحكم بالدخول وقت الطوارئ", topicEn: "Smart Systems, ELV & Emergency Access Control",
-      lessons: ["8.1", "13.1", "14.8", "4.12"]
+      lessons: ["9.1", "7.1", "7.8", "4.12"]
     }
   ];
 
