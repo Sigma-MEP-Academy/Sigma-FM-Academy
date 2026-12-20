@@ -252,6 +252,33 @@
       flex-shrink: 0;
     }
 
+
+    /* Sigma YouTube logo button (header row 1, next to brand) */
+    .yt-logo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      padding: 3px 8px 3px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .yt-logo-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35); }
+    .yt-logo-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .yt-logo-btn svg { width: 26px; height: 18px; display: block; flex-shrink: 0; }
+    @media (max-width: 400px) { .yt-logo-btn .yt-logo-text { display: none; } .yt-logo-btn { padding: 3px 6px; } }
+    .salawat-box { overflow: visible; text-overflow: clip; }
+    .salawat-box #salawatText { white-space: nowrap; }
+    .header-row-2 .yt-link { font-size: clamp(0.66rem, 2vw, 0.76rem); }
+
     /* Main Container */
     .container {
       max-width: 1220px;
@@ -1702,6 +1729,10 @@
         <div class="brand-box">
           <div class="brand-logo" aria-hidden="true">Σ</div>
           <div class="brand-title" id="brandTitle">سيجما لإدارة المرافق</div>
+          <a class="yt-logo-btn" id="ytSigmaBtn" href="https://youtube.com/@sigma-fm-academy?si=ZGw_5gG1c9X5QnXc" target="_blank" rel="noopener noreferrer" aria-label="قناة سيجما لإدارة المرافق على يوتيوب" title="قناة سيجما لإدارة المرافق على يوتيوب">
+            <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M11.2 5.6v8.8L19 10z" fill="#ffffff"/></svg>
+            <span class="yt-logo-text" id="ytSigmaName">سيجما</span>
+          </a>
         </div>
 
         <div class="header-controls">
@@ -1723,10 +1754,6 @@
           <span>▶</span>
           <span id="ytChannelName">قناة معجزة القرآن الكريم</span>
         </a>
-        <a class="yt-link" href="https://youtube.com/@sigma-fm-academy?si=dSS6iEtvUw6DiibG" target="_blank" rel="noopener noreferrer">
-          <span>▶</span>
-          <span id="ytSigmaName">قناة سيجما لإدارة المرافق</span>
-        </a>
       </div>
     </div>
   </header>
@@ -1739,7 +1766,7 @@
         <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
         <p class="hero-desc" id="heroDesc">من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق.</p>
         <div class="hero-proof-row">
-          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 17 مساراً تدريبياً</a>
+          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 15 مساراً تدريبياً</a>
           <a class="hero-proof" href="#calculators-section" id="heroProof2">🧮 27 حاسبة هندسية</a>
           <a class="hero-proof" href="#workshop-section" id="heroProof3" onclick="switchResourceTab('topics')">🛠️ تطبيقات ومراجع عملية</a>
         </div>
@@ -1755,40 +1782,40 @@
       </div>
     </section>
 
-    <!-- Hard Services Topics Header (1 - 9) -->
+    <!-- Hard Services Topics Header (1 - 7) -->
     <section class="section-block" id="hard-services">
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-hard-services.webp" alt="أنظمة التكييف والكهرباء والمعدات الميكانيكية" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">HARD SERVICES • MEP SYSTEMS</span><h2 id="hardTitle">⚙️ الخدمات الصلبة</h2><span class="section-banner-desc" id="hardBannerDesc">منظومات المبنى الحيوية: كهرباء، تكييف، مياه، حريق وصيانة.</span><span class="badge-count" id="hardBadge">1 – 6، 15، 16</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">HARD SERVICES • MEP SYSTEMS</span><h2 id="hardTitle">⚙️ الخدمات الصلبة</h2><span class="section-banner-desc" id="hardBannerDesc">منظومات المبنى الحيوية: كهرباء، تكييف، مياه، حريق وصيانة.</span><span class="badge-count" id="hardBadge">1 – 7</span></div>
       </div>
-      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (9 مواضيع):</div>
+      <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (7 مواضيع):</div>
       <div class="overview-grid" id="hardOverviewGrid"></div>
     </section>
 
-    <!-- Soft Services Topics Header (10 - 16) -->
+    <!-- Soft Services Topics Header (8 - 14) -->
     <section class="section-block" id="soft-services">
       <div class="section-banner banner-soft">
         <div class="section-banner-media"><img src="./sigma-soft-services.webp" alt="إدارة خدمات المباني والضيافة والنظافة" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">SOFT SERVICES • WORKPLACE EXPERIENCE</span><h2 id="softTitle">🏢 الخدمات الناعمة</h2><span class="section-banner-desc" id="softBannerDesc">خدمات النظافة والأمن والضيافة وإدارة تجربة شاغلي المبنى.</span><span class="badge-count" id="softBadge">10 – 16</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">SOFT SERVICES • WORKPLACE EXPERIENCE</span><h2 id="softTitle">🏢 الخدمات الناعمة</h2><span class="section-banner-desc" id="softBannerDesc">خدمات النظافة والأمن والضيافة وإدارة تجربة شاغلي المبنى.</span><span class="badge-count" id="softBadge">8 – 14</span></div>
       </div>
       <div class="topics-heading" id="softTopicsHeading">أقسام الخدمات الناعمة (7 مواضيع):</div>
       <div class="overview-grid" id="softOverviewGrid"></div>
     </section>
 
-    <!-- Full Training Courses Modules (Hard 1 - 9, Soft 10 - 16) -->
+    <!-- Full Training Courses Modules (Hard 1 - 7, Soft 8 - 14, Integrated 15) -->
     <section class="section-block" id="courses-section">
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مهندس يراجع المخططات الكهربائية في الموقع" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">17 دورة</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">15 دورة</span></div>
       </div>
 
-      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 9)</div>
+      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 7)</div>
       <div id="coursesHardContainer"></div>
 
-      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 10 إلى 16)</div>
+      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 8 إلى 14)</div>
       <div id="coursesSoftContainer"></div>
 
-      <div class="courses-group-title" id="coursesGroup3Title">الوحدات التكاملية لجميع الخدمات (الموديول 17)</div>
+      <div class="courses-group-title" id="coursesGroup3Title">الوحدات التكاملية لجميع الخدمات (الموديول 15)</div>
       <div id="coursesIntegratedContainer"></div>
     </section>
 
@@ -1845,16 +1872,16 @@
       </div>
     </section>
 
-    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (4) -->
+    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (6) -->
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
         <div class="section-banner-media"><img src="./sigma-workshop.webp" alt="مهندس يفحص منظومة طاقة شمسية" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (4)</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (6)</span></div>
       </div>
 
       <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
         <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</button>
-        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (4)</button>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (6)</button>
       </div>
 
       <div class="res-panel" id="resPanelWorkshop">
@@ -1894,7 +1921,7 @@
 
   <!-- Footer -->
   <footer class="site-footer" id="footer-section">
-    <p><a id="footerYt" href="https://youtube.com/@sigma-fm-academy?si=dSS6iEtvUw6DiibG" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:800;">▶ قناة سيجما لإدارة المرافق على يوتيوب</a></p>
+    <p><a id="footerYt" href="https://youtube.com/@sigma-fm-academy?si=ZGw_5gG1c9X5QnXc" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:800;">▶ قناة سيجما لإدارة المرافق على يوتيوب</a></p>
     <p id="footerText">سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member</p>
   </footer>
 
@@ -1916,7 +1943,7 @@
     <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
       <span>📚</span>
       <span id="bWorkshopTxt">الموارد</span>
-      <span class="bottom-sub" id="bWorkshopSub">3 موضوعات</span>
+      <span class="bottom-sub" id="bWorkshopSub">6 موضوعات</span>
     </a>
     <a class="bottom-item" href="#calculators-section">
       <span>🧮</span>
@@ -1959,9 +1986,9 @@
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
       const fileName = imgEl.getAttribute("data-file") || "";
       const modId = Number(imgEl.getAttribute("data-module") || "2");
-      const folders = modId >= 10 ? ["soft-services-images", "images", "assets"] : modId === 1
+      const folders = modId >= 8 ? ["soft-services-images", "images", "assets"] : modId === 1
         ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
-        : (modId === 3 || modId === 8 || modId === 9)
+        : (modId === 3)
           ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
         : modId === 4
           ? ["fire-course-images", "fire course images", "images", "assets"]
@@ -2000,7 +2027,7 @@
     };
 
     const MODULES = [
-      // Hard Services (1 - 9)
+      // Hard Services (1 - 7)
       {
         id: 1, group: "hard",
         titleAr: "1. التكييف والتهوية (HVAC)", titleEn: "1. HVAC Systems",
@@ -2044,22 +2071,30 @@
         id: 2, group: "hard",
         titleAr: "2. الكهرباء والإضاءة", titleEn: "2. Electrical & Lighting",
         levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
-        durationAr: "حوالي 2 س 30 د (25 لوحة ومخطط)", durationEn: "~2h 30m (25 Diagrams & Plates)",
+        durationAr: "حوالي 8 س (97 لوحة ومخطط)", durationEn: "~8h (97 Diagrams & Plates)",
         learnAr: [
           "فهم الشبكة الكهربائية والمفاهيم الأساسية وقوانين القدرة والتيار المتردد والمستمر (AC / DC)",
           "حساب الأحمال التجارية (المتصل، أقصى طلب، معامل التنوع) واختيار المحولات والمولدات واللوحات",
           "قراءة المخططات الأحادية (SLD) وجداول الكابلات وتوزيع القدرة وتوازن الأوجه",
-          "تطبيق الأكواد والمعايير الهندسية (IEC 60364, IEC 60947, IEC 61439, IEEE, NFPA) وأنظمة الحماية والتأريض"
+          "تطبيق الأكواد والمعايير الهندسية (IEC 60364, IEC 60947, IEC 61439, IEEE, NFPA) وأنظمة الحماية والتأريض",
+          "تشغيل المحركات والتحكم بها (DOL وسوفت ستارتر وVFD) واختيار القاطع والكونتاكتور والأوفر لود وريليهات الحماية",
+          "الحماية والتأريض والربط، والمحولات والجهد المتوسط والمحطات الفرعية، واختبارات Tan Delta والتفريغ الجزئي",
+          "أنظمة UPS والإضاءة الطارئة CBS، والتركيبات والأدوات والاختصارات والأكواد السعودية"
         ],
         learnEn: [
           "Understand power systems, electrical fundamentals, power formulas & AC/DC systems",
           "Perform commercial load calculations (connected, demand, diversity) & size transformers, DGs & panels",
           "Read Single Line Diagrams (SLD), cable schedules, distribution layouts & phase balancing",
-          "Apply IEC 60364, IEC 60947, IEC 61439, IEEE & NFPA standards, protection, earthing & controls"
+          "Apply IEC 60364, IEC 60947, IEC 61439, IEEE & NFPA standards, protection, earthing & controls",
+          "Motor starting and control (DOL, soft starter, VFD) and sizing breakers, contactors, overloads and protection relays",
+          "Protection, earthing and bonding, transformers, medium voltage and substations, Tan Delta and partial discharge testing",
+          "UPS and CBS emergency lighting, installations, tools, abbreviations and Saudi codes"
         ],
         lessons: [
           {
             code: "2.01",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "نظرة عامة على الأنظمة الكهربائية (01)",
             en: "Electrical Systems Overview (01)",
             imgFile: "01-electrical-overview.jpg",
@@ -2068,6 +2103,8 @@
           },
           {
             code: "2.02",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "مفاهيم وأساسيات الكهرباء (02)",
             en: "Electrical Concepts & Basics (02)",
             imgFile: "02-electrical-concepts-basics.jpg",
@@ -2076,6 +2113,8 @@
           },
           {
             code: "2.03",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "الدرس 01: أساسيات الأنظمة الكهربائية (03)",
             en: "Lesson 01: Fundamentals of Electrical Systems (03)",
             imgFile: "03-lesson-01-electrical-fundamentals.jpg",
@@ -2084,6 +2123,8 @@
           },
           {
             code: "2.04",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "الدرس 02: أنظمة التيار المتردد والمستمر AC & DC (04)",
             en: "Lesson 02: AC and DC Systems (04)",
             imgFile: "04-lesson-02-ac-and-dc-systems.jpg",
@@ -2092,6 +2133,8 @@
           },
           {
             code: "2.05",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "الدرس 03: الأحمال الكهربائية ومعامل القدرة (05)",
             en: "Lesson 03: Electrical Loads & Power Factor (05)",
             imgFile: "05-lesson-03-loads-and-power-factor.jpg",
@@ -2100,6 +2143,8 @@
           },
           {
             code: "2.06",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "الدرس 04: المحولات والمحطات الفرعية (06)",
             en: "Lesson 04: Transformers & Substations (06)",
             imgFile: "06-lesson-04-transformers-and-substations.jpg",
@@ -2108,6 +2153,8 @@
           },
           {
             code: "2.07",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "الدرس 05: اللوحات الرئيسية والفرعية MDB, SMDB & DB (07)",
             en: "Lesson 05: MDB, SMDB & Distribution Boards (07)",
             imgFile: "07-lesson-05-mdb-smdb-dist-boards.jpg",
@@ -2116,6 +2163,8 @@
           },
           {
             code: "2.08",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "الدرس 06: الكابلات وحساب مقاطعها (08)",
             en: "Lesson 06: Cables & Cable Sizing (08)",
             imgFile: "08-lesson-06-cables-and-cable-sizing.jpg",
@@ -2124,6 +2173,8 @@
           },
           {
             code: "2.09",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "حساب الأحمال التجارية - الجزء 01: الأساسيات (09)",
             en: "Commercial Load Calc - Part 01: Fundamentals (09)",
             imgFile: "09-load-calc-p01-fundamentals.jpg",
@@ -2132,6 +2183,8 @@
           },
           {
             code: "2.10",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "حساب الأحمال التجارية - الجزء 02: الحمل المتصل (10)",
             en: "Commercial Load Calc - Part 02: Connected Load (10)",
             imgFile: "10-load-calc-p02-connected-load.jpg",
@@ -2140,6 +2193,8 @@
           },
           {
             code: "2.11",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "حساب الأحمال التجارية - الجزء 03: أقصى طلب ومعامل التنوع (11)",
             en: "Commercial Load Calc - Part 03: Demand & Diversity (11)",
             imgFile: "11-load-calc-p03-demand-diversity.jpg",
@@ -2148,6 +2203,8 @@
           },
           {
             code: "2.12",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "حساب الأحمال التجارية - الجزء 04: اختيار سعة المحول والمولد واللوحات (12)",
             en: "Commercial Load Calc - Part 04: Transformer, DG & Panel Sizing (12)",
             imgFile: "12-load-calc-p04-transformer-dg.jpg",
@@ -2156,6 +2213,8 @@
           },
           {
             code: "2.13",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "حساب الأحمال التجارية - الجزء 05: دراسة حالة مشروع مبنى كامل (13)",
             en: "Commercial Load Calc - Part 05: Complete Building Project (13)",
             imgFile: "13-load-calc-p05-building-project.jpg",
@@ -2164,6 +2223,8 @@
           },
           {
             code: "2.14",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "توزيع القدرة وتحديد سعات اللوحات (14)",
             en: "Power Distribution & Panel Sizing (14)",
             imgFile: "14-power-distribution-panel-sizing.jpg",
@@ -2172,6 +2233,8 @@
           },
           {
             code: "2.15",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "قراءة المخططات الكهربائية - الجزء 01 (15)",
             en: "Reading Electrical Drawings - Part 01 (15)",
             imgFile: "15-reading-electrical-drawings-part-01.jpg",
@@ -2180,6 +2243,8 @@
           },
           {
             code: "2.16",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "قراءة المخططات الكهربائية - الجزء 02 (16)",
             en: "Reading Electrical Drawings - Part 02 (16)",
             imgFile: "16-reading-electrical-drawings-part-02.jpg",
@@ -2188,6 +2253,8 @@
           },
           {
             code: "2.17",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "المعايير والأكواد - الجزء 01: مقدمة IEC, IS, IEEE, NFPA (17)",
             en: "Standards - Part 01: Intro to IEC, IS, IEEE & NFPA (17)",
             imgFile: "17-standards-p01-intro-iec-ieee-nfpa.jpg",
@@ -2196,6 +2263,8 @@
           },
           {
             code: "2.18",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "المعايير والأكواد - الجزء 02: التركيبات الكهربائية IEC 60364 (18)",
             en: "Standards - Part 02: IEC 60364 LV Installations (18)",
             imgFile: "18-standards-p02-iec-60364.jpg",
@@ -2204,6 +2273,8 @@
           },
           {
             code: "2.19",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "المعايير والأكواد - الجزء 03: القواطع والتحكم IEC 60947 (19)",
             en: "Standards - Part 03: IEC 60947 Switchgear & Controlgear (19)",
             imgFile: "19-standards-p03-iec-60947.jpg",
@@ -2212,6 +2283,8 @@
           },
           {
             code: "2.20",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "خريطة سلسلة المعايير الكهربائية الشاملة (20)",
             en: "Complete Electrical Standards Reference Series (20)",
             imgFile: "20-electrical-standards-30-parts.jpg",
@@ -2220,6 +2293,8 @@
           },
           {
             code: "2.21",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "مواصفة اللوحات IEC 61439 - الجزء 04: التيار المقنن والبارات (21)",
             en: "IEC 61439 - Part 04: Rated Current & Busbar Sizing (21)",
             imgFile: "21-iec-61439-p04-current-busbar.jpg",
@@ -2228,6 +2303,8 @@
           },
           {
             code: "2.22",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "مواصفة اللوحات IEC 61439 - الجزء 06: التحقق من ارتفاع الحرارة (22)",
             en: "IEC 61439 - Part 06: Temperature Rise Verification (22)",
             imgFile: "22-iec-61439-p06-temperature-rise.jpg",
@@ -2236,6 +2313,8 @@
           },
           {
             code: "2.23",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "أعمال MEP الكهربائية - الجزء 01: الأساسيات التطبيقية (23)",
             en: "MEP Electrical - Part 01: Basic Fundamentals (23)",
             imgFile: "23-mep-electrical-p01-fundamentals.jpg",
@@ -2244,6 +2323,8 @@
           },
           {
             code: "2.24",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "أعمال MEP الكهربائية - الجزء 02: أنظمة التوزيع الكهربائي (24)",
             en: "MEP Electrical - Part 02: Electrical Distribution Systems (24)",
             imgFile: "24-mep-electrical-p02-distribution.jpg",
@@ -2252,26 +2333,103 @@
           },
           {
             code: "2.25",
+            secAr: "1) أساسيات الكهرباء والأحمال والمعايير والتصميم",
+            secEn: "1) Fundamentals, Loads, Standards & Design",
             ar: "أعمال MEP الكهربائية - الجزء 03: الحماية والتأريض والإنارة والتحكم (25)",
             en: "MEP Electrical - Part 03: Protection, Earthing, Lighting & Control (25)",
             imgFile: "25-mep-electrical-p03-protection-earthing.jpg",
             noteAr: "منظومة التأريض والحماية من الصواعق، تصميم الإنارة الداخلية والخارجية، ودوائر التحكم والاختبارات.",
             noteEn: "Earthing & lightning protection, indoor/outdoor lighting design, control circuits & commissioning tests."
-          }
+          },
+          { code: "2.26", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "المحرك الحثي ثلاثي الأوجه: المقطع التفصيلي والأجزاء", en: "3-Phase Induction Motor: Exploded View & Parts", imgFile: "elec-26-motor-3ph-induction-exploded.jpg", noteAr: "رسم مفصّل لأجزاء المحرك الحثي ثلاثي الأوجه: الجزء الثابت (Stator) بملفاته وشرائحه، والجزء الدوار قفص السنجاب (Squirrel Cage Rotor)، والمحامل والمروحة وصندوق التوصيل، مع مبدأ توليد المجال الدوار.", noteEn: "Exploded view of a 3-phase induction motor: stator windings and laminations, squirrel-cage rotor, bearings, cooling fan and terminal box, with the rotating-field principle." },
+          { code: "2.27", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "محرك المكثف الدائم أحادي الوجه PSC: تحديد الأطراف والتوصيل", en: "Single-Phase PSC Motor: Terminal Identification & Wiring", imgFile: "elec-27-motor-psc-single-phase.jpg", noteAr: "طريقة تحديد أطراف المحرك (Common وStart وRun) بقياس المقاومة بالملتيميتر، (أقل قراءة بين C وR وأعلاها بين R وS ≈ مجموع القراءتين الأخريين)، ثم توصيل المكثف بين ملفي التشغيل والمساعد، وعكس الدوران بنقل المكثف للملف الآخر مع تنبيهات مهمة عن قيمة المكثف وجهده.", noteEn: "How to identify PSC motor terminals (Common, Start, Run) by measuring winding resistance (lowest C-R, highest R-S, roughly the sum of the other two), connect the capacitor between the run and start windings, and reverse rotation by moving the capacitor to the other winding, with notes on capacitor value and voltage rating." },
+          { code: "2.28", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "التشغيل المباشر DOL: المكونات والتوصيل", en: "Direct Online Starter (DOL): Components & Wiring", imgFile: "elec-28-starter-dol-diagram.jpg", noteAr: "دائرة القدرة للمشغّل المباشر: قاطع الدائرة ثم الكونتاكتور ثم الأوفر لود الحراري ثم المحرك، مع صور المكونات الفعلية ومواضع الأطراف L1 L2 L3 وT1 T2 T3.", noteEn: "Power circuit of a DOL starter: circuit breaker, contactor, thermal overload relay and motor, with real component photos and the L1-L2-L3 / T1-T2-T3 terminals." },
+          { code: "2.29", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "التشغيل بالسوفت ستارتر Soft Starter: مخطط التوصيل", en: "Soft Starter Connection Diagram", imgFile: "elec-29-starter-soft-starter-diagram.jpg", noteAr: "مخطط توصيل السوفت ستارتر بين القاطع والمحرك، وأطراف القدرة L1 L2 L3 وأطراف التحكم والتغذية A1 A2 ومداخل التشغيل DI1 وDI2 وأزرار Start/Stop لتقليل تيار البدء.", noteEn: "Soft starter wiring between the breaker and the motor: power terminals, control supply (A1/A2), digital inputs (DI1/DI2) and start/stop pushbuttons to reduce inrush current." },
+          { code: "2.30", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "الإنفرتر VFD ومقاومة الكبح الديناميكي DBR", en: "VFD with Dynamic Braking Resistor (DBR)", imgFile: "elec-30-vfd-braking-resistor-dbr.jpg", noteAr: "مخطط توصيل مقاومة الكبح (DBR) بأطراف DC+ وDC- للإنفرتر وحماية MCCB، تُستخدم عند الأحمال الكبيرة القصور الذاتي أو الإيقاف السريع لتبديد طاقة الكبح على هيئة حرارة.", noteEn: "Connection of a dynamic braking resistor to the VFD DC+/DC- terminals with MCCB protection, used for high-inertia loads or fast stops to dissipate regenerated energy as heat." },
+          { code: "2.31", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "عكس اتجاه المحرك ثلاثي الأوجه: ثلاث طرق", en: "Reversing a 3-Phase Motor: Three Methods", imgFile: "elec-31-motor-reversing-3-methods.jpg", noteAr: "عكس الدوران بتبديل أي وجهين من الثلاثة: بالمشغّل المباشر DOL، وبالستار/دلتا، وبالإنفرتر VFD، مع تحذير فصل التغذية والانتظار لتفريغ مكثفات الإنفرتر قبل أي تعديل.", noteEn: "Reverse rotation by swapping any two of the three phases: with a DOL starter, star-delta starter and VFD, with the warning to isolate and wait for the VFD capacitors to discharge." },
+          { code: "2.32", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "عكس الاتجاه عبر الإنفرتر VFD: ملاحظات تطبيقية", en: "Reversing via VFD: Practical Notes", imgFile: "elec-32-motor-reversing-vfd-notes.jpg", noteAr: "الطريقة الثالثة: مع الإنفرتر لا يُبدَّل طرفا التغذية الداخلة لأن الإنفرتر يحوّل الجهد إلى DC داخلياً فلا يتأثر باتجاه الفازات. المطلوب فصل التيار الرئيسي والانتظار نحو 5 دقائق لتفريغ مكثفات الدائرة الوسيطة، ثم تبديل طرفين من كابل الموتور عند أطراف خرج الإنفرتر أو عند علبة توصيل الموتور؛ وهناك طريقة برمجية بتغيير الاتجاه Forward/Reverse من إعدادات الإنفرتر.", noteEn: "Third method: on a VFD do not swap the supply input wires, because the drive converts to DC internally. Isolate the main supply and wait about 5 minutes for the DC-link capacitors to discharge, then swap two motor cable wires at the VFD output terminals or at the motor terminal box; alternatively change Forward/Reverse in the drive software." },
+          { code: "2.33", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "التحكم في محرك بسرعتين واتجاه واحد: دائرة القدرة والتحكم", en: "Two-Speed Single-Direction Motor: Power & Control Circuit", imgFile: "elec-33-motor-2speed-control-wiring.jpg", noteAr: "دائرة القدرة ودائرة التحكم لمحرك ثلاثي الأوجه بسرعتين واتجاه دوران واحد: قاطع MCB ثلاثي الأقطاب وثلاثة كونتاكتورات وأزرار High وLow وOFF، وأطراف المحرك U1 V1 W1 وU2 V2 W2.", noteEn: "Power and control circuits for a two-speed, single-direction 3-phase motor: 3-pole MCB, three contactors, High / Low / OFF pushbuttons and motor terminals U1-V1-W1 and U2-V2-W2." },
+          { code: "2.34", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "لوحة تحكم بمحركات: توصيل الكونتاكتورات والتايمر", en: "Motor Control Panel: Contactor & Timer Wiring", imgFile: "elec-34-panel-motor-control-wiring.jpg", noteAr: "لوحة تحكم نموذجية بقواطع MCB وكونتاكتورات وأوفر لود وتايمر وأطراف توصيل مرتبة بألوان الفازات، مثال جيد لتنظيم الأسلاك وترقيم الأطراف.", noteEn: "Typical control panel with MCBs, contactors, overload relays, a timer and a terminal block, wired with phase colour coding: a good example of tidy wiring and terminal marking." },
+          { code: "2.35", secAr: "2) المحركات الكهربائية وطرق التشغيل", secEn: "2) Electric Motors & Starting Methods", ar: "لوحة كهربائية ميدانية: ملاحظات الفحص", en: "Field Electrical Panel: Inspection Observations", imgFile: "elec-35-panel-field-inspection-photo.jpg", noteAr: "صورة لوحة قائمة في الموقع بها قاطع رئيسي وفيوزات وكونتاكتورات وبارات وتمديدات كابلات؛ تُستخدم لتدريب العين على فحص التنظيم والتسمية وتثبيت الأسلاك وتنظيم الكابلات.", noteEn: "Photo of an in-service panel with a main breaker, fuses, contactors, busbars and cable runs, used to train the eye on labelling, wire support and cable management during inspection." },
+          { code: "2.36", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "أجزاء الكونتاكتور القدرة", en: "Power Contactor Parts", imgFile: "elec-36-contactor-parts.jpg", noteAr: "الغطاء والقلب المغناطيسي والملف الكهرومغناطيسي (A1/A2) والنابض والملامسات الرئيسية والمساعدة وقاعدة الكونتاكتور، لفهم الأعطال الشائعة مثل تآكل الملامسات وطنين الملف.", noteEn: "Cover, magnetic core, electromagnetic coil (A1/A2), return spring, main and auxiliary contacts and base, to understand common faults such as worn contacts and coil hum." },
+          { code: "2.37", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "كيف تختار الكونتاكتور المناسب للمحرك", en: "How to Select a Contactor Rating for a Motor", imgFile: "elec-37-contactor-rating-selection.jpg", noteAr: "مثال 50 حصاناً بجهد 415 فولت: حساب تيار الحمل الكامل، ثم تيار الكونتاكتور بمعامل 1.25، واختيار الفئة الأعلى القياسية AC-3 مع التحقق من جهد الملف.", noteEn: "Worked example for a 50 HP, 415 V motor: full-load current, contactor current with a 1.25 factor, then the next standard AC-3 rating and coil voltage check." },
+          { code: "2.38", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "أجزاء الأوفر لود الحراري Thermal Overload Relay", en: "Thermal Overload Relay Parts", imgFile: "elec-38-overload-relay-parts.jpg", noteAr: "أطراف الدخول والخروج، ومقبض ضبط الأمبير، وزر الريسيت وزر الإيقاف، وملامسات 95-96 المغلقة و97-98 المفتوحة، وبيانات الشركة المصنعة.", noteEn: "Input and output terminals, ampere setting dial, reset and stop buttons, 95-96 normally closed and 97-98 normally open contacts, and manufacturer data." },
+          { code: "2.39", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "حساب ضبط الأوفر لود", en: "Overload Relay Setting Calculation", imgFile: "elec-39-overload-relay-calculation.jpg", noteAr: "محرك 7.5 حصان وتيار 11 أمبير: نطاق الضبط يُحسب بهامش 20% فيكون من 8.8 إلى 13.2 أمبير، ويُضبط الريلاي قرب التيار الاسمي للمحرك.", noteEn: "7.5 HP motor drawing 11 A: a 20% margin gives a 8.8 to 13.2 A range, and the relay is set close to the motor nameplate current." },
+          { code: "2.40", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "اختيار MCB والكونتاكتور والأوفر لود للمحرك (1)", en: "Sizing MCB, Contactor & Overload for a Motor (1)", imgFile: "elec-40-motor-breaker-contactor-sizing-a.jpg", noteAr: "حساب تيار 11 أمبير وجهد 415 فولت ومعامل قدرة 0.8 بهوامش أمان 25% للقاطع و58% للكونتاكتور و20% للأوفر لود. تصحيح: سطر القاطع استخدم 6.38 بدلاً من 2.75؛ الصحيح 11 + 2.75 = 13.75 أمبير ثم أقرب قاطع قياسي أعلى (16 أمبير).", noteEn: "11 A, 415 V, PF 0.8 motor with safety margins of 25% (breaker), 58% (contactor) and 20% (overload). Correction: the MCB line used 6.38 instead of 2.75; the correct value is 11 + 2.75 = 13.75 A, then the next standard breaker (16 A)." },
+          { code: "2.41", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "اختيار MCB والكونتاكتور والأوفر لود للمحرك (2)", en: "Sizing MCB, Contactor & Overload for a Motor (2)", imgFile: "elec-41-motor-breaker-contactor-sizing-b.jpg", noteAr: "نسخة مصححة من نفس المثال: القاطع 13.75 أمبير والكونتاكتور 17.38 أمبير ونطاق الأوفر لود يبدأ من 8.8 أمبير؛ ويُختار دائماً أقرب مقاس قياسي أعلى للقاطع والكونتاكتور.", noteEn: "Corrected version of the same example: breaker 13.75 A, contactor 17.38 A and overload range starting at 8.8 A; always round up to the next standard breaker and contactor size." },
+          { code: "2.42", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "أنواع الريليهات", en: "Types of Relays", imgFile: "elec-42-relay-types-overview.jpg", noteAr: "نظرة على الريلاي الزمني والحراري والرقمي والحالة الصلبة وريلاي مراقبة العزل والتردد والمستوى وريلاي المسافة والتفاضلي والغازي والاستاتيكي وريلاي حمل المحرك والهجين.", noteEn: "Overview of timer, thermal, numeric, solid-state, insulation-monitoring, frequency, liquid-level, distance, differential, gas-actuated, static, motor-load and hybrid relays." },
+          { code: "2.43", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "أنواع التيمرات الكهربائية", en: "Types of Electrical Timers", imgFile: "elec-43-timer-relay-types.jpg", noteAr: "تيمر التأخير على التشغيل والفصل والدورة المتكررة والنجمة/دلتا والرقمي والتناظري واليومي والأسبوعي والفلكي ومتعدد الوظائف، وأين يُستخدم كل نوع في دوائر التحكم.", noteEn: "On-delay, off-delay, cyclic, star-delta, digital, analogue, daily, weekly, astronomical and multifunction timers and where each is used in control circuits." },
+          { code: "2.44", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "ريلاي مراقبة الفازات الثلاث", en: "Three-Phase Monitoring Relay", imgFile: "elec-44-phase-monitoring-relay.jpg", noteAr: "يكتشف فقد فاز وعكس تتابع الفازات وارتفاع أو انخفاض الجهد، ويحمي المحرك من الاحتراق؛ مع شرح الأطراف L1 L2 L3 وملامسات 11-12-14 ومقابض ضبط الجهد والزمن.", noteEn: "Detects phase loss, phase sequence reversal and over/under voltage to protect the motor, with terminals L1-L2-L3, 11-12-14 contacts and voltage/time setting knobs." },
+          { code: "2.45", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "أنواع الحمايات في محركات الجهد المنخفض", en: "Protection Types in Low-Voltage Motors", imgFile: "elec-45-lv-motor-protections.jpg", noteAr: "الحمايات الخارجية (الجهد، التتابع، فقد فاز، التسرب الأرضي، الحمل الزائد، القصر) والحمايات الداخلية (حرارة الملفات والمحامل وحساسات PTC وPT100) وأمثلة أجهزتها.", noteEn: "External protections (voltage, phase sequence, phase failure, earth leakage, overload, short circuit) and internal protections (winding and bearing temperature, PTC and PT100 sensors) with example devices." },
+          { code: "2.46", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "حساب قدرة المضخة بالحصان HP", en: "Pump Horsepower (HP) Calculation", imgFile: "elec-46-pump-horsepower-calculation.jpg", noteAr: "المعادلة HP = Q × H × ρ × g ÷ (746 × η) مع مثال محسوب بالتدفق والرفع والكثافة والكفاءة، وشرح الفرق بين القدرة الهيدروليكية وقدرة العمود.", noteEn: "HP = Q x H x rho x g / (746 x eta) with a worked example using flow, head, density and efficiency, and the difference between hydraulic and shaft power." },
+          { code: "2.47", secAr: "3) الكونتاكتورات والريليهات واختيار حماية المحرك", secEn: "3) Contactors, Relays & Motor Protection Sizing", ar: "خطوات تصميم واختيار كابل مضخة مياه ثلاثية الأوجه", en: "Cable Sizing Steps for a 3-Phase Water Pump", imgFile: "elec-47-pump-cable-sizing-steps.jpg", noteAr: "بيانات اللوحة الاسمية وحساب التيار والمقاطع وعوامل التصحيح وهبوط الجهد واختيار القاطع والكابل وفق IEC 60364، مع قائمة المراجعة النهائية.", noteEn: "Nameplate data, current, derating factors, voltage drop, breaker and cable selection per IEC 60364, with a final design checklist." },
+          { code: "2.48", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "11 جهازاً للحماية الكهربائية: الأنواع والوظائف والتطبيقات", en: "11 Electrical Protection Devices: Types, Functions & Applications", imgFile: "elec-48-protection-devices-11.jpg", noteAr: "لوحة مرجعية تغطي لماذا الحماية مهمة، والقواطع MCB وMCCB وACB، والفيوزات، وقواطع التسرب RCD/RCCB، وحماية الصواعق، وحماية الحمل الزائد، ومعايير الاختيار.", noteEn: "Reference plate on why protection matters, MCB, MCCB, ACB, fuses, RCD/RCCB, surge protection, overload relays and selection criteria." },
+          { code: "2.49", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "القواطع الكهربائية: الأنواع والأقطاب والتطبيقات", en: "Circuit Breakers: Types, Poles & Applications", imgFile: "elec-49-circuit-breakers-types.jpg", noteAr: "المقارنة بين MCB وMCCB وACB وقاطع حماية المحرك من حيث النطاق والاستخدام، وأنواع الأقطاب 1P و2P و3P و4P، ومنحنيات التفعيل B وC وD.", noteEn: "Comparison of MCB, MCCB, ACB and motor-protection breakers by range and use, pole configurations (1P to 4P) and tripping curves B, C and D." },
+          { code: "2.50", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "آلية الفصل المغناطيسي في القاطع", en: "Breaker Magnetic Trip Mechanism", imgFile: "elec-50-breaker-magnetic-trip.jpg", noteAr: "ثلاث مراحل: تشغيل طبيعي، ثم تيار قصر عالٍ يولد مجالاً قوياً في الملف، ثم تحرك المرساة وفتح الملامسات فوراً؛ والفصل اللحظي يحمي من القصر بينما يحمي العنصر الحراري من الحمل الزائد.", noteEn: "Three stages: normal operation, high short-circuit current producing a strong coil field, then the armature trips the latch and opens the contacts instantly; the magnetic element covers short circuits while the thermal element covers overloads." },
+          { code: "2.51", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "أنواع الفيوزات الأكثر استخداماً", en: "Types of Fuses Most Commonly Used", imgFile: "elec-51-fuses-types.jpg", noteAr: "الفيوز الزجاجي والسيراميك وSMD والسيارات والحراري والتأخير الزمني والمتجدد PTC وفيوزات القدرة العالية، مع الأحجام النموذجية واستخدام كل نوع.", noteEn: "Glass, ceramic, SMD, automotive, thermal, time-delay, resettable PTC and high-power fuses with typical sizes and uses." },
+          { code: "2.52", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "لماذا قاطع RCD مكتوب عليه 30mA وليس 30A؟", en: "Why an RCD Is Rated 30 mA, Not 30 A", imgFile: "elec-52-rcd-30ma-explained.jpg", noteAr: "يحمي الأشخاص من الصعق الكهربائي بكشف فرق التيار بين الفاز والنيوترال؛ الرقم 30mA هو حساسية التسرب وليس تيار الحمل، ويختلف عن MCB الذي يحمي الكابل من الحمل الزائد والقصر.", noteEn: "An RCD protects people by sensing the difference between phase and neutral current; 30 mA is the leakage sensitivity, not the load current, and differs from an MCB that protects cables from overload and short circuit." },
+          { code: "2.53", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "جهاز الحماية من زيادة الجهد المفاجئ SPD", en: "Surge Protective Device (SPD)", imgFile: "elec-53-spd-surge-protection.jpg", noteAr: "مبدأ عمل SPD وأنواعه (Type 1 وType 2 وType 3) وأماكن تركيبه في اللوحات وجدول اختيار الأنواع حسب المنطقة وطول الأسلاك.", noteEn: "How SPDs work, their types (Type 1, 2 and 3), where to install them in panels, and a table for choosing by zone and lead length." },
+          { code: "2.54", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "الحماية التفاضلية ANSI 87", en: "Differential Protection (ANSI 87)", imgFile: "elec-54-differential-protection-87.jpg", noteAr: "مقارنة تيار الدخول والخروج عند طرفي العنصر المحمي: لا فصل في الحالة الطبيعية أو العطل الخارجي، وفصل عند عطل داخلي؛ وتطبيقاتها في المحولات والقضبان والمولدات والمحركات.", noteEn: "Compares incoming and outgoing currents on both sides of the protected element: no trip for normal or external fault conditions, trip for an internal fault; used on transformers, busbars, generators and motors." },
+          { code: "2.55", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "حماية الجهد المتوسط 50/51 مقابل 50N/51N", en: "MV Protection 50/51 vs 50N/51N", imgFile: "elec-55-mv-protection-50-51.jpg", noteAr: "الفرق بين حماية التيار الزائد للأوجه (50 لحظي و51 زمني عكسي) وحماية الأعطال الأرضية (50N/51N)، ومنحنيات الزمن العكسي ونقاط الضبط وتنسيقها مع باقي الحمايات.", noteEn: "Difference between phase overcurrent (50 instantaneous, 51 inverse-time) and earth-fault protection (50N/51N), with inverse-time curves, settings and coordination." },
+          { code: "2.56", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "لماذا يجب ألا تُترك ثانوية CT مفتوحة؟", en: "Why a CT Secondary Must Never Be Open", imgFile: "elec-56-ct-secondary-open-danger.jpg", noteAr: "في التشغيل الطبيعي يمر تيار الثانوية في العبء فيلغي معظم الفيض؛ وعند فتح الدائرة يرتفع الفيض ويتولد جهد عالٍ خطير على الثانوية، لذلك تُقصر أطراف CT قبل أي فصل أو اختبار.", noteEn: "In normal operation the secondary current flows through the burden and cancels most of the flux; with an open circuit the flux rises and dangerous high voltage appears, so CT terminals are shorted before any disconnection or test." },
+          { code: "2.57", secAr: "4) أجهزة الحماية والقواطع والصواعق", secEn: "4) Protection Devices, Breakers & Surge Protection", ar: "اختبار الحقن الابتدائي Primary Injection", en: "Primary Current Injection Test Notes", imgFile: "elec-57-primary-injection-test-notes.jpg", noteAr: "حقن تيار ابتدائي عبر الأطراف P1-P2 للتحقق من نسبة التحويل وقطبية CT ومسار الإشارة حتى الريلاي، مع فحص زاوية الطور وتوصيلات الثانوي.", noteEn: "Injecting primary current through P1-P2 to verify CT ratio, polarity and the signal path to the relay, with phase angle and secondary wiring checks." },
+          { code: "2.58", secAr: "5) التأريض والربط", secEn: "5) Earthing & Bonding", ar: "أنظمة التأريض TN-S وTN-C-S وTT وIT", en: "Earthing Systems TN-S, TN-C-S, TT & IT", imgFile: "elec-58-earthing-systems-tns-tncs-tt-it.jpg", noteAr: "الحرفان الأول والثاني يحددان علاقة المصدر بالأرض وعلاقة جسم الجهاز بالأرض، وأمثلة كل نظام وملاحظة أن الاختيار يتبع كود الموقع ومتطلبات المشروع (IEC 60364).", noteEn: "The first and second letters define the source-to-earth and equipment-to-earth relationships, with examples of each system and a note that selection follows the site code and project requirements (IEC 60364)." },
+          { code: "2.59", secAr: "5) التأريض والربط", secEn: "5) Earthing & Bonding", ar: "الفرق بين التأريض PE والربط المتساوي الجهد", en: "Earthing (PE) vs Equipotential Bonding", imgFile: "elec-59-earthing-vs-equipotential-bonding.jpg", noteAr: "مسار التأريض PE يصرف تيار العطل إلى الأرض، بينما الربط يجعل الأجزاء المعدنية المكشوفة على نفس الجهد لتقليل خطر الصعق؛ مع رسم لمحرك وصندوق توصيل.", noteEn: "The PE path carries fault current to earth, while bonding keeps exposed metal parts at the same potential to reduce shock risk, shown on a motor and terminal box." },
+          { code: "2.60", secAr: "5) التأريض والربط", secEn: "5) Earthing & Bonding", ar: "كابل التأريض وكابل الربط: الفرق والتوصيل", en: "Earthing Cable vs Bonding Cable", imgFile: "elec-60-earth-cable-vs-bond-cable.jpg", noteAr: "كابل التأريض يوصل الأطراف داخل صندوق توصيل المحرك لتصريف الأعطال الداخلية، وكابل الربط يوصل جسم المحرك الخارجي بالنظام المعدني؛ جدول مقارنة الغرض والمكان والوظيفة.", noteEn: "The earthing cable connects inside the motor terminal box for internal faults while the bonding cable ties the outside of the motor to the metallic system, with a purpose/location/function comparison table." },
+          { code: "2.61", secAr: "5) التأريض والربط", secEn: "5) Earthing & Bonding", ar: "توصيل موصلات الربط PBC للمعدات على التوازي", en: "Connecting PBC Bonding Conductors in Parallel", imgFile: "elec-61-bonding-pbc-parallel-connection.jpg", noteAr: "التوصيل على التوالي خطأ لأن فصل أحد الموصلات يقطع التأريض عن بقية المعدات؛ الصحيح توصيل كل موصل بقضيب الأرض على التوازي (شكل 4.28) باللون الأصفر/الأخضر.", noteEn: "Series (daisy-chain) bonding is wrong because losing one link removes earthing from the rest; the correct method connects each conductor to the earth bar in parallel (Fig. 4.28), in yellow/green." },
+          { code: "2.62", secAr: "5) التأريض والربط", secEn: "5) Earthing & Bonding", ar: "كيفية تأريض محطة تحويل 132/33 ك.ف", en: "Earthing a 132/33 kV Substation", imgFile: "elec-62-substation-earthing-132-33kv.jpg", noteAr: "أسباب التأريض (حماية الأرواح والمعدات وتصريف تيارات العطل واستقرار الجهد)، ومكونات الشبكة: أقطاب نحاسية بقطر 16 مم وموصل رئيسي وشبكة أرضية وموصلات ربط وحفر اختبار، وتفاصيل تركيب القطب (قضيب بطول نحو 2.4 إلى 3 م) وخطوات التنفيذ وأهم المواصفات الدولية (IEC).", noteEn: "Why earth (protect life and equipment, discharge fault current, stabilise voltage), grid components (16 mm copper rods, main conductor, ground grid, bonding connectors, test pit), rod installation details (rod about 2.4 to 3 m long), execution steps and key international standards (IEC)." },
+          { code: "2.63", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "أنواع الخطوط ثلاثية الأوجه: نجمة Star ودلتا Delta", en: "Three-Phase Connections: Star vs Delta", imgFile: "elec-63-three-phase-star-delta-connections.jpg", noteAr: "مقارنة الجهد والتيار في التوصيلتين: في النجمة جهد الخط = √3 × جهد الفاز وتيار الخط = تيار الفاز، وفي الدلتا العكس، ومتى تُستخدم كل واحدة.", noteEn: "Voltage and current in each connection: in star line voltage = sqrt(3) x phase voltage with equal currents, in delta the reverse, and where each is used." },
+          { code: "2.64", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "معادلات المحولات الأساسية", en: "Transformer Formulas", imgFile: "elec-64-transformer-formulas.jpg", noteAr: "نسبة اللفات والجهد لكل لفة ونسبة التيار وقدرة kVA والتيار الكامل والكفاءة وتنظيم الجهد وفقد النحاس وفقد الحديد والفقد الكلي مع رسم مبسط للمحول.", noteEn: "Turns ratio, volts per turn, current ratio, kVA rating, full-load current, efficiency, voltage regulation, copper loss, iron loss and total loss with a simple transformer sketch." },
+          { code: "2.65", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "دليل قراءة بيانات لوحة المحول الكهربائي", en: "Reading a Transformer Nameplate", imgFile: "elec-65-transformer-nameplate-reading.jpg", noteAr: "شرح عناصر اللوحة الاسمية: القدرة والجهود الابتدائية والثانوية ومجموعة التوصيل (مثل Dyn11) ونسبة المعاوقة والتبريد والوزن ونوع الزيت وسنة الصنع، ولماذا تُقرأ قبل التشغيل.", noteEn: "Explains nameplate items: rating, primary/secondary voltages, vector group (e.g. Dyn11), impedance, cooling, weight, oil type and year, and why to read it before energising." },
+          { code: "2.66", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "محول القدرة: التركيب والاختبار وضبط الجودة", en: "Power Transformer: Installation, Testing & QA/QC", imgFile: "elec-66-power-transformer-overview.jpg", noteAr: "لوحة شاملة تغطي المكونات الرئيسية والتركيب والاختبار والتشغيل وقائمة فحص الجودة والمعايير المطبقة والأعطال الشائعة وأفضل الممارسات.", noteEn: "Overview of main components, installation, testing and commissioning, QA/QC checklist, applicable standards, common faults and best practices." },
+          { code: "2.67", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "المحولات المساعدة في محطات 33 ك.ف", en: "Auxiliary Transformers in 33 kV Substations", imgFile: "elec-67-auxiliary-transformers-substation.jpg", noteAr: "تغذي أحمال المحطة الداخلية عبر لوحة ACDB بجهد 0.4/0.23 ك.ف: مراوح ومضخات التبريد والإضاءة والتحكم والحماية وشواحن البطاريات وSCADA. مصادرها: السبار 33 ك.ف، أو الجانب المنخفض للمحول الرئيسي، أو مولد ديزل احتياطي، ويُستخدم محولان TR-1 وTR-2 مع ATS لضمان الاستمرارية.", noteEn: "Feed station service loads through the 0.4/0.23 kV ACDB: cooling fans and oil pumps, lighting, control and protection, battery chargers and SCADA. Sources: the 33 kV busbar, the LV side of the main transformer or a standby diesel generator, with two transformers (TR-1, TR-2) and an ATS for continuity." },
+          { code: "2.68", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "مثال تطبيقي: تيار الحمل وتيار القصر واختيار الكابل لمحول 1500 kVA", en: "Worked Example: Load & Short-Circuit Current for a 1500 kVA Transformer", imgFile: "elec-68-transformer-feeder-calculation-example.jpg", noteAr: "خطوات حساب تيار الحمل وتيار القصر عند اللوحة الرئيسية والمعاوقة الكلية، واختيار الكابل (مثل 4×240 مم²) وقاطع الحماية بقدرة قطع مناسبة.", noteEn: "Steps to calculate load current, short-circuit current at the main panel, total impedance, then select the cable (e.g. 4x240 mm2) and a breaker with a suitable breaking capacity." },
+          { code: "2.69", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "المحول المعلق على عمود: المكونات والتوصيل", en: "Pole-Mounted Transformer: Components & Connection", imgFile: "elec-69-pole-mounted-transformer.jpg", noteAr: "رسم تفصيلي لمحول على عمود يوضح العوازل وفيوزات القطع والكابلات والتأريض وجدول المواد وتوصيلة المحول، مع الارتفاعات والمسافات الآمنة.", noteEn: "Detailed drawing of a pole-mounted transformer showing insulators, drop-out fuses, cables, earthing, bill of materials and connection, with heights and safe clearances." },
+          { code: "2.70", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "أقسام لوحة الجهد المتوسط", en: "MV Switchgear Compartments", imgFile: "elec-70-mv-switchgear-compartments.jpg", noteAr: "تقسيم الخلية إلى مقصورة التحكم LV ومقصورة القضبان Busbar ومقصورة القاطع CB ومقصورة الكابلات، لتحقيق العزل والأمان وسهولة الصيانة.", noteEn: "A cubicle is divided into LV compartment, busbar compartment, CB compartment and cable compartment for isolation, safety and easy maintenance." },
+          { code: "2.71", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "قاطع التفريغ VCB", en: "Vacuum Circuit Breaker (VCB)", imgFile: "elec-71-vcb-vacuum-circuit-breaker.jpg", noteAr: "قاطع جهد متوسط يطفئ القوس داخل غرفة تفريغ؛ يتميز بعمر طويل وصيانة قليلة، ويُركب على عربة سحب داخل خلية الجهد المتوسط.", noteEn: "A medium-voltage breaker that extinguishes the arc inside a vacuum interrupter, with long life and low maintenance, mounted on a withdrawable truck in the MV cubicle." },
+          { code: "2.72", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "أساس خرساني لوحدة RMU في شبكة التوزيع الأرضية", en: "RMU Concrete Foundation in Underground Distribution", imgFile: "elec-72-rmu-concrete-foundation.jpg", noteAr: "تفاصيل أساس وحدة RMU لجهد 13.8 ك.ف (3 و4 اتجاهات): الأبعاد وفتحات الكابلات والخرسانة والتأريض ونقاط الفحص في الموقع.", noteEn: "Foundation details for a 13.8 kV RMU (3-way and 4-way): dimensions, cable openings, concrete, earthing and site checkpoints." },
+          { code: "2.73", secAr: "6) المحولات والجهد المتوسط والمحطات الفرعية", secEn: "6) Transformers, Medium Voltage & Substations", ar: "نقطة الربط بين السويتش جير وشبكة التوزيع 33 ك.ف", en: "33 kV Tie Point Between Switchgear and Distribution Network", imgFile: "elec-73-mv-33kv-tie-point-link.jpg", noteAr: "نقطة الربط بين سويتش جير المحطة وشبكة التوزيع 33 ك.ف: مفتاح عزل وقاطع (VCB) ومحولات تيار وجهد وريليهات حماية وقضبان وكابلات، مع المخطط الأحادي SLD والمتطلبات (IEC 62271 وIEC 61850) واشتراطات الحماية (50/51 و50N/51N و27/59) والقياس وربط SCADA.", noteEn: "Tie point between the substation switchgear and the 33 kV distribution network: isolator, VCB, CTs, PTs, protection relays, busbars and cables, with the single-line diagram, requirements (IEC 62271, IEC 61850), protection (50/51, 50N/51N, 27/59), metering and SCADA connection." },
+          { code: "2.74", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "توصيل جهاز Tan Delta بالمحول", en: "Tan Delta Kit Connection to a Transformer", imgFile: "elec-74-tan-delta-test-kit-connection.jpg", noteAr: "توصيل مخرج الجهد العالي بعازل HV وقياس تيار العودة من طرف LV وخزان المحول مع الأرضي لتحديد الاختبار الصحيح.", noteEn: "Connecting the high-voltage output to the HV bushing, measuring return current from the LV side and tank with the ground lead selected for the correct test mode." },
+          { code: "2.75", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "اختبار Tan Delta: وضعا UST وGST", en: "Tan Delta Test: UST and GST Modes", imgFile: "elec-75-tan-delta-ust-gst-modes.jpg", noteAr: "تعريف وضعي الاختبار: UST (عينة غير مؤرضة) وGST (عينة مؤرضة) مع إمكانية استخدام Guard، وكيف يغيّر كل وضع ما يُقاس.", noteEn: "Defines the two modes: UST (ungrounded specimen test) and GST (grounded specimen test, optionally with guard) and how each changes what is measured." },
+          { code: "2.76", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "أوضاع اختبار Tan Delta", en: "Modes of Tan Delta", imgFile: "elec-76-tan-delta-test-modes-list.jpg", noteAr: "قائمة الأوضاع UST وGST-H Guard وGST-H Ground وGST-L Guard وGST-L Ground وفروق توصيل كل وضع.", noteEn: "List of modes UST, GST-H Guard, GST-H Ground, GST-L Guard, GST-L Ground and the connection differences between them." },
+          { code: "2.77", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "توصيل Tan Delta عملياً", en: "Tan Delta Connection in Practice", imgFile: "elec-77-tan-delta-connection-photo.jpg", noteAr: "صورة لإعداد الاختبار: جهاز الاختبار ولاب توب القياس وكابلات الجهد العالي والأرضي والمحول قيد الاختبار.", noteEn: "Photo of the test setup: the test set, the measurement laptop, HV and ground leads and the transformer under test." },
+          { code: "2.78", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "أساسيات Tan Delta", en: "Tan Delta Test: Fundamentals", imgFile: "elec-78-tan-delta-fundamentals.jpg", noteAr: "العلاقة بين التيار المقاوم والسعوي: tan δ = IR ÷ IC، وهو مؤشر لحالة العزل ومعامل القدرة PF، ويُقاس لأي عينة عزل.", noteEn: "Relationship between resistive and capacitive currents: tan delta = IR / IC, an indicator of insulation condition related to power factor, applicable to any insulation specimen." },
+          { code: "2.79", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "جدول أوضاع اختبار Tan Delta", en: "Tan Delta Test Modes Table", imgFile: "elec-79-tan-delta-test-modes-table.jpg", noteAr: "جدول يوضح لكل اختبار أي طرف يُغذى وأي طرف يُؤرض أو يُستخدم له Guard أو UST، وما الذي يُقاس: CH+CHL وCH وCHL.", noteEn: "Table showing, for each test, which terminal is energised, grounded, guarded or on UST and what is measured: CH+CHL, CH and CHL." },
+          { code: "2.80", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "قياس CH في اختبار Tan Delta", en: "Measuring CH", imgFile: "elec-80-tan-delta-measure-ch.jpg", noteAr: "توصيل GST-Guard لقياس سعة العازل بين ملف الجهد العالي والأرض (CH).", noteEn: "GST-Guard connection to measure capacitance between the HV winding and ground (CH)." },
+          { code: "2.81", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "قياس CH وCHL في اختبار Tan Delta", en: "Measuring CH & CHL", imgFile: "elec-81-tan-delta-measure-ch-chl.jpg", noteAr: "توصيل GST-Ground لقياس CH مضافاً إليه CHL (السعة بين الملفين)، ثم طرح CH للوصول لقيمة CHL.", noteEn: "GST-Ground connection measures CH plus CHL (inter-winding capacitance); subtracting CH gives CHL." },
+          { code: "2.82", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "قياس CHL بوضع UST", en: "Measuring CHL in UST Mode", imgFile: "elec-82-tan-delta-measure-chl-ust.jpg", noteAr: "توصيل UST لقياس السعة بين ملف الجهد العالي والمنخفض مباشرة بعد عزل الأرضي.", noteEn: "UST connection measures the inter-winding capacitance between HV and LV directly, excluding the ground path." },
+          { code: "2.83", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "حساس Megger ACP 30-1 للتفريغ الجزئي", en: "Megger ACP 30-1 Partial Discharge Sensor", imgFile: "elec-83-megger-acp-sensor.jpg", noteAr: "حساس اقتران صوتي يُستخدم مع أجهزة Megger لالتقاط إشارات التفريغ الجزئي الصادرة عن عزل المعدات؛ بيانات الحساس مكتوبة على الجسم.", noteEn: "An acoustic coupling sensor used with Megger instruments to pick up partial discharge signals from equipment insulation; sensor data is printed on the body." },
+          { code: "2.84", secAr: "7) اختبارات المحولات والتشخيص (Tan Delta والتفريغ الجزئي)", secEn: "7) Transformer Testing & Diagnostics (Tan Delta & Partial Discharge)", ar: "جهاز Megger PD Scan", en: "Megger PD Scan Device", imgFile: "elec-84-megger-pd-scan-device.jpg", noteAr: "جهاز محمول لفحص التفريغ الجزئي بوضع الاستشعار الصوتي ACP وTEV وTEV Seq، لكشف مناطق العزل الضعيفة في لوحات الجهد المتوسط والمعدات.", noteEn: "A portable partial-discharge scanner with ACP, TEV and TEV Seq modes to locate weak insulation in MV switchgear and equipment." },
+          { code: "2.85", secAr: "8) أنظمة UPS والإضاءة الطارئة", secEn: "8) UPS Systems & Emergency Lighting", ar: "ما هو UPS وأنواعه: ملاحظات مختصرة", en: "What Is a UPS and Its Types: Quick Notes", imgFile: "elec-85-ups-fundamentals-notes.jpg", noteAr: "التعريف والمكونات (المقوّم والبطارية والإنفرتر والتحويل الساكن) ومقارنة Offline وLine-Interactive وDouble Conversion من حيث الاستخدام وزمن التحويل.", noteEn: "Definition and components (rectifier, battery, inverter, static bypass) and a comparison of Offline, Line-Interactive and Double-Conversion UPS by use and transfer time." },
+          { code: "2.86", secAr: "8) أنظمة UPS والإضاءة الطارئة", secEn: "8) UPS Systems & Emergency Lighting", ar: "الإضاءة الطارئة: الـ CBS يعرف منين إن الدائرة فصلت؟", en: "Emergency Lighting: How the CBS Detects a Failed Circuit", imgFile: "elec-86-cbs-loop-failsafe.jpg", noteAr: "نظام البطاريات المركزي CBS: ريلاي في لوحة الإنارة LDB يعمل كحلقة مراقبة تعود إلى الـ CBS. للحلقة ثلاث حالات: طبيعي، وفصل دائرة الإنارة، وقطع كابل الإشارة، وتُصمم الحلقة بحيث تفتح عند أي عطل فتشتغل كشافات الطوارئ (Fail-Safe). تُراقَب الدوائر التي تغذي كشافات الطوارئ، وتجوز مراقبة أكثر من دائرة على نفس الحلقة، ولا تكفي مراقبة مدخل اللوحة وحده.", noteEn: "Central battery system (CBS): a relay in the lighting board (LDB) forms a monitoring loop back to the CBS. The loop has three states: normal, lighting circuit tripped and signal cable cut, and is designed to open on any fault so the emergency luminaires turn on (fail-safe). Circuits feeding emergency luminaires are monitored, several can share one loop, and monitoring only the board incomer is not enough." },
+          { code: "2.87", secAr: "8) أنظمة UPS والإضاءة الطارئة", secEn: "8) UPS Systems & Emergency Lighting", ar: "انقطاع الكهرباء على الرايزر: ماذا يحدث للبطارية؟", en: "Mains Failure on a Riser: What the Battery Does", imgFile: "elec-87-cbs-mains-riser-failure.jpg", noteAr: "ثلاث حالات: انقطاع الكهرباء عن لوحة الـ CBS فتتحمل البطارية الحمل كله؛ وجود رايزر واحد يمر على عدة Sub-Stations على التوالي فيفقد ما بعد القطع التغذية لأن الـ Sub-Station نفسه بلا بطارية؛ ورايزر مستقل لكل Sub-Station فيقتصر العطل على واحد لكن بتكلفة كابلات أعلى.", noteEn: "Three cases: mains lost at the CBS panel so the battery carries the whole load; one riser feeding sub-stations in series so everything after a cut is lost because sub-stations have no battery; and an independent riser per sub-station so a fault affects only one, at higher cable cost." },
+          { code: "2.88", secAr: "8) أنظمة UPS والإضاءة الطارئة", secEn: "8) UPS Systems & Emergency Lighting", ar: "الحالات التي لا تدخل فيها البطارية", en: "Cases Where the Battery Does Not Engage", imgFile: "elec-88-cbs-no-battery-cases.jpg", noteAr: "كهرباء الـ CBS موجودة والكشافات تعمل على الشبكة AC دون دخول البطارية: فصل دائرة إنارة واحدة فتشتغل كشافات تلك المنطقة فقط، أو فصل لوحة إنارة دور كامل فتشتغل كشافات الدور، أو وصول إشارة حريق فتشتغل كل كشافات الطوارئ بنسبة 100% مع إلغاء أي Dimming.", noteEn: "Mains is still present at the CBS and the luminaires stay on AC: one lighting circuit tripped (only that zone turns on), a floor lighting board tripped (that floor turns on), or a fire alarm signal (all emergency luminaires at 100% and any dimming cancelled)." },
+          { code: "2.89", secAr: "8) أنظمة UPS والإضاءة الطارئة", secEn: "8) UPS Systems & Emergency Lighting", ar: "سيناريوهات التشغيل: متى تعمل البطارية فعلياً؟", en: "Operating Scenarios: When Does the Battery Run?", imgFile: "elec-89-cbs-operating-scenarios.jpg", noteAr: "فصل دائرة الإنارة ويعمل كشافات المنطقة على AC، وإنذار الحريق ويعمل الكل 100% على AC، وفقد الشبكة عند الـ CBS فيعمل الكل على البطارية (DC أو إنفرتر AC)، وعودة الكهرباء برجوع تلقائي وإعادة شحن البطارية. الأولوية: 1) إنذار الحريق 2) استشعار الشبكة 3) التحكم في الإضاءة.", noteEn: "Lighting circuit tripped (zone luminaires on AC), fire alarm (all on at 100% on AC), mains lost at the CBS (all on battery, DC or inverter AC) and power restored (automatic return and battery recharge). Priority: 1) fire alarm 2) mains sensing 3) lighting control." },
+          { code: "2.90", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "مكونات التمديدات الكهربائية: دليل مرجعي مصور", en: "Electrical Installation Components: Illustrated Reference", imgFile: "elec-90-electrical-components-reference.jpg", noteAr: "رسم تجميعي للمفاتيح والمقابس واللوحات والقواطع والكابلات والمواسير والعلب والوصلات الصناعية وغيرها، مع جدول أرقام الاستخدام.", noteEn: "Composite sketch of switches, sockets, boards, breakers, cables, conduits, boxes and industrial connectors with a quick-use table." },
+          { code: "2.91", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "لوحة توزيع فرعية رئيسية SMDB: المكونات والتوصيل", en: "SMDB Board: Components & Connection", imgFile: "elec-91-smdb-board-layout.jpg", noteAr: "تعريف القاطع الرئيسي MCCB وقضيب الأرض وقضيب التعادل، ولوحات التوزيع النهائية DB وصندوق التحكم الصناعي وتوصيل الأرضي.", noteEn: "Identifies the main MCCB, earth bar, neutral bar, final DBs, industrial control box and earth connection." },
+          { code: "2.92", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "توصيل عداد أحادي الوجه ولوحة التوزيع", en: "Single-Phase Meter & Distribution Board Wiring", imgFile: "elec-92-single-phase-meter-board-wiring.jpg", noteAr: "الخدمة الداخلة أحادية الوجه 230 فولت إلى عداد الطاقة (5–30 أمبير) ثم القاطع الرئيسي MCB 32 أمبير، ثم RCCB بحساسية 30 ملي أمبير وقدرة 40 أمبير، وقواطع الدوائر الفرعية 16 أمبير، وقضبان النيوترال المشترك والأرضي حتى الأحمال.", noteEn: "230 V single-phase service entry to the kWh meter (5-30 A), the 32 A main MCB, a 40 A / 30 mA RCCB, 16 A branch MCBs, and common neutral and earth bars through to the loads." },
+          { code: "2.93", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "ثلاث مصطلحات مش زي بعض: Hardwired وPlug-in وIsolator", en: "Hardwired vs Plug-in vs Isolator", imgFile: "elec-93-hardwired-plug-in-isolator.jpg", noteAr: "Hardwired: توصيل مباشر بالكابلات داخل الترمينال (لوحات MDB/SMDB والمواتير ووحدات التكييف الكبيرة). Plug-in: توصيل بقابس وسوكت (أجهزة الكمبيوتر وبعض UPS الصغيرة). Isolator: مفتاح فصل وعزل لحماية فرق الصيانة وليس طريقة توصيل. وقد يكون الجهاز Hardwired وعليه Isolator في الوقت نفسه.", noteEn: "Hardwired: direct cable termination (MDB/SMDB boards, motors, large HVAC units). Plug-in: plug and socket (computers, small UPS). Isolator: a disconnecting and isolating switch for maintenance safety, not a connection method; a device can be hardwired and also have an isolator." },
+          { code: "2.94", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "كيف تقيس جهد التيار المستمر DC بالملتيميتر", en: "How to Measure DC Voltage with a Multimeter", imgFile: "elec-94-measure-dc-voltage-multimeter.jpg", noteAr: "خطوات القياس وضبط المقياس على V DC ووضع المجسات الأحمر والأسود، وقراءة النتائج ومعنى القيم السالبة، مع إرشادات الأمان.", noteEn: "Measurement steps: select DC volts, place red and black probes, interpret results including negative values, with safety tips." },
+          { code: "2.95", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "عدة الكهربائي وأدوات الاختبار", en: "Electrician Tools & Testing Equipment", imgFile: "elec-95-electrician-tools-checklist.jpg", noteAr: "الملتيميتر وكلامب ميتر وميجر وكاشف الجهد والمفكات المعزولة والزرادية وقاطع الكابلات وكاوية اللحام ومقياس مقاومة الأرضي وغيرها.", noteEn: "Digital multimeter, clamp meter, insulation tester, voltage detector, insulated screwdrivers, pliers, cable cutter, soldering iron, earth tester and more." },
+          { code: "2.96", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "أهم الاختصارات والمصطلحات الكهربائية", en: "Key Electrical Abbreviations & Terms", imgFile: "elec-96-electrical-abbreviations-guide.jpg", noteAr: "جدول اختصارات الكهرباء العامة والحماية والفصل والقدرة والطاقة والمحولات والمحطات (AC وDC وMCB وACB وRCD وkVA وCT وPT وUPS...).", noteEn: "Table of abbreviations for general electrical, protection and switching, power and energy, and transformers and substations (AC, DC, MCB, ACB, RCD, kVA, CT, PT, UPS, ...)." },
+          { code: "2.97", secAr: "9) التركيبات والأدوات والمراجع السريعة", secEn: "9) Installations, Tools & Quick References", ar: "الأكواد الكهربائية في المملكة العربية السعودية", en: "Electrical Codes in Saudi Arabia", imgFile: "elec-97-ksa-electrical-codes.jpg", noteAr: "SBC 401 للكود الكهربائي (التمديدات واللوحات والتأريض والحماية)، وSBC 801 لحماية الحريق (الإنذار وإنارة الطوارئ ولوحات الخروج)، وSBC 601/602 لترشيد الطاقة، وSEC DPS لتخطيط التوزيع، وSEC SDMS لمواصفات المواد، وSASO/IEC لمعايير المنتجات.", noteEn: "SBC 401 electrical code (wiring, panels, earthing and protection), SBC 801 fire protection (alarm, emergency lighting and exit signs), SBC 601/602 energy conservation, SEC DPS distribution planning, SEC SDMS materials specifications, and SASO/IEC product standards." }
         ]
       },
       {
         id: 3, group: "hard",
-        titleAr: "3. السباكة والمياه", titleEn: "3. Plumbing & Water",
+        titleAr: "3. المياه والسباكة", titleEn: "3. Water & Plumbing",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 2 س 30 د (60 درساً)", durationEn: "~2h 30m (60 lessons)",
+        durationAr: "حوالي 4 س 25 د (80 درساً)", durationEn: "~4h 25m (80 lessons)",
         learnAr: [
           "أساسيات السباكة والمصطلحات والرموز وقراءة المخططات",
           "مواد المواسير والوصلات والمحابس والمضخات وترميز الألوان",
           "حسابات الاحتياج المائي وسعات الخزانات والمضخات وأقطار المواسير",
           "تصميم شبكات التغذية والماء الساخن والصرف والتهوية وتصريف الأمطار",
           "تصميم محطات STP وWTP وتجميع مياه الأمطار",
-          "رسومات السباكة التنفيذية: Shop وIsometric وRiser وغرف الخزانات والتنسيق بين الخدمات"
+          "رسومات السباكة التنفيذية: Shop وIsometric وRiser وغرف الخزانات والتنسيق بين الخدمات",
+          "تصميم وتنفيذ حمامات السباحة: الهيدروليكا والترشيح والمضخات والمواسير والمعالجة الكيميائية والتسخين والتشغيل",
+          "محطات التناضح العكسي RO: المبدأ والأغشية والتصميم والتشغيل والصيانة والتنظيف",
+          "معالجة مياه التكييف للدوائر المغلقة والمفتوحة (أبراج التبريد والمياه المبردة والساخنة)"
         ],
         learnEn: [
           "Plumbing fundamentals, terminology, symbols and reading drawings",
@@ -2279,7 +2437,10 @@
           "Water demand, tank and pump sizing, and pipe diameters",
           "Designing supply, hot water, drainage, venting and stormwater systems",
           "STP and WTP design and rainwater harvesting",
-          "Execution drawings: shop, isometric, riser, tank-room and coordination drawings"
+          "Execution drawings: shop, isometric, riser, tank-room and coordination drawings",
+          "Swimming pool MEP: hydraulics, filtration, pumps, piping, chemical dosing, heating and commissioning",
+          "Reverse Osmosis (RO) plants: principle, membranes, design, operation, maintenance and cleaning",
+          "HVAC water treatment for closed and open loops (cooling towers, chilled and hot water)"
         ],
         coverImg: "sigma-hard-services.webp",
         lessons: [
@@ -2325,24 +2486,44 @@
           { code: "3.53", secAr: "2) تغذية المياه: المياه النظيفة (الاحتياج والمضخات والمواسير)", secEn: "2) Water Supply: Clean Water (Demand, Pumps & Pipes)", ar: "تصميم تغذية مبنى شاهق: مثال محسوب", en: "High-Rise Water Supply: Worked Design Example", imgFile: "plumb-53-high-rise-design-example.jpg", noteAr: "مبنى سكني G+20 بارتفاع 64 م و400 نسمة. الاحتياج 135 لتر/فرد/يوم = 54 م³/يوم، معامل الذروة 1.8، فتدفق التصميم 10.93 م³/ساعة. الخزان العلوي نحو ثلث الاستهلاك اليومي = 18 م³ (يُعتمد 20 م³). رأس المضخة TDH = 64 + 12 + 10 = 86 م، بمضختين (واحدة تعمل وأخرى احتياط). قطر الرايزر 50.7 مم فيُعتمد 65 مم. ضغط أعلى دور 6.28 - 1.2 = 5.08 بار وهو كافٍ، وتحتاج الأدوار السفلى PRV. تذكر اللوحة 4.07 كيلوواط، والحساب المباشر بكفاءة 65% يعطي نحو 3.94، وفي الحالتين يُختار 5.5.", noteEn: "Residential G+20 building, 64 m high, 400 occupants. Demand 135 L/person/day = 54 m3/day, peak factor 1.8, design flow 10.93 m3/h. Roof tank about one third of daily use = 18 m3 (20 m3 adopted). Pump head TDH = 64 + 12 + 10 = 86 m with two pumps (one duty, one standby). Riser diameter 50.7 mm, so 65 mm adopted. Top-floor pressure 6.28 - 1.2 = 5.08 bar is adequate; lower floors need a PRV. The sheet gives 4.07 kW; a direct calculation at 65% efficiency gives about 3.94, and 5.5 is selected either way." },
           { code: "3.54", secAr: "2) تغذية المياه: المياه النظيفة (الاحتياج والمضخات والمواسير)", secEn: "2) Water Supply: Clean Water (Demand, Pumps & Pipes)", ar: "تركيب عملي لمضخة رفع صغيرة مع متحكم ضغط", en: "Field Installation of a Small Booster Pump", imgFile: "plumb-54-booster-pump-field-install.jpg", noteAr: "صورة ميدانية: مواسير PPR، محبس عزل قبل المضخة وآخر بعدها، وصلات يونيون نحاسية تسهّل الفك، مضخة أفقية متعددة المراحل، ومتحكم ضغط أوتوماتيكي يشغّل المضخة ويوقفها ويحميها من الجريان الجاف مع مؤشرات التشغيل والعطل وزر إعادة التشغيل، وغطاء تهوية. تأكد من تثبيت المواسير ومن التأريض ومن عدم تسرب الوصلات.", noteEn: "Field photo: PPR piping, an isolation valve before and after the pump, brass unions for easy removal, a horizontal multistage pump and an automatic pressure controller that starts and stops the pump and protects it from dry running, with power, pump-on and failure lights and a restart button, plus a vent cap. Check pipe supports, earthing and leak-free joints." },
           { code: "3.55", secAr: "2) تغذية المياه: المياه النظيفة (الاحتياج والمضخات والمواسير)", secEn: "2) Water Supply: Clean Water (Demand, Pumps & Pipes)", ar: "حدود وصيغ تصميم المواسير والخزانات", en: "Pipe & Tank Design Limits and Formulas", imgFile: "plumb-55-pipe-sizing-tank-formulas.jpg", noteAr: "السرعات الموصى بها: مياه باردة 1.0-2.0 م/ث (حد أقصى 3.0)، ساخنة 0.6-1.5، رش مبلل 1.0-3.0 (حد أقصى 5.0). ضغط متبقٍ أدنى: حوض وحنفية ومطبخ 100 كيلوباسكال، ودش 150. معامل هازن-ويليامز C: نحاس 130-140، ستانلس 140، PPR وCPVC وHDPE وuPVC 150، حديد مطيل 130. الصيغ: Q = A × V، V = Q ÷ A، P = ρgh، فقد الاحتكاك بهازن-ويليامز أو دارسي، وTDH = hs + hf + he + hr. الخزانات: السعة = الاحتياج اليومي × مدة التخزين (1-3 أيام)، حاجز حر 150 مم على الأقل، وفتحة تهوية 25-75 مم. القيم من مراجع IPC وUPC وBS EN 806 وتُراجع على الكود المعتمد.", noteEn: "Recommended velocities: cold water 1.0-2.0 m/s (max 3.0), hot 0.6-1.5, wet sprinkler 1.0-3.0 (max 5.0). Minimum residual pressure: basin, tap and kitchen 100 kPa, shower 150. Hazen-Williams C: copper 130-140, stainless 140, PPR, CPVC, HDPE and uPVC 150, ductile iron 130. Formulas: Q = A x V, V = Q / A, P = rho g h, friction loss by Hazen-Williams or Darcy, TDH = hs + hf + he + hr. Tanks: capacity = daily demand x storage days (1-3), freeboard at least 150 mm, vent 25-75 mm. Values follow IPC, UPC and BS EN 806; verify against the adopted code." },
-          { code: "3.9", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "سلسلة ملاحظات السباكة 9: الصرف الصحي", en: "Plumbing Notes 9: Sanitary & Drainage System", imgFile: "plumb-notes-09.jpg", noteAr: "المياه السوداء والرمادية، الأدوات الصحية، مواد مواسير الصرف، مصيدة الشحوم، خزان التحليل، تصريف الأمطار، منع الرجوع، ونقاط الميل والتهوية.", noteEn: "Black and grey water, fixtures, drainage pipe materials, grease trap, septic tank, rainwater drainage, backflow prevention, slope and venting points." },
-          { code: "3.20", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم وحسابات السباكة 6: تصميم الصرف وحساباته", en: "Plumbing Design 6: Drainage Design & Calculations", imgFile: "plumb-design-06.jpg", noteAr: "أنواع أنظمة الصرف (صحي ومطر)، مواد مواسير الصرف (uPVC وPVC وHDPE والحديد الزهر)، الميول ووحدات التركيبات.", noteEn: "Drainage system types (sanitary and storm), drainage pipe materials (uPVC, PVC, HDPE, cast iron), slopes and fixture units." },
-          { code: "3.21", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم وحسابات السباكة 7: أنظمة الصرف والتهوية (SWV)", en: "Plumbing Design 7: Soil, Waste & Vent Systems", imgFile: "plumb-design-07.jpg", noteAr: "نظام العمود الواحد ونظام الماسورتين، مواسير الصرف والتهوية، وحماية ختم المصيدة (Trap Seal) من السحب.", noteEn: "Single-stack and two-pipe systems, soil/waste/vent pipes, and protecting trap seals from siphonage." },
-          { code: "3.25", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 1: أساسيات نظام الصرف", en: "Drainage Design 1: Drainage System Fundamentals", imgFile: "plumb-drain-01.jpg", noteAr: "وظيفة نظام الصرف في تجميع مياه الصرف والأمطار والتخلص منها بأمان، والأدوات الصحية والمصائد وساقط الأرضية (Floor Drain).", noteEn: "Role of the drainage system in collecting and disposing of wastewater and rainwater safely; fixtures, traps and floor drains." },
-          { code: "3.26", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 2: أنظمة مواسير الصرف (Soil & Waste)", en: "Drainage Design 2: Soil & Waste Pipe Systems", imgFile: "plumb-drain-02.jpg", noteAr: "مواسير الصرف الصحي ومياه الغسيل من الأدوات (Lavatory وWC وShower) وأعمدة الـ Soil Stack وأسس التصميم الصحي.", noteEn: "Soil and waste pipes serving fixtures (lavatory, WC, shower), soil stacks and hygienic design principles." },
-          { code: "3.27", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 3: حساب ميل المواسير", en: "Drainage Design 3: Pipe Slope Calculation", imgFile: "plumb-drain-03.jpg", noteAr: "أهمية ميل المواسير لتدفق ذاتي وتجنب الانسداد، ومثال ميل 1 في 50 بين غرف التفتيش، وربط الميل بالقطر والسرعة.", noteEn: "Why slope matters for self-cleansing flow and avoiding blockage; a 1-in-50 slope example between manholes, linking slope to diameter and velocity." },
-          { code: "3.28", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 4: حساب وحدات التركيبات (FU)", en: "Drainage Design 4: Fixture Unit Calculation", imgFile: "plumb-drain-04.jpg", noteAr: "وحدة التركيبات للتعبير عن حمل الصرف: WC = 4 وحدات، Urinal = 2، Lavatory = 1، Shower = 2، وتستخدم لتحديد أقطار المواسير والأعمدة.", noteEn: "Fixture units express drainage load: WC = 4 FU, urinal = 2, lavatory = 1, shower = 2; used to size drains and stacks." },
-          { code: "3.29", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 5: تحديد قطر عمود الصرف (Stack)", en: "Drainage Design 5: Stack Pipe Sizing", imgFile: "plumb-drain-05.jpg", noteAr: "عمود الصرف الرأسي الذي يستقبل من طوابق متعددة وتحديد قطره حسب مجموع وحدات التركيبات والتهوية المرتبطة به.", noteEn: "The vertical stack receiving flow from several floors and its sizing from total fixture units and associated venting." },
-          { code: "3.30", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 6: تصميم مواسير التهوية (Vent)", en: "Drainage Design 6: Vent Pipe Design", imgFile: "plumb-drain-06.jpg", noteAr: "ماسورة التهوية للسماح بدخول الهواء ومنع سحب ختم الماء في المصائد، وحد أدنى للقطر 50 مم، وتمديدها فوق السطح.", noteEn: "Vent pipes admit air and prevent trap siphonage; minimum diameter 50 mm, extended above the roof." },
-          { code: "3.31", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 7: غرف التفتيش والمانهول", en: "Drainage Design 7: Manhole & Inspection Chamber", imgFile: "plumb-drain-07.jpg", noteAr: "غرف التفتيش والمانهول للفحص والتنظيف والصيانة، ومواقعها عند تغيّر الاتجاه والميل والتقاطعات وعمقها وغطاؤها.", noteEn: "Manholes and inspection chambers for inspection, cleaning and maintenance, located at changes of direction, slope and junctions, with depth and cover details." },
-          { code: "3.32", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "تصميم الصرف الصحي 8: تصميم تصريف مياه الأمطار", en: "Drainage Design 8: Stormwater Drainage Design", imgFile: "plumb-drain-08.jpg", noteAr: "تجميع مياه الأمطار من الأسطح والطرق والمساحات المفتوحة، وملحقاتها (Catch Basin وGrating) ومخطط تصريف نموذجي.", noteEn: "Collecting rainwater from roofs, roads and open areas, with catch basins, gratings and a typical stormwater layout." },
-          { code: "3.56", secAr: "3) تغذية المياه: مياه الصرف والأمطار", secEn: "3) Water Supply: Sewage & Storm Water", ar: "مقارنة شبكة المياه وشبكة الصرف الصحي", en: "Water Network vs Sanitary Sewer Network", imgFile: "plumb-56-water-vs-sewage-networks.jpg", noteAr: "شبكة المياه توصل مياه صالحة للشرب تحت ضغط من المصدر إلى المستهلك بخطوط نقل وتوزيع ومحابس غلق وهواء وغسيل وعدادات وخزانات ومحطات ضخ، بمواسير PVC وHDPE وDI وصلب وأعماق نحو 1-2 م. شبكة الصرف تتخلص من المياه الملوثة بالجاذبية من المستهلك إلى المحطة بخطوط رئيسية وفرعية ومطابق تفتيش وغرف محابس ومحطات رفع ومعالجة، بمواسير PVC وGRP وخرسانة وفخار وأعماق 2-6 م أو أكثر. تذكر اللوحة الكود المصري، وفي السعودية يُرجع إلى SBC وأنظمة شركة المياه الوطنية.", noteEn: "The water network delivers potable water under pressure from source to consumer through transmission and distribution lines, shut-off, air and wash-out valves, meters, tanks and pump stations, in PVC, HDPE, DI or steel at about 1-2 m depth. The sewer network removes polluted water by gravity from consumer to plant through main and branch sewers, manholes, valve chambers, lift and treatment stations, in PVC, GRP, concrete or clay at 2-6 m or deeper. The graphic cites the Egyptian code; in KSA refer to SBC and National Water Company requirements." },
-          { code: "3.57", secAr: "4) تغذية المياه: مياه الري", secEn: "4) Water Supply: Irrigation Water", ar: "مصدر المياه والإمداد في شبكات الري", en: "Water Source & Supply for Irrigation", imgFile: "plumb-57-irrigation-water-source.jpg", noteAr: "المصادر: مياه بلدية وآبار جوفية وبحيرات وخزانات ومياه صرف معالجة TSE. مراحل النظام: مأخذ، ضخ (طرد مركزي، رأسي متعدد المراحل، غاطسة، رفع بمحرك متغير السرعة)، ترشيح وحماية (شاشة ورمل وقرصي وغسيل عكسي وصمامات هواء وتخفيف ضغط)، خط رئيسي، ثم شبكة الري. جودة المياه تؤثر في العمر: الملوحة والرمال والعسر والطحالب تسبب انسداداً وتلفاً. عوامل تصميم الضخ: التدفق المطلوب، TDH، فقد المواسير، فروق المناسيب، احتياج المناطق. المراقبة: حساسات ضغط وعدادات تدفق.", noteEn: "Sources: municipal water, boreholes, lakes and tanks, and treated sewage effluent (TSE). System stages: intake, pumping (centrifugal, vertical multistage, submersible, VFD booster), filtration and protection (screen, sand, disc, backwash, air release and pressure relief valves), mainline, then the irrigation network. Water quality drives lifespan: salinity, sand, hardness and algae cause clogging and damage. Pump design factors: required flow, TDH, pipe losses, elevation changes, zone demand. Monitoring: pressure sensors and flow meters." },
-          { code: "3.58", secAr: "4) تغذية المياه: مياه الري", secEn: "4) Water Supply: Irrigation Water", ar: "قوانين تصميم شبكات الري بالتنقيط", en: "Drip Irrigation Design Formulas", imgFile: "plumb-58-irrigation-formulas-ar.jpg", noteAr: "القانون الأول: طول خط التنقيط (م) = مساحة الحوض (م²) ÷ المسافة بين خطوط التنقيط (م). القانون الثاني: تصرف الحوض (م³/ساعة) = تصرف النقاط (لتر/ساعة) × طول خط التنقيط (م) ÷ (المسافة بين النقاط (م) × 1000). تُستخدم في تحديد أقطار المواسير واختيار المضخة وتقدير الاحتياج المائي والتصميم الهيدروليكي. التصرف بوحدة لتر/ساعة والمسافات بالمتر، وهي خاصة بالري بالتنقيط.", noteEn: "Formula 1: drip line length (m) = basin area (m2) / spacing between drip lines (m). Formula 2: basin discharge (m3/h) = emitter discharge (L/h) x drip line length (m) / (emitter spacing (m) x 1000). Used to size pipes, select the pump, estimate water demand and design the hydraulics. Discharge is in L/h and distances in metres; they apply to drip irrigation only." },
-          { code: "3.59", secAr: "4) تغذية المياه: مياه الري", secEn: "4) Water Supply: Irrigation Water", ar: "تصميم ري بالتنقيط لحوض زراعي: مثال محسوب", en: "Drip Irrigation for a Planted Basin: Worked Example", imgFile: "plumb-59-drip-irrigation-design.jpg", noteAr: "حوض 5 × 10 م = 50 م² والمسافة بين الخراطيم 0.5 م، فطول الخراطيم = 50 ÷ 0.5 = 100 م. بمسافة نقاط 0.3 م وتصرف نقطة 4 لتر/ساعة: (4 × 100) ÷ (0.3 × 1000) = 400 ÷ 300 = 1.33 م³/ساعة، وهذا تصرف الري المطلوب للحوض. ملاحظات: كلما زادت المسافة بين الخراطيم قل الطول الكلي، وراعِ نوع النبات والتربة والطقس عند تحديد مدة الري، والأفضل نقاطات بتصرف 2-4 لتر/ساعة مع مراعاة ضغط التشغيل.", noteEn: "Basin 5 x 10 m = 50 m2 with 0.5 m between lines: line length = 50 / 0.5 = 100 m. With 0.3 m emitter spacing and 4 L/h per emitter: (4 x 100) / (0.3 x 1000) = 400 / 300 = 1.33 m3/h, the irrigation flow needed for the basin. Notes: wider line spacing means less total length; consider plant type, soil and weather when setting run time; emitters of 2-4 L/h are preferred, mindful of operating pressure." },
-          { code: "3.23", secAr: "5) تغذية المياه: المياه المعالجة وجودة المياه (STP وWTP)", secEn: "5) Water Supply: Treated Water & Quality (STP & WTP)", ar: "تصميم وحسابات السباكة 9: محطات STP وWTP وتجميع مياه الأمطار", en: "Plumbing Design 9: STP, WTP & Rainwater Harvesting", imgFile: "plumb-design-09.jpg", noteAr: "معالجة مياه الصرف STP ومراحل المعالجة الأولية والثانوية، بارامترات التصميم (HRT وMLSS وBOD وCOD)، وتجميع مياه الأمطار وإعادة الاستخدام.", noteEn: "Sewage treatment (primary/secondary stages), design parameters (HRT, MLSS, BOD, COD), and rainwater harvesting and reuse." },
-          { code: "3.33", secAr: "5) تغذية المياه: المياه المعالجة وجودة المياه (STP وWTP)", secEn: "5) Water Supply: Treated Water & Quality (STP & WTP)", ar: "تصميم الصرف الصحي 9: تصميم محطة معالجة الصرف STP", en: "Drainage Design 9: Sewage Treatment Plant (STP) Design", imgFile: "plumb-drain-09.jpg", noteAr: "مخطط تدفق عملية المعالجة: Screen Chamber ثم Grit Chamber ثم خزان التعادل ثم خزان التهوية ثم المروق الثانوي ثم المياه المعالجة، ومراحل المعالجة وبارامتراتها.", noteEn: "STP process flow: screen chamber, grit chamber, equalization tank, aeration tank, secondary clarifier and treated water, with stages and parameters." },
-          { code: "3.60", secAr: "5) تغذية المياه: المياه المعالجة وجودة المياه (STP وWTP)", secEn: "5) Water Supply: Treated Water & Quality (STP & WTP)", ar: "تحليل مخاطر المياه في الصناعات الغذائية", en: "Water Hazard Analysis in Food Industries", imgFile: "plumb-60-water-risk-food-industry.jpg", noteAr: "حدد مصدر المياه (شبكة حكومية أو بئر أو مصدر خارجي) وحلل المخاطر: كيميائية وفيزيائية وبيولوجية. ثم تحكم في استخدام المياه داخل العمليات (الخلط، الغسيل والتقطيع، التسخين والتجفيف) مع مراقبة درجة الحرارة. متطلبات ISO 22000 وFSSC 22000: التحقق من المواصفات، تحاليل دورية، توثيق المصدر، ونظافة نظام التوزيع. النتيجة منتج آمن وصحة للمستهلك.", noteEn: "Identify the water source (public network, well or external supply) and analyse chemical, physical and biological hazards. Then control water use in processes (mixing, washing and cutting, heating and drying) while monitoring temperature. ISO 22000 and FSSC 22000 requirements: verify specifications, periodic testing, document the source and keep the distribution system clean. Result: a safe product and consumer health." }
+          { code: "3.9", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "سلسلة ملاحظات السباكة 9: الصرف الصحي", en: "Plumbing Notes 9: Sanitary & Drainage System", imgFile: "plumb-notes-09.jpg", noteAr: "المياه السوداء والرمادية، الأدوات الصحية، مواد مواسير الصرف، مصيدة الشحوم، خزان التحليل، تصريف الأمطار، منع الرجوع، ونقاط الميل والتهوية.", noteEn: "Black and grey water, fixtures, drainage pipe materials, grease trap, septic tank, rainwater drainage, backflow prevention, slope and venting points." },
+          { code: "3.20", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم وحسابات السباكة 6: تصميم الصرف وحساباته", en: "Plumbing Design 6: Drainage Design & Calculations", imgFile: "plumb-design-06.jpg", noteAr: "أنواع أنظمة الصرف (صحي ومطر)، مواد مواسير الصرف (uPVC وPVC وHDPE والحديد الزهر)، الميول ووحدات التركيبات.", noteEn: "Drainage system types (sanitary and storm), drainage pipe materials (uPVC, PVC, HDPE, cast iron), slopes and fixture units." },
+          { code: "3.21", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم وحسابات السباكة 7: أنظمة الصرف والتهوية (SWV)", en: "Plumbing Design 7: Soil, Waste & Vent Systems", imgFile: "plumb-design-07.jpg", noteAr: "نظام العمود الواحد ونظام الماسورتين، مواسير الصرف والتهوية، وحماية ختم المصيدة (Trap Seal) من السحب.", noteEn: "Single-stack and two-pipe systems, soil/waste/vent pipes, and protecting trap seals from siphonage." },
+          { code: "3.25", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 1: أساسيات نظام الصرف", en: "Drainage Design 1: Drainage System Fundamentals", imgFile: "plumb-drain-01.jpg", noteAr: "وظيفة نظام الصرف في تجميع مياه الصرف والأمطار والتخلص منها بأمان، والأدوات الصحية والمصائد وساقط الأرضية (Floor Drain).", noteEn: "Role of the drainage system in collecting and disposing of wastewater and rainwater safely; fixtures, traps and floor drains." },
+          { code: "3.26", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 2: أنظمة مواسير الصرف (Soil & Waste)", en: "Drainage Design 2: Soil & Waste Pipe Systems", imgFile: "plumb-drain-02.jpg", noteAr: "مواسير الصرف الصحي ومياه الغسيل من الأدوات (Lavatory وWC وShower) وأعمدة الـ Soil Stack وأسس التصميم الصحي.", noteEn: "Soil and waste pipes serving fixtures (lavatory, WC, shower), soil stacks and hygienic design principles." },
+          { code: "3.27", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 3: حساب ميل المواسير", en: "Drainage Design 3: Pipe Slope Calculation", imgFile: "plumb-drain-03.jpg", noteAr: "أهمية ميل المواسير لتدفق ذاتي وتجنب الانسداد، ومثال ميل 1 في 50 بين غرف التفتيش، وربط الميل بالقطر والسرعة.", noteEn: "Why slope matters for self-cleansing flow and avoiding blockage; a 1-in-50 slope example between manholes, linking slope to diameter and velocity." },
+          { code: "3.28", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 4: حساب وحدات التركيبات (FU)", en: "Drainage Design 4: Fixture Unit Calculation", imgFile: "plumb-drain-04.jpg", noteAr: "وحدة التركيبات للتعبير عن حمل الصرف: WC = 4 وحدات، Urinal = 2، Lavatory = 1، Shower = 2، وتستخدم لتحديد أقطار المواسير والأعمدة.", noteEn: "Fixture units express drainage load: WC = 4 FU, urinal = 2, lavatory = 1, shower = 2; used to size drains and stacks." },
+          { code: "3.29", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 5: تحديد قطر عمود الصرف (Stack)", en: "Drainage Design 5: Stack Pipe Sizing", imgFile: "plumb-drain-05.jpg", noteAr: "عمود الصرف الرأسي الذي يستقبل من طوابق متعددة وتحديد قطره حسب مجموع وحدات التركيبات والتهوية المرتبطة به.", noteEn: "The vertical stack receiving flow from several floors and its sizing from total fixture units and associated venting." },
+          { code: "3.30", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 6: تصميم مواسير التهوية (Vent)", en: "Drainage Design 6: Vent Pipe Design", imgFile: "plumb-drain-06.jpg", noteAr: "ماسورة التهوية للسماح بدخول الهواء ومنع سحب ختم الماء في المصائد، وحد أدنى للقطر 50 مم، وتمديدها فوق السطح.", noteEn: "Vent pipes admit air and prevent trap siphonage; minimum diameter 50 mm, extended above the roof." },
+          { code: "3.31", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 7: غرف التفتيش والمانهول", en: "Drainage Design 7: Manhole & Inspection Chamber", imgFile: "plumb-drain-07.jpg", noteAr: "غرف التفتيش والمانهول للفحص والتنظيف والصيانة، ومواقعها عند تغيّر الاتجاه والميل والتقاطعات وعمقها وغطاؤها.", noteEn: "Manholes and inspection chambers for inspection, cleaning and maintenance, located at changes of direction, slope and junctions, with depth and cover details." },
+          { code: "3.32", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "تصميم الصرف الصحي 8: تصميم تصريف مياه الأمطار", en: "Drainage Design 8: Stormwater Drainage Design", imgFile: "plumb-drain-08.jpg", noteAr: "تجميع مياه الأمطار من الأسطح والطرق والمساحات المفتوحة، وملحقاتها (Catch Basin وGrating) ومخطط تصريف نموذجي.", noteEn: "Collecting rainwater from roofs, roads and open areas, with catch basins, gratings and a typical stormwater layout." },
+          { code: "3.56", secAr: "3) الصرف الصحي وتصريف مياه الأمطار", secEn: "3) Sewage & Storm Water Drainage", ar: "مقارنة شبكة المياه وشبكة الصرف الصحي", en: "Water Network vs Sanitary Sewer Network", imgFile: "plumb-56-water-vs-sewage-networks.jpg", noteAr: "شبكة المياه توصل مياه صالحة للشرب تحت ضغط من المصدر إلى المستهلك بخطوط نقل وتوزيع ومحابس غلق وهواء وغسيل وعدادات وخزانات ومحطات ضخ، بمواسير PVC وHDPE وDI وصلب وأعماق نحو 1-2 م. شبكة الصرف تتخلص من المياه الملوثة بالجاذبية من المستهلك إلى المحطة بخطوط رئيسية وفرعية ومطابق تفتيش وغرف محابس ومحطات رفع ومعالجة، بمواسير PVC وGRP وخرسانة وفخار وأعماق 2-6 م أو أكثر. تذكر اللوحة الكود المصري، وفي السعودية يُرجع إلى SBC وأنظمة شركة المياه الوطنية.", noteEn: "The water network delivers potable water under pressure from source to consumer through transmission and distribution lines, shut-off, air and wash-out valves, meters, tanks and pump stations, in PVC, HDPE, DI or steel at about 1-2 m depth. The sewer network removes polluted water by gravity from consumer to plant through main and branch sewers, manholes, valve chambers, lift and treatment stations, in PVC, GRP, concrete or clay at 2-6 m or deeper. The graphic cites the Egyptian code; in KSA refer to SBC and National Water Company requirements." },
+          { code: "3.57", secAr: "4) الري", secEn: "4) Irrigation", ar: "مصدر المياه والإمداد في شبكات الري", en: "Water Source & Supply for Irrigation", imgFile: "plumb-57-irrigation-water-source.jpg", noteAr: "المصادر: مياه بلدية وآبار جوفية وبحيرات وخزانات ومياه صرف معالجة TSE. مراحل النظام: مأخذ، ضخ (طرد مركزي، رأسي متعدد المراحل، غاطسة، رفع بمحرك متغير السرعة)، ترشيح وحماية (شاشة ورمل وقرصي وغسيل عكسي وصمامات هواء وتخفيف ضغط)، خط رئيسي، ثم شبكة الري. جودة المياه تؤثر في العمر: الملوحة والرمال والعسر والطحالب تسبب انسداداً وتلفاً. عوامل تصميم الضخ: التدفق المطلوب، TDH، فقد المواسير، فروق المناسيب، احتياج المناطق. المراقبة: حساسات ضغط وعدادات تدفق.", noteEn: "Sources: municipal water, boreholes, lakes and tanks, and treated sewage effluent (TSE). System stages: intake, pumping (centrifugal, vertical multistage, submersible, VFD booster), filtration and protection (screen, sand, disc, backwash, air release and pressure relief valves), mainline, then the irrigation network. Water quality drives lifespan: salinity, sand, hardness and algae cause clogging and damage. Pump design factors: required flow, TDH, pipe losses, elevation changes, zone demand. Monitoring: pressure sensors and flow meters." },
+          { code: "3.58", secAr: "4) الري", secEn: "4) Irrigation", ar: "قوانين تصميم شبكات الري بالتنقيط", en: "Drip Irrigation Design Formulas", imgFile: "plumb-58-irrigation-formulas-ar.jpg", noteAr: "القانون الأول: طول خط التنقيط (م) = مساحة الحوض (م²) ÷ المسافة بين خطوط التنقيط (م). القانون الثاني: تصرف الحوض (م³/ساعة) = تصرف النقاط (لتر/ساعة) × طول خط التنقيط (م) ÷ (المسافة بين النقاط (م) × 1000). تُستخدم في تحديد أقطار المواسير واختيار المضخة وتقدير الاحتياج المائي والتصميم الهيدروليكي. التصرف بوحدة لتر/ساعة والمسافات بالمتر، وهي خاصة بالري بالتنقيط.", noteEn: "Formula 1: drip line length (m) = basin area (m2) / spacing between drip lines (m). Formula 2: basin discharge (m3/h) = emitter discharge (L/h) x drip line length (m) / (emitter spacing (m) x 1000). Used to size pipes, select the pump, estimate water demand and design the hydraulics. Discharge is in L/h and distances in metres; they apply to drip irrigation only." },
+          { code: "3.59", secAr: "4) الري", secEn: "4) Irrigation", ar: "تصميم ري بالتنقيط لحوض زراعي: مثال محسوب", en: "Drip Irrigation for a Planted Basin: Worked Example", imgFile: "plumb-59-drip-irrigation-design.jpg", noteAr: "حوض 5 × 10 م = 50 م² والمسافة بين الخراطيم 0.5 م، فطول الخراطيم = 50 ÷ 0.5 = 100 م. بمسافة نقاط 0.3 م وتصرف نقطة 4 لتر/ساعة: (4 × 100) ÷ (0.3 × 1000) = 400 ÷ 300 = 1.33 م³/ساعة، وهذا تصرف الري المطلوب للحوض. ملاحظات: كلما زادت المسافة بين الخراطيم قل الطول الكلي، وراعِ نوع النبات والتربة والطقس عند تحديد مدة الري، والأفضل نقاطات بتصرف 2-4 لتر/ساعة مع مراعاة ضغط التشغيل.", noteEn: "Basin 5 x 10 m = 50 m2 with 0.5 m between lines: line length = 50 / 0.5 = 100 m. With 0.3 m emitter spacing and 4 L/h per emitter: (4 x 100) / (0.3 x 1000) = 400 / 300 = 1.33 m3/h, the irrigation flow needed for the basin. Notes: wider line spacing means less total length; consider plant type, soil and weather when setting run time; emitters of 2-4 L/h are preferred, mindful of operating pressure." },
+          { code: "3.61", v2: "9.1", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 1: أساسيات حمام السباحة ومتطلبات المشروع", en: "Swimming Pool MEP 1: Pool Fundamentals & Project Requirements", imgFile: "pool-01.jpg", noteAr: "تعريف حمام السباحة والغرفة الفنية للمعدات ومتطلبات المشروع الأساسية لتصميم أنظمة الـ MEP.", noteEn: "Defines the pool, the equipment room and the basic project requirements for MEP design." },
+          { code: "3.62", v2: "9.2", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 2: التصميم الهيدروليكي والحسابات الهندسية", en: "Swimming Pool MEP 2: Hydraulic Design & Engineering Calculations", imgFile: "pool-02.jpg", noteAr: "دورة المياه عبر Skimmer ومدخل الإرجاع وحسابات التدفق والدوران والمضخات.", noteEn: "Water circulation through skimmers and return inlets, with flow, turnover and pump calculations." },
+          { code: "3.63", v2: "9.3", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 3: نظام الترشيح واختيار المعدات", en: "Swimming Pool MEP 3: Filtration System: Design & Equipment Selection", imgFile: "pool-03.jpg", noteAr: "الترشيح قلب نظام الحمام: أنواع المرشحات ومعدلات الترشيح واختيار المعدات وخطوط الإرجاع والغسيل العكسي.", noteEn: "Filtration is the heart of the pool system: filter types, filtration rates, equipment selection, return lines and backwash." },
+          { code: "3.64", v2: "9.4", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 4: اختيار المضخات والمعدات", en: "Swimming Pool MEP 4: Pump & Equipment Selection", imgFile: "pool-04.jpg", noteAr: "مضخة الحمام تدوّر الماء بين الحمام والمرشح: التدفق والرفع والمصفاة وخط السحب والتصريف.", noteEn: "The pool pump circulates water through the filter: flow, head, strainer, suction and discharge lines." },
+          { code: "3.65", v2: "9.5", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 5: المواسير ونظام السباكة لحمام السباحة", en: "Swimming Pool MEP 5: Piping & Plumbing System", imgFile: "pool-05.jpg", noteAr: "المواسير أساس نظام الحمام: مخطط تمديدات نموذجي من Main Drain وSkimmer إلى Return Inlet، والأقطار والمحابس.", noteEn: "Piping is the backbone of the system: a typical layout from main drain and skimmer to return inlet, with sizes and valves." },
+          { code: "3.66", v2: "9.6", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 6: معالجة المياه والمعايرة الكيميائية", en: "Swimming Pool MEP 6: Water Treatment & Chemical Dosing", imgFile: "pool-06.jpg", noteAr: "تحافظ المعالجة على نظافة المياه وصحتها: مخطط المعالجة، الكلور ومنظم pH، وأجهزة المعايرة والتحكم.", noteEn: "Treatment keeps water clean and safe: treatment diagram, chlorine and pH control, dosing and control equipment." },
+          { code: "3.67", v2: "9.7", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 7: الأنظمة الكهربائية والتيار المنخفض", en: "Swimming Pool MEP 7: Electrical & ELV Systems", imgFile: "pool-07.jpg", noteAr: "لوحات التحكم والمضخات والإضاءة وأجهزة السلامة والربط مع BMS والأتمتة، ومخطط النظام الكهربائي.", noteEn: "Control panels, pumps, lighting and safety devices with BMS/automation integration, and the electrical layout." },
+          { code: "3.68", v2: "9.8", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 8: التسخين والتكييف والتهوية", en: "Swimming Pool MEP 8: Pool Heating, HVAC & Ventilation", imgFile: "pool-08.jpg", noteAr: "تسخين المياه (مضخة حرارية أو مبادل أو مرجل) وتكييف القاعة (AHU/FCU) ونزع الرطوبة؛ درجة حرارة الماء 26–30°م ورطوبة القاعة 50–65%.", noteEn: "Water heating (heat pump, exchanger or boiler), hall HVAC (AHU/FCU) and dehumidification; water temperature 26-30 C and hall RH 50-65%." },
+          { code: "3.69", v2: "9.9", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 9: التركيب والاختبار والتشغيل", en: "Swimming Pool MEP 9: Installation, Testing & Commissioning", imgFile: "pool-09.jpg", noteAr: "خطوات التركيب والاختبار والتشغيل لضمان نظام آمن وفعال، مع مخطط MEP نموذجي لإضاءة الحمام والـ Skimmer ومدخل الإرجاع.", noteEn: "Installation, testing and commissioning steps for a safe, efficient system, with a typical MEP layout showing pool lights, skimmer and return inlet." },
+          { code: "3.70", v2: "9.10", secAr: "5) حمامات السباحة (MEP)", secEn: "5) Swimming Pools (MEP)", ar: "حمام السباحة (MEP) 10: تنفيذ مشروع MEP متكامل من التصميم إلى التسليم", en: "Swimming Pool MEP 10: Complete Pool MEP Project: Design to Handover", imgFile: "pool-10.jpg", noteAr: "سير المشروع: التصميم وجدول الكميات ثم التوريد والتركيب والاختبار والتشغيل والتسليم.", noteEn: "Project flow: design and BOQ, procurement, installation, testing and commissioning, handover." },
+          { code: "3.23", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "تصميم وحسابات السباكة 9: محطات STP وWTP وتجميع مياه الأمطار", en: "Plumbing Design 9: STP, WTP & Rainwater Harvesting", imgFile: "plumb-design-09.jpg", noteAr: "معالجة مياه الصرف STP ومراحل المعالجة الأولية والثانوية، بارامترات التصميم (HRT وMLSS وBOD وCOD)، وتجميع مياه الأمطار وإعادة الاستخدام.", noteEn: "Sewage treatment (primary/secondary stages), design parameters (HRT, MLSS, BOD, COD), and rainwater harvesting and reuse." },
+          { code: "3.33", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "تصميم الصرف الصحي 9: تصميم محطة معالجة الصرف STP", en: "Drainage Design 9: Sewage Treatment Plant (STP) Design", imgFile: "plumb-drain-09.jpg", noteAr: "مخطط تدفق عملية المعالجة: Screen Chamber ثم Grit Chamber ثم خزان التعادل ثم خزان التهوية ثم المروق الثانوي ثم المياه المعالجة، ومراحل المعالجة وبارامتراتها.", noteEn: "STP process flow: screen chamber, grit chamber, equalization tank, aeration tank, secondary clarifier and treated water, with stages and parameters." },
+          { code: "3.60", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "تحليل مخاطر المياه في الصناعات الغذائية", en: "Water Hazard Analysis in Food Industries", imgFile: "plumb-60-water-risk-food-industry.jpg", noteAr: "حدد مصدر المياه (شبكة حكومية أو بئر أو مصدر خارجي) وحلل المخاطر: كيميائية وفيزيائية وبيولوجية. ثم تحكم في استخدام المياه داخل العمليات (الخلط، الغسيل والتقطيع، التسخين والتجفيف) مع مراقبة درجة الحرارة. متطلبات ISO 22000 وFSSC 22000: التحقق من المواصفات، تحاليل دورية، توثيق المصدر، ونظافة نظام التوزيع. النتيجة منتج آمن وصحة للمستهلك.", noteEn: "Identify the water source (public network, well or external supply) and analyse chemical, physical and biological hazards. Then control water use in processes (mixing, washing and cutting, heating and drying) while monitoring temperature. ISO 22000 and FSSC 22000 requirements: verify specifications, periodic testing, document the source and keep the distribution system clean. Result: a safe product and consumer health." },
+          { code: "3.71", v2: "8.1", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 1: مقدمة التناضح العكسي", en: "RO Plant 1: Introduction to Reverse Osmosis", imgFile: "ro-plant-01.jpg", noteAr: "محطة معالجة تستخدم غشاء شبه منفذ وضغطاً عالياً لإزالة الأملاح والشوائب، ومجرى المياه المنتجة (Permeate) والمرفوضة (Reject)، ومكونات المحطة وحسابات الاسترجاع ونسبة طرد الأملاح.", noteEn: "A treatment plant using a semi-permeable membrane and high pressure to remove salts and impurities; permeate and reject streams, main components, recovery and salt-rejection calculations." },
+          { code: "3.72", v2: "8.2", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 2: مبدأ العمل والضغط الأسموزي", en: "RO Plant 2: Working Principle & Osmotic Pressure", imgFile: "ro-plant-02.jpg", noteAr: "الفرق بين الأسموزية الطبيعية والتناضح العكسي، وتأثير الضغط الأسموزي، وكيف يُطبَّق ضغط أعلى منه لدفع الماء عبر الغشاء وترك الأملاح.", noteEn: "Difference between natural osmosis and reverse osmosis, osmotic pressure, and applying higher pressure to push water through the membrane and leave salts behind." },
+          { code: "3.73", v2: "8.3", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 3: مكونات نظام RO", en: "RO Plant 3: RO System Components", imgFile: "ro-plant-03.jpg", noteAr: "المرشح المسبق ومرشح الكربون ومانع الترسبات والمضخة عالية الضغط وأغشية RO والكربون اللاحق والمعقم UV وخزان المياه النقية.", noteEn: "Pre-filter, carbon filter, anti-scalant dosing, high-pressure pump, RO membranes, post carbon, UV steriliser and pure water tank." },
+          { code: "3.74", v2: "8.4", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 4: أنواع أنظمة RO", en: "RO Plant 4: Types of RO Systems", imgFile: "ro-plant-04.jpg", noteAr: "أنظمة منزلية وتجارية وصناعية ومياه مالحة ومياه بحر، مع السعات والتطبيقات وجدول مقارنة ومعايير الاختيار.", noteEn: "Domestic, commercial, industrial, brackish-water and seawater RO systems with capacities, applications, comparison table and selection criteria." },
+          { code: "3.75", v2: "8.5", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 5: أغشية RO", en: "RO Plant 5: RO Membranes", imgFile: "ro-plant-05.jpg", noteAr: "تركيب الغشاء الحلزوني (TFC) ومكوناته، أنواع الأغشية ومواصفاتها ومعايير اختيارها، وتلوث الأغشية وطرق التنظيف.", noteEn: "Spiral-wound TFC membrane structure, membrane types and specifications, selection criteria, fouling and cleaning methods." },
+          { code: "3.76", v2: "8.6", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 6: مخطط تدفق العملية (PFD)", en: "RO Plant 6: Process Flow Diagram (PFD)", imgFile: "ro-plant-06.jpg", noteAr: "مخطط PFD لمحطة RO من المياه الخام حتى المياه النقية، مع رموز P&ID والأجهزة والصمامات وخطوات التشغيل.", noteEn: "PFD of an RO plant from raw water to pure water, with P&ID symbols, instruments, valves and operation steps." },
+          { code: "3.77", v2: "8.7", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 7: معايير التصميم والحسابات الهندسية", en: "RO Plant 7: Design Parameters & Engineering Calculations", imgFile: "ro-plant-07.jpg", noteAr: "بارامترات التصميم: ملوحة المياه TDS، الاسترجاع 40–85%، ضغط التشغيل 10–70 بار، التدفق Flux من 10 إلى 40 لتر/م²/ساعة، ومعادلات الاسترجاع ومساحة الغشاء وقدرة المضخة.", noteEn: "Design parameters: feed TDS, recovery 40-85%, operating pressure 10-70 bar, flux 10-40 LMH, and formulas for recovery, membrane area and pump power." },
+          { code: "3.78", v2: "8.8", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 8: المشكلات الشائعة والتشغيل والصيانة", en: "RO Plant 8: Common Problems, Troubleshooting & Maintenance", imgFile: "ro-plant-08.jpg", noteAr: "انخفاض التدفق وارتفاع TDS وهبوط الضغط والترسبات والتلوث، مع جدول الأسباب والحلول وإجراء التنظيف الكيميائي CIP والصيانة الوقائية.", noteEn: "Low flow, high TDS, pressure drop, scaling and fouling, with a cause/solution table, CIP cleaning procedure and preventive maintenance." },
+          { code: "3.79", secAr: "7) معالجة مياه التكييف: الدوائر المغلقة والمفتوحة", secEn: "7) HVAC Water Treatment: Closed & Open Loops", ar: "معالجة مياه الدوائر المغلقة: المياه المبردة والساخنة (قريباً)", en: "Closed-Loop HVAC Water Treatment: Chilled & Hot Water (Coming Soon)", noteAr: "المحتوى قيد الإعداد وسيضاف مع المخططات. المحاور المتوقعة: أسباب التآكل والترسبات في دوائر المياه المبردة والساخنة المغلقة، والتنظيف والشطف الكيميائي قبل التشغيل، ومثبطات التآكل والجليكول، وفحوصات جودة المياه (pH والتوصيلية والحديد والنحاس)، وخطة المتابعة الدورية.", noteEn: "Content is being prepared and will be added with its diagrams. Expected topics: causes of corrosion and scaling in closed chilled and hot water loops, pre-commissioning cleaning and flushing, corrosion inhibitors and glycol, water quality tests (pH, conductivity, iron, copper) and a periodic monitoring plan." },
+          { code: "3.80", secAr: "7) معالجة مياه التكييف: الدوائر المغلقة والمفتوحة", secEn: "7) HVAC Water Treatment: Closed & Open Loops", ar: "معالجة مياه الدوائر المفتوحة: أبراج التبريد (قريباً)", en: "Open-Loop HVAC Water Treatment: Cooling Towers (Coming Soon)", noteAr: "المحتوى قيد الإعداد وسيضاف مع المخططات. المحاور المتوقعة: دورات التركيز Cycles of Concentration والتصريف Blowdown، ومنع الترسبات والتآكل والنمو البيولوجي، والمبيدات الحيوية والتحكم في الليجيونيلا، والفلترة الجانبية، وبرنامج الاختبار والمتابعة.", noteEn: "Content is being prepared and will be added with its diagrams. Expected topics: cycles of concentration and blowdown, scale, corrosion and biological growth control, biocides and Legionella control, side-stream filtration and a testing and monitoring programme." },
         ]
       },
       {
@@ -2580,70 +2761,10 @@
           }
         ]
       },
+      // Soft Services (8 - 14)
       {
-        id: 8, group: "hard",
-        titleAr: "8. محطات التناضح العكسي (RO)", titleEn: "8. Reverse Osmosis (RO) Plants",
-        levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 50 د", durationEn: "~50m",
-        learnAr: [
-          "مبدأ التناضح العكسي والضغط الأسموزي ومكونات المحطة",
-          "أنواع أنظمة RO وأغشية TFC ومعايير الاختيار",
-          "مخطط تدفق العملية PFD وحسابات الاسترجاع ومساحة الغشاء وقدرة المضخة",
-          "المشكلات الشائعة وجدول الأسباب والحلول والتنظيف CIP والصيانة الوقائية"
-        ],
-        learnEn: [
-          "RO principle, osmotic pressure and plant components",
-          "RO system types, TFC membranes and selection criteria",
-          "PFD, recovery, membrane area and pump power calculations",
-          "Common problems, cause/solution table, CIP cleaning and preventive maintenance"
-        ],
-        coverImg: "sigma-hard-services.webp",
-        lessons: [
-          { code: "8.1", ar: "محطة RO 1: مقدمة التناضح العكسي", en: "RO Plant 1: Introduction to Reverse Osmosis", imgFile: "ro-plant-01.jpg", noteAr: "محطة معالجة تستخدم غشاء شبه منفذ وضغطاً عالياً لإزالة الأملاح والشوائب، ومجرى المياه المنتجة (Permeate) والمرفوضة (Reject)، ومكونات المحطة وحسابات الاسترجاع ونسبة طرد الأملاح.", noteEn: "A treatment plant using a semi-permeable membrane and high pressure to remove salts and impurities; permeate and reject streams, main components, recovery and salt-rejection calculations." },
-          { code: "8.2", ar: "محطة RO 2: مبدأ العمل والضغط الأسموزي", en: "RO Plant 2: Working Principle & Osmotic Pressure", imgFile: "ro-plant-02.jpg", noteAr: "الفرق بين الأسموزية الطبيعية والتناضح العكسي، وتأثير الضغط الأسموزي، وكيف يُطبَّق ضغط أعلى منه لدفع الماء عبر الغشاء وترك الأملاح.", noteEn: "Difference between natural osmosis and reverse osmosis, osmotic pressure, and applying higher pressure to push water through the membrane and leave salts behind." },
-          { code: "8.3", ar: "محطة RO 3: مكونات نظام RO", en: "RO Plant 3: RO System Components", imgFile: "ro-plant-03.jpg", noteAr: "المرشح المسبق ومرشح الكربون ومانع الترسبات والمضخة عالية الضغط وأغشية RO والكربون اللاحق والمعقم UV وخزان المياه النقية.", noteEn: "Pre-filter, carbon filter, anti-scalant dosing, high-pressure pump, RO membranes, post carbon, UV steriliser and pure water tank." },
-          { code: "8.4", ar: "محطة RO 4: أنواع أنظمة RO", en: "RO Plant 4: Types of RO Systems", imgFile: "ro-plant-04.jpg", noteAr: "أنظمة منزلية وتجارية وصناعية ومياه مالحة ومياه بحر، مع السعات والتطبيقات وجدول مقارنة ومعايير الاختيار.", noteEn: "Domestic, commercial, industrial, brackish-water and seawater RO systems with capacities, applications, comparison table and selection criteria." },
-          { code: "8.5", ar: "محطة RO 5: أغشية RO", en: "RO Plant 5: RO Membranes", imgFile: "ro-plant-05.jpg", noteAr: "تركيب الغشاء الحلزوني (TFC) ومكوناته، أنواع الأغشية ومواصفاتها ومعايير اختيارها، وتلوث الأغشية وطرق التنظيف.", noteEn: "Spiral-wound TFC membrane structure, membrane types and specifications, selection criteria, fouling and cleaning methods." },
-          { code: "8.6", ar: "محطة RO 6: مخطط تدفق العملية (PFD)", en: "RO Plant 6: Process Flow Diagram (PFD)", imgFile: "ro-plant-06.jpg", noteAr: "مخطط PFD لمحطة RO من المياه الخام حتى المياه النقية، مع رموز P&ID والأجهزة والصمامات وخطوات التشغيل.", noteEn: "PFD of an RO plant from raw water to pure water, with P&ID symbols, instruments, valves and operation steps." },
-          { code: "8.7", ar: "محطة RO 7: معايير التصميم والحسابات الهندسية", en: "RO Plant 7: Design Parameters & Engineering Calculations", imgFile: "ro-plant-07.jpg", noteAr: "بارامترات التصميم: ملوحة المياه TDS، الاسترجاع 40–85%، ضغط التشغيل 10–70 بار، التدفق Flux من 10 إلى 40 لتر/م²/ساعة، ومعادلات الاسترجاع ومساحة الغشاء وقدرة المضخة.", noteEn: "Design parameters: feed TDS, recovery 40-85%, operating pressure 10-70 bar, flux 10-40 LMH, and formulas for recovery, membrane area and pump power." },
-          { code: "8.8", ar: "محطة RO 8: المشكلات الشائعة والتشغيل والصيانة", en: "RO Plant 8: Common Problems, Troubleshooting & Maintenance", imgFile: "ro-plant-08.jpg", noteAr: "انخفاض التدفق وارتفاع TDS وهبوط الضغط والترسبات والتلوث، مع جدول الأسباب والحلول وإجراء التنظيف الكيميائي CIP والصيانة الوقائية.", noteEn: "Low flow, high TDS, pressure drop, scaling and fouling, with a cause/solution table, CIP cleaning procedure and preventive maintenance." }
-        ]
-      },
-      {
-        id: 9, group: "hard",
-        titleAr: "9. حمامات السباحة (MEP)", titleEn: "9. Swimming Pool MEP Systems",
-        levelAr: "متوسط", levelEn: "Intermediate",
-        durationAr: "حوالي 1 س 05 د", durationEn: "~1h 05m",
-        learnAr: [
-          "التصميم الهيدروليكي والدوران والترشيح واختيار المضخات",
-          "مواسير الحمام ومعالجة المياه والمعايرة الكيميائية",
-          "الأنظمة الكهربائية والتيار المنخفض والتسخين والتكييف ونزع الرطوبة",
-          "التركيب والاختبار والتشغيل وتنفيذ المشروع من التصميم إلى التسليم"
-        ],
-        learnEn: [
-          "Hydraulic design, circulation, filtration and pump selection",
-          "Pool piping, water treatment and chemical dosing",
-          "Electrical and ELV, heating, HVAC and dehumidification",
-          "Installation, testing, commissioning and project execution to handover"
-        ],
-        coverImg: "sigma-hard-services.webp",
-        lessons: [
-          { code: "9.1", ar: "حمام السباحة (MEP) 1: أساسيات حمام السباحة ومتطلبات المشروع", en: "Swimming Pool MEP 1: Pool Fundamentals & Project Requirements", imgFile: "pool-01.jpg", noteAr: "تعريف حمام السباحة والغرفة الفنية للمعدات ومتطلبات المشروع الأساسية لتصميم أنظمة الـ MEP.", noteEn: "Defines the pool, the equipment room and the basic project requirements for MEP design." },
-          { code: "9.2", ar: "حمام السباحة (MEP) 2: التصميم الهيدروليكي والحسابات الهندسية", en: "Swimming Pool MEP 2: Hydraulic Design & Engineering Calculations", imgFile: "pool-02.jpg", noteAr: "دورة المياه عبر Skimmer ومدخل الإرجاع وحسابات التدفق والدوران والمضخات.", noteEn: "Water circulation through skimmers and return inlets, with flow, turnover and pump calculations." },
-          { code: "9.3", ar: "حمام السباحة (MEP) 3: نظام الترشيح واختيار المعدات", en: "Swimming Pool MEP 3: Filtration System: Design & Equipment Selection", imgFile: "pool-03.jpg", noteAr: "الترشيح قلب نظام الحمام: أنواع المرشحات ومعدلات الترشيح واختيار المعدات وخطوط الإرجاع والغسيل العكسي.", noteEn: "Filtration is the heart of the pool system: filter types, filtration rates, equipment selection, return lines and backwash." },
-          { code: "9.4", ar: "حمام السباحة (MEP) 4: اختيار المضخات والمعدات", en: "Swimming Pool MEP 4: Pump & Equipment Selection", imgFile: "pool-04.jpg", noteAr: "مضخة الحمام تدوّر الماء بين الحمام والمرشح: التدفق والرفع والمصفاة وخط السحب والتصريف.", noteEn: "The pool pump circulates water through the filter: flow, head, strainer, suction and discharge lines." },
-          { code: "9.5", ar: "حمام السباحة (MEP) 5: المواسير ونظام السباكة لحمام السباحة", en: "Swimming Pool MEP 5: Piping & Plumbing System", imgFile: "pool-05.jpg", noteAr: "المواسير أساس نظام الحمام: مخطط تمديدات نموذجي من Main Drain وSkimmer إلى Return Inlet، والأقطار والمحابس.", noteEn: "Piping is the backbone of the system: a typical layout from main drain and skimmer to return inlet, with sizes and valves." },
-          { code: "9.6", ar: "حمام السباحة (MEP) 6: معالجة المياه والمعايرة الكيميائية", en: "Swimming Pool MEP 6: Water Treatment & Chemical Dosing", imgFile: "pool-06.jpg", noteAr: "تحافظ المعالجة على نظافة المياه وصحتها: مخطط المعالجة، الكلور ومنظم pH، وأجهزة المعايرة والتحكم.", noteEn: "Treatment keeps water clean and safe: treatment diagram, chlorine and pH control, dosing and control equipment." },
-          { code: "9.7", ar: "حمام السباحة (MEP) 7: الأنظمة الكهربائية والتيار المنخفض", en: "Swimming Pool MEP 7: Electrical & ELV Systems", imgFile: "pool-07.jpg", noteAr: "لوحات التحكم والمضخات والإضاءة وأجهزة السلامة والربط مع BMS والأتمتة، ومخطط النظام الكهربائي.", noteEn: "Control panels, pumps, lighting and safety devices with BMS/automation integration, and the electrical layout." },
-          { code: "9.8", ar: "حمام السباحة (MEP) 8: التسخين والتكييف والتهوية", en: "Swimming Pool MEP 8: Pool Heating, HVAC & Ventilation", imgFile: "pool-08.jpg", noteAr: "تسخين المياه (مضخة حرارية أو مبادل أو مرجل) وتكييف القاعة (AHU/FCU) ونزع الرطوبة؛ درجة حرارة الماء 26–30°م ورطوبة القاعة 50–65%.", noteEn: "Water heating (heat pump, exchanger or boiler), hall HVAC (AHU/FCU) and dehumidification; water temperature 26-30 C and hall RH 50-65%." },
-          { code: "9.9", ar: "حمام السباحة (MEP) 9: التركيب والاختبار والتشغيل", en: "Swimming Pool MEP 9: Installation, Testing & Commissioning", imgFile: "pool-09.jpg", noteAr: "خطوات التركيب والاختبار والتشغيل لضمان نظام آمن وفعال، مع مخطط MEP نموذجي لإضاءة الحمام والـ Skimmer ومدخل الإرجاع.", noteEn: "Installation, testing and commissioning steps for a safe, efficient system, with a typical MEP layout showing pool lights, skimmer and return inlet." },
-          { code: "9.10", ar: "حمام السباحة (MEP) 10: تنفيذ مشروع MEP متكامل من التصميم إلى التسليم", en: "Swimming Pool MEP 10: Complete Pool MEP Project: Design to Handover", imgFile: "pool-10.jpg", noteAr: "سير المشروع: التصميم وجدول الكميات ثم التوريد والتركيب والاختبار والتشغيل والتسليم.", noteEn: "Project flow: design and BOQ, procurement, installation, testing and commissioning, handover." }
-        ]
-      },
-      // Soft Services (10 - 16)
-      {
-        id: 10, group: "soft",
-        titleAr: "10. خدمات النظافة والتعقيم", titleEn: "10. Cleaning & Sterilization",
+        id: 8, group: "soft",
+        titleAr: "8. خدمات النظافة والتعقيم", titleEn: "8. Cleaning & Sterilization",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 1 س 15 د", durationEn: "~1h 15m",
         learnAr: [
@@ -2659,16 +2780,16 @@
           "Track cleaning KPIs, quality audits & daily inspection rounds"
         ],
         lessons: [
-          { code: "10.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
-          { code: "10.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." },
-          { code: "10.3", ar: "حساب العمالة بقياس العمل", en: "Staffing Calculation by Work Measurement", noteAr: "إجمالي دقائق العمل = مجموع (الكمية × الزمن المقاس للوحدة)، والعدد = الدقائق ÷ دقائق الإنتاجية للفرد (360 دقيقة). مثال تدريبي: مكاتب 8,000 م² × 0.15 = 1,200 د، 20 دورة مياه × 20 = 400 د، ممرات 4,000 م² × 0.10 = 400 د، قاعتان × 60 = 120 د؛ المجموع 2,120 د ÷ 360 = 5.9 ≈ 6 عمال لكل وردية. الأرقام تقديرية وتُقاس ميدانياً حسب العقد والموقع.", noteEn: "Total work minutes = sum of (quantity x measured time per unit); staff = minutes / productive minutes per person (360). Training example: offices 8,000 m2 x 0.15 = 1,200 min, 20 restrooms x 20 = 400, corridors 4,000 m2 x 0.10 = 400, 2 meeting rooms x 60 = 120; total 2,120 / 360 = 5.9, about 6 staff per shift. Figures are illustrative and must be measured on site per contract." },
-          { code: "10.4", ar: "تسليم الورديات ومنع التلوث المتبادل", en: "Shift Handoff & Cross-Contamination Control", noteAr: "قائمة تسليم موحدة وموقعة بين الوردية الصباحية والمسائية بوقت ثابت تمنع تراكم المهام. استخدم أدوات مخصصة أو نظام ألوان لكل منطقة، والتزم بزمن التلامس والتخفيف حسب الملصق وSDS، ولا تخلط الكلور مع الأمونيا أبداً. المؤشر: نسبة التسليم في الوقت.", noteEn: "A unified, signed handoff checklist with a fixed handoff time stops tasks piling up between shifts. Use dedicated tools or colour coding per area, follow contact time and dilution on the label and SDS, and never mix chlorine with ammonia. KPI: on-time handoff rate." },
-          { code: "10.5", ar: "قيادة فريق النظافة وخفض دوران العمالة", en: "Leading the Cleaning Team & Reducing Turnover", noteAr: "التوقع غير المكتوب غير موجود: أعطِ كل عامل بطاقة مهمة (المهمة، المعيار، الوقت، الموارد). النمط التوجيهي للعامل الجديد وفي الطوارئ، والمشارك عند تحسين الجداول. من أسباب الدوران غياب الوضوح والتقدير وتدريب المشرفين. أهداف تدريبية تُحدد محلياً: دوران ≤ 10%، غياب ≤ 5%، التزام بالإجراءات ≥ 95%.", noteEn: "An unwritten expectation does not exist: give each worker a task card (task, standard, time, resources). Use a directive style for new staff and emergencies, participative when improving schedules. Turnover often stems from unclear expectations, no recognition and untrained supervisors. Training targets, set locally: turnover 10% or less, absence 5% or less, SOP compliance 95% or more." }
+          { code: "8.1", ar: "تخطيط ورديات النظافة ومعدلات الأداء", en: "Cleaning Shifts & Productivity Rates", noteAr: "تحديد عدد العاملين حسب المساحة، عدد دورات المياه، والزيارات اليومية.", noteEn: "Sizing staff based on floor area, restrooms, and daily footfall." },
+          { code: "8.2", ar: "التعقيم والسلامة الكيميائية ومراقبة الجودة", en: "Disinfection, Chemical Safety & QA Audits", noteAr: "منع خلط المواد الكيميائية وتطبيق قوائم التقييم اليومية.", noteEn: "Preventing chemical mixing hazards and executing quality scorecards." },
+          { code: "8.3", ar: "حساب العمالة بقياس العمل", en: "Staffing Calculation by Work Measurement", noteAr: "إجمالي دقائق العمل = مجموع (الكمية × الزمن المقاس للوحدة)، والعدد = الدقائق ÷ دقائق الإنتاجية للفرد (360 دقيقة). مثال تدريبي: مكاتب 8,000 م² × 0.15 = 1,200 د، 20 دورة مياه × 20 = 400 د، ممرات 4,000 م² × 0.10 = 400 د، قاعتان × 60 = 120 د؛ المجموع 2,120 د ÷ 360 = 5.9 ≈ 6 عمال لكل وردية. الأرقام تقديرية وتُقاس ميدانياً حسب العقد والموقع.", noteEn: "Total work minutes = sum of (quantity x measured time per unit); staff = minutes / productive minutes per person (360). Training example: offices 8,000 m2 x 0.15 = 1,200 min, 20 restrooms x 20 = 400, corridors 4,000 m2 x 0.10 = 400, 2 meeting rooms x 60 = 120; total 2,120 / 360 = 5.9, about 6 staff per shift. Figures are illustrative and must be measured on site per contract." },
+          { code: "8.4", ar: "تسليم الورديات ومنع التلوث المتبادل", en: "Shift Handoff & Cross-Contamination Control", noteAr: "قائمة تسليم موحدة وموقعة بين الوردية الصباحية والمسائية بوقت ثابت تمنع تراكم المهام. استخدم أدوات مخصصة أو نظام ألوان لكل منطقة، والتزم بزمن التلامس والتخفيف حسب الملصق وSDS، ولا تخلط الكلور مع الأمونيا أبداً. المؤشر: نسبة التسليم في الوقت.", noteEn: "A unified, signed handoff checklist with a fixed handoff time stops tasks piling up between shifts. Use dedicated tools or colour coding per area, follow contact time and dilution on the label and SDS, and never mix chlorine with ammonia. KPI: on-time handoff rate." },
+          { code: "8.5", ar: "قيادة فريق النظافة وخفض دوران العمالة", en: "Leading the Cleaning Team & Reducing Turnover", noteAr: "التوقع غير المكتوب غير موجود: أعطِ كل عامل بطاقة مهمة (المهمة، المعيار، الوقت، الموارد). النمط التوجيهي للعامل الجديد وفي الطوارئ، والمشارك عند تحسين الجداول. من أسباب الدوران غياب الوضوح والتقدير وتدريب المشرفين. أهداف تدريبية تُحدد محلياً: دوران ≤ 10%، غياب ≤ 5%، التزام بالإجراءات ≥ 95%.", noteEn: "An unwritten expectation does not exist: give each worker a task card (task, standard, time, resources). Use a directive style for new staff and emergencies, participative when improving schedules. Turnover often stems from unclear expectations, no recognition and untrained supervisors. Training targets, set locally: turnover 10% or less, absence 5% or less, SOP compliance 95% or more." }
         ]
       },
       {
-        id: 11, group: "soft",
-        titleAr: "11. الأمن والحراسة", titleEn: "11. Security & Guarding",
+        id: 9, group: "soft",
+        titleAr: "9. الأمن والحراسة", titleEn: "9. Security & Guarding",
         levelAr: "متوسط", levelEn: "Intermediate",
         durationAr: "حوالي 1 س 10 د", durationEn: "~1h 10m",
         learnAr: [
@@ -2684,15 +2805,15 @@
           "Write accurate, objective incident reports"
         ],
         lessons: [
-          { code: "11.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
-          { code: "11.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." },
-          { code: "11.3", ar: "نقطة التسليم أمن ← استقبال: التحقق من الهوية", en: "Security-to-Reception Handoff: Identity Verification", noteAr: "نقطة تسليم تسلسلية: الأمن يتحقق من الهوية وفق السياسة المعتمدة ثم يُشعر الاستقبال ليسجل الزائر. معيار القبول: تحقق مكتمل وزائر مصرّح وإشعار فوري للاستقبال. RACI: الأمن R/A للتحقق، والاستقبال R/A للتسجيل، وA واحد فقط لكل مهمة. عند الفشل يُبلَّغ مشرفا الأمن والاستقبال، والمرجع عند التعارض مدير المرافق.", noteEn: "A sequential handoff: security verifies identity per approved policy, then notifies reception to register the visitor. Acceptance: verification complete, visitor authorised, reception notified at once. RACI: security R/A for verification, reception R/A for registration, one A per task. On failure both supervisors are notified; the facility manager resolves conflicts." },
-          { code: "11.4", ar: "السلامة أولاً: قواعد القرار والاستجابة للطوارئ", en: "Safety First: Decision Rules & Emergency Response", noteAr: "ترتيب قواعد القرار: السلامة ثم الامتثال ثم المستخدم ثم التعاقد ثم الكفاءة. مثال: لا يُغلق ممر الإخلاء كاملاً للتنظيف العميق، بل يُقسَّم مع مسار بديل وإبلاغ الأمن قبل 24 ساعة. دورة الاستجابة: إبلاغ، تقييم، احتواء، استجابة، تعافٍ، توثيق. الأمن خدمة شديدة الحرجية وزمن تعافيه المستهدف فوري مع حراس احتياطيين.", noteEn: "Decision rule order: safety, compliance, user, contract, efficiency. Example: an evacuation corridor is never fully closed for deep cleaning; split it, provide an alternative route and notify security 24 hours ahead. Response cycle: report, assess, contain, respond, recover, document. Security is a highly critical service with an immediate recovery target and reserve guards." }
+          { code: "9.1", ar: "إدارة المواقع والدوريات وأنظمة المراقبة", en: "Site Guarding, Patrols & CCTV/Access", noteAr: "تحديد النقاط الحرجة وجدولة المرور على المرافق الحساسة.", noteEn: "Identifying critical points and patrolling sensitive areas." },
+          { code: "9.2", ar: "الاستجابة للطوارئ وتوثيق الحوادث", en: "Emergency Response & Incident Reporting", noteAr: "خطوات التعامل الفوري مع المخالفات أو الطوارئ ورفع التقارير.", noteEn: "Immediate response steps for breaches/emergencies and reporting." },
+          { code: "9.3", ar: "نقطة التسليم أمن ← استقبال: التحقق من الهوية", en: "Security-to-Reception Handoff: Identity Verification", noteAr: "نقطة تسليم تسلسلية: الأمن يتحقق من الهوية وفق السياسة المعتمدة ثم يُشعر الاستقبال ليسجل الزائر. معيار القبول: تحقق مكتمل وزائر مصرّح وإشعار فوري للاستقبال. RACI: الأمن R/A للتحقق، والاستقبال R/A للتسجيل، وA واحد فقط لكل مهمة. عند الفشل يُبلَّغ مشرفا الأمن والاستقبال، والمرجع عند التعارض مدير المرافق.", noteEn: "A sequential handoff: security verifies identity per approved policy, then notifies reception to register the visitor. Acceptance: verification complete, visitor authorised, reception notified at once. RACI: security R/A for verification, reception R/A for registration, one A per task. On failure both supervisors are notified; the facility manager resolves conflicts." },
+          { code: "9.4", ar: "السلامة أولاً: قواعد القرار والاستجابة للطوارئ", en: "Safety First: Decision Rules & Emergency Response", noteAr: "ترتيب قواعد القرار: السلامة ثم الامتثال ثم المستخدم ثم التعاقد ثم الكفاءة. مثال: لا يُغلق ممر الإخلاء كاملاً للتنظيف العميق، بل يُقسَّم مع مسار بديل وإبلاغ الأمن قبل 24 ساعة. دورة الاستجابة: إبلاغ، تقييم، احتواء، استجابة، تعافٍ، توثيق. الأمن خدمة شديدة الحرجية وزمن تعافيه المستهدف فوري مع حراس احتياطيين.", noteEn: "Decision rule order: safety, compliance, user, contract, efficiency. Example: an evacuation corridor is never fully closed for deep cleaning; split it, provide an alternative route and notify security 24 hours ahead. Response cycle: report, assess, contain, respond, recover, document. Security is a highly critical service with an immediate recovery target and reserve guards." }
         ]
       },
       {
-        id: 12, group: "soft",
-        titleAr: "12. تنسيق الحدائق", titleEn: "12. Landscaping",
+        id: 10, group: "soft",
+        titleAr: "10. تنسيق الحدائق", titleEn: "10. Landscaping",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 1 س", durationEn: "~1h",
         learnAr: [
@@ -2708,15 +2829,15 @@
           "Protect green spaces & mitigate heat stress"
         ],
         lessons: [
-          { code: "12.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
-          { code: "12.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." },
-          { code: "12.3", ar: "نقاط التلامس مع النظافة والآفات والفعاليات", en: "Touchpoints with Cleaning, Pest Control & Events", noteAr: "حدّد لكل تلامس معيار قبول ووقتاً ومسؤولاً: تسليم مخلفات التقليم للنظافة، تنسيق رش المبيدات مع مكافحة الآفات وتأمين المنطقة من الأمن، وتزيين الفعاليات بالتنسيق مع الضيافة. أي تفاعل غير مصمم يتحول إلى شكوى.", noteEn: "Define an acceptance standard, time and owner for each touchpoint: pruning waste handed to cleaning, pesticide spraying coordinated with pest control and area security, and event decoration coordinated with hospitality. Any undesigned interaction turns into a complaint." },
-          { code: "12.4", ar: "مؤشرات الحدائق وصيانة شبكة الري", en: "Landscaping KPIs & Irrigation Repairs", noteAr: "المؤشرات: استهلاك المياه، نسبة بقاء النباتات، جاهزية الري، ونتيجة تفتيش المناظر الطبيعية. عند إصلاح الري يُعزل مصدر المياه وفق الإجراء ثم يُعاد الفحص ويُسجَّل الاستهلاك. يُنفَّذ التقليم والتسميد والري بواسطة مختصين وفق خطة زراعية تناسب المناخ والموقع.", noteEn: "KPIs: water consumption, plant survival rate, irrigation readiness and landscape inspection score. When repairing irrigation, isolate the water source per procedure, re-inspect and log consumption. Pruning, fertilising and irrigation are done by competent staff under a planting plan suited to climate and site." }
+          { code: "10.1", ar: "الري المبرمج وصيانة شبكات الري", en: "Scheduled Irrigation & Line Maintenance", noteAr: "ضبط أوقات الري لتقليل التبخر وفحص الرشاشات والمحابس.", noteEn: "Timing irrigation to cut evaporation and checking emitters/valves." },
+          { code: "10.2", ar: "العناية بالنباتات والتربة والوقاية الموسمية", en: "Plant Care, Soil Health & Seasonal Protection", noteAr: "تقليم النمو الزائد وتهيئة النباتات لفصول الصيف والشتاء.", noteEn: "Pruning overgrowth and preparing flora for summer/winter." },
+          { code: "10.3", ar: "نقاط التلامس مع النظافة والآفات والفعاليات", en: "Touchpoints with Cleaning, Pest Control & Events", noteAr: "حدّد لكل تلامس معيار قبول ووقتاً ومسؤولاً: تسليم مخلفات التقليم للنظافة، تنسيق رش المبيدات مع مكافحة الآفات وتأمين المنطقة من الأمن، وتزيين الفعاليات بالتنسيق مع الضيافة. أي تفاعل غير مصمم يتحول إلى شكوى.", noteEn: "Define an acceptance standard, time and owner for each touchpoint: pruning waste handed to cleaning, pesticide spraying coordinated with pest control and area security, and event decoration coordinated with hospitality. Any undesigned interaction turns into a complaint." },
+          { code: "10.4", ar: "مؤشرات الحدائق وصيانة شبكة الري", en: "Landscaping KPIs & Irrigation Repairs", noteAr: "المؤشرات: استهلاك المياه، نسبة بقاء النباتات، جاهزية الري، ونتيجة تفتيش المناظر الطبيعية. عند إصلاح الري يُعزل مصدر المياه وفق الإجراء ثم يُعاد الفحص ويُسجَّل الاستهلاك. يُنفَّذ التقليم والتسميد والري بواسطة مختصين وفق خطة زراعية تناسب المناخ والموقع.", noteEn: "KPIs: water consumption, plant survival rate, irrigation readiness and landscape inspection score. When repairing irrigation, isolate the water source per procedure, re-inspect and log consumption. Pruning, fertilising and irrigation are done by competent staff under a planting plan suited to climate and site." }
         ]
       },
       {
-        id: 13, group: "soft",
-        titleAr: "13. مكافحة الآفات", titleEn: "13. Pest Control",
+        id: 11, group: "soft",
+        titleAr: "11. مكافحة الآفات", titleEn: "11. Pest Control",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 55 د", durationEn: "~55m",
         learnAr: [
@@ -2732,15 +2853,15 @@
           "Logging visits, monitoring traps & health compliance"
         ],
         lessons: [
-          { code: "13.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
-          { code: "13.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." },
-          { code: "13.3", ar: "دورة معالجة بلاغ الآفات", en: "Pest Report Handling Cycle", noteAr: "استلام البلاغ وتحديد الموقع، ثم التفتيش وتحديد الآفة ومستوى النشاط، ثم الوقاية أولاً (النفايات وسد الفتحات)، ثم معالجة تعتمدها جهة مختصة وفق الملصق وSDS وفترة إعادة الدخول، وأخيراً التحقق وإغلاق البلاغ. لا يُرش قبل التفتيش ولا يُتجاهل بلاغ صغير. الخدمة منخفضة الحرجية بزمن تعافٍ نحو 72 ساعة مع مقاول بديل.", noteEn: "Receive the report and locate it, inspect and identify the pest and activity level, apply prevention first (waste, sealing gaps), then treatment approved by a competent party per label, SDS and re-entry interval, and finally verify and close. Never spray before inspection or ignore a minor report. Low-criticality service with about a 72-hour recovery target and a backup contractor." },
-          { code: "13.4", ar: "التنسيق مع النظافة والضيافة والأمن", en: "Coordination with Cleaning, Hospitality & Security", noteAr: "نظافة دورات المياه تُبلّغ بؤر الآفات للمكافحة، والضيافة تتقاطع معها في سلامة الغذاء، والأمن يؤمّن مناطق الرش، والاستقبال يحوّل الشكاوى. المؤشرات: معدل نشاط الآفات، تكرار البلاغات، الالتزام بالزيارات، وزمن إغلاق الإجراء.", noteEn: "Restroom cleaning reports harbourage points to pest control, hospitality shares food-safety concerns, security secures spray zones and reception routes complaints. KPIs: pest activity rate, report recurrence, visit compliance and action closure time." }
+          { code: "11.1", ar: "المسح الوقائي والمكافحة المتكاملة IPM", en: "Preventive Surveys & IPM Basics", noteAr: "ربط المكافحة بالنظافة وإغلاق الفتحات ومصادر الرطوبة.", noteEn: "Linking pest control to sanitation, sealing gaps & moisture control." },
+          { code: "11.2", ar: "السلامة التطبيقية وتوثيق السجلات", en: "Application Safety & Compliance Logs", noteAr: "تنبيه شاغلي الموقع قبل وبعد المعالجة وحفظ شهادات المواد.", noteEn: "Notifying occupants before/after treatment and keeping product records." },
+          { code: "11.3", ar: "دورة معالجة بلاغ الآفات", en: "Pest Report Handling Cycle", noteAr: "استلام البلاغ وتحديد الموقع، ثم التفتيش وتحديد الآفة ومستوى النشاط، ثم الوقاية أولاً (النفايات وسد الفتحات)، ثم معالجة تعتمدها جهة مختصة وفق الملصق وSDS وفترة إعادة الدخول، وأخيراً التحقق وإغلاق البلاغ. لا يُرش قبل التفتيش ولا يُتجاهل بلاغ صغير. الخدمة منخفضة الحرجية بزمن تعافٍ نحو 72 ساعة مع مقاول بديل.", noteEn: "Receive the report and locate it, inspect and identify the pest and activity level, apply prevention first (waste, sealing gaps), then treatment approved by a competent party per label, SDS and re-entry interval, and finally verify and close. Never spray before inspection or ignore a minor report. Low-criticality service with about a 72-hour recovery target and a backup contractor." },
+          { code: "11.4", ar: "التنسيق مع النظافة والضيافة والأمن", en: "Coordination with Cleaning, Hospitality & Security", noteAr: "نظافة دورات المياه تُبلّغ بؤر الآفات للمكافحة، والضيافة تتقاطع معها في سلامة الغذاء، والأمن يؤمّن مناطق الرش، والاستقبال يحوّل الشكاوى. المؤشرات: معدل نشاط الآفات، تكرار البلاغات، الالتزام بالزيارات، وزمن إغلاق الإجراء.", noteEn: "Restroom cleaning reports harbourage points to pest control, hospitality shares food-safety concerns, security secures spray zones and reception routes complaints. KPIs: pest activity rate, report recurrence, visit compliance and action closure time." }
         ]
       },
       {
-        id: 14, group: "soft",
-        titleAr: "14. الضيافة والتموين", titleEn: "14. Hospitality & Catering",
+        id: 12, group: "soft",
+        titleAr: "12. الضيافة والتموين", titleEn: "12. Hospitality & Catering",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 1 س", durationEn: "~1h",
         learnAr: [
@@ -2756,15 +2877,15 @@
           "Service etiquette, grooming & quality assurance"
         ],
         lessons: [
-          { code: "14.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
-          { code: "14.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." },
-          { code: "14.3", ar: "مصفوفة تنسيق الفعاليات (T-24h إلى T+2h)", en: "Event Coordination Matrix (T-24h to T+2h)", noteAr: "فعالية بحضور 50 زائراً: T-24h تأكيد العدد وتخصيص المواقف، T-4h تنظيف القاعة، T-2h تجهيز الضيافة وفق العدد، T-1h تأمين المداخل، T-0 الاستقبال والتقديم، T+30min التنظيف بعد الحدث، T+2h تقرير الفعالية. التسليم تسلسلي: النظافة ثم الضيافة، ومنسق حدث واحد.", noteEn: "Event with 50 guests: T-24h confirm headcount and allocate parking, T-4h clean the hall, T-2h set up hospitality for the headcount, T-1h secure entrances, T-0 reception and service, T+30min post-event cleaning, T+2h event report. The handoff is sequential, cleaning then hospitality, with one event coordinator." },
-          { code: "14.4", ar: "HACCP وإجراءات الاستلام والتقديم", en: "HACCP, Receiving & Service Procedures", noteAr: "افحص عند الاستلام درجة الحرارة والتغليف وتاريخ الصلاحية، وافصل المناطق والأدوات لمنع التلوث المتبادل، وأكّد متطلبات الحساسية الغذائية، وراقب الوقت والحرارة أثناء التقديم، ثم نظّف وتخلّص من المتبقيات ووثّق. عند اشتباه تلوث: أوقف التقديم وعزل الغذاء وأبلغ ووثّق. الحدود الحرجة تُحدد وفق متطلبات الجهة المختصة.", noteEn: "At receiving check temperature, packaging and expiry date; separate areas and tools to prevent cross-contamination; confirm allergy requirements; monitor time and temperature during service; then clean, dispose of leftovers and record. If contamination is suspected: stop service, isolate the food, report and document. Critical limits follow the competent authority's requirements." }
+          { code: "12.1", ar: "سلامة الغذاء والتخزين وتجهيز الضيافة", en: "Food Safety, Storage & Hospitality Setup", noteAr: "فصل المواد الخام عن الجاهزة ومراقبة درجات التبريد والتجميد.", noteEn: "Separating raw/ready items and monitoring chiller/freezer temps." },
+          { code: "12.2", ar: "إدارة المخزون وجودة تقديم الخدمة", en: "Inventory Control & Service Quality", noteAr: "تطبيق مبدأ FIFO وتقييم رضا المستفيدين والضيوف.", noteEn: "Applying FIFO stock rotation and tracking guest satisfaction." },
+          { code: "12.3", ar: "مصفوفة تنسيق الفعاليات (T-24h إلى T+2h)", en: "Event Coordination Matrix (T-24h to T+2h)", noteAr: "فعالية بحضور 50 زائراً: T-24h تأكيد العدد وتخصيص المواقف، T-4h تنظيف القاعة، T-2h تجهيز الضيافة وفق العدد، T-1h تأمين المداخل، T-0 الاستقبال والتقديم، T+30min التنظيف بعد الحدث، T+2h تقرير الفعالية. التسليم تسلسلي: النظافة ثم الضيافة، ومنسق حدث واحد.", noteEn: "Event with 50 guests: T-24h confirm headcount and allocate parking, T-4h clean the hall, T-2h set up hospitality for the headcount, T-1h secure entrances, T-0 reception and service, T+30min post-event cleaning, T+2h event report. The handoff is sequential, cleaning then hospitality, with one event coordinator." },
+          { code: "12.4", ar: "HACCP وإجراءات الاستلام والتقديم", en: "HACCP, Receiving & Service Procedures", noteAr: "افحص عند الاستلام درجة الحرارة والتغليف وتاريخ الصلاحية، وافصل المناطق والأدوات لمنع التلوث المتبادل، وأكّد متطلبات الحساسية الغذائية، وراقب الوقت والحرارة أثناء التقديم، ثم نظّف وتخلّص من المتبقيات ووثّق. عند اشتباه تلوث: أوقف التقديم وعزل الغذاء وأبلغ ووثّق. الحدود الحرجة تُحدد وفق متطلبات الجهة المختصة.", noteEn: "At receiving check temperature, packaging and expiry date; separate areas and tools to prevent cross-contamination; confirm allergy requirements; monitor time and temperature during service; then clean, dispose of leftovers and record. If contamination is suspected: stop service, isolate the food, report and document. Critical limits follow the competent authority's requirements." }
         ]
       },
       {
-        id: 15, group: "soft",
-        titleAr: "15. الاستقبال والكونسيرج", titleEn: "15. Reception & Concierge",
+        id: 13, group: "soft",
+        titleAr: "13. الاستقبال والكونسيرج", titleEn: "13. Reception & Concierge",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 55 د", durationEn: "~55m",
         learnAr: [
@@ -2780,15 +2901,15 @@
           "Enhance occupant experience & first impressions"
         ],
         lessons: [
-          { code: "15.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
-          { code: "15.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." },
-          { code: "15.3", ar: "وصول زائر لاجتماع: RACI ومعايير الخدمة", en: "Visitor Arrival for a Meeting: RACI & Service Standards", noteAr: "الأمن يتحقق من الهوية (R/A)، والاستقبال يسجل الزائر ويُبلغ المستضيف ويرشده للقاعة (R/A)، والمواقف تخصص موقفاً (R/A)، والنظافة تجهز القاعة (R/A)، ومدير المرافق A لمتابعة الرضا. أهداف تدريبية: تسجيل ≤ 2 دقيقة وتوجيه ≤ 5 دقائق. يُعالج ضياع الزوار بإرشاد واضح بعد التفتيش ونقطة استقبال موحدة.", noteEn: "Security verifies identity (R/A); reception registers the visitor, notifies the host and guides them to the room (R/A); parking assigns a bay (R/A); cleaning prepares the room (R/A); the facility manager is A for satisfaction follow-up. Training targets: registration within 2 min, guidance within 5 min. Lost visitors are fixed with clear guidance after screening and one unified reception point." },
-          { code: "15.4", ar: "الشكاوى والبلاغ الموحد والتحول الرقمي", en: "Complaints, Unified Reporting & Digital Roadmap", noteAr: "سجّل كل شكوى وتابعها حتى الإغلاق عبر قناة موحدة (تذكرة بدل واتساب). ابدأ بتوحيد SOP ثم الرقمنة: المرحلة 1 (0-3 أشهر) تفتيش إلكتروني ونظام تذاكر وتدريب، المرحلة 2 (3-6) جدولة ولوحة مؤشرات، المرحلة 3 (6-12) تحليلات وإنترنت الأشياء. مؤشرات: نسبة الطلبات الرقمية وزمن معالجة الشكوى.", noteEn: "Log every complaint and follow it to closure through one channel (a ticket, not WhatsApp). Standardise SOPs first, then digitise: phase 1 (0-3 months) e-inspection, ticketing and training; phase 2 (3-6) scheduling and dashboard; phase 3 (6-12) analytics and IoT. KPIs: digital request share and complaint resolution time." }
+          { code: "13.1", ar: "إدارة الزوار والتصاريح والبريد والطرود", en: "Visitor Passes, Mail & Parcel Handling", noteAr: "توثيق دخول وخروج الزوار والطرود مع الحفاظ على الخصوصية.", noteEn: "Logging visitor and parcel movements securely." },
+          { code: "13.2", ar: "استقبال البلاغات وتجربة المستفيد", en: "Request Intake & Occupant Experience", noteAr: "تصنيف البلاغات حسب الأولوية ومتابعة إغلاقها ضمن SLA.", noteEn: "Prioritizing tickets and following up closure within SLA." },
+          { code: "13.3", ar: "وصول زائر لاجتماع: RACI ومعايير الخدمة", en: "Visitor Arrival for a Meeting: RACI & Service Standards", noteAr: "الأمن يتحقق من الهوية (R/A)، والاستقبال يسجل الزائر ويُبلغ المستضيف ويرشده للقاعة (R/A)، والمواقف تخصص موقفاً (R/A)، والنظافة تجهز القاعة (R/A)، ومدير المرافق A لمتابعة الرضا. أهداف تدريبية: تسجيل ≤ 2 دقيقة وتوجيه ≤ 5 دقائق. يُعالج ضياع الزوار بإرشاد واضح بعد التفتيش ونقطة استقبال موحدة.", noteEn: "Security verifies identity (R/A); reception registers the visitor, notifies the host and guides them to the room (R/A); parking assigns a bay (R/A); cleaning prepares the room (R/A); the facility manager is A for satisfaction follow-up. Training targets: registration within 2 min, guidance within 5 min. Lost visitors are fixed with clear guidance after screening and one unified reception point." },
+          { code: "13.4", ar: "الشكاوى والبلاغ الموحد والتحول الرقمي", en: "Complaints, Unified Reporting & Digital Roadmap", noteAr: "سجّل كل شكوى وتابعها حتى الإغلاق عبر قناة موحدة (تذكرة بدل واتساب). ابدأ بتوحيد SOP ثم الرقمنة: المرحلة 1 (0-3 أشهر) تفتيش إلكتروني ونظام تذاكر وتدريب، المرحلة 2 (3-6) جدولة ولوحة مؤشرات، المرحلة 3 (6-12) تحليلات وإنترنت الأشياء. مؤشرات: نسبة الطلبات الرقمية وزمن معالجة الشكوى.", noteEn: "Log every complaint and follow it to closure through one channel (a ticket, not WhatsApp). Standardise SOPs first, then digitise: phase 1 (0-3 months) e-inspection, ticketing and training; phase 2 (3-6) scheduling and dashboard; phase 3 (6-12) analytics and IoT. KPIs: digital request share and complaint resolution time." }
         ]
       },
       {
-        id: 16, group: "soft",
-        titleAr: "16. مواقف السيارات", titleEn: "16. Parking Management",
+        id: 14, group: "soft",
+        titleAr: "14. مواقف السيارات", titleEn: "14. Parking Management",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
         durationAr: "حوالي 1 س", durationEn: "~1h",
         learnAr: [
@@ -2804,15 +2925,15 @@
           "Peak-hour flow optimization & congestion prevention"
         ],
         lessons: [
-          { code: "16.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
-          { code: "16.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." },
-          { code: "16.3", ar: "تنسيق الذروة والفعاليات مع الأمن", en: "Peak-Hour & Event Coordination with Security", noteAr: "يُعالج ازدحام مواقف الزوار صباحاً بتنسيق المواقف مع الأمن: تخصيص المواقف قبل الحدث بـ 24 ساعة (مثال 20 موقفاً لفعالية 50 زائراً)، وتنظيم الدخول وقت الذروة (7-9 صباحاً)، وأولوية الزائر في المواعيد المحددة. هدف تدريبي: انتظار ≤ 3 دقائق. معدل الإشغال = السيارات ÷ السعة × 100، مثال 150 ÷ 200 = 75%.", noteEn: "Morning visitor-parking congestion is solved by parking-security coordination: allocate bays 24 hours before an event (example 20 bays for 50 guests), manage entry in the 7-9 am peak, and give visitors priority for scheduled appointments. Training target: wait of 3 min or less. Occupancy = cars / capacity x 100, e.g. 150 / 200 = 75%." },
-          { code: "16.4", ar: "استمرارية التشغيل عند تعطل البوابات", en: "Continuity When Gates or Ticketing Fail", noteAr: "خطة الاستمرارية: إدارة يدوية وفق خطة معتمدة وبوابات بديلة، بزمن تعافٍ مستهدف نحو 4 ساعات. افحص البوابات والإضاءة واللوحات قبل التشغيل، وأبلغ عن الحوادث وأمّن الموقع. اختبر الخطة بتمرين مكتبي ربع سنوي وتمرين كامل سنوي. المؤشرات: الإشغال، زمن الدخول والخروج، توافر النظام، الشكاوى.", noteEn: "Continuity plan: manual operation under an approved plan with alternative gates, recovery target about 4 hours. Check gates, lighting and signs before operation, report incidents and secure the site. Test the plan with a quarterly tabletop and an annual full exercise. KPIs: occupancy, entry/exit time, system availability, complaints." }
+          { code: "14.1", ar: "تنظيم الحركة والمواقف وأنظمة الدخول", en: "Traffic Flow, Bay Layout & Access Systems", noteAr: "تخطيط الأسهم واللوحات الإرشادية ومواقف ذوي الإعاقة.", noteEn: "Directional signage, lane markings & accessible parking bays." },
+          { code: "14.2", ar: "سلامة المواقف وصيانة المعدات", en: "Parking Safety & Equipment Upkeep", noteAr: "التأكد من عمل مراوح التهوية، الإنارة، والحواجز الآلية.", noteEn: "Verifying exhaust ventilation, lighting & barrier operation." },
+          { code: "14.3", ar: "تنسيق الذروة والفعاليات مع الأمن", en: "Peak-Hour & Event Coordination with Security", noteAr: "يُعالج ازدحام مواقف الزوار صباحاً بتنسيق المواقف مع الأمن: تخصيص المواقف قبل الحدث بـ 24 ساعة (مثال 20 موقفاً لفعالية 50 زائراً)، وتنظيم الدخول وقت الذروة (7-9 صباحاً)، وأولوية الزائر في المواعيد المحددة. هدف تدريبي: انتظار ≤ 3 دقائق. معدل الإشغال = السيارات ÷ السعة × 100، مثال 150 ÷ 200 = 75%.", noteEn: "Morning visitor-parking congestion is solved by parking-security coordination: allocate bays 24 hours before an event (example 20 bays for 50 guests), manage entry in the 7-9 am peak, and give visitors priority for scheduled appointments. Training target: wait of 3 min or less. Occupancy = cars / capacity x 100, e.g. 150 / 200 = 75%." },
+          { code: "14.4", ar: "استمرارية التشغيل عند تعطل البوابات", en: "Continuity When Gates or Ticketing Fail", noteAr: "خطة الاستمرارية: إدارة يدوية وفق خطة معتمدة وبوابات بديلة، بزمن تعافٍ مستهدف نحو 4 ساعات. افحص البوابات والإضاءة واللوحات قبل التشغيل، وأبلغ عن الحوادث وأمّن الموقع. اختبر الخطة بتمرين مكتبي ربع سنوي وتمرين كامل سنوي. المؤشرات: الإشغال، زمن الدخول والخروج، توافر النظام، الشكاوى.", noteEn: "Continuity plan: manual operation under an approved plan with alternative gates, recovery target about 4 hours. Check gates, lighting and signs before operation, report incidents and secure the site. Test the plan with a quarterly tabletop and an annual full exercise. KPIs: occupancy, entry/exit time, system availability, complaints." }
         ]
       }
       ,{
-        id: 17, group: "integrated",
-        titleAr: "17. الوحدات التكاملية لجميع الخدمات", titleEn: "17. Integrated Units for All Services",
+        id: 15, group: "integrated",
+        titleAr: "15. الوحدات التكاملية لجميع الخدمات", titleEn: "15. Integrated Units for All Services",
         levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
         durationAr: "حوالي 1 س 30 د", durationEn: "~1h 30m",
         learnAr: [
@@ -2828,17 +2949,18 @@
           "Lead teams, run a digital roadmap and measure performance with KPIs"
         ],
         lessons: [
-          { code: "17.1", ar: "نموذج التشغيل المتكامل وRACI", en: "Integrated Operating Model & RACI", imgFile: "soft-services-images/17-operating-model.jpg", noteAr: "نموذج التشغيل يجيب عن كيف تعمل الخدمة ككل، والخطة عن ماذا سنفعل في فترة، والإجراء SOP عن كيف تُنفذ مهمة؛ ابدأ بالنموذج ثم الخطة ثم الإجراء. خطوات التنفيذ: 1) حدّد الخدمات ونطاق كل منها والمستثنى. 2) صنّف المستخدمين (شاغلون، زوار، إدارة، جهات رقابية) واحتياجاتهم. 3) حدّد الموارد البشرية والمادية والرقمية. 4) وثّق دورة العملية: طلب، تصنيف، إسناد، تنفيذ، تسليم، تفتيش، تصحيح، إبلاغ. 5) ابنِ الحوكمة: مصفوفة RACI بمحاسب A واحد فقط لكل مهمة، ومؤشرات أداء، ومراجعة أسبوعية وشهرية. لكل نقطة تسليم دوّن: الخدمة المُسلِّمة والمُستلِمة، معيار القبول، وقت التسليم، آلية الإبلاغ عند الفشل، والمسؤول عند التعارض. مثال: النظافة تسلّم القاعة للضيافة قبل الاجتماع بساعة بمعيار أرضية جافة ولا روائح ومستهلكات مكتملة.", noteEn: "The operating model answers how the service works as a whole, the plan what we will do in a period, and the SOP how a task is done; start with the model, then the plan, then the SOP. Steps: 1) define services, scope and exclusions; 2) classify users (occupants, visitors, management, regulators) and needs; 3) define human, physical and digital resources; 4) document the process cycle: request, classify, assign, execute, handoff, inspect, correct, report; 5) build governance: a RACI with exactly one A per task, KPIs and weekly/monthly reviews. For every handoff record: delivering and receiving service, acceptance criteria, handoff time, failure escalation and conflict owner. Example: cleaning hands the meeting room to hospitality one hour before the meeting, with a dry floor, no odours and full consumables." },
-          { code: "17.2", ar: "إدارة التفاعلات ونقاط التلامس", en: "Service Interactions & Critical Touchpoints", imgFile: "soft-services-images/17-touchpoints-map.jpg", noteAr: "التفاعل بين خدمتين إما مُصمَّم أو مُهمَل، والمهمل يتحول إلى شكوى. الأنواع: تسلسلي (نظافة ثم ضيافة)، متوازٍ (أمن + مواقف)، تعاوني (استقبال + ضيافة لوفد)، تنافسي (عمالة أو معدات مشتركة). نقطة التلامس الحرجة هي ما يكون فشله مرئياً للمستخدم أو خطراً أو مكلفاً أو متكرراً. التنفيذ: ارسم مصفوفة بين الخدمات، علّم الخلايا المهمة، ووثّق 8 نقاط حرجة على الأقل بمعيار قبول ووقت وآلية تصعيد. حل التعارضات بقواعد مكتوبة بالترتيب: السلامة، الامتثال، المستخدم، التعاقد، الكفاءة؛ وما بقي يُرفع لمدير المرافق. للفعاليات استخدم مصفوفة زمنية (T-24h تأكيد العدد والمواقف، T-4h تنظيف القاعة، T-2h الضيافة، T-1h تأمين المداخل، T+2h التقرير) ومنسق حدث واحد. المؤشرات: التسليم في الوقت ≥ 95% وزمن حل التعارض ≤ ساعتين (أهداف تدريبية).", noteEn: "An interaction between two services is either designed or neglected, and the neglected one becomes a complaint. Types: sequential (cleaning then hospitality), parallel (security + parking), collaborative (reception + hospitality for a delegation), competitive (shared labour or equipment). A critical touchpoint is one whose failure is visible to users, dangerous, costly or recurring. Implementation: draw the service-by-service matrix, mark key cells, and document at least 8 critical points with acceptance criteria, time and escalation. Resolve conflicts with written rules in order: safety, compliance, user, contract, efficiency; anything left goes to the facility manager. For events use a timeline matrix (T-24h headcount and parking, T-4h room cleaning, T-2h hospitality, T-1h entrances, T+2h report) with one coordinator. KPIs: on-time handoff 95% or more, conflict resolution 2 hours or less (training targets)." },
-          { code: "17.3", ar: "إدارة التغيير واستمرارية الأعمال والطوارئ", en: "Change, Business Continuity & Emergency Management", imgFile: "soft-services-images/17-bia-continuity.jpg", noteAr: "التغيير مخطط، والاستمرارية لحالات الانقطاع، والطوارئ للاستجابة الفورية؛ والاستمرارية تُبنى قبل الأزمة. التغيير: بسيط (جدول وردية)، معياري (تغيير مقاول)، حرج (تغيير نظام CAFM)، ودورته: تحديد، تقييم أثر، اعتماد مع خطة تراجع، تنفيذ مع تدريب وفترة تجريبية، ثم مراجعة. مثال CAFM: انتقال 6 أسابيع بتشغيل مزدوج 4 أسابيع وإبلاغ المستخدمين قبل شهر. تحليل الأثر BIA يحدد RTO لكل خدمة (تدريبياً): الأمن فوري، دورات المياه 4 ساعات، المواقف 4 ساعات، الاستقبال ساعتان، الضيافة 8 ساعات، الآفات 72 ساعة. لكل خدمة حرجة خطة: سيناريوهات، إجراء بديل (نماذج ورقية عند تعطل CAFM، إدارة يدوية للبوابات)، موارد احتياطية، مسؤول، آلية تنشيط. اختبرها بتمرين مكتبي ربع سنوي وكامل سنوي. دورة الطوارئ: إبلاغ، تقييم، احتواء، استجابة، تعافٍ، توثيق. للمنشآت الحرجة طبّق ISO 22301.", noteEn: "Change is planned, continuity covers disruption, and emergency management is the immediate response; continuity is built before the crisis. Change types: minor (shift roster), standard (contractor change), critical (CAFM replacement); the cycle is identify, assess impact, approve with a rollback plan, implement with training and a pilot, then review. CAFM example: 6-week transition with 4 weeks of dual running and users notified a month ahead. The BIA sets an RTO per service (illustrative): security immediate, restrooms 4 h, parking 4 h, reception 2 h, hospitality 8 h, pest control 72 h. Each critical service gets a plan: scenarios, workaround (paper forms if CAFM fails, manual gate control), reserve resources, owner and activation trigger. Test with a quarterly tabletop and an annual full exercise. Emergency cycle: report, assess, contain, respond, recover, document. Critical facilities should apply ISO 22301." },
-          { code: "17.4", ar: "التحول الرقمي في الخدمات الناعمة", en: "Digital Transformation in Soft Services", imgFile: "soft-services-images/17-digital-roadmap.jpg", noteAr: "الرقمنة تحويل الورقي إلى رقمي، والأتمتة تنفيذ تلقائي، والتحول الرقمي إعادة تصميم العمل حول البيانات؛ ولا تبدأ بالأتمتة قبل توحيد SOP. قيّم النضج على 4 مستويات (ورقي، رقمي أساسي، متكامل، ذكي) عبر 5 أبعاد: الإجراءات، الأدوات، البيانات، المهارات، الدعم. خارطة الطريق: المرحلة 1 (0-3 أشهر) توحيد SOP وتفتيش إلكتروني ونظام تذاكر وتدريب؛ المرحلة 2 (3-6) جدولة رقمية ولوحة مؤشرات وسجل أصول؛ المرحلة 3 (6-12) تحليلات وحساسات IoT وصيانة تنبؤية. وظائف CAFM: الطلبات، الجدولة، التفتيش بالصور، الأصول، المخزون، العقود، الشكاوى. خفّف مقاومة الفرق بالإشراك المبكر والتدريب المتدرج وقدوة المدير، وخفّف المخاطر بتشغيل مزدوج ونسخ احتياطي وعقد دعم محلي. المؤشرات: الطلبات الرقمية ≥ 95%، استخدام النظام ≥ 90%، انخفاض زمن الاستجابة 30% (أهداف تدريبية).", noteEn: "Digitisation turns paper into digital, automation executes tasks automatically, and digital transformation redesigns work around data; do not automate before standardising SOPs. Assess maturity on 4 levels (paper, basic digital, integrated, intelligent) across 5 dimensions: procedures, tools, data, skills, support. Roadmap: phase 1 (0-3 months) SOP standardisation, e-inspection, ticketing, training; phase 2 (3-6) digital scheduling, dashboard, asset register; phase 3 (6-12) analytics, IoT sensors, predictive maintenance. CAFM functions: requests, scheduling, photo inspections, assets, inventory, contracts, complaints. Reduce resistance with early involvement, staged training and manager role-modelling; reduce risk with dual running, backups and local support. KPIs: digital requests 95% or more, system usage 90% or more, response time down 30% (training targets)." },
-          { code: "17.5", ar: "القيادة وإدارة الفرق", en: "Leadership & Team Management", imgFile: "soft-services-images/17-leadership-cycle.jpg", noteAr: "الإدارة تنفذ بشكل صحيح والقيادة تفعل الصحيح، والمشرف الناجح يحتاج الاثنين. اختر النمط حسب الموقف: توجيهي للطوارئ والعمالة الجديدة، مشارك لتحسين الجداول، مفوّض للمشرف الخبير، تحويلي للتغيير الرقمي، خدمي لفريق محبط. دورة الأداء: تخطيط ببطاقة مهمة (المهمة، المعيار، الوقت، الموارد، السلوك)، متابعة بجولة ميدانية واجتماع قصير قبل الوردية، تقييم موثق (مثال أوزان: الجودة 40%، الإجراءات 20%، السلامة 15%، التعاون 15%، المبادرة 10%)، ثم خطة تطوير فردية. إدارة النزاع في 5 خطوات: استماع، تحديد السبب الجذري، حلول، اتفاق مكتوب، متابعة. ابنِ الثقافة بالتقدير العلني والأمان النفسي والتدريب. قِس: الدوران ≤ 10%، الغياب ≤ 5%، الالتزام بالإجراءات ≥ 95%، رضا الفريق ≥ 4/5. الأوزان والأهداف تدريبية وتُحدد محلياً.", noteEn: "Management does things right and leadership does the right things; a good supervisor needs both. Pick the style by situation: directive for emergencies and new staff, participative for improving rosters, delegative for an expert supervisor, transformational for digital change, servant for a discouraged team. Performance cycle: plan with a task card (task, standard, time, resources, behaviour), monitor with field rounds and a short pre-shift briefing, evaluate with documented criteria (example weights: quality 40%, procedures 20%, safety 15%, teamwork 15%, initiative 10%), then an individual development plan. Conflict handling in 5 steps: listen, find the root cause, options, written agreement, follow-up. Build culture through public recognition, psychological safety and training. Measure: turnover 10% or less, absence 5% or less, SOP compliance 95% or more, team satisfaction 4/5 or more. Weights and targets are illustrative and set locally." }
+          { code: "15.1", ar: "نموذج التشغيل المتكامل وRACI", en: "Integrated Operating Model & RACI", imgFile: "soft-services-images/17-operating-model.jpg", noteAr: "نموذج التشغيل يجيب عن كيف تعمل الخدمة ككل، والخطة عن ماذا سنفعل في فترة، والإجراء SOP عن كيف تُنفذ مهمة؛ ابدأ بالنموذج ثم الخطة ثم الإجراء. خطوات التنفيذ: 1) حدّد الخدمات ونطاق كل منها والمستثنى. 2) صنّف المستخدمين (شاغلون، زوار، إدارة، جهات رقابية) واحتياجاتهم. 3) حدّد الموارد البشرية والمادية والرقمية. 4) وثّق دورة العملية: طلب، تصنيف، إسناد، تنفيذ، تسليم، تفتيش، تصحيح، إبلاغ. 5) ابنِ الحوكمة: مصفوفة RACI بمحاسب A واحد فقط لكل مهمة، ومؤشرات أداء، ومراجعة أسبوعية وشهرية. لكل نقطة تسليم دوّن: الخدمة المُسلِّمة والمُستلِمة، معيار القبول، وقت التسليم، آلية الإبلاغ عند الفشل، والمسؤول عند التعارض. مثال: النظافة تسلّم القاعة للضيافة قبل الاجتماع بساعة بمعيار أرضية جافة ولا روائح ومستهلكات مكتملة.", noteEn: "The operating model answers how the service works as a whole, the plan what we will do in a period, and the SOP how a task is done; start with the model, then the plan, then the SOP. Steps: 1) define services, scope and exclusions; 2) classify users (occupants, visitors, management, regulators) and needs; 3) define human, physical and digital resources; 4) document the process cycle: request, classify, assign, execute, handoff, inspect, correct, report; 5) build governance: a RACI with exactly one A per task, KPIs and weekly/monthly reviews. For every handoff record: delivering and receiving service, acceptance criteria, handoff time, failure escalation and conflict owner. Example: cleaning hands the meeting room to hospitality one hour before the meeting, with a dry floor, no odours and full consumables." },
+          { code: "15.2", ar: "إدارة التفاعلات ونقاط التلامس", en: "Service Interactions & Critical Touchpoints", imgFile: "soft-services-images/17-touchpoints-map.jpg", noteAr: "التفاعل بين خدمتين إما مُصمَّم أو مُهمَل، والمهمل يتحول إلى شكوى. الأنواع: تسلسلي (نظافة ثم ضيافة)، متوازٍ (أمن + مواقف)، تعاوني (استقبال + ضيافة لوفد)، تنافسي (عمالة أو معدات مشتركة). نقطة التلامس الحرجة هي ما يكون فشله مرئياً للمستخدم أو خطراً أو مكلفاً أو متكرراً. التنفيذ: ارسم مصفوفة بين الخدمات، علّم الخلايا المهمة، ووثّق 8 نقاط حرجة على الأقل بمعيار قبول ووقت وآلية تصعيد. حل التعارضات بقواعد مكتوبة بالترتيب: السلامة، الامتثال، المستخدم، التعاقد، الكفاءة؛ وما بقي يُرفع لمدير المرافق. للفعاليات استخدم مصفوفة زمنية (T-24h تأكيد العدد والمواقف، T-4h تنظيف القاعة، T-2h الضيافة، T-1h تأمين المداخل، T+2h التقرير) ومنسق حدث واحد. المؤشرات: التسليم في الوقت ≥ 95% وزمن حل التعارض ≤ ساعتين (أهداف تدريبية).", noteEn: "An interaction between two services is either designed or neglected, and the neglected one becomes a complaint. Types: sequential (cleaning then hospitality), parallel (security + parking), collaborative (reception + hospitality for a delegation), competitive (shared labour or equipment). A critical touchpoint is one whose failure is visible to users, dangerous, costly or recurring. Implementation: draw the service-by-service matrix, mark key cells, and document at least 8 critical points with acceptance criteria, time and escalation. Resolve conflicts with written rules in order: safety, compliance, user, contract, efficiency; anything left goes to the facility manager. For events use a timeline matrix (T-24h headcount and parking, T-4h room cleaning, T-2h hospitality, T-1h entrances, T+2h report) with one coordinator. KPIs: on-time handoff 95% or more, conflict resolution 2 hours or less (training targets)." },
+          { code: "15.3", ar: "إدارة التغيير واستمرارية الأعمال والطوارئ", en: "Change, Business Continuity & Emergency Management", imgFile: "soft-services-images/17-bia-continuity.jpg", noteAr: "التغيير مخطط، والاستمرارية لحالات الانقطاع، والطوارئ للاستجابة الفورية؛ والاستمرارية تُبنى قبل الأزمة. التغيير: بسيط (جدول وردية)، معياري (تغيير مقاول)، حرج (تغيير نظام CAFM)، ودورته: تحديد، تقييم أثر، اعتماد مع خطة تراجع، تنفيذ مع تدريب وفترة تجريبية، ثم مراجعة. مثال CAFM: انتقال 6 أسابيع بتشغيل مزدوج 4 أسابيع وإبلاغ المستخدمين قبل شهر. تحليل الأثر BIA يحدد RTO لكل خدمة (تدريبياً): الأمن فوري، دورات المياه 4 ساعات، المواقف 4 ساعات، الاستقبال ساعتان، الضيافة 8 ساعات، الآفات 72 ساعة. لكل خدمة حرجة خطة: سيناريوهات، إجراء بديل (نماذج ورقية عند تعطل CAFM، إدارة يدوية للبوابات)، موارد احتياطية، مسؤول، آلية تنشيط. اختبرها بتمرين مكتبي ربع سنوي وكامل سنوي. دورة الطوارئ: إبلاغ، تقييم، احتواء، استجابة، تعافٍ، توثيق. للمنشآت الحرجة طبّق ISO 22301.", noteEn: "Change is planned, continuity covers disruption, and emergency management is the immediate response; continuity is built before the crisis. Change types: minor (shift roster), standard (contractor change), critical (CAFM replacement); the cycle is identify, assess impact, approve with a rollback plan, implement with training and a pilot, then review. CAFM example: 6-week transition with 4 weeks of dual running and users notified a month ahead. The BIA sets an RTO per service (illustrative): security immediate, restrooms 4 h, parking 4 h, reception 2 h, hospitality 8 h, pest control 72 h. Each critical service gets a plan: scenarios, workaround (paper forms if CAFM fails, manual gate control), reserve resources, owner and activation trigger. Test with a quarterly tabletop and an annual full exercise. Emergency cycle: report, assess, contain, respond, recover, document. Critical facilities should apply ISO 22301." },
+          { code: "15.4", ar: "التحول الرقمي في الخدمات الناعمة", en: "Digital Transformation in Soft Services", imgFile: "soft-services-images/17-digital-roadmap.jpg", noteAr: "الرقمنة تحويل الورقي إلى رقمي، والأتمتة تنفيذ تلقائي، والتحول الرقمي إعادة تصميم العمل حول البيانات؛ ولا تبدأ بالأتمتة قبل توحيد SOP. قيّم النضج على 4 مستويات (ورقي، رقمي أساسي، متكامل، ذكي) عبر 5 أبعاد: الإجراءات، الأدوات، البيانات، المهارات، الدعم. خارطة الطريق: المرحلة 1 (0-3 أشهر) توحيد SOP وتفتيش إلكتروني ونظام تذاكر وتدريب؛ المرحلة 2 (3-6) جدولة رقمية ولوحة مؤشرات وسجل أصول؛ المرحلة 3 (6-12) تحليلات وحساسات IoT وصيانة تنبؤية. وظائف CAFM: الطلبات، الجدولة، التفتيش بالصور، الأصول، المخزون، العقود، الشكاوى. خفّف مقاومة الفرق بالإشراك المبكر والتدريب المتدرج وقدوة المدير، وخفّف المخاطر بتشغيل مزدوج ونسخ احتياطي وعقد دعم محلي. المؤشرات: الطلبات الرقمية ≥ 95%، استخدام النظام ≥ 90%، انخفاض زمن الاستجابة 30% (أهداف تدريبية).", noteEn: "Digitisation turns paper into digital, automation executes tasks automatically, and digital transformation redesigns work around data; do not automate before standardising SOPs. Assess maturity on 4 levels (paper, basic digital, integrated, intelligent) across 5 dimensions: procedures, tools, data, skills, support. Roadmap: phase 1 (0-3 months) SOP standardisation, e-inspection, ticketing, training; phase 2 (3-6) digital scheduling, dashboard, asset register; phase 3 (6-12) analytics, IoT sensors, predictive maintenance. CAFM functions: requests, scheduling, photo inspections, assets, inventory, contracts, complaints. Reduce resistance with early involvement, staged training and manager role-modelling; reduce risk with dual running, backups and local support. KPIs: digital requests 95% or more, system usage 90% or more, response time down 30% (training targets)." },
+          { code: "15.5", ar: "القيادة وإدارة الفرق", en: "Leadership & Team Management", imgFile: "soft-services-images/17-leadership-cycle.jpg", noteAr: "الإدارة تنفذ بشكل صحيح والقيادة تفعل الصحيح، والمشرف الناجح يحتاج الاثنين. اختر النمط حسب الموقف: توجيهي للطوارئ والعمالة الجديدة، مشارك لتحسين الجداول، مفوّض للمشرف الخبير، تحويلي للتغيير الرقمي، خدمي لفريق محبط. دورة الأداء: تخطيط ببطاقة مهمة (المهمة، المعيار، الوقت، الموارد، السلوك)، متابعة بجولة ميدانية واجتماع قصير قبل الوردية، تقييم موثق (مثال أوزان: الجودة 40%، الإجراءات 20%، السلامة 15%، التعاون 15%، المبادرة 10%)، ثم خطة تطوير فردية. إدارة النزاع في 5 خطوات: استماع، تحديد السبب الجذري، حلول، اتفاق مكتوب، متابعة. ابنِ الثقافة بالتقدير العلني والأمان النفسي والتدريب. قِس: الدوران ≤ 10%، الغياب ≤ 5%، الالتزام بالإجراءات ≥ 95%، رضا الفريق ≥ 4/5. الأوزان والأهداف تدريبية وتُحدد محلياً.", noteEn: "Management does things right and leadership does the right things; a good supervisor needs both. Pick the style by situation: directive for emergencies and new staff, participative for improving rosters, delegative for an expert supervisor, transformational for digital change, servant for a discouraged team. Performance cycle: plan with a task card (task, standard, time, resources, behaviour), monitor with field rounds and a short pre-shift briefing, evaluate with documented criteria (example weights: quality 40%, procedures 20%, safety 15%, teamwork 15%, initiative 10%), then an individual development plan. Conflict handling in 5 steps: listen, find the root cause, options, written agreement, follow-up. Build culture through public recognition, psychological safety and training. Measure: turnover 10% or less, absence 5% or less, SOP compliance 95% or more, team satisfaction 4/5 or more. Weights and targets are illustrative and set locally." }
         ]
       }
     ];
 
     // ===== Saved-progress migration (previous numbering -> current numbering) =====
-    // Current numbering: Hard 1-9 (HVAC, Electrical, Plumbing, Fire, Elevators, Civil, BMS, RO, Pool), Soft 10-16.
+    // Current numbering: Hard 1-7 (HVAC, Electrical, Water & Plumbing [incl. RO and Pools], Fire, Elevators, Civil, BMS), Soft 8-14, Integrated 15.
+    // "v2" numbering was the previous one: Hard 1-9 (RO = 8, Pool = 9), Soft 10-16, Integrated 17.
     const LEGACY_MODULE_OF = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 14, 8: 15, 9: 16, 10: 7, 11: 8, 12: 9, 13: 10, 14: 11, 15: 12, 16: 13 };
     function legacyLessonCode(code) {
       const parts = String(code).split(".");
@@ -2846,18 +2968,34 @@
       if (!oldMod || parts[1] === undefined) return code;
       return oldMod + "." + (Number(parts[0]) === 3 ? String(Number(parts[1]) + 4) : parts[1]);
     }
-    const LEGACY_TO_NEW_CODE = {};
-    MODULES.forEach(m => m.lessons.forEach(l => { LEGACY_TO_NEW_CODE[legacyLessonCode(l.code)] = l.code; }));
-    // One-time migration of saved progress from the previous lesson codes to the new ones
+    const V2_OF_NEW = {}, V2_TO_NEW_CODE = {}, LEGACY_TO_NEW_CODE = {};
+    MODULES.forEach(m => m.lessons.forEach(l => {
+      const p = l.code.split(".");
+      const v2 = l.v2 || ((Number(p[0]) >= 8 ? Number(p[0]) + 2 : Number(p[0])) + "." + p[1]);
+      V2_OF_NEW[l.code] = v2;
+      V2_TO_NEW_CODE[v2] = l.code;
+      LEGACY_TO_NEW_CODE[legacyLessonCode(v2)] = l.code;
+    }));
+    // One-time migration of saved progress from previous lesson codes to the current ones
     (function migrateProgress() {
-      const FLAG = "sigma_fm_numbering_v2";
+      const F2 = "sigma_fm_numbering_v2", F3 = "sigma_fm_numbering_v3";
       try {
-        if (localStorage.getItem(FLAG)) return;
-        const migrated = {};
-        Object.keys(completedLessons).forEach(k => { if (completedLessons[k] && LEGACY_TO_NEW_CODE[k]) migrated[LEGACY_TO_NEW_CODE[k]] = true; });
-        completedLessons = migrated;
-        saveProgress();
-        localStorage.setItem(FLAG, "1");
+        if (!localStorage.getItem(F2)) {
+          const migrated = {};
+          Object.keys(completedLessons).forEach(k => { if (completedLessons[k] && LEGACY_TO_NEW_CODE[k]) migrated[LEGACY_TO_NEW_CODE[k]] = true; });
+          completedLessons = migrated;
+          saveProgress();
+          localStorage.setItem(F2, "1");
+          localStorage.setItem(F3, "1");
+          return;
+        }
+        if (!localStorage.getItem(F3)) {
+          const migrated = {};
+          Object.keys(completedLessons).forEach(k => { if (completedLessons[k]) migrated[V2_TO_NEW_CODE[k] || k] = true; });
+          completedLessons = migrated;
+          saveProgress();
+          localStorage.setItem(F3, "1");
+        }
       } catch (e) {}
     })();
 
@@ -5124,7 +5262,17 @@
           ta: "4. فلاتر الهواء وموازنة الهواء", te: "4. Air Filters & Air Balancing",
           da: "أنواع الفلاتر وتصنيف MERV وISO 16890 ثم خطوات موازنة الهواء والتقرير النهائي.",
           de: "Filter types, MERV and ISO 16890, then air balancing steps and the final report.",
-          ma: "🖼️ 13 لوحة تعليمية", me: "🖼️ 13 teaching plates" }
+          ma: "🖼️ 13 لوحة تعليمية", me: "🖼️ 13 teaching plates" },
+        { n: 5, img: "./topic-cover-fire-extinguisher.jpg", sym: "🧯", hue: 8,
+          ta: "5. قائمة فحص طفايات الحريق", te: "5. Fire Extinguisher Checklist",
+          da: "نموذج فحص ميداني ثنائي اللغة من 11 بنداً مع جدول جرد حسب الطابق لطفايات CO2 وDCP.",
+          de: "Bilingual 11-item site inspection form with an inventory-by-level table for CO2 and DCP extinguishers.",
+          ma: "📄 نموذج PDF • 3 صفحات (AR/EN)", me: "📄 PDF form • 3 pages (AR/EN)" },
+        { n: 6, img: "./topic-cover-nfpa72.jpg", sym: "🔔", hue: 215,
+          ta: "6. كود NFPA 72: الإنذار والإشارة (إصدار 2022)", te: "6. NFPA 72 Fire Alarm & Signaling Code (2022)",
+          da: "عرض توعوي مهني: بنية الكود والإشارات وأجهزة البدء والإشعار والفحص والاختبار والصيانة والأمن السيبراني.",
+          de: "Professional awareness deck: code structure, signals, initiating and notification devices, ITM and cybersecurity.",
+          ma: "📄 عرض PDF • 34 شريحة", me: "📄 PDF deck • 34 slides" }
       ];
       return `<div class="cards-grid">` + cards.map(c => `
         <button type="button" class="pro-card" onclick="openTopic(${c.n})" style="--hue:${c.hue}">
@@ -5569,6 +5717,31 @@
         </article>
         </div>
 
+
+        <div class="topic-block" data-topic="5" ${selectedTopic === 5 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "5. قائمة فحص طفايات الحريق (Fire Extinguisher Checklist)" : "5. Fire Extinguisher Checklist"}</h4>
+          <p class="topic-resource-desc">${isAr
+            ? "نموذج فحص ميداني ثنائي اللغة (عربي / English) لطفايات الحريق يغطي 11 بنداً: التثبيت داخل الصناديق، ووضوح أماكن الطفايات، والتوزيع وفق المعيار ومتطلبات الموقع، والتعبئة الكاملة والجاهزية، ومقياس الضغط، وسهولة الوصول، ومطابقة نوع الطفاية لفئة الحريق، وعلامات الصدأ والتآكل، وسلامة الجسم، والخراطيم، وبطاقة الفحص بتاريخها. ويضم جدول جرد حسب الطابق لطفايات CO2 وDCP (العدد، سليم، غير سليم) وخانات اسم الفاحص والتوقيع والاعتماد."
+            : "Bilingual (Arabic / English) site inspection form for fire extinguishers covering 11 checks: wall or box mounting, readable location marking, positioning per standard and site requirements, full charge and operability, pressure gauge, accessibility, extinguisher type vs fire class, wear and rust, shell damage, hose assemblies and the inspection tag with its date. Includes an inventory-by-level table for CO2 and DCP units (quantity, OK, not OK) plus inspector, signature and approval fields."
+          }</p>
+          <a class="topic-file-link" href="${encodeURI("fire-extinguisher-checklist.pdf")}" download="fire-extinguisher-checklist.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'fire-extinguisher-checklist.pdf', '${isAr ? "قائمة فحص طفايات الحريق" : "Fire Extinguisher Checklist"}', '${isAr ? "نموذج فحص ميداني لطفايات الحريق مع جدول جرد حسب الطابق." : "Fire extinguisher site inspection form with inventory by level."}')">📄 fire-extinguisher-checklist.pdf</a>
+        </div>
+
+        </div>
+
+        <div class="topic-block" data-topic="6" ${selectedTopic === 6 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "6. كود NFPA 72: الإنذار والإشارة (إصدار 2022)" : "6. NFPA 72 National Fire Alarm and Signaling Code (2022)"}</h4>
+          <p class="topic-resource-desc">${isAr
+            ? "عرض تدريبي للتوعية المهنية من 34 شريحة موجّه للإدارة وفرق السلامة والفنيين والموظفين: الغرض والنطاق، وبنية فصول الكود، ومنظومة الإنذار، وأولويات الإشارات (إنذار، إشراف، عطل)، والتوثيق والأدوار والمسؤوليات، وأساسيات التصميم ومصادر الطاقة والدوائر والمسارات، وأجهزة البدء وأجهزة الإشعار المسموعة والمرئية، والواجهات والاتصالات الطارئة، ومحطات المراقبة، والفحص والاختبار والصيانة، والأمن السيبراني وأبرز تحديثات 2022، مع سيناريوهات ميدانية ونقاط ختامية. مادة تعليمية وليست بديلاً عن الكود الكامل؛ تُراجع القيم والاستثناءات مع الإصدار المعتمد والجهة المختصة (AHJ)."
+            : "A 34-slide professional awareness deck for management, HSE teams, technicians and employees: purpose and scope, code architecture, the system ecosystem, signal priorities (alarm, supervisory, trouble), documentation and roles, design fundamentals, power supplies, circuits and pathways, initiating and notification devices, emergency interfaces and communications, supervising stations, inspection, testing and maintenance, cybersecurity and the 2022 highlights, with field scenarios and closing takeaways. An educational overview, not a replacement for the full code; check values and exceptions against the adopted edition and the authority having jurisdiction (AHJ)."
+          }</p>
+          <a class="topic-file-link" href="${encodeURI("nfpa72-fire-alarm-signaling-2022.pdf")}" download="nfpa72-fire-alarm-signaling-2022.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'nfpa72-fire-alarm-signaling-2022.pdf', '${isAr ? "كود NFPA 72 للإنذار والإشارة 2022" : "NFPA 72 Fire Alarm and Signaling Code 2022"}', '${isAr ? "عرض توعوي مهني عن كود NFPA 72 إصدار 2022." : "Professional awareness deck on NFPA 72 (2022)."}')">📄 nfpa72-fire-alarm-signaling-2022.pdf</a>
+        </div>
+
+        </div>
+
       `;
       pmRestore();
       pmUpdateProgress();
@@ -5629,7 +5802,7 @@ startxref
       document.getElementById("salawatText").textContent = isAr ? "صلِّ على النبي وذكّر غيرك" : "Send blessings upon the Prophet";
       document.getElementById("salawatShort").textContent = isAr ? "ﷺ" : "PBUH";
       document.getElementById("ytChannelName").textContent = isAr ? "قناة معجزة القرآن الكريم" : "Miracle of the Holy Quran";
-      document.getElementById("ytSigmaName").textContent = isAr ? "قناة سيجما لإدارة المرافق" : "Sigma FM Academy Channel";
+      document.getElementById("ytSigmaName").textContent = isAr ? "سيجما" : "Sigma";
       document.getElementById("footerYt").textContent = isAr ? "▶ قناة سيجما لإدارة المرافق على يوتيوب" : "▶ Sigma FM Academy on YouTube";
 
       document.getElementById("heroKicker").textContent = isAr ? "سيجما • أكاديمية إدارة المرافق والهندسة" : "SIGMA • FACILITIES MANAGEMENT ACADEMY";
@@ -5637,7 +5810,7 @@ startxref
       document.getElementById("heroDesc").textContent = isAr
         ? "من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق من خلال مسارات تدريبية وأدوات عملية متخصصة."
         : "From engineering knowledge to operational excellence — learn, calculate and apply with focused training paths and practical tools.";
-      document.getElementById("heroProof1").textContent = isAr ? "🎓 17 مساراً تدريبياً" : "🎓 17 Learning Paths";
+      document.getElementById("heroProof1").textContent = isAr ? "🎓 15 مساراً تدريبياً" : "🎓 15 Learning Paths";
       document.getElementById("heroProof2").textContent = isAr ? "🧮 27 حاسبة هندسية" : "🧮 27 Engineering Calculators";
       setVideoLabels(isAr);
       document.getElementById("heroProof3").textContent = isAr ? "🛠️ تطبيقات ومراجع عملية" : "🛠️ Practical Guides & References";
@@ -5660,18 +5833,18 @@ startxref
       document.getElementById("topicsVisualDesc").textContent = isAr ? "مراجع مختارة وملفات عملية تساعدك على مراجعة المواصفات وفهم الرسومات وتحسين جودة التنفيذ." : "Curated references and practical files to review standards, read drawings and improve execution quality.";
 
       document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
-      document.getElementById("hardBadge").textContent = "1 – 9";
-      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (9 مواضيع):" : "Hard Services Topics (9 Topics):";
+      document.getElementById("hardBadge").textContent = "1 – 7";
+      document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (7 مواضيع):" : "Hard Services Topics (7 Topics):";
 
       document.getElementById("softTitle").textContent = isAr ? "🏢 الخدمات الناعمة" : "🏢 Soft Services";
-      document.getElementById("softBadge").textContent = "10 – 16";
+      document.getElementById("softBadge").textContent = "8 – 14";
       document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
 
       document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
-      document.getElementById("coursesBadge").textContent = isAr ? "17 دورة" : "17 Courses";
-      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 9)" : "Hard Services (Modules 1 to 9)";
-      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 10 إلى 16)" : "Soft Services (Modules 10 to 16)";
-      document.getElementById("coursesGroup3Title").textContent = isAr ? "الوحدات التكاملية لجميع الخدمات (الموديول 17)" : "Integrated Units for All Services (Module 17)";
+      document.getElementById("coursesBadge").textContent = isAr ? "15 دورة" : "15 Courses";
+      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 7)" : "Hard Services (Modules 1 to 7)";
+      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 8 إلى 14)" : "Soft Services (Modules 8 to 14)";
+      document.getElementById("coursesGroup3Title").textContent = isAr ? "الوحدات التكاملية لجميع الخدمات (الموديول 15)" : "Integrated Units for All Services (Module 15)";
 
       document.getElementById("calcSectionTitle").textContent = isAr ? "🧮 الحاسبات الهندسية" : "🧮 Engineering Calculators";
       document.getElementById("calcCountBadge").textContent = isAr ? "27 حاسبة هندسية" : "27 Calculators";
@@ -5683,9 +5856,9 @@ startxref
       document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
-      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (4)" : "Engineering Workshop (1) • Important Topics (4)";
+      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (6)" : "Engineering Workshop (1) • Important Topics (6)";
       document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
-      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (4)" : "📌 Important Topics (4)";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (6)" : "📌 Important Topics (6)";
 
       document.getElementById("footerText").textContent = isAr
         ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member"
@@ -5694,7 +5867,7 @@ startxref
       document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
       document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
-      document.getElementById("bWorkshopSub").textContent = isAr ? "4 موضوعات" : "4 Topics";
+      document.getElementById("bWorkshopSub").textContent = isAr ? "6 موضوعات" : "6 Topics";
       document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
       document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
     }
