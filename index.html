@@ -1872,16 +1872,16 @@
       </div>
     </section>
 
-    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (16) -->
+    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (15) -->
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
         <div class="section-banner-media"><img src="./sigma-workshop.webp" alt="مهندس يفحص منظومة طاقة شمسية" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (16)</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (15)</span></div>
       </div>
 
       <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
         <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</button>
-        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (16)</button>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (15)</button>
       </div>
 
       <div class="res-panel" id="resPanelWorkshop">
@@ -1904,7 +1904,7 @@
       <span id="lightboxCaption">المخطط الهندسي</span>
       <button type="button" class="lightbox-close" onclick="closeDiagramLightbox(event, true)">✕ إغلاق</button>
     </div>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="Electrical Diagram Preview" />
+    <img class="lightbox-img" id="lightboxImg" alt="Electrical Diagram Preview" />
   </div>
 
   <!-- Video Player Modal -->
@@ -1943,7 +1943,7 @@
     <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
       <span>📚</span>
       <span id="bWorkshopTxt">الموارد</span>
-      <span class="bottom-sub" id="bWorkshopSub">16 موضوعاً</span>
+      <span class="bottom-sub" id="bWorkshopSub">15 موضوعاً</span>
     </a>
     <a class="bottom-item" href="#calculators-section">
       <span>🧮</span>
@@ -1959,7 +1959,7 @@
     const STORAGE_KEY = "sigma_fm_v5_progress";
     let completedLessons = {};
     try {
-      completedLessons = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      completedLessons = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
     } catch (e) {
       completedLessons = {};
     }
@@ -2032,39 +2032,56 @@
         id: 1, group: "hard",
         titleAr: "1. التكييف والتهوية (HVAC)", titleEn: "1. HVAC Systems",
         levelAr: "متوسط إلى متقدم", levelEn: "Intermediate to Advanced",
-        durationAr: "حوالي 2 س 15 د (18 لوحة ومخطط)", durationEn: "~2h 15m (18 Diagrams & Plates)",
+        durationAr: "34 درساً ولوحة", durationEn: "34 lessons & plates",
         learnAr: [
           "فهم محطات التبريد (Chillers) ودورتها ومؤشرات الأداء (kW/RT وCOP وIPLV) ومكوناتها الرئيسية",
           "تصميم وتشغيل شبكات المياه المبردة وتحديد أقطار المواسير، وأبراج التبريد ودوائر مياه المكثف",
           "إتقان أنظمة VRF/VRV: الأنواع والتكوينات والوحدات الداخلية والخارجية ومواسير النحاس وREFNET",
-          "التركيب والاختبار والتشغيل والتحكم الكهربائي، والتصميم والحسابات، وأعطال الصيانة الوقائية وتنفيذ المشروع المتكامل"
+          "التركيب والاختبار والتشغيل والتحكم الكهربائي، والتصميم والحسابات، وأعطال الصيانة الوقائية وتنفيذ المشروع المتكامل",
+          "أنواع فلاتر الهواء وتصنيفها وخطوات موازنة الهواء والتقرير النهائي"
         ],
         learnEn: [
           "Understand chiller plants, their cycle, performance indicators (kW/RT, COP, IPLV) and major components",
           "Design and operate chilled water networks, size pipes, and handle cooling towers and condenser water loops",
           "Master VRF/VRV systems: types, configurations, indoor/outdoor units, copper piping and REFNET joints",
-          "Install, test, commission and control VRF systems; design calculations, troubleshooting, PM and full project execution"
+          "Install, test, commission and control VRF systems; design calculations, troubleshooting, PM and full project execution",
+          "Air filter types and ratings, air balancing procedure and final report"
         ],
         lessons: [
-          { code: "1.01", ar: "نظرة عامة على محطات التبريد (Chillers) ودورة التبريد (01)", en: "Chiller Plant Overview & Refrigeration Cycle (01)", imgFile: "hvac-01-chiller-overview-cycle.jpg", noteAr: "تعريف المبرد وأهداف التعلم، ودورة الانضغاط البخاري، ومؤشرات الأداء: سعة التبريد (1 RT = 12,000 Btu/h = 3.517 kW) وkW/RT وCOP وIPLV. المرجع: AHRI 550/590 وASHRAE 90.1، وفي السعودية SBC 601.", noteEn: "What a chiller is, the vapour-compression cycle and key performance indicators: capacity (1 RT = 12,000 Btu/h = 3.517 kW), kW/RT, COP and IPLV. Reference: AHRI 550/590, ASHRAE 90.1 and SBC 601 in Saudi Arabia." },
-          { code: "1.02", ar: "المعدات الرئيسية ومكونات المبرد (02)", en: "Chiller Major Equipment & Components (02)", imgFile: "hvac-02-chiller-components.jpg", noteAr: "المخطط النموذجي لمحطة التبريد: الضاغط والمكثف والمبخر ومضخات الماء المثلج ومياه المكثف وبرج التبريد، ودور كل مكوّن في نقل الحرارة. المرجع: SBC 501 (الكود الميكانيكي السعودي) وASHRAE 15 لسلامة أنظمة التبريد.", noteEn: "Typical chiller plant layout: compressor, condenser, evaporator, chilled and condenser water pumps and cooling tower, and the role of each component in heat transfer. Reference: SBC 501 (Saudi Mechanical Code) and ASHRAE 15 for refrigeration safety." },
-          { code: "1.03", ar: "شبكة المياه المبردة CHW وتحديد أقطار المواسير (03)", en: "Chilled Water (CHW) System Layout & Pipe Sizing (03)", imgFile: "hvac-03-chw-layout-pipe-sizing.jpg", noteAr: "أنظمة Primary Only وPrimary-Secondary، ومخطط التغذية بالمياه المبردة (إمداد ≈ 6°C) إلى وحدات AHU وFCU، وأسس اختيار قطر الماسورة (DN) حسب التدفق والسرعة. المرجع: ASHRAE Handbook (HVAC Systems and Equipment) وSBC 501.", noteEn: "Primary-only and primary-secondary systems, the CHW supply layout (≈ 6°C) feeding AHUs and FCUs, and pipe-size selection (DN) from flow and velocity. Reference: ASHRAE Handbook (HVAC Systems and Equipment) and SBC 501." },
-          { code: "1.04", ar: "أبراج التبريد ودائرة مياه المكثف (04)", en: "Cooling Tower & Condenser Water System (04)", imgFile: "hvac-04-cooling-tower-cw.jpg", noteAr: "طرد حرارة المكثف إلى الجو، وأنواع الأبراج (Counter Flow وCross Flow)، ومسار المياه الساخنة والمبردة، وتقليل استهلاك المياه ومنع نمو بكتيريا الليجيونيلا. المرجع: ASHRAE 188 وCTI وSBC 501.", noteEn: "Rejecting condenser heat to atmosphere, tower types (counter flow and cross flow), hot/cooled water paths, water-use control and Legionella prevention. Reference: ASHRAE 188, CTI and SBC 501." },
-          { code: "1.05", ar: "VRF/VRV الجزء 01: من الأساسيات إلى المتقدم (05)", en: "VRF & VRV Part 01: Basic to Advanced (05)", imgFile: "hvac-05-vrf-p01-basics.jpg", noteAr: "تعريف VRF (Variable Refrigerant Flow) وVRV (Variable Refrigerant Volume)، والمكونات الأساسية: وحدة خارجية ووحدات داخلية متعددة ومواسير نحاس. المرجع: ASHRAE 15 وISO 5149 وEN 378 لسلامة وسائط التبريد.", noteEn: "Definition of VRF (Variable Refrigerant Flow) and VRV (Variable Refrigerant Volume) and the basic components: outdoor unit, multiple indoor units and copper piping. Reference: ASHRAE 15, ISO 5149 and EN 378 for refrigerant safety." },
-          { code: "1.06", ar: "VRF/VRV الجزء 02: الأنواع والتكوينات (06)", en: "VRF & VRV Part 02: System Types & Configurations (06)", imgFile: "hvac-06-vrf-p02-types.jpg", noteAr: "المقارنة بين نظام الأنبوبين (Heat Pump: تبريد أو تدفئة) ونظام الثلاثة أنابيب (Heat Recovery: تبريد وتدفئة في وقت واحد)، ومتى يناسب كل منهما حسب طبيعة المبنى. تصحيح لمثال الحساب في اللوحة: عند نسبة توافق Combination Ratio = 110% تكون سعة الوحدة الخارجية = الحمل ÷ 1.1 = 150 ÷ 1.1 ≈ 136.4 kW (وليس ÷ 0.9).", noteEn: "Comparing 2-pipe heat-pump systems (cooling or heating) with 3-pipe heat-recovery systems (simultaneous cooling and heating) and when each suits the building. Correction to the plate calculation example: at a combination ratio of 110%, outdoor capacity = load ÷ 1.1 = 150 ÷ 1.1 ≈ 136.4 kW (not ÷ 0.9)." },
-          { code: "1.07", ar: "VRF/VRV الجزء 03: الوحدات الخارجية والداخلية (07)", en: "VRF & VRV Part 03: Outdoor & Indoor Units (07)", imgFile: "hvac-07-vrf-p03-units.jpg", noteAr: "الوحدة الخارجية (المكثف) وأنواع الوحدات الداخلية (كاسيت، مخفية Ducted وغيرها) واختيار الوحدة الداخلية حسب استخدام الفراغ وتوزيع الهواء.", noteEn: "The outdoor (condensing) unit and indoor unit types (cassette, ducted and others), and selecting indoor units by space use and air distribution." },
-          { code: "1.08", ar: "VRF/VRV الجزء 04: مواسير النحاس الخاصة بالفريون (08)", en: "VRF & VRV Part 04: Copper Refrigerant Piping (08)", imgFile: "hvac-08-vrf-p04-copper-piping.jpg", noteAr: "مخطط مواسير النحاس (خط السائل وخط الغاز) ووصلات REFNET، والعزل، واللحام بالنحاس مع تمرير النيتروجين لمنع الأكسدة الداخلية. المرجع: ASTM B280 لمواسير ACR وتعليمات الشركة المصنعة وSBC 501.", noteEn: "Copper piping layout (liquid and gas lines), REFNET joints, insulation, and brazing with nitrogen flow to prevent internal oxidation. Reference: ASTM B280 for ACR tube, manufacturer instructions and SBC 501." },
-          { code: "1.09", ar: "VRF/VRV الجزء 05: التركيب والتنفيذ بالموقع (09)", en: "VRF & VRV Part 05: Installation & Site Execution (09)", imgFile: "hvac-09-vrf-p05-installation.jpg", noteAr: "فحوصات ما قبل التركيب، وتعليق الوحدات والمواسير من السقف، وتركيب المواسير المعزولة، وأخطاء التنفيذ الشائعة مثل ميول التصريف غير الكافية. المرجع: دليل التركيب للشركة المصنعة وSBC 501.", noteEn: "Pre-installation checks, ceiling suspension of units and pipes, insulated pipe installation, and common site mistakes such as inadequate drain slope. Reference: manufacturer installation manual and SBC 501." },
-          { code: "1.10", ar: "VRF/VRV الجزء 06: الاختبار والتشغيل (10)", en: "VRF & VRV Part 06: Testing & Commissioning (10)", imgFile: "hvac-10-vrf-p06-commissioning.jpg", noteAr: "اختبار التسريب بالنيتروجين، والتفريغ، والتحقق من الأداء وضبط التشغيل، وتوثيق النتائج. المرجع: ASHRAE Guideline 0 (عملية التشغيل التجريبي) وتعليمات الشركة المصنعة.", noteEn: "Nitrogen leak testing, evacuation, performance verification, operation tuning and documentation of results. Reference: ASHRAE Guideline 0 (commissioning process) and manufacturer instructions." },
-          { code: "1.11", ar: "VRF/VRV الجزء 07: الكهرباء ونظام التحكم (11)", en: "VRF & VRV Part 07: Electrical & Control System (11)", imgFile: "hvac-11-vrf-p07-electrical-control.jpg", noteAr: "التغذية الكهربائية للوحدات، ومخطط التحكم (وحدة تحكم مركزية وربط اختياري مع BMS)، وفصل كابلات القدرة عن كابلات التحكم. المرجع: IEC 60364 وSBC 401، وبروتوكول BACnet (ASHRAE 135) عند الربط مع BMS.", noteEn: "Unit power supply, control layout (centralized controller and optional BMS link), and separating power from control cables. Reference: IEC 60364, SBC 401, and BACnet (ASHRAE 135) for BMS integration." },
-          { code: "1.12", ar: "VRF/VRV الجزء 08: التصميم والحسابات الهندسية (12)", en: "VRF & VRV Part 08: Design & Engineering Calculations (12)", imgFile: "hvac-12-vrf-p08-design-calcs.jpg", noteAr: "حساب حمل التبريد، واختيار الوحدات الداخلية والخارجية ونسبة التوافق Combination Ratio، وتصميم المواسير ضمن حدود الأطوال والارتفاعات. المرجع: ASHRAE Handbook Fundamentals وSBC 601.", noteEn: "Cooling-load calculation, indoor/outdoor unit selection and combination ratio, and piping design within length and elevation limits. Reference: ASHRAE Handbook Fundamentals and SBC 601." },
-          { code: "1.13", ar: "VRF/VRV الجزء 09: اكتشاف الأعطال والصيانة الوقائية (13)", en: "VRF & VRV Part 09: Troubleshooting & Preventive Maintenance (13)", imgFile: "hvac-13-vrf-p09-troubleshooting.jpg", noteAr: "منهجية فحص الأعطال وحلها، والتأكد من شحنة وسيط التبريد الصحيحة، ونظافة النظام (فلاتر ومبادلات)، وأخطاء التركيب التي تسبب الأعطال لاحقاً.", noteEn: "Fault-finding and solving method, verifying the correct refrigerant charge, keeping the system clean (filters and coils), and installation errors that cause later faults." },
-          { code: "1.14", ar: "VRF/VRV الجزء 10: تنفيذ مشروع VRF متكامل (14)", en: "VRF & VRV Part 10: Complete VRF Project Execution (14)", imgFile: "hvac-14-vrf-p10-project-execution.jpg", noteAr: "دورة المشروع كاملة: التخطيط والتصميم والتركيب والاختبار والتسليم، مع الالتزام بتعليمات الشركة المصنعة ومواصفات المشروع.", noteEn: "The full project cycle: planning, design, installation, testing and handover, following manufacturer guidelines and project specifications." },
-          { code: "1.15", ar: "معايير تصميم واختيار أنظمة HVAC (15)", en: "HVAC Design & Selection Criteria (15)", imgFile: "hvac-15-design-selection-criteria.jpg", noteAr: "معايير الاختيار (الأحمال، السعات، معامل التنوع، نسبة التوافق، حدود المواسير)، وحساب الحمل الكلي Qtotal = Qsensible + Qlatent، ومعامل التنوع النموذجي 70% – 90% (مثال: حمل موصل 20 kW × 0.8 = 16 kW). المرجع: ASHRAE Handbook Fundamentals وSBC 601.", noteEn: "Selection criteria (loads, capacities, diversity, combination ratio, piping limits), total load Qtotal = Qsensible + Qlatent, and typical diversity of 70% – 90% (example: 20 kW connected × 0.8 = 16 kW). Reference: ASHRAE Handbook Fundamentals and SBC 601." },
-          { code: "1.16", ar: "دليل تركيب وتنفيذ VRF بالموقع - لوحة مرجعية (16)", en: "VRF Installation & Site Execution Guide - Quick Plate (16)", imgFile: "hvac-16-vrf-installation-guide.jpg", noteAr: "ملخص مصوّر لخطوات التركيب الست: الوحدة الخارجية ثم الداخلية ثم مواسير الفريون ثم العزل ثم الأسلاك الكهربائية ثم الاختبار والتشغيل، مع فحوصات ما قبل التركيب.", noteEn: "Illustrated summary of the six installation steps: outdoor unit, indoor units, refrigerant piping, insulation, electrical wiring, then testing and commissioning, with pre-installation checks." },
-          { code: "1.17", ar: "مقدمة أنظمة VRF وDX والمقارنة بينهما (17)", en: "Introduction to VRF & DX Systems and Comparison (17)", imgFile: "hvac-17-vrf-dx-intro.jpg", noteAr: "تعريف VRF وDX (التمدد المباشر)، ودائرة التبريد الأساسية (ضاغط، مكثف، مبخر، صمام تمدد)، وأمثلة لأنظمة Split، والمقارنة بين النظامين.", noteEn: "Defining VRF and DX (direct expansion), the basic refrigeration circuit (compressor, condenser, evaporator, expansion valve), split-system examples, and comparing the two systems." },
-          { code: "1.18", ar: "تصميم مواسير الفريون في أنظمة VRF / VRV (18)", en: "VRF / VRV Refrigerant Piping Design & Layout (18)", imgFile: "hvac-18-vrf-piping-design.jpg", noteAr: "أسس تمديد وتوزيع مواسير الفريون في أنظمة VRF / VRV، وصلات Refnet / Y-Branches، حدود الأطوال والارتفاعات، وإعادة الزيت. المرجع: جداول الشركة المصنعة وISO 5149.", noteEn: "VRF/VRV refrigerant piping layout, Refnet joints/Y-branches, length/elevation limits and oil return design. Reference: manufacturer tables and ISO 5149." },
-          { code: "1.19", ar: "عداد BTU في منظومة الماء المبرد", en: "BTU Meter in a Chilled Water System", imgFile: "hvac-btu-meter-chilled-water.jpg", noteAr: "يقيس العداد الطاقة الحرارية التي يسحبها المستهلك من الماء المبرد من تدفق الماء وفرق الحرارة بين الراجع والمغذي: Q = GPM × 500 × ΔT (BTU/ساعة). المكونات: حساس تدفق (مغناطيسي أو فوق صوتي)، حساسا حرارة على خطي المغذي والراجع، ووحدة حاسب BTU للعرض والتسجيل والفوترة. يُركَّب على الخط الراجع (أو المغذي) مع طول مستقيم قبل حساس التدفق وبعده وفق تعليمات المصنّع.", noteEn: "The meter measures the heat a consumer draws from chilled water from the flow rate and the supply-return temperature difference: Q = GPM x 500 x delta-T (BTU/h). Components: a flow sensor (electromagnetic or ultrasonic), two temperature sensors on supply and return lines, and a BTU calculator unit for display, logging and billing. Install on the return (or supply) line with straight pipe before and after the flow sensor per the manufacturer." }
+          { secAr: "1) أساسيات ومفاهيم التبريد والتكييف", secEn: "1) Refrigeration & Air-Conditioning Fundamentals", code: "1.01", ar: "نظرة عامة على محطات التبريد (Chillers) ودورة التبريد (01)", en: "Chiller Plant Overview & Refrigeration Cycle (01)", imgFile: "hvac-01-chiller-overview-cycle.jpg", noteAr: "تعريف المبرد وأهداف التعلم، ودورة الانضغاط البخاري، ومؤشرات الأداء: سعة التبريد (1 RT = 12,000 Btu/h = 3.517 kW) وkW/RT وCOP وIPLV. المرجع: AHRI 550/590 وASHRAE 90.1، وفي السعودية SBC 601.", noteEn: "What a chiller is, the vapour-compression cycle and key performance indicators: capacity (1 RT = 12,000 Btu/h = 3.517 kW), kW/RT, COP and IPLV. Reference: AHRI 550/590, ASHRAE 90.1 and SBC 601 in Saudi Arabia." },
+          { secAr: "1) أساسيات ومفاهيم التبريد والتكييف", secEn: "1) Refrigeration & Air-Conditioning Fundamentals", code: "1.15", ar: "معايير تصميم واختيار أنظمة HVAC (15)", en: "HVAC Design & Selection Criteria (15)", imgFile: "hvac-15-design-selection-criteria.jpg", noteAr: "معايير الاختيار (الأحمال، السعات، معامل التنوع، نسبة التوافق، حدود المواسير)، وحساب الحمل الكلي Qtotal = Qsensible + Qlatent، ومعامل التنوع النموذجي 70% – 90% (مثال: حمل موصل 20 kW × 0.8 = 16 kW). المرجع: ASHRAE Handbook Fundamentals وSBC 601.", noteEn: "Selection criteria (loads, capacities, diversity, combination ratio, piping limits), total load Qtotal = Qsensible + Qlatent, and typical diversity of 70% – 90% (example: 20 kW connected × 0.8 = 16 kW). Reference: ASHRAE Handbook Fundamentals and SBC 601." },
+          { secAr: "2) مكونات وأنواع أنظمة التكييف المركزي", secEn: "2) Central Air-Conditioning Components & Types", code: "1.02", ar: "المعدات الرئيسية ومكونات المبرد (02)", en: "Chiller Major Equipment & Components (02)", imgFile: "hvac-02-chiller-components.jpg", noteAr: "المخطط النموذجي لمحطة التبريد: الضاغط والمكثف والمبخر ومضخات الماء المثلج ومياه المكثف وبرج التبريد، ودور كل مكوّن في نقل الحرارة. المرجع: SBC 501 (الكود الميكانيكي السعودي) وASHRAE 15 لسلامة أنظمة التبريد.", noteEn: "Typical chiller plant layout: compressor, condenser, evaporator, chilled and condenser water pumps and cooling tower, and the role of each component in heat transfer. Reference: SBC 501 (Saudi Mechanical Code) and ASHRAE 15 for refrigeration safety." },
+          { secAr: "2) مكونات وأنواع أنظمة التكييف المركزي", secEn: "2) Central Air-Conditioning Components & Types", code: "1.03", ar: "شبكة المياه المبردة CHW وتحديد أقطار المواسير (03)", en: "Chilled Water (CHW) System Layout & Pipe Sizing (03)", imgFile: "hvac-03-chw-layout-pipe-sizing.jpg", noteAr: "أنظمة Primary Only وPrimary-Secondary، ومخطط التغذية بالمياه المبردة (إمداد ≈ 6°C) إلى وحدات AHU وFCU، وأسس اختيار قطر الماسورة (DN) حسب التدفق والسرعة. المرجع: ASHRAE Handbook (HVAC Systems and Equipment) وSBC 501.", noteEn: "Primary-only and primary-secondary systems, the CHW supply layout (≈ 6°C) feeding AHUs and FCUs, and pipe-size selection (DN) from flow and velocity. Reference: ASHRAE Handbook (HVAC Systems and Equipment) and SBC 501." },
+          { secAr: "2) مكونات وأنواع أنظمة التكييف المركزي", secEn: "2) Central Air-Conditioning Components & Types", code: "1.04", ar: "أبراج التبريد ودائرة مياه المكثف (04)", en: "Cooling Tower & Condenser Water System (04)", imgFile: "hvac-04-cooling-tower-cw.jpg", noteAr: "طرد حرارة المكثف إلى الجو، وأنواع الأبراج (Counter Flow وCross Flow)، ومسار المياه الساخنة والمبردة، وتقليل استهلاك المياه ومنع نمو بكتيريا الليجيونيلا. المرجع: ASHRAE 188 وCTI وSBC 501.", noteEn: "Rejecting condenser heat to atmosphere, tower types (counter flow and cross flow), hot/cooled water paths, water-use control and Legionella prevention. Reference: ASHRAE 188, CTI and SBC 501." },
+          { secAr: "2) مكونات وأنواع أنظمة التكييف المركزي", secEn: "2) Central Air-Conditioning Components & Types", code: "1.19", ar: "عداد BTU في منظومة الماء المبرد", en: "BTU Meter in a Chilled Water System", imgFile: "hvac-btu-meter-chilled-water.jpg", noteAr: "يقيس العداد الطاقة الحرارية التي يسحبها المستهلك من الماء المبرد من تدفق الماء وفرق الحرارة بين الراجع والمغذي: Q = GPM × 500 × ΔT (BTU/ساعة). المكونات: حساس تدفق (مغناطيسي أو فوق صوتي)، حساسا حرارة على خطي المغذي والراجع، ووحدة حاسب BTU للعرض والتسجيل والفوترة. يُركَّب على الخط الراجع (أو المغذي) مع طول مستقيم قبل حساس التدفق وبعده وفق تعليمات المصنّع.", noteEn: "The meter measures the heat a consumer draws from chilled water from the flow rate and the supply-return temperature difference: Q = GPM x 500 x delta-T (BTU/h). Components: a flow sensor (electromagnetic or ultrasonic), two temperature sensors on supply and return lines, and a BTU calculator unit for display, logging and billing. Install on the return (or supply) line with straight pipe before and after the flow sensor per the manufacturer." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.17", ar: "مقدمة أنظمة VRF وDX والمقارنة بينهما (17)", en: "Introduction to VRF & DX Systems and Comparison (17)", imgFile: "hvac-17-vrf-dx-intro.jpg", noteAr: "تعريف VRF وDX (التمدد المباشر)، ودائرة التبريد الأساسية (ضاغط، مكثف، مبخر، صمام تمدد)، وأمثلة لأنظمة Split، والمقارنة بين النظامين.", noteEn: "Defining VRF and DX (direct expansion), the basic refrigeration circuit (compressor, condenser, evaporator, expansion valve), split-system examples, and comparing the two systems." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.05", ar: "VRF/VRV الجزء 01: من الأساسيات إلى المتقدم (05)", en: "VRF & VRV Part 01: Basic to Advanced (05)", imgFile: "hvac-05-vrf-p01-basics.jpg", noteAr: "تعريف VRF (Variable Refrigerant Flow) وVRV (Variable Refrigerant Volume)، والمكونات الأساسية: وحدة خارجية ووحدات داخلية متعددة ومواسير نحاس. المرجع: ASHRAE 15 وISO 5149 وEN 378 لسلامة وسائط التبريد.", noteEn: "Definition of VRF (Variable Refrigerant Flow) and VRV (Variable Refrigerant Volume) and the basic components: outdoor unit, multiple indoor units and copper piping. Reference: ASHRAE 15, ISO 5149 and EN 378 for refrigerant safety." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.06", ar: "VRF/VRV الجزء 02: الأنواع والتكوينات (06)", en: "VRF & VRV Part 02: System Types & Configurations (06)", imgFile: "hvac-06-vrf-p02-types.jpg", noteAr: "المقارنة بين نظام الأنبوبين (Heat Pump: تبريد أو تدفئة) ونظام الثلاثة أنابيب (Heat Recovery: تبريد وتدفئة في وقت واحد)، ومتى يناسب كل منهما حسب طبيعة المبنى. تصحيح لمثال الحساب في اللوحة: عند نسبة توافق Combination Ratio = 110% تكون سعة الوحدة الخارجية = الحمل ÷ 1.1 = 150 ÷ 1.1 ≈ 136.4 kW (وليس ÷ 0.9).", noteEn: "Comparing 2-pipe heat-pump systems (cooling or heating) with 3-pipe heat-recovery systems (simultaneous cooling and heating) and when each suits the building. Correction to the plate calculation example: at a combination ratio of 110%, outdoor capacity = load ÷ 1.1 = 150 ÷ 1.1 ≈ 136.4 kW (not ÷ 0.9)." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.07", ar: "VRF/VRV الجزء 03: الوحدات الخارجية والداخلية (07)", en: "VRF & VRV Part 03: Outdoor & Indoor Units (07)", imgFile: "hvac-07-vrf-p03-units.jpg", noteAr: "الوحدة الخارجية (المكثف) وأنواع الوحدات الداخلية (كاسيت، مخفية Ducted وغيرها) واختيار الوحدة الداخلية حسب استخدام الفراغ وتوزيع الهواء.", noteEn: "The outdoor (condensing) unit and indoor unit types (cassette, ducted and others), and selecting indoor units by space use and air distribution." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.08", ar: "VRF/VRV الجزء 04: مواسير النحاس الخاصة بالفريون (08)", en: "VRF & VRV Part 04: Copper Refrigerant Piping (08)", imgFile: "hvac-08-vrf-p04-copper-piping.jpg", noteAr: "مخطط مواسير النحاس (خط السائل وخط الغاز) ووصلات REFNET، والعزل، واللحام بالنحاس مع تمرير النيتروجين لمنع الأكسدة الداخلية. المرجع: ASTM B280 لمواسير ACR وتعليمات الشركة المصنعة وSBC 501.", noteEn: "Copper piping layout (liquid and gas lines), REFNET joints, insulation, and brazing with nitrogen flow to prevent internal oxidation. Reference: ASTM B280 for ACR tube, manufacturer instructions and SBC 501." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.09", ar: "VRF/VRV الجزء 05: التركيب والتنفيذ بالموقع (09)", en: "VRF & VRV Part 05: Installation & Site Execution (09)", imgFile: "hvac-09-vrf-p05-installation.jpg", noteAr: "فحوصات ما قبل التركيب، وتعليق الوحدات والمواسير من السقف، وتركيب المواسير المعزولة، وأخطاء التنفيذ الشائعة مثل ميول التصريف غير الكافية. المرجع: دليل التركيب للشركة المصنعة وSBC 501.", noteEn: "Pre-installation checks, ceiling suspension of units and pipes, insulated pipe installation, and common site mistakes such as inadequate drain slope. Reference: manufacturer installation manual and SBC 501." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.10", ar: "VRF/VRV الجزء 06: الاختبار والتشغيل (10)", en: "VRF & VRV Part 06: Testing & Commissioning (10)", imgFile: "hvac-10-vrf-p06-commissioning.jpg", noteAr: "اختبار التسريب بالنيتروجين، والتفريغ، والتحقق من الأداء وضبط التشغيل، وتوثيق النتائج. المرجع: ASHRAE Guideline 0 (عملية التشغيل التجريبي) وتعليمات الشركة المصنعة.", noteEn: "Nitrogen leak testing, evacuation, performance verification, operation tuning and documentation of results. Reference: ASHRAE Guideline 0 (commissioning process) and manufacturer instructions." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.11", ar: "VRF/VRV الجزء 07: الكهرباء ونظام التحكم (11)", en: "VRF & VRV Part 07: Electrical & Control System (11)", imgFile: "hvac-11-vrf-p07-electrical-control.jpg", noteAr: "التغذية الكهربائية للوحدات، ومخطط التحكم (وحدة تحكم مركزية وربط اختياري مع BMS)، وفصل كابلات القدرة عن كابلات التحكم. المرجع: IEC 60364 وSBC 401، وبروتوكول BACnet (ASHRAE 135) عند الربط مع BMS.", noteEn: "Unit power supply, control layout (centralized controller and optional BMS link), and separating power from control cables. Reference: IEC 60364, SBC 401, and BACnet (ASHRAE 135) for BMS integration." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.12", ar: "VRF/VRV الجزء 08: التصميم والحسابات الهندسية (12)", en: "VRF & VRV Part 08: Design & Engineering Calculations (12)", imgFile: "hvac-12-vrf-p08-design-calcs.jpg", noteAr: "حساب حمل التبريد، واختيار الوحدات الداخلية والخارجية ونسبة التوافق Combination Ratio، وتصميم المواسير ضمن حدود الأطوال والارتفاعات. المرجع: ASHRAE Handbook Fundamentals وSBC 601.", noteEn: "Cooling-load calculation, indoor/outdoor unit selection and combination ratio, and piping design within length and elevation limits. Reference: ASHRAE Handbook Fundamentals and SBC 601." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.13", ar: "VRF/VRV الجزء 09: اكتشاف الأعطال والصيانة الوقائية (13)", en: "VRF & VRV Part 09: Troubleshooting & Preventive Maintenance (13)", imgFile: "hvac-13-vrf-p09-troubleshooting.jpg", noteAr: "منهجية فحص الأعطال وحلها، والتأكد من شحنة وسيط التبريد الصحيحة، ونظافة النظام (فلاتر ومبادلات)، وأخطاء التركيب التي تسبب الأعطال لاحقاً.", noteEn: "Fault-finding and solving method, verifying the correct refrigerant charge, keeping the system clean (filters and coils), and installation errors that cause later faults." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.14", ar: "VRF/VRV الجزء 10: تنفيذ مشروع VRF متكامل (14)", en: "VRF & VRV Part 10: Complete VRF Project Execution (14)", imgFile: "hvac-14-vrf-p10-project-execution.jpg", noteAr: "دورة المشروع كاملة: التخطيط والتصميم والتركيب والاختبار والتسليم، مع الالتزام بتعليمات الشركة المصنعة ومواصفات المشروع.", noteEn: "The full project cycle: planning, design, installation, testing and handover, following manufacturer guidelines and project specifications." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.18", ar: "تصميم مواسير الفريون في أنظمة VRF / VRV (18)", en: "VRF / VRV Refrigerant Piping Design & Layout (18)", imgFile: "hvac-18-vrf-piping-design.jpg", noteAr: "أسس تمديد وتوزيع مواسير الفريون في أنظمة VRF / VRV، وصلات Refnet / Y-Branches، حدود الأطوال والارتفاعات، وإعادة الزيت. المرجع: جداول الشركة المصنعة وISO 5149.", noteEn: "VRF/VRV refrigerant piping layout, Refnet joints/Y-branches, length/elevation limits and oil return design. Reference: manufacturer tables and ISO 5149." },
+          { secAr: "3) نظام الـ VRF / VRV", secEn: "3) VRF / VRV Systems", code: "1.16", ar: "دليل تركيب وتنفيذ VRF بالموقع - لوحة مرجعية (16)", en: "VRF Installation & Site Execution Guide - Quick Plate (16)", imgFile: "hvac-16-vrf-installation-guide.jpg", noteAr: "ملخص مصوّر لخطوات التركيب الست: الوحدة الخارجية ثم الداخلية ثم مواسير الفريون ثم العزل ثم الأسلاك الكهربائية ثم الاختبار والتشغيل، مع فحوصات ما قبل التركيب.", noteEn: "Illustrated summary of the six installation steps: outdoor unit, indoor units, refrigerant piping, insulation, electrical wiring, then testing and commissioning, with pre-installation checks." },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.20", ar: "تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية", en: "What is an HVAC Air Filter, Working Principle & Functions", imgFile: "hvac-air-filter-overview.jpg", noteAr: "لوحة 1: تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية<br>• <strong>الأنواع والفرق بينها:</strong> (1) فلتر شبكي ألمنيوم قابل للغسيل Washable/Mesh للأتربة الخشنة MERV 1–3؛ (2) فلتر لوحي مطوي Panel/Pleated للعموم MERV 8–13؛ (3) فلتر أكياس/جيوب Bag/Pocket لسعة غبار عالية وعمر أطول MERV 8–14؛ (4) فلتر V-Bank بمساحة سطح كبيرة وهبوط ضغط منخفض MERV 11–16؛ (5) فلتر HEPA (≥99.97% عند 0.3 ميكرون) وULPA (≥99.999% عند 0.12 ميكرون) للغرف النظيفة والمستشفيات؛ (6) الكربون النشط Activated Carbon للروائح والغازات؛ (7) المرسب الكهروستاتيكي ESP للغبار الدقيق والأدخنة.<br>• <strong>طرق الاختيار ومراحل AHU:</strong> الاختيار وفق MERV (ASHRAE 52.2) وISO 16890 (ePM1 / ePM2.5 / ePM10 / Coarse) وسرعة الوجه (V = Q/A)، وتركيبها على مراحل داخل AHU (Pre-filter ثم Fine/Bag ثم ملف التبريد ثم HEPA عند الحاجة) مع تطبيق LOTO وإحكام الجوانات لمنع تسرب الهواء.<br>• <strong>تصحيحات علمية على اللوحات:</strong> فلاتر HEPA وفق EN 1822 هي الفئتان H13 (≥ 99.95%) وH14 (≥ 99.995%) عند أصعب حجم جسيم MPPS، أما الفئات U15 وU16 وU17 فهي فلاتر ULPA؛ لذلك عبارة HEPA 13–17 في لوحة الأنواع غير دقيقة. كما أن معيار EN 779 ألغي عام 2018 وحل محله ISO 16890.<br>• <strong>ما هو ولماذا نعمله وأهميته:</strong> عملية منظمة للقياس والضبط والتحقق (Measure → Adjust → Verify) لتدفق هواء الإمداد والراجع والهواء النقي والعادم؛ لأن تساوي إجمالي CFM لا يعني توزيعه الصحيح لكل غرفة، وموازنته تضمن الراحة الحرارية (ASHRAE 55)، وتوزيعاً متجانساً، وجودة هواء جيدة، وخفض الضوضاء والطاقة (ضمن سماحية غالباً ±10%).", noteEn: "Plate 1: What is an HVAC Air Filter, Working Principle & Functions<br>• <strong>Types & Key Differences:</strong> (1) Washable/Mesh (coarse dust, MERV 1–3); (2) Panel/Pleated (commercial/residential, MERV 8–13); (3) Bag/Pocket (high dust holding capacity & life, MERV 8–14); (4) V-Bank (large media area, low pressure drop, MERV 11–16); (5) HEPA (≥99.97% @ 0.3 µm) & ULPA (≥99.999% @ 0.12 µm) for cleanrooms/hospitals; (6) Activated Carbon for odors/gases; (7) Electrostatic Precipitator (ESP) for fine smoke/particulates.<br>• <strong>Selection & AHU Staging:</strong> Select via MERV (ASHRAE 52.2), ISO 16890 (ePM1/ePM2.5/ePM10/Coarse) & face velocity (V = Q/A); stage across Pre-filter → Fine/Bag → Coil → HEPA (optional) under LOTO with tight gaskets to prevent bypass.<br>• <strong>Scientific corrections to the plates:</strong> Per EN 1822, HEPA filters are classes H13 (≥ 99.95%) and H14 (≥ 99.995%) at the most penetrating particle size (MPPS); classes U15, U16 and U17 are ULPA filters, so the plate's HEPA 13–17 wording is inaccurate. EN 779 was withdrawn in 2018 and replaced by ISO 16890.<br>• <strong>Definition & Importance:</strong> Systematic Measure → Adjust → Verify process across Supply, Return, Fresh/Outdoor & Exhaust air; matching total CFM does not guarantee individual room balance. Ensures thermal comfort (ASHRAE 55), uniform cooling/heating, IAQ, lower noise & energy efficiency (typically ±10% tolerance)." },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.21", ar: "أنواع فلاتر الهواء (Mesh, Pleated, Bag, V-Bank, HEPA, Carbon, ESP, ULPA)", en: "Types of HVAC Air Filters & Efficiency Ranges", imgFile: "hvac-air-filter-types.jpg", noteAr: "لوحة 2: أنواع فلاتر الهواء (Mesh, Pleated, Bag, V-Bank, HEPA, Carbon, ESP, ULPA)", noteEn: "Plate 2: Types of HVAC Air Filters & Efficiency Ranges" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.22", ar: "تصنيف MERV وISO 16890 ومراحل فلاتر AHU والتركيب", en: "MERV, ISO 16890 Classification & AHU Filter Stages", imgFile: "hvac-air-filter-merv-iso-stages.jpg", noteAr: "لوحة 3: تصنيف MERV وISO 16890 ومراحل فلاتر AHU والتركيب", noteEn: "Plate 3: MERV, ISO 16890 Classification & AHU Filter Stages" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.23", ar: "مقدمة موازنة الهواء وأهميتها وأنواعها", en: "Air Balancing Introduction, Purpose & Types", imgFile: "air-balancing-01-introduction.jpg", noteAr: "الجزء 01: مقدمة موازنة الهواء وأهميتها وأنواعها<br>• <strong>مبدأ العمل والتوازن الهندسي:</strong> حجز الغبار والأتربة وحبوب اللقاح والأدخنة عبر وسائط الترشيح لتحسين جودة الهواء (IAQ) وحماية الملفات والمراوح، مع موازنة كفاءة الترشيح مقابل هبوط الضغط (Pressure Drop) وطاقة المروحة.<br>• <strong>الأجهزة والأدوات المستخدمة:</strong> بالوميتر Balometer (Airflow Hood) لقياس مخارج الهواء، أنيموميتر Anemometer لسرعة الهواء (m/s أو FPM)، مانوميتر رقمي Digital Manometer للضغط الاستاتيكي والتفاضلي، أنبوب بيتوت Pitot Tube للمجاري الرئيسية (ASHRAE / SMACNA traverse)، تاكوميتر Tachometer لسرعة المروحة (RPM)، ثيرموميتر رقمي Digital Thermometer للحرارة، وأدوات الضبط والـ PPE.<br>• <strong>طريقة الموازنة والقوانين والأعطال:</strong> تطبيق القوانين Q = A × V، وتحويل الوحدات (1 CFM = 0.4719 L/s = 1.699 m³/h)، ونسبة الانحراف (% Deviation = [(Actual − Design) ÷ Design] × 100)، والموازنة التناسبية (Proportional Balancing) بدءاً من أقل نسبة تدفق (Index Terminal) عبر مخمدات VCD والمخارج (دون تعديل مخمدات الحريق/الدخان)، ثم إعادة التحقق الشامل ومعالجة أعطال انخفاض التدفق أو الضوضاء أو تفاوت التبريد.", noteEn: "Part 01: Air Balancing Introduction, Purpose & Types<br>• <strong>Working Principle & Trade-off:</strong> Captures dust, dirt, pollen & smoke to improve IAQ and protect coils/fans, balancing filtration efficiency against pressure drop and fan energy.<br>• <strong>Instruments & Tools:</strong> Balometer/Airflow Hood (diffusers/grilles), Anemometer (velocity m/s or FPM), Digital Manometer (static/differential pressure), Pitot Tube (duct traverse), Tachometer (fan RPM), Digital Thermometer (temperature), adjustment tools & PPE.<br>• <strong>Procedure, Formulas & Troubleshooting:</strong> Use Q = A × V, unit conversions (1 CFM = 0.4719 L/s = 1.699 m³/h), % Deviation = [(Actual − Design) ÷ Design] × 100, and Proportional Balancing from the index terminal via VCDs/diffusers (never adjust fire/smoke dampers), recheck total airflow, and troubleshoot low flow, noise, or uneven cooling." },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.24", ar: "أجهزة قياس موازنة الهواء والأدوات المساعدة", en: "Air Balancing Instruments & Tools", imgFile: "air-balancing-02-instruments-tools.jpg", noteAr: "الجزء 02: أجهزة قياس موازنة الهواء والأدوات المساعدة", noteEn: "Part 02: Air Balancing Instruments & Tools" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.25", ar: "وحدات القياس والتحويلات والقوانين الهندسية", en: "Airflow Units, Conversions & Formulas", imgFile: "air-balancing-03-units-formulas.jpg", noteAr: "الجزء 03: وحدات القياس والتحويلات والقوانين الهندسية", noteEn: "Part 03: Airflow Units, Conversions & Formulas" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.26", ar: "الفحوصات المسبقة قبل بدء موازنة الهواء", en: "Pre-Commissioning Checks Before Air Balancing", imgFile: "air-balancing-04-precommissioning.jpg", noteAr: "الجزء 04: الفحوصات المسبقة قبل بدء موازنة الهواء", noteEn: "Part 04: Pre-Commissioning Checks Before Air Balancing" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.27", ar: "خطوات تنفيذ موازنة الهواء خطوة بخطوة", en: "Step-by-Step Air Balancing Procedure", imgFile: "air-balancing-05-step-by-step.jpg", noteAr: "الجزء 05: خطوات تنفيذ موازنة الهواء خطوة بخطوة", noteEn: "Part 05: Step-by-Step Air Balancing Procedure" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.28", ar: "حسابات عملية وموازنة تناسبية على مثال موقعي", en: "Practical Site Calculation & Proportional Balancing", imgFile: "air-balancing-06-practical-calculation.jpg", noteAr: "الجزء 06: حسابات عملية وموازنة تناسبية على مثال موقعي", noteEn: "Part 06: Practical Site Calculation & Proportional Balancing" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.29", ar: "موازنة مخمدات VCD والدمبرات ومخارج الهواء Diffusers", en: "VCD, Damper & Diffuser Air Balancing", imgFile: "air-balancing-07-vcd-damper-diffuser.jpg", noteAr: "الجزء 07: موازنة مخمدات VCD والدمبرات ومخارج الهواء Diffusers", noteEn: "Part 07: VCD, Damper & Diffuser Air Balancing" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.30", ar: "تشخيص أعطال تدفق الهواء والضغط والضوضاء", en: "Air Balancing Troubleshooting", imgFile: "air-balancing-08-troubleshooting.jpg", noteAr: "الجزء 08: تشخيص أعطال تدفق الهواء والضغط والضوضاء", noteEn: "Part 08: Air Balancing Troubleshooting" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.31", ar: "مجاري الهواء والملحقات وحسابات الدكت والموازنة", en: "Ductwork, Fittings, Dampers & Sizing", imgFile: "air-balancing-09-ductwork-accessories.jpg", noteAr: "الجزء 09: مجاري الهواء والملحقات وحسابات الدكت والموازنة", noteEn: "Part 09: Ductwork, Fittings, Dampers & Sizing" },
+          { secAr: "4) فلاتر الهواء وتوازن الهواء", secEn: "4) Air Filters & Air Balancing", code: "1.32", ar: "الاختبارات والتقرير النهائي وقائمة الفحص والأكواد", en: "Testing, Final Report, Checklist & Standards", imgFile: "air-balancing-10-testing-checklist.jpg", noteAr: "الجزء 10: الاختبارات والتقرير النهائي وقائمة الفحص والأكواد", noteEn: "Part 10: Testing, Final Report, Checklist & Standards" },
+          { secAr: "5) معالجة المياه المبردة للدوائر المفتوحة والمغلقة", secEn: "5) Chilled Water Treatment: Open & Closed Loops", code: "1.33", ar: "معالجة مياه الدوائر المغلقة: المياه المبردة والساخنة (قريباً)", en: "Closed-Loop HVAC Water Treatment: Chilled & Hot Water (Coming Soon)", noteAr: "المحتوى قيد الإعداد وسيضاف مع المخططات. المحاور المتوقعة: أسباب التآكل والترسبات في دوائر المياه المبردة والساخنة المغلقة، والتنظيف والشطف الكيميائي قبل التشغيل، ومثبطات التآكل والجليكول، وفحوصات جودة المياه (pH والتوصيلية والحديد والنحاس)، وخطة المتابعة الدورية.", noteEn: "Content is being prepared and will be added with its diagrams. Expected topics: causes of corrosion and scaling in closed chilled and hot water loops, pre-commissioning cleaning and flushing, corrosion inhibitors and glycol, water quality tests (pH, conductivity, iron, copper) and a periodic monitoring plan." },
+          { secAr: "5) معالجة المياه المبردة للدوائر المفتوحة والمغلقة", secEn: "5) Chilled Water Treatment: Open & Closed Loops", code: "1.34", ar: "معالجة مياه الدوائر المفتوحة: أبراج التبريد (قريباً)", en: "Open-Loop HVAC Water Treatment: Cooling Towers (Coming Soon)", noteAr: "المحتوى قيد الإعداد وسيضاف مع المخططات. المحاور المتوقعة: دورات التركيز Cycles of Concentration والتصريف Blowdown، ومنع الترسبات والتآكل والنمو البيولوجي، والمبيدات الحيوية والتحكم في الليجيونيلا، والفلترة الجانبية، وبرنامج الاختبار والمتابعة.", noteEn: "Content is being prepared and will be added with its diagrams. Expected topics: cycles of concentration and blowdown, scale, corrosion and biological growth control, biocides and Legionella control, side-stream filtration and a testing and monitoring programme." }
         ]
       },
       {
@@ -2419,7 +2436,7 @@
         id: 3, group: "hard",
         titleAr: "3. المياه والسباكة", titleEn: "3. Water & Plumbing",
         levelAr: "مبتدئ إلى متوسط", levelEn: "Beginner to Intermediate",
-        durationAr: "حوالي 4 س 25 د (80 درساً)", durationEn: "~4h 25m (80 lessons)",
+        durationAr: "حوالي 4 س 25 د (78 درساً)", durationEn: "~4h 25m (78 lessons)",
         learnAr: [
           "أساسيات السباكة والمصطلحات والرموز وقراءة المخططات",
           "مواد المواسير والوصلات والمحابس والمضخات وترميز الألوان",
@@ -2428,8 +2445,7 @@
           "تصميم محطات STP وWTP وتجميع مياه الأمطار",
           "رسومات السباكة التنفيذية: Shop وIsometric وRiser وغرف الخزانات والتنسيق بين الخدمات",
           "تصميم وتنفيذ حمامات السباحة: الهيدروليكا والترشيح والمضخات والمواسير والمعالجة الكيميائية والتسخين والتشغيل",
-          "محطات التناضح العكسي RO: المبدأ والأغشية والتصميم والتشغيل والصيانة والتنظيف",
-          "معالجة مياه التكييف للدوائر المغلقة والمفتوحة (أبراج التبريد والمياه المبردة والساخنة)"
+          "محطات التناضح العكسي RO: المبدأ والأغشية والتصميم والتشغيل والصيانة والتنظيف"
         ],
         learnEn: [
           "Plumbing fundamentals, terminology, symbols and reading drawings",
@@ -2439,8 +2455,7 @@
           "STP and WTP design and rainwater harvesting",
           "Execution drawings: shop, isometric, riser, tank-room and coordination drawings",
           "Swimming pool MEP: hydraulics, filtration, pumps, piping, chemical dosing, heating and commissioning",
-          "Reverse Osmosis (RO) plants: principle, membranes, design, operation, maintenance and cleaning",
-          "HVAC water treatment for closed and open loops (cooling towers, chilled and hot water)"
+          "Reverse Osmosis (RO) plants: principle, membranes, design, operation, maintenance and cleaning"
         ],
         coverImg: "sigma-hard-services.webp",
         lessons: [
@@ -2522,8 +2537,6 @@
           { code: "3.76", v2: "8.6", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 6: مخطط تدفق العملية (PFD)", en: "RO Plant 6: Process Flow Diagram (PFD)", imgFile: "ro-plant-06.jpg", noteAr: "مخطط PFD لمحطة RO من المياه الخام حتى المياه النقية، مع رموز P&ID والأجهزة والصمامات وخطوات التشغيل.", noteEn: "PFD of an RO plant from raw water to pure water, with P&ID symbols, instruments, valves and operation steps." },
           { code: "3.77", v2: "8.7", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 7: معايير التصميم والحسابات الهندسية", en: "RO Plant 7: Design Parameters & Engineering Calculations", imgFile: "ro-plant-07.jpg", noteAr: "بارامترات التصميم: ملوحة المياه TDS، الاسترجاع 40–85%، ضغط التشغيل 10–70 بار، التدفق Flux من 10 إلى 40 لتر/م²/ساعة، ومعادلات الاسترجاع ومساحة الغشاء وقدرة المضخة.", noteEn: "Design parameters: feed TDS, recovery 40-85%, operating pressure 10-70 bar, flux 10-40 LMH, and formulas for recovery, membrane area and pump power." },
           { code: "3.78", v2: "8.8", secAr: "6) معالجة المياه: STP وWTP والتناضح العكسي RO", secEn: "6) Water Treatment: STP, WTP & Reverse Osmosis (RO)", ar: "محطة RO 8: المشكلات الشائعة والتشغيل والصيانة", en: "RO Plant 8: Common Problems, Troubleshooting & Maintenance", imgFile: "ro-plant-08.jpg", noteAr: "انخفاض التدفق وارتفاع TDS وهبوط الضغط والترسبات والتلوث، مع جدول الأسباب والحلول وإجراء التنظيف الكيميائي CIP والصيانة الوقائية.", noteEn: "Low flow, high TDS, pressure drop, scaling and fouling, with a cause/solution table, CIP cleaning procedure and preventive maintenance." },
-          { code: "3.79", secAr: "7) معالجة مياه التكييف: الدوائر المغلقة والمفتوحة", secEn: "7) HVAC Water Treatment: Closed & Open Loops", ar: "معالجة مياه الدوائر المغلقة: المياه المبردة والساخنة (قريباً)", en: "Closed-Loop HVAC Water Treatment: Chilled & Hot Water (Coming Soon)", noteAr: "المحتوى قيد الإعداد وسيضاف مع المخططات. المحاور المتوقعة: أسباب التآكل والترسبات في دوائر المياه المبردة والساخنة المغلقة، والتنظيف والشطف الكيميائي قبل التشغيل، ومثبطات التآكل والجليكول، وفحوصات جودة المياه (pH والتوصيلية والحديد والنحاس)، وخطة المتابعة الدورية.", noteEn: "Content is being prepared and will be added with its diagrams. Expected topics: causes of corrosion and scaling in closed chilled and hot water loops, pre-commissioning cleaning and flushing, corrosion inhibitors and glycol, water quality tests (pH, conductivity, iron, copper) and a periodic monitoring plan." },
-          { code: "3.80", secAr: "7) معالجة مياه التكييف: الدوائر المغلقة والمفتوحة", secEn: "7) HVAC Water Treatment: Closed & Open Loops", ar: "معالجة مياه الدوائر المفتوحة: أبراج التبريد (قريباً)", en: "Open-Loop HVAC Water Treatment: Cooling Towers (Coming Soon)", noteAr: "المحتوى قيد الإعداد وسيضاف مع المخططات. المحاور المتوقعة: دورات التركيز Cycles of Concentration والتصريف Blowdown، ومنع الترسبات والتآكل والنمو البيولوجي، والمبيدات الحيوية والتحكم في الليجيونيلا، والفلترة الجانبية، وبرنامج الاختبار والمتابعة.", noteEn: "Content is being prepared and will be added with its diagrams. Expected topics: cycles of concentration and blowdown, scale, corrosion and biological growth control, biocides and Legionella control, side-stream filtration and a testing and monitoring programme." },
         ]
       },
       {
@@ -5056,6 +5069,7 @@
     window.markModuleDone = function(id, state) {
       const mod = MODULES.find(m => m.id === id);
       if (!mod) return;
+      if (!state && !window.confirm(currentLang === "ar" ? "مسح تقدمك في هذه الدورة؟" : "Reset your progress in this module?")) return;
       mod.lessons.forEach(l => {
         if (state) completedLessons[l.code] = true;
         else delete completedLessons[l.code];
@@ -5248,43 +5262,6 @@
       document.getElementById("resPanelTopics").classList.toggle("active", !isWorkshop);
     };
 
-    window.handleResourcePdfClick = function(event, filename, titleText, descText) {
-      if (window.location.protocol === "file:" || window.location.protocol === "about:" || window.location.protocol === "data:") {
-        event.preventDefault();
-        const lines = [
-          "%PDF-1.4",
-          "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
-          "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
-          "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj",
-          "4 0 obj << /Length 165 >> stream",
-          "BT /F1 14 Tf 50 720 Td (Sigma FM Academy - Important Topic Resource) Tj 0 -24 Td /F1 11 Tf (" + filename.replace(/[^\x20-\x7E]/g, "-") + ") Tj 0 -20 Td (" + descText.replace(/[^\x20-\x7E]/g, " ") + ") Tj ET",
-          "endstream endobj",
-          "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
-          "xref",
-          "0 6",
-          "0000000000 65535 f ",
-          "0000000009 00000 n ",
-          "0000000058 00000 n ",
-          "0000000115 00000 n ",
-          "0000000229 00000 n ",
-          "0000000446 00000 n ",
-          "trailer << /Size 6 /Root 1 0 R >>",
-          "startxref",
-          "514",
-          "%%EOF"
-        ];
-        const blob = new Blob([lines.join("\n")], { type: "application/pdf" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-    };
-
     // ===== Important topics: card grid + one-topic view =====
     let selectedTopic = 0;
     let pmSheetHidden = false;
@@ -5310,68 +5287,63 @@
           da: "16 نظاماً و61 نموذج فحص (شهري، ربع سنوي، نصف سنوي، سنوي، مع نموذج طفايات الحريق) قابلة للطباعة.",
           de: "16 systems and 61 checklists (monthly to annual, plus the fire extinguisher form), printable.",
           ma: "🖨️ نماذج تفاعلية • 61 صفحة PDF", me: "🖨️ Interactive forms • 61-page PDF" },
-        { n: 4, img: "", sym: "🌬️", hue: 190,
-          ta: "4. فلاتر الهواء وموازنة الهواء", te: "4. Air Filters & Air Balancing",
-          da: "أنواع الفلاتر وتصنيف MERV وISO 16890 ثم خطوات موازنة الهواء والتقرير النهائي.",
-          de: "Filter types, MERV and ISO 16890, then air balancing steps and the final report.",
-          ma: "🖼️ 13 لوحة تعليمية", me: "🖼️ 13 teaching plates" },
         { n: 5, img: "./topic-cover-fire-extinguisher.jpg", sym: "🧯", hue: 8,
-          ta: "5. قائمة فحص طفايات الحريق", te: "5. Fire Extinguisher Checklist",
+          ta: "4. قائمة فحص طفايات الحريق", te: "4. Fire Extinguisher Checklist",
           da: "نموذج فحص ميداني ثنائي اللغة من 11 بنداً مع جدول جرد حسب الطابق لطفايات CO2 وDCP.",
           de: "Bilingual 11-item site inspection form with an inventory-by-level table for CO2 and DCP extinguishers.",
           ma: "📄 نموذج PDF • 3 صفحات (AR/EN)", me: "📄 PDF form • 3 pages (AR/EN)" },
         { n: 6, img: "./topic-cover-nfpa72.jpg", sym: "🔔", hue: 215,
-          ta: "6. كود NFPA 72: الإنذار والإشارة (إصدار 2022)", te: "6. NFPA 72 Fire Alarm & Signaling Code (2022)",
+          ta: "5. كود NFPA 72: الإنذار والإشارة (إصدار 2022)", te: "5. NFPA 72 Fire Alarm & Signaling Code (2022)",
           da: "عرض توعوي مهني: بنية الكود والإشارات وأجهزة البدء والإشعار والفحص والاختبار والصيانة والأمن السيبراني.",
           de: "Professional awareness deck: code structure, signals, initiating and notification devices, ITM and cybersecurity.",
           ma: "📄 عرض PDF • 34 شريحة", me: "📄 PDF deck • 34 slides" },
         { n: 7, img: "./topic-cover-q100.jpg", sym: "🧠", hue: 262,
-          ta: "7. 100 Q For Electrical interview", te: "7. 100 Q For Electrical interview",
+          ta: "6. 100 Q For Electrical interview", te: "6. 100 Q For Electrical interview",
           da: "100 سؤال مقابلة للمهندس الكهربائي في 12 صفحة، مقسمة إلى 10 محاور: أساسيات الكهرباء، المحركات، القواطع والحماية…",
           de: "A 12-page set of 100 electrical interview questions across 10 topics: basics, motors, breakers and protection,…",
           ma: "📄 PDF • 12 صفحة", me: "📄 PDF • 12 pages" },
         { n: 8, img: "./topic-cover-types.jpg", sym: "🧯", hue: 8,
-          ta: "8. انواع طفايات الحريق", te: "8. Types of Fire Extinguishers",
+          ta: "7. انواع طفايات الحريق", te: "7. Types of Fire Extinguishers",
           da: "شرح أنواع طفايات الحريق واستخداماتها: الماء والرغوة والبودرة الجافة وCO2 والمواد الكيميائية الرطبة والعوامل ال…",
           de: "Explains extinguisher types and uses: water, foam, dry powder, CO2, wet chemical, clean agent and class D, wit…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
         { n: 9, img: "./topic-cover-hose.jpg", sym: "🧵", hue: 200,
-          ta: "9. خراطيم وصناديق الحريق", te: "9. Fire Hoses & Hose Cabinets",
+          ta: "8. خراطيم وصناديق الحريق", te: "8. Fire Hoses & Hose Cabinets",
           da: "نظام الخراطيم Standpipe: أنواع المواسير الرأسية، وصندوق الحريق ومكوناته وأبعاده وتركيبه، والخرطوم ونهايته، وتص…",
           de: "The standpipe and hose system: riser types, hose cabinet components, sizes and mounting, hose and nozzle, Clas…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
         { n: 10, img: "./topic-cover-air.jpg", sym: "🌬️", hue: 190,
-          ta: "10. مخارج الهواء", te: "10. Air Terminal Outlets",
+          ta: "9. مخارج الهواء", te: "9. Air Terminal Outlets",
           da: "مخارج الهواء في التكييف: الناشر المربع والدائري والجريلات، وأشهر الشركات، وعوامل اختيار المخرج، وتحديد المقاس …",
           de: "HVAC air terminal outlets: square and round diffusers and grilles, manufacturers, selection factors, sizing by…",
           ma: "📄 PDF • 10 صفحات", me: "📄 PDF • 10 pages" },
         { n: 11, img: "./topic-cover-spr.jpg", sym: "💦", hue: 20,
-          ta: "11. رشاشات الحريق", te: "11. Fire Sprinklers",
+          ta: "10. رشاشات الحريق", te: "10. Fire Sprinklers",
           da: "رشاشات الحريق: الوظيفة والمكونات ونظرية العمل، والحساسية الحرارية ودرجة الحرارة ومعامل K، واتجاه التركيب والحا…",
           de: "Fire sprinklers: function, components, theory of operation, thermal sensitivity, temperature rating, K-factor,…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
         { n: 12, img: "./topic-cover-zone.jpg", sym: "🔧", hue: 0,
-          ta: "12. محابس الزونة", te: "12. Zone Control Valves (ZCV)",
+          ta: "11. محابس الزونة", te: "11. Zone Control Valves (ZCV)",
           da: "مجموعة محابس الزونة ZCV: المكونات ومكان التركيب، ومحبس البوابة OS&Y والفراشة، وجهاز الإشراف Tamper Switch، وصم…",
           de: "Zone control valve assembly: components and location, OS&Y gate and butterfly valves, tamper switch, check val…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
         { n: 13, img: "./topic-cover-ext.jpg", sym: "🧯", hue: 5,
-          ta: "13. طفايات الحريق", te: "13. Fire Extinguishers",
+          ta: "12. طفايات الحريق", te: "12. Fire Extinguishers",
           da: "دليل طفايات الحريق: تصنيف الحرائق وأنواع الطفايات ومكوناتها وفكرة عملها، والتوزيع والتعليق وفق NFPA 10، والفحص…",
           de: "Fire extinguisher guide: fire classification, extinguisher types, components and operation, placement and moun…",
           ma: "📄 PDF • 11 صفحة", me: "📄 PDF • 11 pages" },
         { n: 14, img: "./topic-cover-fm200.jpg", sym: "🧪", hue: 12,
-          ta: "14. إطفاء ب اف ام ٢٠٠", te: "14. FM200 Fire Suppression",
+          ta: "13. إطفاء ب اف ام ٢٠٠", te: "13. FM200 Fire Suppression",
           da: "نظام الإطفاء بغاز FM200: خواص الغاز، والمكونات، والأسطوانة، وطريقة العمل، وتصميم النظام وحساب الكمية بمعامل ال…",
           de: "FM200 clean agent system: agent properties, components, cylinder, operation, design and quantity calculation b…",
           ma: "📄 PDF • 10 صفحات", me: "📄 PDF • 10 pages" },
         { n: 15, img: "./topic-cover-co2.jpg", sym: "💨", hue: 8,
-          ta: "15. إطفاء بالغاز", te: "15. Gas Fire Suppression (CO2)",
+          ta: "14. إطفاء بالغاز", te: "14. Gas Fire Suppression (CO2)",
           da: "أنظمة الإطفاء التلقائي بالغازات وبخاصة CO2: المقدمة والخواص، والضغط المنخفض والعالي، والمكونات والأسطوانات وال…",
           de: "Automatic gas suppression with a focus on CO2: introduction and properties, low and high pressure, components,…",
           ma: "📄 PDF • 15 صفحة", me: "📄 PDF • 15 pages" },
         { n: 16, img: "./topic-cover-chw.jpg", sym: "❄️", hue: 205,
-          ta: "16. المياة المثلجة", te: "16. Chilled Water Systems",
+          ta: "15. المياة المثلجة", te: "15. Chilled Water Systems",
           da: "نظام المياه المثلجة للتكييف المركزي: المقارنة مع DX، والمكونات والشيلر، وتصميم شبكة المواسير وتحديد الأقطار، و…",
           de: "Central chilled water system: comparison with DX, components and chillers, piping design and sizing, pressure …",
           ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" }
@@ -5527,7 +5499,7 @@
             ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) وليس بالأمبير فقط، وقراءة البيانات (NYY / XLPE / H07RN-F / LSZH)، وحساب معاملات التصحيح وهبوط الجهد وتيار القصر وموصل الأرضي والتركيب والاختبار والصيانة."
             : "Practical guide to sizing cables by cross-section (mm²) rather than amps alone, reading cable labels, derating, voltage drop, short-circuit/PE checks, installation, testing & maintenance."
           }</p>
-          <a class="topic-file-link" href="${encodeURI("الكابلات الكهربائية.pdf")}" download="الكابلات الكهربائية.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'الكابلات الكهربائية.pdf', '${isAr ? "كابلات الكهرباء" : "Electrical Cables"}', '${isAr ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) واختبارها وصيانتها." : "Practical guide to cable sizing and testing."}')">📄 الكابلات الكهربائية.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("الكابلات الكهربائية.pdf")}" download="الكابلات الكهربائية.pdf" target="_blank" rel="noopener noreferrer">📄 الكابلات الكهربائية.pdf</a>
         </div>
 
         </div>
@@ -5539,7 +5511,7 @@
             ? "شرح مبسط لمراحل انتقال الطاقة الكهربائية بدءاً من التوليد والرفع بالمحولات والنقل عبر الشبكات والمحطات الفرعية والتوزيع حتى وصولها للمستهلك مع عناصر الحماية."
             : "Clear overview of electrical power stages from generation and step-up transformation through transmission, substations, and distribution down to consumer protection."
           }</p>
-          <a class="topic-file-link" href="${encodeURI("رحلة الكهرباء من المحطة الي المستهلك.pdf")}" download="رحلة الكهرباء من المحطة الي المستهلك.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'رحلة الكهرباء من المحطة الي المستهلك.pdf', '${isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey"}', '${isAr ? "شرح مراحل انتقال الطاقة الكهربائية من التوليد حتى المستهلك." : "Power transmission and distribution stages."}')">📄 رحلة الكهرباء من المحطة الي المستهلك.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("رحلة الكهرباء من المحطة الي المستهلك.pdf")}" download="رحلة الكهرباء من المحطة الي المستهلك.pdf" target="_blank" rel="noopener noreferrer">📄 رحلة الكهرباء من المحطة الي المستهلك.pdf</a>
         </div>
 
         </div>
@@ -5573,7 +5545,7 @@
               <strong>${isAr ? "الدليل الشامل الكامل (PDF - 60 نموذج فحص):" : "Complete Master Manual (PDF - 60 Checklists):"}</strong>
               <div style="font-size:0.78rem;color:var(--muted);">دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf</div>
             </div>
-            <a class="pdf-btn" href="${encodeURI("دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf")}" download="دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf', '${isAr ? "نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية" : "MEP Preventive Maintenance Checklists"}', 'MEP-PM-SOP-2026 | 15 Main Systems - 60 Checklists (1M, 3M, 6M, 12M)')">
+            <a class="pdf-btn" href="${encodeURI("دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf")}" download="دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية.pdf" target="_blank" rel="noopener noreferrer">
               📥 ${isAr ? "تحميل الملف كاملاً (النماذج للتحميل)" : "Download Full Manual (PDF)"}
             </a>
           </div>
@@ -5609,7 +5581,7 @@
             </div>
           </div>
 
-          ${sysObj.pdfFile ? `<div class="no-print" style="margin:6px 0 10px;"><a class="topic-file-link" href="${encodeURI(sysObj.pdfFile)}" download="${sysObj.pdfFile}" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, '${sysObj.pdfFile}', '${isAr ? "قائمة فحص طفايات الحريق" : "Fire Extinguisher Checklist"}', '${isAr ? "نموذج فحص ميداني لطفايات الحريق مع جدول جرد حسب الطابق." : "Fire extinguisher site inspection form with inventory by level."}')">📄 ${isAr ? "تحميل النموذج الأصلي PDF (عربي / English)" : "Download original PDF form (AR / EN)"}</a></div>` : ""}
+          ${sysObj.pdfFile ? `<div class="no-print" style="margin:6px 0 10px;"><a class="topic-file-link" href="${encodeURI(sysObj.pdfFile)}" download="${sysObj.pdfFile}" target="_blank" rel="noopener noreferrer">📄 ${isAr ? "تحميل النموذج الأصلي PDF (عربي / English)" : "Download original PDF form (AR / EN)"}</a></div>` : ""}
 
           <div class="mep-checklist-sheet" id="mepChecklistPrintable" ${pmSheetHidden ? "hidden" : ""}>
             <div class="mep-sheet-top">
@@ -5691,177 +5663,26 @@
 
         </div>
 
-        <div class="topic-block" data-topic="4" ${selectedTopic === 4 ? "" : "hidden"}>
-        <article class="mep-pm-card" id="hvac-filters-air-balancing-topic">
-          <div class="mep-pm-header">
-            <h3 style="margin:0;font-size:1.08rem;font-weight:900;color:var(--primary);">
-              ${isAr ? "4. فلاتر الهواء وموازنة الهواء (Air Filters & Air Balancing)" : "4. HVAC Air Filters & Air Balancing"}
-            </h3>
-            <span class="mep-pm-badge">${isAr ? "فلاتر الهواء (3 مخططات) • موازنة الهواء (10 مخططات)" : "Air Filters (3 Plates) • Air Balancing (10 Plates)"}</span>
-          </div>
-
-          <p class="topic-resource-desc">
-            ${isAr
-              ? "مرجع هندسي متكامل يغطي أنواع فلاتر الهواء وطرق اختيارها والفرق بينها (MERV / ISO 16890 / HEPA / ULPA) ومراحلها داخل AHU، بالإضافة إلى منظومة موازنة الهواء (Air Balancing): ما هو، لماذا نعمله وأهميته، الأجهزة المستخدمة، طريقة الموازنة والقوانين، والأعطال الشائعة."
-              : "Comprehensive engineering reference covering HVAC air filter types, selection criteria, key differences (MERV / ISO 16890 / HEPA / ULPA), AHU filter stages, and Air Balancing: purpose & importance, instruments, formulas, step-by-step procedure & troubleshooting."}
-          </p>
-
-          <div class="learn-box">
-            <div class="learn-box-title">${isAr ? "أولاً: فلاتر الهواء — الأنواع، الفروق، طرق الاختيار، والمراحل" : "Part 1: HVAC Air Filters — Types, Differences, Selection & Stages"}</div>
-            <ul class="learn-list">
-              <li>${isAr ? "<strong>مبدأ العمل والتوازن الهندسي:</strong> حجز الغبار والأتربة وحبوب اللقاح والأدخنة عبر وسائط الترشيح لتحسين جودة الهواء (IAQ) وحماية الملفات والمراوح، مع موازنة كفاءة الترشيح مقابل هبوط الضغط (Pressure Drop) وطاقة المروحة." : "<strong>Working Principle & Trade-off:</strong> Captures dust, dirt, pollen & smoke to improve IAQ and protect coils/fans, balancing filtration efficiency against pressure drop and fan energy."}</li>
-              <li>${isAr ? "<strong>الأنواع والفرق بينها:</strong> (1) فلتر شبكي ألمنيوم قابل للغسيل Washable/Mesh للأتربة الخشنة MERV 1–3؛ (2) فلتر لوحي مطوي Panel/Pleated للعموم MERV 8–13؛ (3) فلتر أكياس/جيوب Bag/Pocket لسعة غبار عالية وعمر أطول MERV 8–14؛ (4) فلتر V-Bank بمساحة سطح كبيرة وهبوط ضغط منخفض MERV 11–16؛ (5) فلتر HEPA (≥99.97% عند 0.3 ميكرون) وULPA (≥99.999% عند 0.12 ميكرون) للغرف النظيفة والمستشفيات؛ (6) الكربون النشط Activated Carbon للروائح والغازات؛ (7) المرسب الكهروستاتيكي ESP للغبار الدقيق والأدخنة." : "<strong>Types & Key Differences:</strong> (1) Washable/Mesh (coarse dust, MERV 1–3); (2) Panel/Pleated (commercial/residential, MERV 8–13); (3) Bag/Pocket (high dust holding capacity & life, MERV 8–14); (4) V-Bank (large media area, low pressure drop, MERV 11–16); (5) HEPA (≥99.97% @ 0.3 µm) & ULPA (≥99.999% @ 0.12 µm) for cleanrooms/hospitals; (6) Activated Carbon for odors/gases; (7) Electrostatic Precipitator (ESP) for fine smoke/particulates."}</li>
-              <li>${isAr ? "<strong>طرق الاختيار ومراحل AHU:</strong> الاختيار وفق MERV (ASHRAE 52.2) وISO 16890 (ePM1 / ePM2.5 / ePM10 / Coarse) وسرعة الوجه (V = Q/A)، وتركيبها على مراحل داخل AHU (Pre-filter ثم Fine/Bag ثم ملف التبريد ثم HEPA عند الحاجة) مع تطبيق LOTO وإحكام الجوانات لمنع تسرب الهواء." : "<strong>Selection & AHU Staging:</strong> Select via MERV (ASHRAE 52.2), ISO 16890 (ePM1/ePM2.5/ePM10/Coarse) & face velocity (V = Q/A); stage across Pre-filter → Fine/Bag → Coil → HEPA (optional) under LOTO with tight gaskets to prevent bypass."}</li>
-              <li>${isAr ? "<strong>تصحيحات علمية على اللوحات:</strong> فلاتر HEPA وفق EN 1822 هي الفئتان H13 (≥ 99.95%) وH14 (≥ 99.995%) عند أصعب حجم جسيم MPPS، أما الفئات U15 وU16 وU17 فهي فلاتر ULPA؛ لذلك عبارة HEPA 13–17 في لوحة الأنواع غير دقيقة. كما أن معيار EN 779 ألغي عام 2018 وحل محله ISO 16890." : "<strong>Scientific corrections to the plates:</strong> Per EN 1822, HEPA filters are classes H13 (≥ 99.95%) and H14 (≥ 99.995%) at the most penetrating particle size (MPPS); classes U15, U16 and U17 are ULPA filters, so the plate's HEPA 13–17 wording is inaccurate. EN 779 was withdrawn in 2018 and replaced by ISO 16890."}</li>
-            </ul>
-          </div>
-
-          <div class="learn-box">
-            <div class="learn-box-title">${isAr ? "ثانياً: موازنة الهواء (Air Balancing) — الأهمية، الأجهزة، الطريقة، والأعطال" : "Part 2: Air Balancing — Importance, Instruments, Procedure & Troubleshooting"}</div>
-            <ul class="learn-list">
-              <li>${isAr ? "<strong>ما هو ولماذا نعمله وأهميته:</strong> عملية منظمة للقياس والضبط والتحقق (Measure → Adjust → Verify) لتدفق هواء الإمداد والراجع والهواء النقي والعادم؛ لأن تساوي إجمالي CFM لا يعني توزيعه الصحيح لكل غرفة، وموازنته تضمن الراحة الحرارية (ASHRAE 55)، وتوزيعاً متجانساً، وجودة هواء جيدة، وخفض الضوضاء والطاقة (ضمن سماحية غالباً ±10%)." : "<strong>Definition & Importance:</strong> Systematic Measure → Adjust → Verify process across Supply, Return, Fresh/Outdoor & Exhaust air; matching total CFM does not guarantee individual room balance. Ensures thermal comfort (ASHRAE 55), uniform cooling/heating, IAQ, lower noise & energy efficiency (typically ±10% tolerance)."}</li>
-              <li>${isAr ? "<strong>الأجهزة والأدوات المستخدمة:</strong> بالوميتر Balometer (Airflow Hood) لقياس مخارج الهواء، أنيموميتر Anemometer لسرعة الهواء (m/s أو FPM)، مانوميتر رقمي Digital Manometer للضغط الاستاتيكي والتفاضلي، أنبوب بيتوت Pitot Tube للمجاري الرئيسية (ASHRAE / SMACNA traverse)، تاكوميتر Tachometer لسرعة المروحة (RPM)، ثيرموميتر رقمي Digital Thermometer للحرارة، وأدوات الضبط والـ PPE." : "<strong>Instruments & Tools:</strong> Balometer/Airflow Hood (diffusers/grilles), Anemometer (velocity m/s or FPM), Digital Manometer (static/differential pressure), Pitot Tube (duct traverse), Tachometer (fan RPM), Digital Thermometer (temperature), adjustment tools & PPE."}</li>
-              <li>${isAr ? "<strong>طريقة الموازنة والقوانين والأعطال:</strong> تطبيق القوانين Q = A × V، وتحويل الوحدات (1 CFM = 0.4719 L/s = 1.699 m³/h)، ونسبة الانحراف (% Deviation = [(Actual − Design) ÷ Design] × 100)، والموازنة التناسبية (Proportional Balancing) بدءاً من أقل نسبة تدفق (Index Terminal) عبر مخمدات VCD والمخارج (دون تعديل مخمدات الحريق/الدخان)، ثم إعادة التحقق الشامل ومعالجة أعطال انخفاض التدفق أو الضوضاء أو تفاوت التبريد." : "<strong>Procedure, Formulas & Troubleshooting:</strong> Use Q = A × V, unit conversions (1 CFM = 0.4719 L/s = 1.699 m³/h), % Deviation = [(Actual − Design) ÷ Design] × 100, and Proportional Balancing from the index terminal via VCDs/diffusers (never adjust fire/smoke dampers), recheck total airflow, and troubleshoot low flow, noise, or uneven cooling."}</li>
-            </ul>
-          </div>
-
-          <div class="lessons-panel open" style="margin-top:10px;">
-            <button type="button" class="gallery-toggle" id="galToggle_filters" aria-expanded="${openTopicGalleries.filters}" aria-controls="gal_filters" onclick="toggleTopicGallery('filters')">${galleryLabel("filters", openTopicGalleries.filters)}</button>
-            <div class="gallery-body" id="gal_filters" ${openTopicGalleries.filters ? "" : "hidden"}>
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./hvac-air-filter-overview.jpg")}" data-file="hvac-air-filter-overview.jpg" data-module="1" data-stage="0" alt="What is HVAC Air Filter" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "لوحة 1: تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية" : "Plate 1: What is an HVAC Air Filter, Working Principle & Functions"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "تعريف فلتر الهواء ومبدأ العمل والوظائف الرئيسية" : "What is an HVAC Air Filter"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./hvac-air-filter-types.jpg")}" data-file="hvac-air-filter-types.jpg" data-module="1" data-stage="0" alt="Types of HVAC Air Filters" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "لوحة 2: أنواع فلاتر الهواء (Mesh, Pleated, Bag, V-Bank, HEPA, Carbon, ESP, ULPA)" : "Plate 2: Types of HVAC Air Filters & Efficiency Ranges"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "أنواع فلاتر الهواء وكفاءتها" : "Types of HVAC Air Filters"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:14px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./hvac-air-filter-merv-iso-stages.jpg")}" data-file="hvac-air-filter-merv-iso-stages.jpg" data-module="1" data-stage="0" alt="Filter Classification MERV ISO 16890 and AHU Stages" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "لوحة 3: تصنيف MERV وISO 16890 ومراحل فلاتر AHU والتركيب" : "Plate 3: MERV, ISO 16890 Classification & AHU Filter Stages"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "تصنيف MERV وISO 16890 ومراحل AHU" : "MERV, ISO 16890 & AHU Stages"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            </div>
-
-            <button type="button" class="gallery-toggle" id="galToggle_balancing" aria-expanded="${openTopicGalleries.balancing}" aria-controls="gal_balancing" onclick="toggleTopicGallery('balancing')">${galleryLabel("balancing", openTopicGalleries.balancing)}</button>
-            <div class="gallery-body" id="gal_balancing" ${openTopicGalleries.balancing ? "" : "hidden"}>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-01-introduction.jpg")}" data-file="air-balancing-01-introduction.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 01 Introduction" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 01: مقدمة موازنة الهواء وأهميتها وأنواعها" : "Part 01: Air Balancing Introduction, Purpose & Types"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "مقدمة موازنة الهواء وأهميتها وأنواعها" : "Air Balancing Introduction"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-02-instruments-tools.jpg")}" data-file="air-balancing-02-instruments-tools.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 02 Instruments and Tools" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 02: أجهزة قياس موازنة الهواء والأدوات المساعدة" : "Part 02: Air Balancing Instruments & Tools"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "أجهزة قياس موازنة الهواء والأدوات المساعدة" : "Air Balancing Instruments"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-03-units-formulas.jpg")}" data-file="air-balancing-03-units-formulas.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 03 Units and Formulas" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 03: وحدات القياس والتحويلات والقوانين الهندسية" : "Part 03: Airflow Units, Conversions & Formulas"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "وحدات القياس والتحويلات والقوانين الهندسية" : "Units & Formulas"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-04-precommissioning.jpg")}" data-file="air-balancing-04-precommissioning.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 04 Pre-Commissioning Checks" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 04: الفحوصات المسبقة قبل بدء موازنة الهواء" : "Part 04: Pre-Commissioning Checks Before Air Balancing"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "الفحوصات المسبقة قبل بدء موازنة الهواء" : "Pre-Commissioning Checks"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-05-step-by-step.jpg")}" data-file="air-balancing-05-step-by-step.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 05 Step-by-Step Procedure" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 05: خطوات تنفيذ موازنة الهواء خطوة بخطوة" : "Part 05: Step-by-Step Air Balancing Procedure"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "خطوات تنفيذ موازنة الهواء خطوة بخطوة" : "Step-by-Step Procedure"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-06-practical-calculation.jpg")}" data-file="air-balancing-06-practical-calculation.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 06 Practical Calculation" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 06: حسابات عملية وموازنة تناسبية على مثال موقعي" : "Part 06: Practical Site Calculation & Proportional Balancing"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "حسابات عملية وموازنة تناسبية على مثال موقعي" : "Practical Calculation"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-07-vcd-damper-diffuser.jpg")}" data-file="air-balancing-07-vcd-damper-diffuser.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 07 VCD Damper and Diffuser" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 07: موازنة مخمدات VCD والدمبرات ومخارج الهواء Diffusers" : "Part 07: VCD, Damper & Diffuser Air Balancing"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "موازنة مخمدات VCD والدمبرات ومخارج الهواء" : "VCD, Damper & Diffuser Balancing"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-08-troubleshooting.jpg")}" data-file="air-balancing-08-troubleshooting.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 08 Troubleshooting" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 08: تشخيص أعطال تدفق الهواء والضغط والضوضاء" : "Part 08: Air Balancing Troubleshooting"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "تشخيص أعطال تدفق الهواء والضغط والضوضاء" : "Air Balancing Troubleshooting"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:10px;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-09-ductwork-accessories.jpg")}" data-file="air-balancing-09-ductwork-accessories.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 09 Ductwork and Accessories" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 09: مجاري الهواء والملحقات وحسابات الدكت والموازنة" : "Part 09: Ductwork, Fittings, Dampers & Sizing"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "مجاري الهواء والملحقات وحسابات الدكت" : "Ductwork & Accessories"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-
-            <div class="lesson-diagram-wrap" style="margin-top:0;margin-bottom:0;">
-              <img class="lesson-diagram-img" src="${encodeURI("./air-balancing-10-testing-checklist.jpg")}" data-file="air-balancing-10-testing-checklist.jpg" data-module="1" data-stage="0" alt="Air Balancing Part 10 Testing and Final Checklist" loading="lazy" onerror="handleDiagramImgError(this)" onclick="openDiagramLightbox(this.src, this.alt)" />
-              <div class="lesson-diagram-caption">
-                <span>🖼️ ${isAr ? "الجزء 10: الاختبارات والتقرير النهائي وقائمة الفحص والأكواد" : "Part 10: Testing, Final Report, Checklist & Standards"}</span>
-                <button type="button" class="zoom-pill-btn" onclick="openDiagramLightbox(this.closest('.lesson-diagram-wrap').querySelector('img').src, '${isAr ? "الاختبارات والتقرير النهائي وقائمة الفحص" : "Testing & Final Checklist"}')">🔍 ${isAr ? "تكبير المخطط" : "Zoom Diagram"}</button>
-              </div>
-            </div>
-            </div>
-          </div>
-        </article>
-        </div>
-
-
         <div class="topic-block" data-topic="5" ${selectedTopic === 5 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "5. قائمة فحص طفايات الحريق (Fire Extinguisher Checklist)" : "5. Fire Extinguisher Checklist"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "4. قائمة فحص طفايات الحريق (Fire Extinguisher Checklist)" : "4. Fire Extinguisher Checklist"}</h4>
           <p class="topic-resource-desc">${isAr
             ? "نموذج فحص ميداني ثنائي اللغة (عربي / English) لطفايات الحريق يغطي 11 بنداً: التثبيت داخل الصناديق، ووضوح أماكن الطفايات، والتوزيع وفق المعيار ومتطلبات الموقع، والتعبئة الكاملة والجاهزية، ومقياس الضغط، وسهولة الوصول، ومطابقة نوع الطفاية لفئة الحريق، وعلامات الصدأ والتآكل، وسلامة الجسم، والخراطيم، وبطاقة الفحص بتاريخها. ويضم جدول جرد حسب الطابق لطفايات CO2 وDCP (العدد، سليم، غير سليم) وخانات اسم الفاحص والتوقيع والاعتماد."
             : "Bilingual (Arabic / English) site inspection form for fire extinguishers covering 11 checks: wall or box mounting, readable location marking, positioning per standard and site requirements, full charge and operability, pressure gauge, accessibility, extinguisher type vs fire class, wear and rust, shell damage, hose assemblies and the inspection tag with its date. Includes an inventory-by-level table for CO2 and DCP units (quantity, OK, not OK) plus inspector, signature and approval fields."
           }</p>
-          <a class="topic-file-link" href="${encodeURI("fire-extinguisher-checklist.pdf")}" download="fire-extinguisher-checklist.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'fire-extinguisher-checklist.pdf', '${isAr ? "قائمة فحص طفايات الحريق" : "Fire Extinguisher Checklist"}', '${isAr ? "نموذج فحص ميداني لطفايات الحريق مع جدول جرد حسب الطابق." : "Fire extinguisher site inspection form with inventory by level."}')">📄 fire-extinguisher-checklist.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("fire-extinguisher-checklist.pdf")}" download="fire-extinguisher-checklist.pdf" target="_blank" rel="noopener noreferrer">📄 fire-extinguisher-checklist.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="6" ${selectedTopic === 6 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "6. كود NFPA 72: الإنذار والإشارة (إصدار 2022)" : "6. NFPA 72 National Fire Alarm and Signaling Code (2022)"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "5. كود NFPA 72: الإنذار والإشارة (إصدار 2022)" : "5. NFPA 72 National Fire Alarm and Signaling Code (2022)"}</h4>
           <p class="topic-resource-desc">${isAr
             ? "عرض تدريبي للتوعية المهنية من 34 شريحة موجّه للإدارة وفرق السلامة والفنيين والموظفين: الغرض والنطاق، وبنية فصول الكود، ومنظومة الإنذار، وأولويات الإشارات (إنذار، إشراف، عطل)، والتوثيق والأدوار والمسؤوليات، وأساسيات التصميم ومصادر الطاقة والدوائر والمسارات، وأجهزة البدء وأجهزة الإشعار المسموعة والمرئية، والواجهات والاتصالات الطارئة، ومحطات المراقبة، والفحص والاختبار والصيانة، والأمن السيبراني وأبرز تحديثات 2022، مع سيناريوهات ميدانية ونقاط ختامية. مادة تعليمية وليست بديلاً عن الكود الكامل؛ تُراجع القيم والاستثناءات مع الإصدار المعتمد والجهة المختصة (AHJ)."
             : "A 34-slide professional awareness deck for management, HSE teams, technicians and employees: purpose and scope, code architecture, the system ecosystem, signal priorities (alarm, supervisory, trouble), documentation and roles, design fundamentals, power supplies, circuits and pathways, initiating and notification devices, emergency interfaces and communications, supervising stations, inspection, testing and maintenance, cybersecurity and the 2022 highlights, with field scenarios and closing takeaways. An educational overview, not a replacement for the full code; check values and exceptions against the adopted edition and the authority having jurisdiction (AHJ)."
           }</p>
-          <a class="topic-file-link" href="${encodeURI("nfpa72-fire-alarm-signaling-2022.pdf")}" download="nfpa72-fire-alarm-signaling-2022.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'nfpa72-fire-alarm-signaling-2022.pdf', '${isAr ? "كود NFPA 72 للإنذار والإشارة 2022" : "NFPA 72 Fire Alarm and Signaling Code 2022"}', '${isAr ? "عرض توعوي مهني عن كود NFPA 72 إصدار 2022." : "Professional awareness deck on NFPA 72 (2022)."}')">📄 nfpa72-fire-alarm-signaling-2022.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("nfpa72-fire-alarm-signaling-2022.pdf")}" download="nfpa72-fire-alarm-signaling-2022.pdf" target="_blank" rel="noopener noreferrer">📄 nfpa72-fire-alarm-signaling-2022.pdf</a>
         </div>
 
         </div>
@@ -5869,90 +5690,90 @@
 
         <div class="topic-block" data-topic="7" ${selectedTopic === 7 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "7. 100 Q For Electrical interview" : "7. 100 Q For Electrical interview"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "6. 100 Q For Electrical interview" : "6. 100 Q For Electrical interview"}</h4>
           <p class="topic-resource-desc">${isAr ? "100 سؤال مقابلة للمهندس الكهربائي في 12 صفحة، مقسمة إلى 10 محاور: أساسيات الكهرباء، المحركات، القواطع والحماية، المحولات، التأريض والسلامة، تشخيص الأعطال، VFD وPLC، الكابلات واللوحات، المولدات وUPS، والطاقة الشمسية." : "A 12-page set of 100 electrical interview questions across 10 topics: basics, motors, breakers and protection, transformers, earthing and safety, troubleshooting, VFD and PLC, cables and panels, generators and UPS, and solar."}</p>
-          <a class="topic-file-link" href="${encodeURI("100 Q For Electrical interview.pdf")}" download="100 Q For Electrical interview.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "100 Q For Electrical interview.pdf", "100 Q For Electrical interview", "100 سؤال مقابلة للمهندس الكهربائي في 12 صفحة، مقسمة إلى 10 محاور: أساسيات الكهرباء، المحركات، القواطع والحماية، المحولات، التأريض والسلامة، تشخيص الأعطال، VFD وPLC، الكابلات واللوحات، المولدات وUPS، والطاقة الشمسية.")">📄 100 Q For Electrical interview.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("100 Q For Electrical interview.pdf")}" download="100 Q For Electrical interview.pdf" target="_blank" rel="noopener noreferrer">📄 100 Q For Electrical interview.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="8" ${selectedTopic === 8 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "8. انواع طفايات الحريق" : "8. Types of Fire Extinguishers"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "7. انواع طفايات الحريق" : "7. Types of Fire Extinguishers"}</h4>
           <p class="topic-resource-desc">${isAr ? "شرح أنواع طفايات الحريق واستخداماتها: الماء والرغوة والبودرة الجافة وCO2 والمواد الكيميائية الرطبة والعوامل النظيفة والمعادن، مع فئات الحريق ومقارنة سريعة وطريقة PASS ونصائح السلامة." : "Explains extinguisher types and uses: water, foam, dry powder, CO2, wet chemical, clean agent and class D, with fire classes, a quick comparison, the PASS method and safety tips."}</p>
-          <a class="topic-file-link" href="${encodeURI("انواع طفايات الحريق.pdf")}" download="انواع طفايات الحريق.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "انواع طفايات الحريق.pdf", "انواع طفايات الحريق", "شرح أنواع طفايات الحريق واستخداماتها: الماء والرغوة والبودرة الجافة وCO2 والمواد الكيميائية الرطبة والعوامل النظيفة والمعادن، مع فئات الحريق ومقارنة سريعة وطريقة PASS ونصائح السلامة.")">📄 انواع طفايات الحريق.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("انواع طفايات الحريق.pdf")}" download="انواع طفايات الحريق.pdf" target="_blank" rel="noopener noreferrer">📄 انواع طفايات الحريق.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="9" ${selectedTopic === 9 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "9. خراطيم وصناديق الحريق" : "9. Fire Hoses & Hose Cabinets"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "8. خراطيم وصناديق الحريق" : "8. Fire Hoses & Hose Cabinets"}</h4>
           <p class="topic-resource-desc">${isAr ? "نظام الخراطيم Standpipe: أنواع المواسير الرأسية، وصندوق الحريق ومكوناته وأبعاده وتركيبه، والخرطوم ونهايته، وتصنيفات Class 1/2/3، وتوزيع الصناديق ومسافة الارتحال، واشتراطات التصميم." : "The standpipe and hose system: riser types, hose cabinet components, sizes and mounting, hose and nozzle, Class 1/2/3, cabinet distribution and travel distance, and design requirements."}</p>
-          <a class="topic-file-link" href="${encodeURI("خراطيم وصناديق الحريق.pdf")}" download="خراطيم وصناديق الحريق.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "خراطيم وصناديق الحريق.pdf", "خراطيم وصناديق الحريق", "نظام الخراطيم Standpipe: أنواع المواسير الرأسية، وصندوق الحريق ومكوناته وأبعاده وتركيبه، والخرطوم ونهايته، وتصنيفات Class 1/2/3، وتوزيع الصناديق ومسافة الارتحال، واشتراطات التصميم.")">📄 خراطيم وصناديق الحريق.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("خراطيم وصناديق الحريق.pdf")}" download="خراطيم وصناديق الحريق.pdf" target="_blank" rel="noopener noreferrer">📄 خراطيم وصناديق الحريق.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="10" ${selectedTopic === 10 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "10. مخارج الهواء" : "10. Air Terminal Outlets"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "9. مخارج الهواء" : "9. Air Terminal Outlets"}</h4>
           <p class="topic-resource-desc">${isAr ? "مخارج الهواء في التكييف: الناشر المربع والدائري والجريلات، وأشهر الشركات، وعوامل اختيار المخرج، وتحديد المقاس بالمعادلة أو الكتالوج، وتوزيع المخارج بالسقف مع أمثلة." : "HVAC air terminal outlets: square and round diffusers and grilles, manufacturers, selection factors, sizing by equation or catalogue and ceiling layout with examples."}</p>
-          <a class="topic-file-link" href="${encodeURI("مخارج الهواء.pdf")}" download="مخارج الهواء.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "مخارج الهواء.pdf", "مخارج الهواء", "مخارج الهواء في التكييف: الناشر المربع والدائري والجريلات، وأشهر الشركات، وعوامل اختيار المخرج، وتحديد المقاس بالمعادلة أو الكتالوج، وتوزيع المخارج بالسقف مع أمثلة.")">📄 مخارج الهواء.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("مخارج الهواء.pdf")}" download="مخارج الهواء.pdf" target="_blank" rel="noopener noreferrer">📄 مخارج الهواء.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="11" ${selectedTopic === 11 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "11. رشاشات الحريق" : "11. Fire Sprinklers"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "10. رشاشات الحريق" : "10. Fire Sprinklers"}</h4>
           <p class="topic-resource-desc">${isAr ? "رشاشات الحريق: الوظيفة والمكونات ونظرية العمل، والحساسية الحرارية ودرجة الحرارة ومعامل K، واتجاه التركيب والحالات الخاصة، والمعلومات الواجب معرفتها عند الطلب والاستلام." : "Fire sprinklers: function, components, theory of operation, thermal sensitivity, temperature rating, K-factor, installation orientation, special cases and what to know when ordering or receiving."}</p>
-          <a class="topic-file-link" href="${encodeURI("رشاشات الحريق.pdf")}" download="رشاشات الحريق.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "رشاشات الحريق.pdf", "رشاشات الحريق", "رشاشات الحريق: الوظيفة والمكونات ونظرية العمل، والحساسية الحرارية ودرجة الحرارة ومعامل K، واتجاه التركيب والحالات الخاصة، والمعلومات الواجب معرفتها عند الطلب والاستلام.")">📄 رشاشات الحريق.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("رشاشات الحريق.pdf")}" download="رشاشات الحريق.pdf" target="_blank" rel="noopener noreferrer">📄 رشاشات الحريق.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="12" ${selectedTopic === 12 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "12. محابس الزونة" : "12. Zone Control Valves (ZCV)"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "11. محابس الزونة" : "11. Zone Control Valves (ZCV)"}</h4>
           <p class="topic-resource-desc">${isAr ? "مجموعة محابس الزونة ZCV: المكونات ومكان التركيب، ومحبس البوابة OS&Y والفراشة، وجهاز الإشراف Tamper Switch، وصمام عدم الرجوع، ومفتاح تدفق المياه، ومحبس الاختبار والتصفية، وتطبيقات الترتيب." : "Zone control valve assembly: components and location, OS&Y gate and butterfly valves, tamper switch, check valve, water flow switch, test and drain valve, pressure gauge, PRV and arrangement."}</p>
-          <a class="topic-file-link" href="${encodeURI("محابس الزونة.pdf")}" download="محابس الزونة.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "محابس الزونة.pdf", "محابس الزونة", "مجموعة محابس الزونة ZCV: المكونات ومكان التركيب، ومحبس البوابة OS&Y والفراشة، وجهاز الإشراف Tamper Switch، وصمام عدم الرجوع، ومفتاح تدفق المياه، ومحبس الاختبار والتصفية، وتطبيقات الترتيب.")">📄 محابس الزونة.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("محابس الزونة.pdf")}" download="محابس الزونة.pdf" target="_blank" rel="noopener noreferrer">📄 محابس الزونة.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="13" ${selectedTopic === 13 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "13. طفايات الحريق" : "13. Fire Extinguishers"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "12. طفايات الحريق" : "12. Fire Extinguishers"}</h4>
           <p class="topic-resource-desc">${isAr ? "دليل طفايات الحريق: تصنيف الحرائق وأنواع الطفايات ومكوناتها وفكرة عملها، والتوزيع والتعليق وفق NFPA 10، والفحص والصيانة والاختبار الهيدروستاتيكي، وطريقة PASS." : "Fire extinguisher guide: fire classification, extinguisher types, components and operation, placement and mounting per NFPA 10, inspection, maintenance, hydrostatic test and the PASS method."}</p>
-          <a class="topic-file-link" href="${encodeURI("طفايات الحريق.pdf")}" download="طفايات الحريق.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "طفايات الحريق.pdf", "طفايات الحريق", "دليل طفايات الحريق: تصنيف الحرائق وأنواع الطفايات ومكوناتها وفكرة عملها، والتوزيع والتعليق وفق NFPA 10، والفحص والصيانة والاختبار الهيدروستاتيكي، وطريقة PASS.")">📄 طفايات الحريق.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("طفايات الحريق.pdf")}" download="طفايات الحريق.pdf" target="_blank" rel="noopener noreferrer">📄 طفايات الحريق.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="14" ${selectedTopic === 14 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "14. إطفاء ب اف ام ٢٠٠" : "14. FM200 Fire Suppression"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "13. إطفاء ب اف ام ٢٠٠" : "13. FM200 Fire Suppression"}</h4>
           <p class="topic-resource-desc">${isAr ? "نظام الإطفاء بغاز FM200: خواص الغاز، والمكونات، والأسطوانة، وطريقة العمل، وتصميم النظام وحساب الكمية بمعامل الغمر وبالمعادلة، ومثال تطبيقي، ومقارنة مع CO2." : "FM200 clean agent system: agent properties, components, cylinder, operation, design and quantity calculation by flooding factor and formula, a worked example and a comparison with CO2."}</p>
-          <a class="topic-file-link" href="${encodeURI("إطفاء ب اف ام ٢٠٠.pdf")}" download="إطفاء ب اف ام ٢٠٠.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "إطفاء ب اف ام ٢٠٠.pdf", "إطفاء ب اف ام ٢٠٠", "نظام الإطفاء بغاز FM200: خواص الغاز، والمكونات، والأسطوانة، وطريقة العمل، وتصميم النظام وحساب الكمية بمعامل الغمر وبالمعادلة، ومثال تطبيقي، ومقارنة مع CO2.")">📄 إطفاء ب اف ام ٢٠٠.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("إطفاء ب اف ام ٢٠٠.pdf")}" download="إطفاء ب اف ام ٢٠٠.pdf" target="_blank" rel="noopener noreferrer">📄 إطفاء ب اف ام ٢٠٠.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="15" ${selectedTopic === 15 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "15. إطفاء بالغاز" : "15. Gas Fire Suppression (CO2)"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "14. إطفاء بالغاز" : "14. Gas Fire Suppression (CO2)"}</h4>
           <p class="topic-resource-desc">${isAr ? "أنظمة الإطفاء التلقائي بالغازات وبخاصة CO2: المقدمة والخواص، والضغط المنخفض والعالي، والمكونات والأسطوانات والمواسير والفوهات، والتصميم وحساب الكمية والتسرب، وإرشادات السلامة والصيانة." : "Automatic gas suppression with a focus on CO2: introduction and properties, low and high pressure, components, cylinders, piping and nozzles, design, quantity and leakage calculation, safety and maintenance."}</p>
-          <a class="topic-file-link" href="${encodeURI("إطفاء بالغاز.pdf")}" download="إطفاء بالغاز.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "إطفاء بالغاز.pdf", "إطفاء بالغاز", "أنظمة الإطفاء التلقائي بالغازات وبخاصة CO2: المقدمة والخواص، والضغط المنخفض والعالي، والمكونات والأسطوانات والمواسير والفوهات، والتصميم وحساب الكمية والتسرب، وإرشادات السلامة والصيانة.")">📄 إطفاء بالغاز.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("إطفاء بالغاز.pdf")}" download="إطفاء بالغاز.pdf" target="_blank" rel="noopener noreferrer">📄 إطفاء بالغاز.pdf</a>
         </div>
 
         </div>
 
         <div class="topic-block" data-topic="16" ${selectedTopic === 16 ? "" : "hidden"}>
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "16. المياة المثلجة" : "16. Chilled Water Systems"}</h4>
+          <h4 class="topic-resource-title">${isAr ? "15. المياة المثلجة" : "15. Chilled Water Systems"}</h4>
           <p class="topic-resource-desc">${isAr ? "نظام المياه المثلجة للتكييف المركزي: المقارنة مع DX، والمكونات والشيلر، وتصميم شبكة المواسير وتحديد الأقطار، وحساب الفقد في الضغط، وطرق التحكم في التدفق (Direct/Reverse Return وصمامات 2-way و3-way وPICV)." : "Central chilled water system: comparison with DX, components and chillers, piping design and sizing, pressure drop calculation and flow control methods (direct/reverse return, 2-way and 3-way valves, PICV)."}</p>
-          <a class="topic-file-link" href="${encodeURI("المياة المثلجة.pdf")}" download="المياة المثلجة.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, "المياة المثلجة.pdf", "المياة المثلجة", "نظام المياه المثلجة للتكييف المركزي: المقارنة مع DX، والمكونات والشيلر، وتصميم شبكة المواسير وتحديد الأقطار، وحساب الفقد في الضغط، وطرق التحكم في التدفق (Direct/Reverse Return وصمامات 2-way و3-way وPICV).")">📄 المياة المثلجة.pdf</a>
+          <a class="topic-file-link" href="${encodeURI("المياة المثلجة.pdf")}" download="المياة المثلجة.pdf" target="_blank" rel="noopener noreferrer">📄 المياة المثلجة.pdf</a>
         </div>
 
         </div>
@@ -6072,9 +5893,9 @@ startxref
       document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
-      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (16)" : "Engineering Workshop (1) • Important Topics (16)";
+      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (15)" : "Engineering Workshop (1) • Important Topics (15)";
       document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
-      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (16)" : "📌 Important Topics (16)";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (15)" : "📌 Important Topics (15)";
 
       document.getElementById("footerText").textContent = isAr
         ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member"
@@ -6083,7 +5904,7 @@ startxref
       document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
       document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
-      document.getElementById("bWorkshopSub").textContent = isAr ? "16 موضوعاً" : "16 Topics";
+      document.getElementById("bWorkshopSub").textContent = isAr ? "15 موضوعاً" : "15 Topics";
       document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
       document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
     }
@@ -6164,96 +5985,155 @@ startxref
     })();
 
     renderAll();
-  </script>
-<!-- Sigma Auth Gate (Email OTP) -->
-<div id="sg-gate" dir="rtl" style="position:fixed;inset:0;z-index:99999;background:#0b0d1e;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto">
-  <div style="width:100%;max-width:420px;background:#141830;border:1px solid #2b325c;border-radius:14px;padding:22px;color:#fff">
-    <h2 style="margin:0 0 14px;font-size:1.15rem">دخول أكاديمية سيجما لإدارة المرافق</h2>
-    <form id="sg-reg">
-      <label for="sg-name">الاسم الكامل</label><input id="sg-name" required autocomplete="name" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
-      <label for="sg-job">المسمى الوظيفي</label><input id="sg-job" required autocomplete="organization-title" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
-      <label for="sg-email">البريد الإلكتروني</label><input id="sg-email" type="email" required autocomplete="email" dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
-      <button type="submit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#fff;font:inherit;font-weight:700;cursor:pointer">إرسال رمز التحقق</button>
-    </form>
-    <form id="sg-otp" style="display:none">
-      <label for="sg-code">رمز التحقق (OTP)</label><input id="sg-code" required inputmode="numeric" autocomplete="one-time-code" maxlength="10" dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
-      <button type="submit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#fff;font:inherit;font-weight:700;cursor:pointer">تأكيد الدخول</button>
-      <button type="button" id="sg-back" style="width:100%;margin-top:8px;background:none;border:0;color:#9aa4c7;cursor:pointer;font:inherit">تغيير البريد / إعادة الإرسال</button>
-    </form>
-    <p id="sg-msg" role="status" style="margin:12px 0 0;color:#fbbf24;min-height:1.2em"></p>
-  </div>
-</div>
-<button id="sg-logout" type="button" style="display:none;position:fixed;bottom:16px;left:16px;z-index:99990;padding:9px 14px;border-radius:8px;border:1px solid #394275;background:#141830;color:#fff;cursor:pointer">تسجيل خروج</button>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function () {
-  const $ = id => document.getElementById(id);
-  const say = t => { $("sg-msg").textContent = t; };
-  let email = "";
 
-  function show(authed) {
-    $("sg-gate").style.display = authed ? "none" : "flex";
-    $("sg-logout").style.display = authed ? "block" : "none";
-  }
-  function step(code) {
-    $("sg-reg").style.display = code ? "none" : "block";
-    $("sg-otp").style.display = code ? "block" : "none";
-  }
-  // منع إعادة تحميل الصفحة حتى لو تعذر تحميل المكتبة
-  $("sg-reg").addEventListener("submit", e => e.preventDefault());
-  $("sg-otp").addEventListener("submit", e => e.preventDefault());
-
-  if (!window.supabase) { say("تعذر تحميل مكتبة Supabase، تحقق من الاتصال ثم حدّث الصفحة."); return; }
-
-  const sb = window.supabase.createClient(
-    "https://yucrrkccmqtokisupiun.supabase.co",
-    "sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo"
-  );
-
-  async function saveProfile(user) {
-    const m = user.user_metadata || {};
-    const row = { id: user.id, email: user.email };
-    if (m.full_name) row.full_name = m.full_name;
-    if (m.job_title) row.job_title = m.job_title;
-    const { error } = await sb.from("profiles").upsert(row);
-    if (error) console.error("profiles:", error.message);
-  }
-
-  async function run(form, task) {
-    const btn = form.querySelector('[type="submit"]');
-    btn.disabled = true; say("جارٍ التنفيذ...");
-    try { await task(); }
-    catch (err) { console.error(err); say("خطأ: " + err.message); }
-    finally { btn.disabled = false; }
-  }
-
-  $("sg-reg").addEventListener("submit", () => run($("sg-reg"), async () => {
-    email = $("sg-email").value.trim().toLowerCase();
-    const data = { full_name: $("sg-name").value.trim(), job_title: $("sg-job").value.trim() };
-    const { error } = await sb.auth.signInWithOtp({
-      email, options: { shouldCreateUser: true, data, emailRedirectTo: location.origin + location.pathname }
+    // إغلاق النوافذ المنبثقة بمفتاح Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.getElementById("diagramLightbox").classList.remove("open");
+      if (document.getElementById("videoPlayerModal").classList.contains("open") && window.closeVideoModal) window.closeVideoModal(e, true);
     });
-    if (error) throw error;
-    step(true); $("sg-code").value = ""; $("sg-code").focus();
-    say("تم إرسال الرمز إلى بريدك (راجع البريد غير الهام).");
-  }));
+  </script>
+  <!-- ===== التسجيل والتواصل ودخول الإدارة ===== -->
+  <div id="contactBar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px">
+    <button type="button" class="lang-btn" id="contactBtn"></button>
+    <button type="button" class="lang-btn" id="adminBtn"></button>
+  </div>
+  <script>
+  (() => {
+    // ▼▼ اكتب بياناتك هنا ▼▼
+    const SITE = {
+      whatsapp: "",  // رقمك مع مفتاح الدولة بدون + أو أصفار، مثال: 9665XXXXXXXX
+      email: "",     // بريدك
+      adminUrl: ""   // رابط تعديل الصفحة في الاستضافة (مثل صفحة التعديل في GitHub)
+    };
+    const $ = (id) => document.getElementById(id);
+    const t = (ar, en) => document.documentElement.lang === "en" ? en : ar;
+    const notReady = () => alert(t("هذه الخدمة غير مفعّلة بعد", "This service is not set up yet"));
+    const open = (url) => window.open(url, "_blank", "noopener");
+    const send = (text) => {
+      if (SITE.whatsapp) open("https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(text));
+      else if (SITE.email) location.href = "mailto:" + SITE.email + "?body=" + encodeURIComponent(text);
+      else notReady();
+    };
+    const label = () => {
+    };
+    label();
+    new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    $("contactBtn").onclick = () => send(t("السلام عليكم، أود التواصل مع إدارة الصفحة", "Hello, I would like to contact the page admin"));
+    $("adminBtn").onclick = () => SITE.adminUrl ? open(SITE.adminUrl) : notReady();
+  })();
+  </script>
+  <!-- ===== التسجيل برمز البريد وحفظ نسبة الإنجاز (Supabase) ===== -->
+  <div id="authGate" dir="rtl" style="display:none;position:fixed;inset:0;z-index:99999;background:#0b0d1e;color:#fff;overflow:auto;padding:24px">
+    <form id="authForm" style="max-width:360px;margin:auto;display:grid;gap:10px">
+      <h2 style="margin:0">أكاديمية سيجما</h2>
+      <label><input type="checkbox" id="auHas"> لدي حساب</label>
+      <div id="auProfile" style="display:grid;gap:10px">
+        <input name="full_name" placeholder="الاسم" required>
+        <input name="job_title" placeholder="المسمى الوظيفي" required>
+        <input name="phone" type="tel" placeholder="رقم الهاتف" required>
+      </div>
+      <input name="email" type="email" placeholder="البريد الإلكتروني" required>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="رمز التحقق من بريدك" style="display:none">
+      <button id="auBtn">إرسال رمز التحقق</button>
+      <p id="auMsg" role="status" style="margin:0"></p>
+    </form>
+  </div>
+  <style>#authForm input:not([type=checkbox]),#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}</style>
+  <div id="userBar" style="display:none;text-align:center;padding:8px">
+    <span id="userInfo"></span> <button type="button" class="lang-btn" id="logoutBtn">خروج</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+  (() => {
+    // ▼▼ من Supabase: Project Settings → API (المفتاح العام فقط) ▼▼
+    const SUPABASE_URL = "https://yucrrkccmqtokisupiun.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo";
+    if (!SUPABASE_URL || !SUPABASE_KEY) return; // غير مضبوط: الصفحة تعمل بدون تسجيل
 
-  $("sg-otp").addEventListener("submit", () => run($("sg-otp"), async () => {
-    const { data, error } = await sb.auth.verifyOtp({ email, token: $("sg-code").value.trim(), type: "email" });
-    if (error) throw error;
-    await saveProfile(data.user);
-    say(""); show(true);
-  }));
+    const $ = (id) => document.getElementById(id);
+    const form = $("authForm"), f = form.elements, msg = (t) => ($("auMsg").textContent = t);
+    $("authGate").style.display = "block";
+    if (!window.supabase) return msg("تعذر الاتصال بخدمة الدخول، أعد تحميل الصفحة.");
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const OWNER = "sigma_progress_owner";
+    const nativeSet = Storage.prototype.setItem;
+    let user = null, sent = false, timer;
 
-  $("sg-back").addEventListener("click", () => { step(false); say(""); });
-  $("sg-logout").addEventListener("click", async () => {
-    await sb.auth.signOut(); $("sg-reg").reset(); step(false); say(""); show(false);
-  });
+    const show = () => {
+      const total = MODULES.reduce((n, m) => n + m.lessons.length, 0);
+      const done = MODULES.reduce((n, m) => n + m.lessons.filter((l) => completedLessons[l.code]).length, 0);
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      $("userInfo").textContent = user.email + " — نسبة الإنجاز " + percent + "%";
+      return percent;
+    };
+    const save = async () => {
+      if (!user) return;
+      const { error } = await db.from("profiles").update({ progress: completedLessons, percent: show() }).eq("id", user.id);
+      if (error) $("userInfo").textContent += " (تعذر حفظ التقدم)";
+    };
+    Storage.prototype.setItem = function (k, v) {
+      nativeSet.call(this, k, v);
+      if (this === localStorage && k === STORAGE_KEY && user) { clearTimeout(timer); timer = setTimeout(save, 800); }
+    };
 
-  sb.auth.getSession().then(({ data }) => {
-    if (data.session) { show(true); saveProfile(data.session.user); }
-  });
-})();
-</script>
+    async function enter(u) {
+      let { data: row, error } = await db.from("profiles").select("*").eq("id", u.id).maybeSingle();
+      if (error) return msg("تعذر تحميل الحساب: " + error.message);
+      if (!row) {
+        const d = u.user_metadata || {};
+        if (!d.full_name) { await db.auth.signOut(); return msg("أكمل بيانات التسجيل أولاً (ألغِ خيار لدي حساب)."); }
+        row = { id: u.id, email: u.email, full_name: d.full_name, job_title: d.job_title, phone: d.phone, progress: {} };
+        const ins = await db.from("profiles").insert(row);
+        if (ins.error) return msg("تعذر إنشاء الحساب: " + ins.error.message);
+      }
+      const phone = (u.user_metadata || {}).phone;
+      if (!row.phone && phone) await db.from("profiles").update({ phone }).eq("id", u.id);
+      // لا ننقل تقدم حساب آخر على نفس الجهاز
+      const local = localStorage.getItem(OWNER) ? {} : completedLessons;
+      completedLessons = Object.keys(row.progress || {}).length ? row.progress : local;
+      user = u;
+      nativeSet.call(localStorage, OWNER, u.id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedLessons));
+      renderAll();
+      $("authGate").style.display = "none";
+      $("userBar").style.display = "block";
+      show();
+    }
+
+    $("auHas").onchange = (e) => {
+      $("auProfile").style.display = e.target.checked ? "none" : "grid";
+      $("auProfile").querySelectorAll("input").forEach((i) => (i.required = !e.target.checked));
+    };
+    f.email.oninput = () => { sent = false; f.code.style.display = "none"; $("auBtn").textContent = "إرسال رمز التحقق"; };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const email = f.email.value.trim().toLowerCase(), has = $("auHas").checked;
+      $("auBtn").disabled = true;
+      msg("لحظة من فضلك...");
+      if (!sent) {
+        const options = { shouldCreateUser: !has };
+        if (!has) options.data = { full_name: f.full_name.value.trim(), job_title: f.job_title.value.trim(), phone: f.phone.value.trim() };
+        const { error } = await db.auth.signInWithOtp({ email, options });
+        if (error) msg("تعذر الإرسال: " + error.message);
+        else { sent = true; f.code.style.display = "block"; $("auBtn").textContent = "تأكيد الرمز"; msg("أرسلنا الرمز إلى بريدك."); }
+      } else {
+        const { data, error } = await db.auth.verifyOtp({ email, token: f.code.value.trim(), type: "email" });
+        if (error) msg("الرمز غير صحيح أو منتهي.");
+        else await enter(data.user);
+      }
+      $("auBtn").disabled = false;
+    };
+    $("logoutBtn").onclick = async () => {
+      clearTimeout(timer);
+      await save();
+      await db.auth.signOut();
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(OWNER);
+      location.reload();
+    };
+    db.auth.getSession().then(({ data }) => data.session && enter(data.session.user));
+  })();
+  </script>
 </body>
 </html>
