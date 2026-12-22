@@ -6165,350 +6165,95 @@ startxref
 
     renderAll();
   </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="sigma-auth-gate" style="position:fixed;inset:0;z-index:99999;background:rgba(11,13,30,.96);display:flex;align-items:center;justify-content:center;padding:16px;">
-  <div style="width:100%;max-width:430px;background:#141830;border:1px solid #2b325c;border-radius:14px;padding:24px;color:#fff;">
-    <h2 style="margin:0 0 6px;font-size:1.2rem;">دخول أكاديمية سيجما لإدارة المرافق</h2>
-    <p style="margin:0 0 16px;color:#9aa4c7;font-size:.9rem;">سجّل بياناتك لتأكيد البريد عبر رمز التحقق (OTP).</p>
-
-    <form id="sigma-reg-form">
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">الاسم الكامل</label>
-      <input id="sigma-name" type="text" required style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">المسمى الوظيفي</label>
-      <input id="sigma-job" type="text" required style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">البريد الإلكتروني</label>
-      <input id="sigma-email" type="email" required dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-
-      <button type="submit" style="width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#fff;font-weight:700;cursor:pointer;">إرسال رمز التحقق</button>
+<!-- Sigma Auth Gate (Email OTP) -->
+<div id="sg-gate" dir="rtl" style="position:fixed;inset:0;z-index:99999;background:#0b0d1e;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto">
+  <div style="width:100%;max-width:420px;background:#141830;border:1px solid #2b325c;border-radius:14px;padding:22px;color:#fff">
+    <h2 style="margin:0 0 14px;font-size:1.15rem">دخول أكاديمية سيجما لإدارة المرافق</h2>
+    <form id="sg-reg">
+      <label for="sg-name">الاسم الكامل</label><input id="sg-name" required autocomplete="name" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
+      <label for="sg-job">المسمى الوظيفي</label><input id="sg-job" required autocomplete="organization-title" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
+      <label for="sg-email">البريد الإلكتروني</label><input id="sg-email" type="email" required autocomplete="email" dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
+      <button type="submit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#fff;font:inherit;font-weight:700;cursor:pointer">إرسال رمز التحقق</button>
     </form>
-
-    <form id="sigma-otp-form" style="display:none;">
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">رمز التحقق (OTP)</label>
-      <input id="sigma-otp" type="text" inputmode="numeric" required dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-      <button type="submit" style="width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:#10b981;color:#fff;font-weight:700;cursor:pointer;">تأكيد الدخول</button>
+    <form id="sg-otp" style="display:none">
+      <label for="sg-code">رمز التحقق (OTP)</label><input id="sg-code" required inputmode="numeric" autocomplete="one-time-code" maxlength="10" dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;font:inherit">
+      <button type="submit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#fff;font:inherit;font-weight:700;cursor:pointer">تأكيد الدخول</button>
+      <button type="button" id="sg-back" style="width:100%;margin-top:8px;background:none;border:0;color:#9aa4c7;cursor:pointer;font:inherit">تغيير البريد / إعادة الإرسال</button>
     </form>
-
-    <div id="sigma-auth-msg" style="margin-top:12px;font-size:.88rem;color:#fbbf24;"></div>
+    <p id="sg-msg" role="status" style="margin:12px 0 0;color:#fbbf24;min-height:1.2em"></p>
   </div>
 </div>
+<button id="sg-logout" type="button" style="display:none;position:fixed;bottom:16px;left:16px;z-index:99990;padding:9px 14px;border-radius:8px;border:1px solid #394275;background:#141830;color:#fff;cursor:pointer">تسجيل خروج</button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="sigma-auth-gate" style="position:fixed;inset:0;z-index:99999;background:rgba(11,13,30,.96);display:flex;align-items:center;justify-content:center;padding:16px;">
-  <div style="width:100%;max-width:430px;background:#141830;border:1px solid #2b325c;border-radius:14px;padding:24px;color:#fff;">
-    <h2 style="margin:0 0 6px;font-size:1.2rem;">دخول أكاديمية سيجما لإدارة المرافق</h2>
-    <p style="margin:0 0 16px;color:#9aa4c7;font-size:.9rem;">سجّل بياناتك لتأكيد البريد عبر رمز التحقق (OTP).</p>
-
-    <form id="sigma-reg-form">
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">الاسم الكامل</label>
-      <input id="sigma-name" type="text" required style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">المسمى الوظيفي</label>
-      <input id="sigma-job" type="text" required style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">البريد الإلكتروني</label>
-      <input id="sigma-email" type="email" required dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-
-      <button type="submit" style="width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#fff;font-weight:700;cursor:pointer;">إرسال رمز التحقق</button>
-    </form>
-
-    <form id="sigma-otp-form" style="display:none;">
-      <label style="display:block;margin:10px 0 6px;font-size:.88rem;">رمز التحقق (OTP)</label>
-      <input id="sigma-otp" type="text" inputmode="numeric" required dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #394275;background:#0b0d1e;color:#fff;" />
-      <button type="submit" style="width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:#10b981;color:#fff;font-weight:700;cursor:pointer;">تأكيد الدخول</button>
-    </form>
-
-    <div id="sigma-auth-msg" style="margin-top:12px;font-size:.88rem;color:#fbbf24;"></div>
-  </div>
-</div>
-
-<button id="sigma-logout-btn" type="button" style="display:none;position:fixed;bottom:16px;left:16px;z-index:99990;padding:9px 14px;border-radius:8px;border:1px solid #394275;background:#141830;color:#f8fafc;font-size:.85rem;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);">
-  تسجيل خروج
-</button>
-
 <script>
-(async () => {
-  const SUPABASE_URL = "https://yucrrkccmqtokisupiun.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+(function () {
+  const $ = id => document.getElementById(id);
+  const say = t => { $("sg-msg").textContent = t; };
+  let email = "";
 
-  const gate = document.getElementById("sigma-auth-gate");
-  const logoutBtn = document.getElementById("sigma-logout-btn");
-  const regForm = document.getElementById("sigma-reg-form");
-  const otpForm = document.getElementById("sigma-otp-form");
-  const msg = document.getElementById("sigma-auth-msg");
+  function show(authed) {
+    $("sg-gate").style.display = authed ? "none" : "flex";
+    $("sg-logout").style.display = authed ? "block" : "none";
+  }
+  function step(code) {
+    $("sg-reg").style.display = code ? "none" : "block";
+    $("sg-otp").style.display = code ? "block" : "none";
+  }
+  // منع إعادة تحميل الصفحة حتى لو تعذر تحميل المكتبة
+  $("sg-reg").addEventListener("submit", e => e.preventDefault());
+  $("sg-otp").addEventListener("submit", e => e.preventDefault());
 
-  function setAuthenticatedUI(isAuthed) {
-    gate.style.display = isAuthed ? "none" : "flex";
-    logoutBtn.style.display = isAuthed ? "inline-flex" : "none";
+  if (!window.supabase) { say("تعذر تحميل مكتبة Supabase، تحقق من الاتصال ثم حدّث الصفحة."); return; }
+
+  const sb = window.supabase.createClient(
+    "https://yucrrkccmqtokisupiun.supabase.co",
+    "sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo"
+  );
+
+  async function saveProfile(user) {
+    const m = user.user_metadata || {};
+    const row = { id: user.id, email: user.email };
+    if (m.full_name) row.full_name = m.full_name;
+    if (m.job_title) row.job_title = m.job_title;
+    const { error } = await sb.from("profiles").upsert(row);
+    if (error) console.error("profiles:", error.message);
   }
 
-  logoutBtn.addEventListener("click", async () => {
-    logoutBtn.disabled = true;
-    await sb.auth.signOut();
-    logoutBtn.disabled = false;
-    otpForm.reset();
-    regForm.reset();
-    otpForm.style.display = "none";
-    regForm.style.display = "block";
-    msg.textContent = "";
-    setAuthenticatedUI(false);
-  });
+  async function run(form, task) {
+    const btn = form.querySelector('[type="submit"]');
+    btn.disabled = true; say("جارٍ التنفيذ...");
+    try { await task(); }
+    catch (err) { console.error(err); say("خطأ: " + err.message); }
+    finally { btn.disabled = false; }
+  }
 
-  const { data: { session } } = await sb.auth.getSession();
-  if (session?.user) { setAuthenticatedUI(true); return; }
-  setAuthenticatedUI(false);
-
-  let draft = { email: "", full_name: "", job_title: "" };
-
-  regForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    draft = {
-      full_name: document.getElementById("sigma-name").value.trim(),
-      job_title: document.getElementById("sigma-job").value.trim(),
-      email: document.getElementById("sigma-email").value.trim().toLowerCase()
-    };
+  $("sg-reg").addEventListener("submit", () => run($("sg-reg"), async () => {
+    email = $("sg-email").value.trim().toLowerCase();
+    const data = { full_name: $("sg-name").value.trim(), job_title: $("sg-job").value.trim() };
     const { error } = await sb.auth.signInWithOtp({
-      email: draft.email,
-      options: { shouldCreateUser: true, emailRedirectTo: window.location.href }
+      email, options: { shouldCreateUser: true, data, emailRedirectTo: location.origin + location.pathname }
     });
-    if (error) { msg.textContent = "تعذر الإرسال: " + error.message; return; }
-    regForm.style.display = "none";
-    otpForm.style.display = "block";
-    msg.textContent = "تم إرسال الرمز إلى بريدك الإلكتروني.";
+    if (error) throw error;
+    step(true); $("sg-code").value = ""; $("sg-code").focus();
+    say("تم إرسال الرمز إلى بريدك (راجع البريد غير الهام).");
+  }));
+
+  $("sg-otp").addEventListener("submit", () => run($("sg-otp"), async () => {
+    const { data, error } = await sb.auth.verifyOtp({ email, token: $("sg-code").value.trim(), type: "email" });
+    if (error) throw error;
+    await saveProfile(data.user);
+    say(""); show(true);
+  }));
+
+  $("sg-back").addEventListener("click", () => { step(false); say(""); });
+  $("sg-logout").addEventListener("click", async () => {
+    await sb.auth.signOut(); $("sg-reg").reset(); step(false); say(""); show(false);
   });
 
-  otpForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const token = document.getElementById("sigma-otp").value.trim();
-    const { data, error } = await sb.auth.verifyOtp({ email: draft.email, token, type: "email" });
-    if (error || !data?.user) { msg.textContent = "الرمز غير صحيح أو منتهي."; return; }
-
-    const { error: pErr } = await sb.from("profiles").upsert({
-      id: data.user.id,
-      email: draft.email,
-      full_name: draft.full_name,
-      job_title: draft.job_title
-    }, { onConflict: "id" });
-
-    if (pErr) { msg.textContent = "تم التحقق لكن تعذر حفظ الملف: " + pErr.message; return; }
-    setAuthenticatedUI(true);
+  sb.auth.getSession().then(({ data }) => {
+    if (data.session) { show(true); saveProfile(data.session.user); }
   });
 })();
 </script>
-<!-- Sigma Auth Gate (Email OTP + public.profiles upsert) -->
-<div id="sigma-auth-gate" style="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,0.94);backdrop-filter:blur(10px);">
-  <form id="sigma-auth-form" style="width:min(440px,95vw);background:var(--surface,#131731);color:var(--text,#f8fafc);border:1px solid var(--border,rgba(148,163,184,0.22));border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
-    <h2 style="margin:0;font-size:1.15rem;font-weight:900;">الدخول إلى أكاديمية سيجما (OTP)</h2>
-    <p style="margin:0;font-size:0.84rem;color:var(--muted,#94a3b8);">أدخل بريدك الإلكتروني لإرسال رمز التحقق، ثم أدخل الرمز لفتح المنصة.</p>
-
-    <label for="sigma-auth-email" style="font-size:0.82rem;font-weight:800;">البريد الإلكتروني</label>
-    <input id="sigma-auth-email" type="email" required autocomplete="email" placeholder="name@example.com"
-      style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:var(--surface-2,#1a1f40);color:var(--text,#f8fafc);" />
-
-    <div id="sigma-otp-wrap" hidden style="display:flex;flex-direction:column;gap:6px;">
-      <label for="sigma-auth-otp" style="font-size:0.82rem;font-weight:800;">رمز التحقق (OTP)</label>
-      <input id="sigma-auth-otp" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="123456"
-        style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:var(--surface-2,#1a1f40);color:var(--text,#f8fafc);" />
-    </div>
-
-    <button id="sigma-auth-submit" type="submit"
-      style="width:100%;padding:11px 14px;border:none;border-radius:11px;background:var(--primary-grad,linear-gradient(135deg,#0ea5e9,#2563eb));color:#fff;font-weight:900;cursor:pointer;">
-      إرسال رمز التحقق
-    </button>
-
-    <button id="sigma-resend-otp" type="button" hidden
-      style="width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:transparent;color:var(--muted,#94a3b8);font-weight:800;cursor:pointer;">
-      إعادة إرسال الرمز
-    </button>
-
-    <p id="sigma-auth-status" role="status" aria-live="polite" style="margin:0;font-size:0.82rem;font-weight:700;min-height:1.2em;"></p>
-  </form>
-</div>
-
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-  const SUPABASE_URL = 'https://yucrrkccmqtokisupiun.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo';
-
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-  });
-
-  const gateEl = document.getElementById('sigma-auth-gate');
-  const formEl = document.getElementById('sigma-auth-form');
-  const emailEl = document.getElementById('sigma-auth-email');
-  const otpWrapEl = document.getElementById('sigma-otp-wrap');
-  const otpEl = document.getElementById('sigma-auth-otp');
-  const submitBtn = document.getElementById('sigma-auth-submit');
-  const resendBtn = document.getElementById('sigma-resend-otp');
-  const statusEl = document.getElementById('sigma-auth-status');
-
-  let authStep = 'request'; // 'request' | 'verify'
-  let pendingEmail = '';
-  let submitting = false;
-  let lastProfileUserId = '';
-
-  function setAuthStatus(msg, isError = false) {
-    statusEl.textContent = msg;
-    statusEl.style.color = isError ? '#f87171' : '#34d399';
-  }
-
-  function ensureLogoutButton() {
-    if (document.getElementById('sigma-logout-btn')) return;
-    const controls = document.querySelector('.header-controls');
-    if (!controls) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'sigma-logout-btn';
-    btn.className = 'lang-btn';
-    btn.textContent = 'خروج';
-    btn.addEventListener('click', async () => {
-      const { error } = await supabase.auth.signOut();
-      if (error) {
-        setAuthStatus('تعذر تسجيل الخروج.', true);
-        return;
-      }
-      lastProfileUserId = '';
-      lockSite('تم تسجيل الخروج.');
-    });
-    controls.appendChild(btn);
-  }
-
-  function unlockSite(user) {
-    gateEl.style.display = 'none';
-    document.body.dataset.authenticated = 'true';
-    ensureLogoutButton();
-  }
-
-  function lockSite(message = '') {
-    authStep = 'request';
-    otpWrapEl.hidden = true;
-    otpEl.required = false;
-    otpEl.value = '';
-    submitBtn.textContent = 'إرسال رمز التحقق';
-    resendBtn.hidden = true;
-    gateEl.style.display = 'flex';
-    document.body.dataset.authenticated = 'false';
-    if (message) setAuthStatus(message, false);
-  }
-
-  async function upsertProfile(user) {
-    if (!user?.id || lastProfileUserId === user.id) return true;
-
-    const { error: pErr } = await supabase
-      .from('profiles')
-      .upsert(
-        {
-          id: user.id,
-          email: (user.email || pendingEmail || '').toLowerCase(),
-          updated_at: new Date().toISOString()
-        },
-        { onConflict: 'id' }
-      );
-
-    if (pErr) {
-      console.error('public.profiles upsert error (pErr):', pErr);
-      setAuthStatus('تم التحقق من الرمز، لكن تعذر حفظ الملف الشخصي (راجع سياسات RLS في public.profiles).', true);
-      return false;
-    }
-
-    lastProfileUserId = user.id;
-    return true;
-  }
-
-  async function sendOtp(email) {
-    const normalized = email.trim().toLowerCase();
-    const { error } = await supabase.auth.signInWithOtp({
-      email: normalized,
-      options: { shouldCreateUser: true }
-    });
-    if (error) throw error;
-
-    pendingEmail = normalized;
-    authStep = 'verify';
-    otpWrapEl.hidden = false;
-    otpEl.required = true;
-    otpEl.value = '';
-    otpEl.focus();
-    submitBtn.textContent = 'تأكيد الرمز وفتح الموقع';
-    resendBtn.hidden = false;
-    setAuthStatus('تم إرسال رمز OTP إلى بريدك الإلكتروني.');
-  }
-
-  formEl.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (submitting) return;
-
-    submitting = true;
-    submitBtn.disabled = true;
-
-    try {
-      if (authStep === 'request') {
-        await sendOtp(emailEl.value);
-      } else {
-        const token = otpEl.value.trim();
-        if (!token) {
-          setAuthStatus('يرجى إدخال رمز OTP.', true);
-          return;
-        }
-
-        const { data, error } = await supabase.auth.verifyOtp({
-          email: pendingEmail || emailEl.value.trim().toLowerCase(),
-          token,
-          type: 'email'
-        });
-        if (error) throw error;
-
-        const sessionUser = data?.session?.user ?? data?.user ?? (await supabase.auth.getUser()).data.user;
-        if (!sessionUser) {
-          throw new Error('لم يتم إنشاء جلسة بعد التحقق من الرمز.');
-        }
-
-        await upsertProfile(sessionUser);
-        unlockSite(sessionUser);
-      }
-    } catch (err) {
-      console.error('Auth error:', err);
-      setAuthStatus(err?.message || 'تعذر إتمام التحقق. تأكد من صحة الرمز أو إعدادات القالب.', true);
-    } finally {
-      submitting = false;
-      submitBtn.disabled = false;
-    }
-  });
-
-  resendBtn.addEventListener('click', async () => {
-    if (submitting) return;
-    submitting = true;
-    resendBtn.disabled = true;
-    try {
-      await sendOtp(pendingEmail || emailEl.value);
-    } catch (err) {
-      setAuthStatus(err?.message || 'تعذر إعادة إرسال الرمز.', true);
-    } finally {
-      submitting = false;
-      resendBtn.disabled = false;
-    }
-  });
-
-  supabase.auth.onAuthStateChange(async (event, session) => {
-    if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user) {
-      await upsertProfile(session.user);
-      unlockSite(session.user);
-    } else if (event === 'SIGNED_OUT') {
-      lockSite();
-    }
-  });
-
-  const { data: initial } = await supabase.auth.getSession();
-  if (initial?.session?.user) {
-    await upsertProfile(initial.session.user);
-    unlockSite(initial.session.user);
-  } else {
-    lockSite();
-  }
-</script>  
 </body>
 </html>
