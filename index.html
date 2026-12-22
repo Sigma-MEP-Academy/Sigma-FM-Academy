@@ -6296,44 +6296,219 @@ startxref
   });
 })();
 </script>
-  
+<!-- Sigma Auth Gate (Email OTP + public.profiles upsert) -->
+<div id="sigma-auth-gate" style="position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,0.94);backdrop-filter:blur(10px);">
+  <form id="sigma-auth-form" style="width:min(440px,95vw);background:var(--surface,#131731);color:var(--text,#f8fafc);border:1px solid var(--border,rgba(148,163,184,0.22));border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+    <h2 style="margin:0;font-size:1.15rem;font-weight:900;">الدخول إلى أكاديمية سيجما (OTP)</h2>
+    <p style="margin:0;font-size:0.84rem;color:var(--muted,#94a3b8);">أدخل بريدك الإلكتروني لإرسال رمز التحقق، ثم أدخل الرمز لفتح المنصة.</p>
 
+    <label for="sigma-auth-email" style="font-size:0.82rem;font-weight:800;">البريد الإلكتروني</label>
+    <input id="sigma-auth-email" type="email" required autocomplete="email" placeholder="name@example.com"
+      style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:var(--surface-2,#1a1f40);color:var(--text,#f8fafc);" />
 
+    <div id="sigma-otp-wrap" hidden style="display:flex;flex-direction:column;gap:6px;">
+      <label for="sigma-auth-otp" style="font-size:0.82rem;font-weight:800;">رمز التحقق (OTP)</label>
+      <input id="sigma-auth-otp" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="123456"
+        style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:var(--surface-2,#1a1f40);color:var(--text,#f8fafc);" />
+    </div>
 
+    <button id="sigma-auth-submit" type="submit"
+      style="width:100%;padding:11px 14px;border:none;border-radius:11px;background:var(--primary-grad,linear-gradient(135deg,#0ea5e9,#2563eb));color:#fff;font-weight:900;cursor:pointer;">
+      إرسال رمز التحقق
+    </button>
 
+    <button id="sigma-resend-otp" type="button" hidden
+      style="width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:transparent;color:var(--muted,#94a3b8);font-weight:800;cursor:pointer;">
+      إعادة إرسال الرمز
+    </button>
 
+    <p id="sigma-auth-status" role="status" aria-live="polite" style="margin:0;font-size:0.82rem;font-weight:700;min-height:1.2em;"></p>
+  </form>
+</div>
 
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+  const SUPABASE_URL = 'https://yucrrkccmqtokisupiun.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo';
 
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
 
+  const gateEl = document.getElementById('sigma-auth-gate');
+  const formEl = document.getElementById('sigma-auth-form');
+  const emailEl = document.getElementById('sigma-auth-email');
+  const otpWrapEl = document.getElementById('sigma-otp-wrap');
+  const otpEl = document.getElementById('sigma-auth-otp');
+  const submitBtn = document.getElementById('sigma-auth-submit');
+  const resendBtn = document.getElementById('sigma-resend-otp');
+  const statusEl = document.getElementById('sigma-auth-status');
 
+  let authStep = 'request'; // 'request' | 'verify'
+  let pendingEmail = '';
+  let submitting = false;
+  let lastProfileUserId = '';
 
+  function setAuthStatus(msg, isError = false) {
+    statusEl.textContent = msg;
+    statusEl.style.color = isError ? '#f87171' : '#34d399';
+  }
 
+  function ensureLogoutButton() {
+    if (document.getElementById('sigma-logout-btn')) return;
+    const controls = document.querySelector('.header-controls');
+    if (!controls) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'sigma-logout-btn';
+    btn.className = 'lang-btn';
+    btn.textContent = 'خروج';
+    btn.addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        setAuthStatus('تعذر تسجيل الخروج.', true);
+        return;
+      }
+      lastProfileUserId = '';
+      lockSite('تم تسجيل الخروج.');
+    });
+    controls.appendChild(btn);
+  }
 
+  function unlockSite(user) {
+    gateEl.style.display = 'none';
+    document.body.dataset.authenticated = 'true';
+    ensureLogoutButton();
+  }
 
+  function lockSite(message = '') {
+    authStep = 'request';
+    otpWrapEl.hidden = true;
+    otpEl.required = false;
+    otpEl.value = '';
+    submitBtn.textContent = 'إرسال رمز التحقق';
+    resendBtn.hidden = true;
+    gateEl.style.display = 'flex';
+    document.body.dataset.authenticated = 'false';
+    if (message) setAuthStatus(message, false);
+  }
 
+  async function upsertProfile(user) {
+    if (!user?.id || lastProfileUserId === user.id) return true;
 
+    const { error: pErr } = await supabase
+      .from('profiles')
+      .upsert(
+        {
+          id: user.id,
+          email: (user.email || pendingEmail || '').toLowerCase(),
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'id' }
+      );
 
+    if (pErr) {
+      console.error('public.profiles upsert error (pErr):', pErr);
+      setAuthStatus('تم التحقق من الرمز، لكن تعذر حفظ الملف الشخصي (راجع سياسات RLS في public.profiles).', true);
+      return false;
+    }
 
+    lastProfileUserId = user.id;
+    return true;
+  }
 
+  async function sendOtp(email) {
+    const normalized = email.trim().toLowerCase();
+    const { error } = await supabase.auth.signInWithOtp({
+      email: normalized,
+      options: { shouldCreateUser: true }
+    });
+    if (error) throw error;
 
+    pendingEmail = normalized;
+    authStep = 'verify';
+    otpWrapEl.hidden = false;
+    otpEl.required = true;
+    otpEl.value = '';
+    otpEl.focus();
+    submitBtn.textContent = 'تأكيد الرمز وفتح الموقع';
+    resendBtn.hidden = false;
+    setAuthStatus('تم إرسال رمز OTP إلى بريدك الإلكتروني.');
+  }
 
+  formEl.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (submitting) return;
 
+    submitting = true;
+    submitBtn.disabled = true;
 
+    try {
+      if (authStep === 'request') {
+        await sendOtp(emailEl.value);
+      } else {
+        const token = otpEl.value.trim();
+        if (!token) {
+          setAuthStatus('يرجى إدخال رمز OTP.', true);
+          return;
+        }
 
+        const { data, error } = await supabase.auth.verifyOtp({
+          email: pendingEmail || emailEl.value.trim().toLowerCase(),
+          token,
+          type: 'email'
+        });
+        if (error) throw error;
 
+        const sessionUser = data?.session?.user ?? data?.user ?? (await supabase.auth.getUser()).data.user;
+        if (!sessionUser) {
+          throw new Error('لم يتم إنشاء جلسة بعد التحقق من الرمز.');
+        }
 
+        await upsertProfile(sessionUser);
+        unlockSite(sessionUser);
+      }
+    } catch (err) {
+      console.error('Auth error:', err);
+      setAuthStatus(err?.message || 'تعذر إتمام التحقق. تأكد من صحة الرمز أو إعدادات القالب.', true);
+    } finally {
+      submitting = false;
+      submitBtn.disabled = false;
+    }
+  });
 
+  resendBtn.addEventListener('click', async () => {
+    if (submitting) return;
+    submitting = true;
+    resendBtn.disabled = true;
+    try {
+      await sendOtp(pendingEmail || emailEl.value);
+    } catch (err) {
+      setAuthStatus(err?.message || 'تعذر إعادة إرسال الرمز.', true);
+    } finally {
+      submitting = false;
+      resendBtn.disabled = false;
+    }
+  });
 
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user) {
+      await upsertProfile(session.user);
+      unlockSite(session.user);
+    } else if (event === 'SIGNED_OUT') {
+      lockSite();
+    }
+  });
 
-
-
-
-
-
-
-
-
-  
+  const { data: initial } = await supabase.auth.getSession();
+  if (initial?.session?.user) {
+    await upsertProfile(initial.session.user);
+    unlockSite(initial.session.user);
+  } else {
+    lockSite();
+  }
+</script>  
 </body>
 </html>
