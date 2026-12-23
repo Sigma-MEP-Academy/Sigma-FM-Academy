@@ -6033,15 +6033,22 @@ startxref
         <input name="job_title" placeholder="المسمى الوظيفي" required>
         <input name="phone" type="tel" placeholder="رقم الهاتف" required>
       </div>
-      <input name="email" type="email" placeholder="البريد الإلكتروني" required>
+      <input name="email" type="email" dir="ltr" autocapitalize="none" placeholder="البريد الإلكتروني" required>
       <input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="رمز التحقق من بريدك" style="display:none">
       <button id="auBtn">إرسال رمز التحقق</button>
       <p id="auMsg" role="status" style="margin:0"></p>
     </form>
   </div>
   <style>#authForm input:not([type=checkbox]),#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}#authForm input:not([type=checkbox]){background:#fff;color:#111;caret-color:#111}#authForm input::placeholder{color:#666;opacity:1}#authForm button{background:#0ea5e9;color:#fff;font-weight:700;border:0;cursor:pointer}</style>
-  <div id="userBar" style="display:none;text-align:center;padding:8px">
-    <span id="userInfo"></span> <button type="button" class="lang-btn" id="logoutBtn">خروج</button>
+  <div id="userBar" style="display:none;position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:70vw;background:#141830;color:#fff;border:1px solid #394275;border-radius:12px;padding:8px;font-size:12px">
+    <span id="userInfo"></span> <button type="button" class="lang-btn" id="dashBtn" style="display:none">📊 لوحة المتابعة</button> <button type="button" class="lang-btn" id="logoutBtn">تسجيل خروج</button>
+  </div>
+  <div id="dash" dir="rtl" style="display:none;position:fixed;inset:0;z-index:100000;background:#0b0d1e;color:#fff;overflow:auto;padding:16px">
+    <div style="max-width:720px;margin:auto">
+      <button type="button" class="lang-btn" id="dashClose">✕ إغلاق</button>
+      <h2>📊 لوحة المتابعة</h2>
+      <div id="dashBody"></div>
+    </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script>
@@ -6057,6 +6064,46 @@ startxref
     if (!window.supabase) return msg("تعذر الاتصال بخدمة الدخول، أعد تحميل الصفحة.");
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const OWNER = "sigma_progress_owner";
+    const ADMIN_EMAIL = "shmhsalama@gmail.com"; // يطابق سياسة "admin reads all" في Supabase
+
+    // نص فقط (textContent) حتى لا تُنفَّذ أي أكواد يكتبها متدرب في بياناته
+    const el = (tag, text, parent, css) => {
+      const n = document.createElement(tag);
+      n.textContent = text;
+      if (css) n.style.cssText = css;
+      parent.appendChild(n);
+      return n;
+    };
+    const pct = (p, lessons) => lessons.length ? Math.round((lessons.filter((l) => p[l.code]).length / lessons.length) * 100) : 0;
+    const bar = (label, value, parent) => {
+      el("div", label + " — " + value + "%", parent, "font-size:13px;margin-top:8px");
+      const track = el("div", "", parent, "height:6px;background:#2b325c;border-radius:4px");
+      el("div", "", track, "height:6px;border-radius:4px;background:#0ea5e9;width:" + value + "%");
+    };
+    async function openDash() {
+      const body = $("dashBody");
+      $("dash").style.display = "block";
+      body.textContent = "جارٍ التحميل...";
+      const { data, error } = await db.from("profiles").select("full_name,email,job_title,phone,progress").order("full_name");
+      if (error) return (body.textContent = "تعذر التحميل: " + error.message);
+      body.textContent = "";
+      const all = MODULES.flatMap((m) => m.lessons);
+      const avg = (lessons) => data.length ? Math.round(data.reduce((n, r) => n + pct(r.progress || {}, lessons), 0) / data.length) : 0;
+      el("p", "عدد المتدربين: " + data.length + " • متوسط الإنجاز: " + avg(all) + "%", body);
+      const card = "background:#141830;border:1px solid #2b325c;border-radius:12px;padding:12px;margin-bottom:10px";
+      const topics = el("details", "", body, card);
+      el("summary", "متوسط التقدم في كل موضوع", topics);
+      MODULES.forEach((m) => bar(m.titleAr + " (" + m.lessons.length + " درس)", avg(m.lessons), topics));
+      el("h3", "المتدربون", body);
+      data.forEach((r) => {
+        const box = el("details", "", body, card);
+        el("summary", (r.full_name || r.email) + " — " + pct(r.progress || {}, all) + "%", box);
+        el("div", [r.job_title, r.phone, r.email].filter(Boolean).join(" • "), box, "font-size:12px;color:#9aa4c7");
+        MODULES.forEach((m) => bar(m.titleAr, pct(r.progress || {}, m.lessons), box));
+      });
+    }
+    $("dashBtn").onclick = openDash;
+    $("dashClose").onclick = () => ($("dash").style.display = "none");
     const nativeSet = Storage.prototype.setItem;
     let user = null, sent = false, timer;
 
@@ -6098,6 +6145,7 @@ startxref
       renderAll();
       $("authGate").style.display = "none";
       $("userBar").style.display = "block";
+      if (u.email === ADMIN_EMAIL) $("dashBtn").style.display = "inline-block";
       show();
     }
 
@@ -6105,7 +6153,11 @@ startxref
       $("auProfile").style.display = e.target.checked ? "none" : "grid";
       $("auProfile").querySelectorAll("input").forEach((i) => (i.required = !e.target.checked));
     };
-    f.email.oninput = () => { sent = false; f.code.style.display = "none"; $("auBtn").textContent = "إرسال رمز التحقق"; };
+    f.email.oninput = () => {
+      // إزالة المسافات وعلامات الاتجاه المخفية وعلامات التنصيص
+      const clean = f.email.value.replace(/[\s"'\u061C\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "");
+      if (clean !== f.email.value) f.email.value = clean;
+      sent = false; f.code.style.display = "none"; $("auBtn").textContent = "إرسال رمز التحقق"; };
     form.onsubmit = async (e) => {
       e.preventDefault();
       const email = f.email.value.trim().toLowerCase(), has = $("auHas").checked;
