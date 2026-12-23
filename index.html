@@ -1719,6 +1719,7 @@
     .to-top.show { opacity:1; pointer-events:auto; transform:none; }
     .section-block { scroll-margin-top: 12px; }
   </style>
+  <style id="sigma-auth-initial-guard">body{visibility:hidden}body.sigma-auth-ready{visibility:visible}#authGate{visibility:visible}</style>
 </head>
 <body>
 
@@ -1872,16 +1873,16 @@
       </div>
     </section>
 
-    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (15) -->
+    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (21) -->
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
         <div class="section-banner-media"><img src="./sigma-workshop.webp" alt="مهندس يفحص منظومة طاقة شمسية" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (15)</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (21)</span></div>
       </div>
 
       <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
         <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</button>
-        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (15)</button>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (21)</button>
       </div>
 
       <div class="res-panel" id="resPanelWorkshop">
@@ -1943,7 +1944,7 @@
     <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
       <span>📚</span>
       <span id="bWorkshopTxt">الموارد</span>
-      <span class="bottom-sub" id="bWorkshopSub">15 موضوعاً</span>
+      <span class="bottom-sub" id="bWorkshopSub">21 موضوعاً</span>
     </a>
     <a class="bottom-item" href="#calculators-section">
       <span>🧮</span>
@@ -5346,7 +5347,37 @@
           ta: "15. المياة المثلجة", te: "15. Chilled Water Systems",
           da: "نظام المياه المثلجة للتكييف المركزي: المقارنة مع DX، والمكونات والشيلر، وتصميم شبكة المواسير وتحديد الأقطار، و…",
           de: "Central chilled water system: comparison with DX, components and chillers, piping design and sizing, pressure …",
-          ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" }
+          ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" },
+        { n: 17, img: "", sym: "👷", hue: 215,
+          ta: "16. مهام مهندس التشغيل والصيانة", te: "16. O&M Engineer Duties",
+          da: "مهام مهندس التوزيع: مكونات الشبكة، استلام المشاريع، اختبارات FAT/SAT، التشغيل الآمن LOTO، والصيانة الوقائية والتصحيحية…",
+          de: "Distribution engineer duties: network components, handover, FAT/SAT tests, safe operation LOTO, and preventive/corrective…",
+          ma: "📄 PDF • 53 صفحة", me: "📄 PDF • 53 pages" },
+        { n: 18, img: "", sym: "🔌", hue: 195,
+          ta: "17. شبكة الجهد المتوسط", te: "17. Medium Voltage Network",
+          da: "دليل شبكة الجهد المتوسط: خلايا MV Switchgear، وحدات RMU، الكابلات، أنظمة SCADA والحماية، وطرق التغذية والتصميم…",
+          de: "Medium voltage network guide: MV switchgear, RMUs, cables, SCADA, protection systems, feeding schemes and design…",
+          ma: "📄 PDF • 35 صفحة", me: "📄 PDF • 35 pages" },
+        { n: 19, img: "", sym: "📘", hue: 145,
+          ta: "18. دليل مهندس التوزيع المتدرب (PDP)", te: "18. PDP Distribution Engineer's Reference",
+          da: "مرجع الشركة السعودية للكهرباء (أكثر من 100 سؤال وجواب): العمليات والصيانة، الحماية، التخطيط والإنشاءات، والسلامة…",
+          de: "SEC reference (100+ Q&A): operations & maintenance, protection, planning & construction, customer service and safety…",
+          ma: "📄 PDF • 201 صفحة", me: "📄 PDF • 201 pages" },
+        { n: 20, img: "", sym: "🗺️", hue: 175,
+          ta: "19. دليل مبسط لشبكات التوزيع الكهربائية", te: "19. Simplified Electrical Distribution Guide",
+          da: "دليل مبسط من الشركة السعودية للكهرباء مع ملحق إجراءات الكشفية على جاهزية موقع عداد المشترك ومعايير السلامة…",
+          de: "Simplified SEC distribution networks guide with the meter site readiness inspection annex and safety requirements…",
+          ma: "📄 PDF • 41 صفحة", me: "📄 PDF • 41 pages" },
+        { n: 21, img: "", sym: "🚰", hue: 205,
+          ta: "20. المضخات الطاردة المركزية", te: "20. Centrifugal Pumps",
+          da: "مرجع عملي (28 موضوعاً): منحنيات الأداء، BEP، NPSH والتكهف، قوانين التشابه، المطرقة المائية، والميكانيكال سيل…",
+          de: "Practical guide (28 topics): performance curves, BEP, NPSH & cavitation, affinity laws, water hammer, and mechanical seals…",
+          ma: "📄 PDF • 55 صفحة", me: "📄 PDF • 55 pages" },
+        { n: 22, img: "", sym: "🧪", hue: 345,
+          ta: "21. أعمال قسم اختبارات التشغيل والصيانة", te: "21. O&M Testing Department Works",
+          da: "إجراءات الاختبار وفحص الأعطال: كابلات القدرة و33kV، المفاتيح، المحولات الكهربائية، وملحق سيارة الاختبارات (TDR/ARM/SURGE)…",
+          de: "Testing & fault-finding procedures: power & 33kV cables, switchgear, transformers, and test van annex (TDR/ARM/SURGE)…",
+          ma: "📄 PDF • 44 صفحة", me: "📄 PDF • 44 pages" }
       ];
       return `<div class="cards-grid">` + cards.map(c => `
         <button type="button" class="pro-card" onclick="openTopic(${c.n})" style="--hue:${c.hue}">
@@ -5746,7 +5777,7 @@
         <div class="topic-resource-card">
           <h4 class="topic-resource-title">${isAr ? "12. طفايات الحريق" : "12. Fire Extinguishers"}</h4>
           <p class="topic-resource-desc">${isAr ? "دليل طفايات الحريق: تصنيف الحرائق وأنواع الطفايات ومكوناتها وفكرة عملها، والتوزيع والتعليق وفق NFPA 10، والفحص والصيانة والاختبار الهيدروستاتيكي، وطريقة PASS." : "Fire extinguisher guide: fire classification, extinguisher types, components and operation, placement and mounting per NFPA 10, inspection, maintenance, hydrostatic test and the PASS method."}</p>
-          <a class="topic-file-link" href="${encodeURI("طفايات الحريق.pdf")}" download="طفايات الحريق.pdf" target="_blank" rel="noopener noreferrer">📄 طفايات الحريق.pdf</a>
+          <a class="topic-file-link" href="./${encodeURI("طفايات الحريق.pdf")}" target="_blank" rel="noopener noreferrer">📄 فتح طفايات الحريق.pdf</a>
         </div>
 
         </div>
@@ -5774,6 +5805,61 @@
           <h4 class="topic-resource-title">${isAr ? "15. المياة المثلجة" : "15. Chilled Water Systems"}</h4>
           <p class="topic-resource-desc">${isAr ? "نظام المياه المثلجة للتكييف المركزي: المقارنة مع DX، والمكونات والشيلر، وتصميم شبكة المواسير وتحديد الأقطار، وحساب الفقد في الضغط، وطرق التحكم في التدفق (Direct/Reverse Return وصمامات 2-way و3-way وPICV)." : "Central chilled water system: comparison with DX, components and chillers, piping design and sizing, pressure drop calculation and flow control methods (direct/reverse return, 2-way and 3-way valves, PICV)."}</p>
           <a class="topic-file-link" href="${encodeURI("المياة المثلجة.pdf")}" download="المياة المثلجة.pdf" target="_blank" rel="noopener noreferrer">📄 المياة المثلجة.pdf</a>
+        </div>
+
+        </div>
+
+
+        <div class="topic-block" data-topic="17" ${selectedTopic === 17 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "16. مهام مهندس التشغيل والصيانة" : "16. O&M Engineer Duties"}</h4>
+          <p class="topic-resource-desc">${isAr ? "دليل شامل لمهام مهندس التوزيع: المفاهيم الأساسية ومكونات الشبكة (الموزع، RMU، المحولات الجافة والزيتية)، خطوات دراسة واستلام المشاريع (Snag list)، اختبارات FAT/SAT، التشغيل وتوصيل العملاء وفق القواعد الذهبية للعمل الآمن LOTO، وأنواع الصيانة الوقائية والتنبؤية والتصحيحية والملاحق الفنية." : "Comprehensive guide to distribution engineer duties: network components (switchgear, RMU, dry/oil transformers), project handover and snag lists, FAT/SAT testing, safe switching and LOTO golden rules, preventive/predictive/corrective maintenance and technical appendices."}</p>
+          <a class="topic-file-link" href="./${encodeURI("مهام مهندس التشغيل والصيانة.pdf")}" target="_blank" rel="noopener noreferrer">📄 مهام مهندس التشغيل والصيانة.pdf</a>
+        </div>
+
+        </div>
+
+        <div class="topic-block" data-topic="18" ${selectedTopic === 18 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "17. شبكة الجهد المتوسط" : "17. Medium Voltage Network"}</h4>
+          <p class="topic-resource-desc">${isAr ? "شرح متكامل لشبكة الجهد المتوسط: خلايا MV Switchgear، وحدات الربط الحلقي RMU وتشكيلاتها المختلفة، القواطع (Vacuum/SF6)، كابلات IEC 60502-2، قضبان التوزيع، أنظمة SCADA والحماية، طرق التغذية (Radial/Loop/Mesh)، ومراحل التصميم والتشغيل والصيانة والسلامة." : "Complete overview of Medium Voltage networks: MV switchgear, RMU configurations, Vacuum/SF6 breakers, IEC 60502-2 cables, busbars, SCADA and protection schemes, Radial/Loop/Mesh topologies, design stages, operation, maintenance and safety."}</p>
+          <a class="topic-file-link" href="./${encodeURI("شبكة الجهد المتوسط Medium Voltage Network.pdf")}" target="_blank" rel="noopener noreferrer">📄 شبكة الجهد المتوسط Medium Voltage Network.pdf</a>
+        </div>
+
+        </div>
+
+        <div class="topic-block" data-topic="19" ${selectedTopic === 19 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "18. دليل مهندس التوزيع المتدرب (PDP)" : "18. PDP Distribution Engineer's Reference"}</h4>
+          <p class="topic-resource-desc">${isAr ? "مرجع الشركة السعودية للكهرباء (أكثر من 100 سؤال وإجابة): نبذة عن التوليد والنقل، مهام العمليات والصيانة والعدادات، حماية المنظومة الكهربائية (CT/VT والمرحلات والفيوزات)، التخطيط والإنشاءات، إجراءات إيصال الخدمة، دراسة حالة ودليل السلامة." : "Saudi Electricity Company reference (100+ Q&A): generation & transmission overview, operations, maintenance & metering, protection (CT/VT, relays, fuses, reclosers), planning & construction, service connection procedures, case study and safety guide."}</p>
+          <a class="topic-file-link" href="./${encodeURI("دليل مهندس التوزيع المتدرب PDP.pdf")}" target="_blank" rel="noopener noreferrer">📄 دليل مهندس التوزيع المتدرب PDP.pdf</a>
+        </div>
+
+        </div>
+
+        <div class="topic-block" data-topic="20" ${selectedTopic === 20 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "19. دليل مبسط لشبكات التوزيع الكهربائية" : "19. Simplified Electrical Distribution Guide"}</h4>
+          <p class="topic-resource-desc">${isAr ? "دليل مبسط من الشركة السعودية للكهرباء: المصطلحات، السياسات العامة، مستويات الجهود، التخطيط الإشعاعي والحلقي، عناصر الشبكات الهوائية والأرضية، محطات التوزيع، العدادات، متطلبات السلامة (5-STAR)، وملحق إجراءات الكشفية على جاهزية موقع عداد المشترك." : "Simplified SEC guide covering terminology, policies, voltage levels, radial/loop planning, overhead and underground assets, distribution substations, metering, 5-STAR safety requirements, and the meter site readiness inspection annex."}</p>
+          <a class="topic-file-link" href="./${encodeURI("دليل مبسط لشبكات التوزيع الكهربائية.pdf")}" target="_blank" rel="noopener noreferrer">📄 دليل مبسط لشبكات التوزيع الكهربائية.pdf</a>
+        </div>
+
+        </div>
+
+        <div class="topic-block" data-topic="21" ${selectedTopic === 21 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "20. المضخات الطاردة المركزية" : "20. Centrifugal Pumps"}</h4>
+          <p class="topic-resource-desc">${isAr ? "مرجع عملي في 28 محوراً (سؤال وجواب): تصنيف المضخات، أنواع Impellers، التحضير، التوصيل على التوالي والتوازي، منحنيات الأداء وBEP، قوانين التشابه، المطرقة المائية، NPSH والتكهف، طرق التحكم في التدفق، مضخات الإزاحة الموجبة، الميكانيكال سيل والحشو والمفاقيد." : "Practical 28-topic Q&A reference: pump classification, impeller types, priming, series/parallel operation, pump/system curves & BEP, affinity laws, water hammer, NPSH & cavitation, flow control methods, positive displacement pumps, mechanical seals/packing and losses."}</p>
+          <a class="topic-file-link" href="./${encodeURI("المضخات الطاردة المركزية Centrifugal Pumps.pdf")}" target="_blank" rel="noopener noreferrer">📄 المضخات الطاردة المركزية Centrifugal Pumps.pdf</a>
+        </div>
+
+        </div>
+
+        <div class="topic-block" data-topic="22" ${selectedTopic === 22 ? "" : "hidden"}>
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "21. أعمال قسم اختبارات التشغيل والصيانة" : "21. O&M Testing Department Works"}</h4>
+          <p class="topic-resource-desc">${isAr ? "دليل إدارة عمليات شبكة التوزيع الرئيسية: كابلات القدرة وتحديد الأعطال (Pulse Echo/Bridge/Surge)، كابلات 33kV والدليلية، اختبارات القضبان والمفاتيح والعدادات، اختبارات المحولات (Vector Group, TTR, Tan Delta, NER)، وملحق سيارة الاختبارات (TDR, ARM, SURGE, VLF/DC Burn)." : "SEC testing manual: power cable fault location (Pulse Echo/Bridge/Surge), 33kV & pilot cables, busbar/switchgear/meter tests, transformer testing (Vector Group, TTR, Tan Delta, NER), and the test van annex (TDR, ARM, SURGE, VLF/DC Burn)."}</p>
+          <a class="topic-file-link" href="./${encodeURI("أعمال قسم اختبارات التشغيل والصيانة.pdf")}" target="_blank" rel="noopener noreferrer">📄 أعمال قسم اختبارات التشغيل والصيانة.pdf</a>
         </div>
 
         </div>
@@ -5893,9 +5979,9 @@ startxref
       document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
-      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (15)" : "Engineering Workshop (1) • Important Topics (15)";
+      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (21)" : "Engineering Workshop (1) • Important Topics (21)";
       document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
-      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (15)" : "📌 Important Topics (15)";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (21)" : "📌 Important Topics (21)";
 
       document.getElementById("footerText").textContent = isAr
         ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member"
@@ -5904,7 +5990,7 @@ startxref
       document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
       document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
-      document.getElementById("bWorkshopSub").textContent = isAr ? "15 موضوعاً" : "15 Topics";
+      document.getElementById("bWorkshopSub").textContent = isAr ? "21 موضوعاً" : "21 Topics";
       document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
       document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
     }
@@ -6023,25 +6109,36 @@ startxref
     $("adminBtn").onclick = () => SITE.adminUrl ? open(SITE.adminUrl) : notReady();
   })();
   </script>
-  <!-- ===== التسجيل برمز البريد وحفظ نسبة الإنجاز (Supabase) ===== -->
-  <div id="authGate" dir="rtl" style="display:none;position:fixed;inset:0;z-index:99999;background:#0b0d1e;color:#fff;overflow:auto;padding:24px">
-    <form id="authForm" style="max-width:360px;margin:auto;display:grid;gap:10px">
-      <h2 style="margin:0">أكاديمية سيجما</h2>
-      <label><input type="checkbox" id="auHas"> لدي حساب</label>
+  <!-- ===== بوابة تسجيل الدخول برمز البريد + مزامنة التقدم (Supabase) ===== -->
+  <div id="authGate" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="authTitle"
+       style="display:flex;position:fixed;inset:0;z-index:99999;background:#0b0d1e;color:#fff;overflow:auto;padding:24px;align-items:center;justify-content:center">
+    <form id="authForm" style="width:100%;max-width:380px;margin:auto;display:grid;gap:10px">
+      <h2 id="authTitle" style="margin:0">أكاديمية سيجما</h2>
+      <p style="margin:0 0 8px;color:#cbd5e1;font-size:13px">سجّل الدخول أو أنشئ حساباً للمتابعة إلى المحتوى التعليمي.</p>
+      <label><input type="checkbox" id="auHas"> لدي حساب بالفعل</label>
       <div id="auProfile" style="display:grid;gap:10px">
-        <input name="full_name" placeholder="الاسم" required>
-        <input name="job_title" placeholder="المسمى الوظيفي" required>
-        <input name="phone" type="tel" placeholder="رقم الهاتف" required>
+        <input name="full_name" autocomplete="name" placeholder="الاسم الثلاثي" minlength="5" required>
+        <input name="job_title" autocomplete="organization-title" placeholder="المسمى الوظيفي" required>
+        <input name="phone" type="tel" autocomplete="tel" placeholder="رقم الهاتف" required>
       </div>
-      <input name="email" type="email" dir="ltr" autocapitalize="none" placeholder="البريد الإلكتروني" required>
-      <input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="رمز التحقق من بريدك" style="display:none">
-      <button id="auBtn">إرسال رمز التحقق</button>
-      <p id="auMsg" role="status" style="margin:0"></p>
+      <input name="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" placeholder="البريد الإلكتروني" required>
+      <input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="رمز التحقق المرسل إلى بريدك" style="display:none" maxlength="10">
+      <button id="auBtn" type="submit">إرسال رمز التحقق</button>
+      <button id="auResend" type="button" style="display:none;background:transparent;color:#bae6fd;border:1px solid #64748b;padding:8px;border-radius:8px">إرسال رمز جديد</button>
+      <p id="auMsg" role="status" aria-live="polite" style="margin:0"></p>
     </form>
   </div>
-  <style>#authForm input:not([type=checkbox]),#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}#authForm input:not([type=checkbox]){background:#fff;color:#111;caret-color:#111}#authForm input::placeholder{color:#666;opacity:1}#authForm button{background:#0ea5e9;color:#fff;font-weight:700;border:0;cursor:pointer}</style>
-  <div id="userBar" style="display:none;position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:70vw;background:#141830;color:#fff;border:1px solid #394275;border-radius:12px;padding:8px;font-size:12px">
-    <span id="userInfo"></span> <button type="button" class="lang-btn" id="dashBtn" style="display:none">📊 لوحة المتابعة</button> <button type="button" class="lang-btn" id="logoutBtn">تسجيل خروج</button>
+  <style>
+    #authForm input:not([type=checkbox]),#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}
+    #authForm input:not([type=checkbox]){background:#fff;color:#111;caret-color:#111;box-sizing:border-box;width:100%}
+    #authForm input::placeholder{color:#666;opacity:1}
+    #authForm button[type=submit]{background:#0ea5e9;color:#fff;font-weight:700;border:0;cursor:pointer}
+    #authForm button:disabled{opacity:.6;cursor:wait}
+  </style>
+  <div id="userBar" style="display:none;position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:80vw;background:#141830;color:#fff;border:1px solid #394275;border-radius:12px;padding:8px;font-size:12px">
+    <span id="userInfo"></span>
+    <button type="button" class="lang-btn" id="dashBtn" style="display:none">📊 لوحة المتابعة</button>
+    <button type="button" class="lang-btn" id="logoutBtn">تسجيل خروج</button>
   </div>
   <div id="dash" dir="rtl" style="display:none;position:fixed;inset:0;z-index:100000;background:#0b0d1e;color:#fff;overflow:auto;padding:16px">
     <div style="max-width:720px;margin:auto">
@@ -6053,20 +6150,45 @@ startxref
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script>
   (() => {
-    // ▼▼ من Supabase: Project Settings → API (المفتاح العام فقط) ▼▼
+    "use strict";
+    // Supabase Project URL + Publishable (public) key only. Never place service_role/secret keys here.
     const SUPABASE_URL = "https://yucrrkccmqtokisupiun.supabase.co";
     const SUPABASE_KEY = "sb_publishable_QTXYn2BZugCR2d6M2ERBOQ_zeSQHjUo";
-    if (!SUPABASE_URL || !SUPABASE_KEY) return; // غير مضبوط: الصفحة تعمل بدون تسجيل
 
     const $ = (id) => document.getElementById(id);
-    const form = $("authForm"), f = form.elements, msg = (t) => ($("auMsg").textContent = t);
-    $("authGate").style.display = "block";
-    if (!window.supabase) return msg("تعذر الاتصال بخدمة الدخول، أعد تحميل الصفحة.");
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const form = $("authForm"), f = form.elements;
+    const msg = (t) => { $("auMsg").textContent = String(t || ""); };
+    const authGate = $("authGate");
+    document.body.classList.add("sigma-auth-ready");
+    const STORAGE_KEY = "sigma_fm_v5_progress";
     const OWNER = "sigma_progress_owner";
-    const ADMIN_EMAIL = "sherifmhsalama@gmail.com"; // يطابق سياسة "admin reads all" في Supabase
+    const ADMIN_EMAIL = "sherifmhsalama@gmail.com";
+    const nativeSet = Storage.prototype.setItem;
+    let db = null, user = null, sent = false, timer = null;
+    let busy = false, enteringUserId = null, saveInFlight = null;
 
-    // نص فقط (textContent) حتى لا تُنفَّذ أي أكواد يكتبها متدرب في بياناته
+    // The gate is visible by default. Any setup/connection failure remains fail-closed.
+    if (!SUPABASE_URL || !SUPABASE_KEY) {
+      msg("لم يتم إعداد الاتصال بخدمة الحسابات. يرجى التواصل مع إدارة الأكاديمية.");
+      $("auBtn").disabled = true;
+      return;
+    }
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      msg("تعذر تحميل خدمة تسجيل الدخول. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.");
+      $("auBtn").disabled = true;
+      return;
+    }
+
+    try {
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+    } catch (e) {
+      msg("تعذر تهيئة خدمة الحسابات. أعد تحميل الصفحة أو تواصل مع الإدارة.");
+      $("auBtn").disabled = true;
+      return;
+    }
+
     const el = (tag, text, parent, css) => {
       const n = document.createElement(tag);
       n.textContent = text;
@@ -6074,117 +6196,305 @@ startxref
       parent.appendChild(n);
       return n;
     };
-    const pct = (p, lessons) => lessons.length ? Math.round((lessons.filter((l) => p[l.code]).length / lessons.length) * 100) : 0;
+    const pct = (p, lessons) => lessons.length
+      ? Math.round((lessons.filter((l) => p && p[l.code]).length / lessons.length) * 100) : 0;
     const bar = (label, value, parent) => {
-      el("div", label + " — " + value + "%", parent, "font-size:13px;margin-top:8px");
-      const track = el("div", "", parent, "height:6px;background:#2b325c;border-radius:4px");
-      el("div", "", track, "height:6px;border-radius:4px;background:#0ea5e9;width:" + value + "%");
+      const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
+      el("div", label + " — " + safeValue + "%", parent, "font-size:13px;margin-top:8px");
+      const track = el("div", "", parent, "height:6px;background:#2b325c;border-radius:4px;overflow:hidden");
+      el("div", "", track, "height:6px;border-radius:4px;background:#0ea5e9;width:" + safeValue + "%");
     };
+    const normalizeEmail = (value) => String(value || "").trim().toLowerCase()
+      .replace(/[\s"'\u061C\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "");
+    const isProgressObject = (value) => value && typeof value === "object" && !Array.isArray(value);
+
     async function openDash() {
+      if (!user || !user.email || user.email.toLowerCase() !== ADMIN_EMAIL) {
+        $("dashBody").textContent = "غير مصرح لك بفتح لوحة المتابعة.";
+        $("dash").style.display = "block";
+        return;
+      }
       const body = $("dashBody");
       $("dash").style.display = "block";
       body.textContent = "جارٍ التحميل...";
-      const { data, error } = await db.from("profiles").select("full_name,email,job_title,phone,progress").order("full_name");
-      if (error) return (body.textContent = "تعذر التحميل: " + error.message);
+      const { data, error } = await db.from("profiles")
+        .select("full_name,email,job_title,phone,progress")
+        .order("full_name");
+      if (error) {
+        body.textContent = "تعذر التحميل. تحقق من سياسة صلاحيات المسؤول (RLS) في Supabase.";
+        return;
+      }
       body.textContent = "";
+      const rows = Array.isArray(data) ? data : [];
       const all = MODULES.flatMap((m) => m.lessons);
-      const avg = (lessons) => data.length ? Math.round(data.reduce((n, r) => n + pct(r.progress || {}, lessons), 0) / data.length) : 0;
-      el("p", "عدد المتدربين: " + data.length + " • متوسط الإنجاز: " + avg(all) + "%", body);
+      const avg = (lessons) => rows.length
+        ? Math.round(rows.reduce((n, r) => n + pct(r.progress || {}, lessons), 0) / rows.length) : 0;
+      el("p", "عدد المتدربين: " + rows.length + " • متوسط الإنجاز: " + avg(all) + "%", body);
       const card = "background:#141830;border:1px solid #2b325c;border-radius:12px;padding:12px;margin-bottom:10px";
       const topics = el("details", "", body, card);
       el("summary", "متوسط التقدم في كل موضوع", topics);
       MODULES.forEach((m) => bar(m.titleAr + " (" + m.lessons.length + " درس)", avg(m.lessons), topics));
       el("h3", "المتدربون", body);
-      data.forEach((r) => {
+      rows.forEach((r) => {
         const box = el("details", "", body, card);
-        el("summary", (r.full_name || r.email) + " — " + pct(r.progress || {}, all) + "%", box);
+        el("summary", (r.full_name || r.email || "متدرب") + " — " + pct(r.progress || {}, all) + "%", box);
         el("div", [r.job_title, r.phone, r.email].filter(Boolean).join(" • "), box, "font-size:12px;color:#9aa4c7");
         MODULES.forEach((m) => bar(m.titleAr, pct(r.progress || {}, m.lessons), box));
       });
     }
     $("dashBtn").onclick = openDash;
-    $("dashClose").onclick = () => ($("dash").style.display = "none");
-    const nativeSet = Storage.prototype.setItem;
-    let user = null, sent = false, timer;
+    $("dashClose").onclick = () => { $("dash").style.display = "none"; };
 
-    const show = () => {
+    const showProgress = () => {
       const total = MODULES.reduce((n, m) => n + m.lessons.length, 0);
       const done = MODULES.reduce((n, m) => n + m.lessons.filter((l) => completedLessons[l.code]).length, 0);
       const percent = total ? Math.round((done / total) * 100) : 0;
-      $("userInfo").textContent = user.email + " — نسبة الإنجاز " + percent + "%";
+      $("userInfo").textContent = (user ? user.email : "") + " — نسبة الإنجاز " + percent + "%";
       return percent;
     };
-    const save = async () => {
-      if (!user) return;
-      const { error } = await db.from("profiles").update({ progress: completedLessons, percent: show() }).eq("id", user.id);
-      if (error) $("userInfo").textContent += " (تعذر حفظ التقدم)";
-    };
+
+    async function save() {
+      if (!user || !db) return true;
+      if (saveInFlight) return saveInFlight;
+      const currentUser = user;
+      const snapshot = { ...completedLessons };
+      const percent = showProgress();
+      saveInFlight = (async () => {
+        const { error } = await db.from("profiles")
+          .update({ progress: snapshot, percent })
+          .eq("id", currentUser.id);
+        if (error) {
+          $("userInfo").textContent = currentUser.email + " — تعذر حفظ التقدم. احتفظنا بالنسخة المحلية.";
+          return false;
+        }
+        return true;
+      })().catch(() => {
+        $("userInfo").textContent = currentUser.email + " — تعذر الاتصال. احتفظنا بالنسخة المحلية.";
+        return false;
+      }).finally(() => { saveInFlight = null; });
+      return saveInFlight;
+    }
+
+    // Debounced remote save when the existing lesson code writes to localStorage.
     Storage.prototype.setItem = function (k, v) {
       nativeSet.call(this, k, v);
-      if (this === localStorage && k === STORAGE_KEY && user) { clearTimeout(timer); timer = setTimeout(save, 800); }
+      if (this === localStorage && k === STORAGE_KEY && user) {
+        clearTimeout(timer);
+        timer = setTimeout(() => { save(); }, 900);
+      }
     };
 
     async function enter(u) {
-      let { data: row, error } = await db.from("profiles").select("*").eq("id", u.id).maybeSingle();
-      if (error) return msg("تعذر تحميل الحساب: " + error.message);
-      if (!row) {
-        const d = u.user_metadata || {};
-        if (!d.full_name) { await db.auth.signOut(); return msg("أكمل بيانات التسجيل أولاً (ألغِ خيار لدي حساب)."); }
-        row = { id: u.id, email: u.email, full_name: d.full_name, job_title: d.job_title, phone: d.phone, progress: {} };
-        const ins = await db.from("profiles").insert(row);
-        if (ins.error) return msg("تعذر إنشاء الحساب: " + ins.error.message);
+      if (!u || !u.id || enteringUserId === u.id || (user && user.id === u.id)) return;
+      enteringUserId = u.id;
+      msg("جارٍ تحميل بيانات حسابك...");
+      try {
+        let { data: row, error } = await db.from("profiles")
+          .select("id,email,full_name,job_title,phone,progress,percent")
+          .eq("id", u.id).maybeSingle();
+        if (error) {
+          msg("تعذر تحميل ملف المتدرب. راجع إعدادات جدول profiles وسياسات RLS في Supabase.");
+          return;
+        }
+        if (!row) {
+          const d = u.user_metadata || {};
+          if (!d.full_name || !d.job_title || !d.phone) {
+            await db.auth.signOut();
+            msg("بيانات التسجيل غير مكتملة. ألغِ خيار لدي حساب وأعد إنشاء الحساب.");
+            return;
+          }
+          const candidate = {
+            id: u.id, email: u.email, full_name: d.full_name,
+            job_title: d.job_title, phone: d.phone, progress: {}, percent: 0
+          };
+          const ins = await db.from("profiles").insert(candidate).select().single();
+          if (ins.error) {
+            msg("تعذر إنشاء ملف المتدرب. تحقق من سياسات INSERT في Supabase.");
+            return;
+          }
+          row = ins.data;
+        }
+
+        // Never import progress from a different account on this browser.
+        const ownerId = localStorage.getItem(OWNER);
+        const localProgress = ownerId && ownerId !== u.id ? {} : (isProgressObject(completedLessons) ? completedLessons : {});
+        const remoteProgress = isProgressObject(row.progress) ? row.progress : {};
+        // Merge local + cloud so a partial cloud record cannot erase locally completed lessons.
+        completedLessons = { ...remoteProgress };
+        Object.keys(localProgress).forEach((code) => {
+          if (localProgress[code]) completedLessons[code] = true;
+          else if (!(code in completedLessons)) completedLessons[code] = false;
+        });
+        user = u;
+        nativeSet.call(localStorage, OWNER, u.id);
+        nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(completedLessons));
+        renderAll();
+        authGate.style.display = "none";
+        $("userBar").style.display = "block";
+        $("dashBtn").style.display = u.email && u.email.toLowerCase() === ADMIN_EMAIL ? "inline-block" : "none";
+        showProgress();
+
+        // Persist any locally recovered progress after the authenticated profile has loaded.
+        if (Object.keys(localProgress).length) {
+          const ok = await save();
+          if (!ok) $("userInfo").textContent += " — لم تتم مزامنة بعض البيانات بعد.";
+        }
+      } catch (e) {
+        msg("حدث خطأ أثناء تحميل الحساب. أعد المحاولة بعد التحقق من الاتصال.");
+      } finally {
+        enteringUserId = null;
       }
-      const phone = (u.user_metadata || {}).phone;
-      if (!row.phone && phone) await db.from("profiles").update({ phone }).eq("id", u.id);
-      // لا ننقل تقدم حساب آخر على نفس الجهاز
-      const local = localStorage.getItem(OWNER) ? {} : completedLessons;
-      completedLessons = Object.keys(row.progress || {}).length ? row.progress : local;
-      user = u;
-      nativeSet.call(localStorage, OWNER, u.id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedLessons));
-      renderAll();
-      $("authGate").style.display = "none";
-      $("userBar").style.display = "block";
-      if (u.email === ADMIN_EMAIL) $("dashBtn").style.display = "inline-block";
-      show();
     }
 
     $("auHas").onchange = (e) => {
-      $("auProfile").style.display = e.target.checked ? "none" : "grid";
-      $("auProfile").querySelectorAll("input").forEach((i) => (i.required = !e.target.checked));
+      const existing = !!e.target.checked;
+      $("auProfile").style.display = existing ? "none" : "grid";
+      $("auProfile").querySelectorAll("input").forEach((i) => { i.required = !existing; });
+      sent = false;
+      f.code.value = "";
+      f.code.required = false;
+      f.code.style.display = "none";
+      $("auResend").style.display = "none";
+      $("auBtn").textContent = "إرسال رمز التحقق";
+      msg("");
     };
+
     f.email.oninput = () => {
-      // إزالة المسافات وعلامات الاتجاه المخفية وعلامات التنصيص
-      const clean = f.email.value.replace(/[\s"'\u061C\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "");
+      const clean = normalizeEmail(f.email.value);
       if (clean !== f.email.value) f.email.value = clean;
-      sent = false; f.code.style.display = "none"; $("auBtn").textContent = "إرسال رمز التحقق"; };
+      sent = false;
+      f.code.value = "";
+      f.code.required = false;
+      f.code.style.display = "none";
+      $("auResend").style.display = "none";
+      $("auBtn").textContent = "إرسال رمز التحقق";
+    };
+
+    async function sendCode() {
+      const email = normalizeEmail(f.email.value);
+      const existing = $("auHas").checked;
+      if (!email || !f.email.checkValidity()) {
+        msg("أدخل بريداً إلكترونياً صحيحاً.");
+        f.email.focus();
+        return;
+      }
+      if (!existing) {
+        const fullName = f.full_name.value.trim().replace(/\s+/g, " ");
+        if (fullName.split(" ").filter(Boolean).length < 3) {
+          msg("يرجى إدخال الاسم الثلاثي على الأقل.");
+          f.full_name.focus();
+          return;
+        }
+        if (!f.job_title.value.trim() || !f.phone.value.trim()) {
+          msg("يرجى استكمال المسمى الوظيفي ورقم الهاتف.");
+          return;
+        }
+      }
+      const options = { shouldCreateUser: !existing };
+      if (!existing) options.data = {
+        full_name: f.full_name.value.trim().replace(/\s+/g, " "),
+        job_title: f.job_title.value.trim(),
+        phone: f.phone.value.trim()
+      };
+      const { error } = await db.auth.signInWithOtp({ email, options });
+      if (error) {
+        msg("تعذر إرسال الرمز. تحقق من إعدادات البريد أو حاول لاحقاً.");
+        return;
+      }
+      sent = true;
+      f.code.style.display = "block";
+      f.code.required = true;
+      $("auResend").style.display = "block";
+      $("auBtn").textContent = "تأكيد رمز التحقق";
+      msg("تم إرسال رمز التحقق إلى بريدك الإلكتروني. أدخل الرمز للمتابعة.");
+      f.code.focus();
+    }
+
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const email = f.email.value.trim().toLowerCase(), has = $("auHas").checked;
+      if (busy) return;
+      busy = true;
       $("auBtn").disabled = true;
-      msg("لحظة من فضلك...");
-      if (!sent) {
-        const options = { shouldCreateUser: !has };
-        if (!has) options.data = { full_name: f.full_name.value.trim(), job_title: f.job_title.value.trim(), phone: f.phone.value.trim() };
-        const { error } = await db.auth.signInWithOtp({ email, options });
-        if (error) msg("تعذر الإرسال: " + error.message);
-        else { sent = true; f.code.style.display = "block"; $("auBtn").textContent = "تأكيد الرمز"; msg("أرسلنا الرمز إلى بريدك."); }
-      } else {
-        const { data, error } = await db.auth.verifyOtp({ email, token: f.code.value.trim(), type: "email" });
-        if (error) msg("الرمز غير صحيح أو منتهي.");
-        else await enter(data.user);
+      try {
+        if (!sent) {
+          await sendCode();
+        } else {
+          const email = normalizeEmail(f.email.value);
+          const token = String(f.code.value || "").trim().replace(/\s/g, "");
+          if (!token) { msg("أدخل رمز التحقق المرسل إلى بريدك."); return; }
+          const { data, error } = await db.auth.verifyOtp({ email, token, type: "email" });
+          if (error || !data || !data.user) {
+            msg("الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزاً جديداً.");
+            return;
+          }
+          await enter(data.user);
+        }
+      } catch (e) {
+        msg("تعذر إكمال العملية بسبب مشكلة اتصال. حاول مرة أخرى.");
+      } finally {
+        busy = false;
+        $("auBtn").disabled = false;
       }
-      $("auBtn").disabled = false;
     };
+
+    $("auResend").onclick = async () => {
+      if (busy) return;
+      sent = false;
+      f.code.value = "";
+      f.code.required = false;
+      f.code.style.display = "none";
+      $("auResend").style.display = "none";
+      $("auBtn").textContent = "إرسال رمز التحقق";
+      msg("يمكنك الآن طلب رمز جديد.");
+      $("auBtn").focus();
+    };
+
     $("logoutBtn").onclick = async () => {
+      if (busy) return;
+      busy = true;
+      $("logoutBtn").disabled = true;
       clearTimeout(timer);
-      await save();
-      await db.auth.signOut();
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(OWNER);
-      location.reload();
+      try {
+        const saved = await save();
+        if (!saved) {
+          $("userInfo").textContent = (user ? user.email : "") + " — تعذرت مزامنة التقدم؛ لم يتم تسجيل الخروج حفاظاً على بياناتك.";
+          return;
+        }
+        const { error } = await db.auth.signOut();
+        if (error) {
+          $("userInfo").textContent += " — تعذر تسجيل الخروج. حاول مرة أخرى.";
+          return;
+        }
+        user = null;
+        // Keep the owner marker: the next account on this browser must not inherit this user's local progress.
+        location.reload();
+      } catch (e) {
+        $("userInfo").textContent += " — تعذر تسجيل الخروج بسبب الاتصال.";
+      } finally {
+        busy = false;
+        $("logoutBtn").disabled = false;
+      }
     };
-    db.auth.getSession().then(({ data }) => data.session && enter(data.session.user));
+
+    // Keep the UI synchronized with Supabase session changes. The callback does not await network work.
+    db.auth.onAuthStateChange((event, session) => {
+      if (session && session.user) {
+        setTimeout(() => { enter(session.user); }, 0);
+      } else if (event === "SIGNED_OUT") {
+        user = null;
+        $("userBar").style.display = "none";
+        authGate.style.display = "flex";
+      }
+    });
+
+    db.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        msg("تعذر التحقق من الجلسة. أعد تحميل الصفحة.");
+        return;
+      }
+      if (data && data.session && data.session.user) enter(data.session.user);
+      else msg("أدخل بريدك الإلكتروني للبدء.");
+    }).catch(() => msg("تعذر الاتصال بخدمة الحسابات. تحقق من الإنترنت."));
   })();
   </script>
 </body>
