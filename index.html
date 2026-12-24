@@ -1775,7 +1775,7 @@
           <a class="hero-nav-btn" href="#hard-services" id="navBtnHard"><span class="nav-icon">⚙️</span><span class="nav-label">الخدمات الصلبة</span><span class="nav-sub">أنظمة MEP والبنية التحتية</span></a>
           <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft"><span class="nav-icon">🏢</span><span class="nav-label">الخدمات الناعمة</span><span class="nav-sub">تشغيل المباني وتجربة المستخدم</span></a>
           <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses"><span class="nav-icon">🎓</span><span class="nav-label">الدورات التدريبية</span><span class="nav-sub">مسارات تعلم منظمة</span></a>
-          <a class="hero-nav-btn" href="#videos-section" id="navBtnVideos"><span class="nav-icon">🎬</span><span class="nav-label">مكتبة الفيديوهات</span><span class="nav-sub">16 فيديو مرتبطة بالدروس</span></a>
+          <a class="hero-nav-btn" href="#videos-section" id="navBtnVideos"><span class="nav-icon">🎬</span><span class="nav-label">مكتبة الفيديوهات</span><span class="nav-sub">43 فيديو مرتبطة بالدروس</span></a>
           <a class="hero-nav-btn" href="#calculators-section" id="navBtnCalcs"><span class="nav-icon">🧮</span><span class="nav-label">الحاسبات الهندسية</span><span class="nav-sub">معادلات ونتائج تطبيقية</span></a>
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop" onclick="switchResourceTab('workshop')"><span class="nav-icon">☀️</span><span class="nav-label">الورشة الهندسية</span><span class="nav-sub">تطبيقات ومشروعات عملية</span></a>
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnTopics" onclick="switchResourceTab('topics')"><span class="nav-icon">📌</span><span class="nav-label">الموضوعات المهمة</span><span class="nav-sub">مراجع وأدلة فنية</span></a>
@@ -1820,15 +1820,15 @@
       <div id="coursesIntegratedContainer"></div>
     </section>
 
-    <!-- Videos Library Section (16 MP4 Videos: Video_1.mp4 - Video_16.mp4) -->
+    <!-- Videos Library Section (43 MP4 Videos: Video_1.mp4 - Video_43.mp4) -->
     <section class="section-block" id="videos-section">
       <div class="section-banner banner-videos">
         <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مكتبة الفيديوهات التعليمية لإدارة المرافق" loading="lazy"></div>
         <div class="section-banner-copy">
-          <span class="section-banner-kicker">VIDEO LIBRARY • 16 MP4 LESSONS</span>
+          <span class="section-banner-kicker">VIDEO LIBRARY • 43 MP4 LESSONS</span>
           <h2 id="videosSectionTitle">🎬 مكتبة الفيديوهات التعليمية</h2>
-          <span class="section-banner-desc" id="videosBannerDesc">16 فيديو شرح مرتبطة مباشرة بدروس الدورات في الكهرباء والتكييف والحريق والأنظمة الذكية.</span>
-          <span class="badge-count" id="videosCountBadge">16 فيديو</span>
+          <span class="section-banner-desc" id="videosBannerDesc">43 فيديو شرح مرتبطة مباشرة بدروس الدورات في الكهرباء والتكييف والحريق والسباكة والمصاعد والأنظمة الذكية.</span>
+          <span class="badge-count" id="videosCountBadge">43 فيديو</span>
         </div>
       </div>
 
@@ -1935,7 +1935,7 @@
     <a class="bottom-item" href="#videos-section">
       <span>🎬</span>
       <span id="bVideosTxt">الفيديوهات</span>
-      <span class="bottom-sub" id="bVideosSub">16 فيديو</span>
+      <span class="bottom-sub" id="bVideosSub">43 فيديو</span>
     </a>
     <a class="bottom-item" href="#hard-services">
       <span>⚙️</span>
@@ -1955,7 +1955,7 @@
 
   <button type="button" class="to-top" id="toTopBtn" aria-label="العودة للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-  <script src="./sigma_videos_Video_1_to_16.js"></script>
+  <script src="./sigma_videos_Video_1_to_43.js"></script>
   <script>
     const STORAGE_KEY = "sigma_fm_v5_progress";
     let completedLessons = {};
@@ -6063,12 +6063,12 @@ startxref
 
     function setVideoLabels(isAr) {
       const nav = document.getElementById("navBtnVideos");
-      if (nav) nav.innerHTML = `<span class="nav-icon">🎬</span><span class="nav-label">${isAr ? "مكتبة الفيديوهات" : "Video Library"}</span><span class="nav-sub">${isAr ? "16 فيديو مرتبطة بالدروس" : "16 Videos Linked to Lessons"}</span>`;
+      if (nav) nav.innerHTML = `<span class="nav-icon">🎬</span><span class="nav-label">${isAr ? "مكتبة الفيديوهات" : "Video Library"}</span><span class="nav-sub">${isAr ? "43 فيديو مرتبطة بالدروس" : "43 Videos Linked to Lessons"}</span>`;
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       set("videosSectionTitle", isAr ? "🎬 مكتبة الفيديوهات التعليمية" : "🎬 Educational Video Library");
-      set("videosBannerDesc", isAr ? "16 فيديو شرح مرتبطة مباشرة بدروس الدورات في الكهرباء والتكييف والحريق والأنظمة الذكية." : "16 explainer videos linked directly to course lessons in electrical, HVAC, fire and smart systems.");
+      set("videosBannerDesc", isAr ? "43 فيديو شرح مرتبطة مباشرة بدروس الدورات في الكهرباء والتكييف والحريق والسباكة والمصاعد والأنظمة الذكية." : "43 explainer videos linked directly to course lessons in electrical, HVAC, fire, plumbing, elevators and smart systems.");
       set("bVideosTxt", isAr ? "الفيديوهات" : "Videos");
-      set("bVideosSub", isAr ? "16 فيديو" : "16 Videos");
+      set("bVideosSub", isAr ? "43 فيديو" : "43 Videos");
     }
 
     function renderAll() {
