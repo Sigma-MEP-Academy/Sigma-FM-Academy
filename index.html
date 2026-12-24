@@ -1707,6 +1707,12 @@
     .lesson-related-title { font-size:0.78rem; font-weight:800; color:var(--muted); }
     .lesson-related-videos .video-chip { padding:5px 10px; font-size:0.76rem; text-align:start; }
     .module-related-videos { margin:0 0 12px; padding:10px 12px; border:1px solid var(--border); border-top:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+    .calc-link-chip { color:#0ea5e9; }
+    .calc-link-chip:hover { border-color:#0ea5e9; background:color-mix(in srgb, #0ea5e9 12%, var(--surface)); }
+    .topic-link-chip { color:#f59e0b; }
+    .topic-link-chip:hover { border-color:#f59e0b; background:color-mix(in srgb, #f59e0b 12%, var(--surface)); }
+    .calc-related-videos, .topic-related-videos { margin:14px 0 0; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+    .video-modal-lessons { flex-direction:column; align-items:flex-start; gap:8px; }
     .lesson-flash { animation:lessonFlash 1.8s ease; }
     @keyframes lessonFlash { 0%,60% { background:color-mix(in srgb, var(--primary) 22%, transparent); } 100% { background:transparent; } }
     html { scroll-padding-bottom: 90px; }
@@ -5270,7 +5276,8 @@
             <h5>💬 ${isAr ? "الأسئلة الشائعة حول الحاسبة" : "Frequently Asked Questions"}</h5>
             ${faqsHtml}
           </div>
-        </div>`;
+        </div>
+        ${typeof getCalcVideosHTML === "function" ? getCalcVideosHTML(calc.id, isAr) : ""}`;
     }
 
     window.selectCalc = function(id) {
@@ -5587,7 +5594,7 @@
             </div>` : "";
 
       listEl.innerHTML = `
-        ${selectedTopic === 0 ? topicsGridHtml(isAr) : `<button type="button" class="back-btn" onclick="openTopic(0)">${isAr ? "→ كل الموضوعات" : "← All topics"}</button>`}
+        ${selectedTopic === 0 ? topicsGridHtml(isAr) : `<button type="button" class="back-btn" onclick="openTopic(0)">${isAr ? "→ كل الموضوعات" : "← All topics"}</button>${typeof getTopicVideosHTML === "function" ? getTopicVideosHTML(selectedTopic, isAr) : ""}`}
 
         <div class="topic-block" data-topic="1" ${selectedTopic === 1 ? "" : "hidden"}>
         <div class="topic-resource-card">
