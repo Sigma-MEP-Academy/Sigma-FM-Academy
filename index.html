@@ -1725,8 +1725,7 @@
     .to-top.show { opacity:1; pointer-events:auto; transform:none; }
     .section-block { scroll-margin-top: 12px; }
   </style>
-  <style id="sigma-auth-initial-guard">body{visibility:hidden}body.sigma-auth-ready{visibility:visible}#authGate{visibility:visible}</style>
-</head>
+  </head>
 <body>
 
   <!-- Header -->
@@ -6182,32 +6181,36 @@ startxref
     $("adminBtn").onclick = () => SITE.adminUrl ? open(SITE.adminUrl) : notReady();
   })();
   </script>
-  <!-- ===== بوابة تسجيل الدخول برمز البريد + مزامنة التقدم (Supabase) ===== -->
+  <!-- ===== تسجيل الدخول بالبريد وكلمة المرور (المحتوى العام مفتوح) + مزامنة التقدم (Supabase) ===== -->
   <div id="authGate" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="authTitle"
-       style="display:flex;position:fixed;inset:0;z-index:99999;background:#0b0d1e;color:#fff;overflow:auto;padding:24px;align-items:center;justify-content:center">
-    <form id="authForm" style="width:100%;max-width:380px;margin:auto;display:grid;gap:10px">
-      <h2 id="authTitle" style="margin:0">أكاديمية سيجما</h2>
-      <p style="margin:0 0 8px;color:#cbd5e1;font-size:13px">سجّل الدخول أو أنشئ حساباً للمتابعة إلى المحتوى التعليمي.</p>
-      <label><input type="checkbox" id="auHas"> لدي حساب بالفعل</label>
+       style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,6,18,.88);color:#fff;overflow:auto;padding:16px">
+    <form id="authForm" novalidate style="width:100%;max-width:380px;margin:auto;display:grid;gap:10px;background:#141830;border:1px solid #394275;border-radius:14px;padding:18px;box-sizing:border-box">
+      <button type="button" id="auClose" class="au-link" style="justify-self:start">✕ العودة للصفحة</button>
+      <h2 id="authTitle" style="margin:0">تسجيل الدخول</h2>
+      <p id="auIntro" style="margin:0;color:#cbd5e1;font-size:13px"></p>
       <div id="auProfile" style="display:grid;gap:10px">
-        <input name="full_name" autocomplete="name" placeholder="الاسم الثلاثي" minlength="5" required>
-        <input name="job_title" autocomplete="organization-title" placeholder="المسمى الوظيفي" required>
-        <input name="phone" type="tel" autocomplete="tel" placeholder="رقم الهاتف" required>
+        <input name="full_name" autocomplete="name" placeholder="الاسم الثلاثي">
+        <input name="job_title" autocomplete="organization-title" placeholder="المسمى الوظيفي">
       </div>
-      <input name="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" placeholder="البريد الإلكتروني" required>
-      <input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="رمز التحقق المرسل إلى بريدك" style="display:none" maxlength="10">
-      <button id="auBtn" type="submit">إرسال رمز التحقق</button>
-      <button id="auResend" type="button" style="display:none;background:transparent;color:#bae6fd;border:1px solid #64748b;padding:8px;border-radius:8px">إرسال رمز جديد</button>
+      <input name="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" placeholder="البريد الإلكتروني">
+      <input name="password" type="password" dir="ltr" placeholder="كلمة المرور">
+      <input name="confirm" type="password" dir="ltr" autocomplete="new-password" placeholder="تأكيد كلمة المرور">
+      <button id="auBtn" type="submit">دخول</button>
       <p id="auMsg" role="status" aria-live="polite" style="margin:0"></p>
+      <button type="button" id="auSwitch" class="au-link">ليس لديك حساب؟ أنشئ حساباً</button>
+      <button type="button" id="auForgot" class="au-link">نسيت كلمة المرور / سجلت سابقاً برمز البريد</button>
     </form>
   </div>
   <style>
-    #authForm input:not([type=checkbox]),#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}
-    #authForm input:not([type=checkbox]){background:#fff;color:#111;caret-color:#111;box-sizing:border-box;width:100%}
+    #authForm input,#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}
+    #authForm input{background:#fff;color:#111;caret-color:#111;box-sizing:border-box;width:100%}
     #authForm input::placeholder{color:#666;opacity:1}
-    #authForm button[type=submit]{background:#0ea5e9;color:#fff;font-weight:700;border:0;cursor:pointer}
+    #authForm button[type=submit]{background:#0369a1;color:#fff;font-weight:700;border:0;cursor:pointer}
+    #authForm .au-link{background:none;border:0;color:#bae6fd;cursor:pointer;padding:6px}
     #authForm button:disabled{opacity:.6;cursor:wait}
+    #authForm [hidden]{display:none!important}
   </style>
+  <button type="button" id="loginBtn" style="position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;background:#0369a1;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">دخول / تسجيل</button>
   <div id="userBar" style="display:none;position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:80vw;background:#141830;color:#fff;border:1px solid #394275;border-radius:12px;padding:8px;font-size:12px">
     <span id="userInfo"></span>
     <button type="button" class="lang-btn" id="dashBtn" style="display:none">📊 لوحة المتابعة</button>
@@ -6232,15 +6235,68 @@ startxref
     const form = $("authForm"), f = form.elements;
     const msg = (t) => { $("auMsg").textContent = String(t || ""); };
     const authGate = $("authGate");
-    document.body.classList.add("sigma-auth-ready");
     const STORAGE_KEY = "sigma_fm_v5_progress";
     const OWNER = "sigma_progress_owner";
     const ADMIN_EMAIL = "sherifmhsalama@gmail.com";
     const nativeSet = Storage.prototype.setItem;
-    let db = null, user = null, sent = false, timer = null;
+    let db = null, user = null, mode = "login", recovering = false, pendingUser = null, timer = null;
     let busy = false, enteringUserId = null, saveInFlight = null;
 
-    // The gate is visible by default. Any setup/connection failure remains fail-closed.
+    const MODES = {
+      login:   { title: "تسجيل الدخول", intro: "سجّل الدخول لفتح الدروس والفيديوهات والملفات والحاسبات.", btn: "دخول", show: ["email", "password"] },
+      signup:  { title: "إنشاء حساب", intro: "تسجيل لأول مرة. اختر كلمة مرور من 8 أحرف على الأقل.", btn: "إنشاء الحساب", show: ["profile", "email", "password", "confirm"] },
+      forgot:  { title: "تعيين كلمة المرور", intro: "نرسل إلى بريدك رابطاً لتعيين كلمة مرور. حسابك وتقدمك محفوظان.", btn: "إرسال الرابط", show: ["email"] },
+      newpass: { title: "كلمة مرور جديدة", intro: "أدخل كلمة المرور الجديدة وأكدها.", btn: "حفظ كلمة المرور", show: ["password", "confirm"] },
+      profile: { title: "استكمال البيانات", intro: "أكمل بياناتك لفتح المحتوى.", btn: "حفظ ومتابعة", show: ["profile"] }
+    };
+    function setMode(next) {
+      mode = next;
+      const m = MODES[next];
+      $("authTitle").textContent = m.title;
+      $("auIntro").textContent = m.intro;
+      $("auBtn").textContent = m.btn;
+      $("auProfile").hidden = !m.show.includes("profile");
+      ["email", "password", "confirm"].forEach((n) => { f[n].hidden = !m.show.includes(n); });
+      f.password.value = f.confirm.value = "";
+      f.password.autocomplete = next === "login" ? "current-password" : "new-password";
+      $("auSwitch").hidden = next === "newpass" || next === "profile";
+      $("auSwitch").textContent = next === "login" ? "ليس لديك حساب؟ أنشئ حساباً" : "لديك حساب؟ سجّل الدخول";
+      $("auForgot").hidden = next !== "login" && next !== "signup";
+      msg("");
+    }
+    const openGate = () => { authGate.style.display = "block"; };
+    const closeGate = () => { authGate.style.display = "none"; };
+
+    // Guests can browse sections and topic titles; these actions require an account.
+    const PROTECTED = [
+      ".watch-btn", ".video-chip", ".video-thumb", ".video-watch-btn", ".lesson-chk",
+      ".lesson-diagram-img", ".zoom-pill-btn", ".pro-card", ".calc-link-chip", ".topic-link-chip",
+      ".lesson-link-chip", ".calc-run-btn", ".pdf-btn", ".topic-file-link", "#calcSelect",
+      "a[download]", 'a[href*=".pdf" i]', 'a[href*=".mp4" i]',
+      ...["markModuleDone", "openVideoModal", "selectCalc", "openDiagramLightbox", "goToLesson",
+          "jumpToCalc", "jumpToTopic", "downloadWorkshopPDF", "printMepChecklist", "slaExport"]
+        .map((n) => '[onclick*="' + n + '("]')
+    ].join(",");
+    const guard = (e) => {
+      if (user || !e.target.closest || e.target.closest("#authGate")) return;
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      if (!e.target.closest(PROTECTED)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (mode !== "newpass" && mode !== "profile") setMode(mode);
+      openGate();
+    };
+    ["click", "auxclick", "change", "keydown", "contextmenu"].forEach((t) => window.addEventListener(t, guard, true));
+    setMode("login");
+    $("loginBtn").onclick = () => { setMode("login"); openGate(); };
+    $("auClose").onclick = closeGate;
+    $("auSwitch").onclick = () => setMode(mode === "login" ? "signup" : "login");
+    $("auForgot").onclick = () => setMode("forgot");
+
+    // Read the email link type before Supabase consumes the URL.
+    const linkHash = location.hash;
+    const REDIRECT = location.origin + location.pathname;
+
     if (!SUPABASE_URL || !SUPABASE_KEY) {
       msg("لم يتم إعداد الاتصال بخدمة الحسابات. يرجى التواصل مع إدارة الأكاديمية.");
       $("auBtn").disabled = true;
@@ -6291,7 +6347,7 @@ startxref
       $("dash").style.display = "block";
       body.textContent = "جارٍ التحميل...";
       const { data, error } = await db.from("profiles")
-        .select("full_name,email,job_title,phone,progress")
+        .select("full_name,email,job_title,progress")
         .order("full_name");
       if (error) {
         body.textContent = "تعذر التحميل. تحقق من سياسة صلاحيات المسؤول (RLS) في Supabase.";
@@ -6311,7 +6367,7 @@ startxref
       rows.forEach((r) => {
         const box = el("details", "", body, card);
         el("summary", (r.full_name || r.email || "متدرب") + " — " + pct(r.progress || {}, all) + "%", box);
-        el("div", [r.job_title, r.phone, r.email].filter(Boolean).join(" • "), box, "font-size:12px;color:#9aa4c7");
+        el("div", [r.job_title, r.email].filter(Boolean).join(" • "), box, "font-size:12px;color:#9aa4c7");
         MODULES.forEach((m) => bar(m.titleAr, pct(r.progress || {}, m.lessons), box));
       });
     }
@@ -6363,7 +6419,7 @@ startxref
       msg("جارٍ تحميل بيانات حسابك...");
       try {
         let { data: row, error } = await db.from("profiles")
-          .select("id,email,full_name,job_title,phone,progress,percent")
+          .select("id,email,full_name,job_title,progress,percent")
           .eq("id", u.id).maybeSingle();
         if (error) {
           msg("تعذر تحميل ملف المتدرب. راجع إعدادات جدول profiles وسياسات RLS في Supabase.");
@@ -6371,14 +6427,15 @@ startxref
         }
         if (!row) {
           const d = u.user_metadata || {};
-          if (!d.full_name || !d.job_title || !d.phone) {
-            await db.auth.signOut();
-            msg("بيانات التسجيل غير مكتملة. ألغِ خيار لدي حساب وأعد إنشاء الحساب.");
+          if (!d.full_name || !d.job_title) {
+            pendingUser = u;
+            setMode("profile");
+            openGate();
             return;
           }
           const candidate = {
             id: u.id, email: u.email, full_name: d.full_name,
-            job_title: d.job_title, phone: d.phone, progress: {}, percent: 0
+            job_title: d.job_title, progress: {}, percent: 0
           };
           const ins = await db.from("profiles").insert(candidate).select().single();
           if (ins.error) {
@@ -6402,7 +6459,8 @@ startxref
         nativeSet.call(localStorage, OWNER, u.id);
         nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(completedLessons));
         renderAll();
-        authGate.style.display = "none";
+        closeGate();
+        $("loginBtn").style.display = "none";
         $("userBar").style.display = "block";
         $("dashBtn").style.display = u.email && u.email.toLowerCase() === ADMIN_EMAIL ? "inline-block" : "none";
         showProgress();
@@ -6419,107 +6477,74 @@ startxref
       }
     }
 
-    $("auHas").onchange = (e) => {
-      const existing = !!e.target.checked;
-      $("auProfile").style.display = existing ? "none" : "grid";
-      $("auProfile").querySelectorAll("input").forEach((i) => { i.required = !existing; });
-      sent = false;
-      f.code.value = "";
-      f.code.required = false;
-      f.code.style.display = "none";
-      $("auResend").style.display = "none";
-      $("auBtn").textContent = "إرسال رمز التحقق";
-      msg("");
-    };
-
+    const cleanName = () => f.full_name.value.trim().replace(/\s+/g, " ");
+    function problem() {
+      const show = MODES[mode].show;
+      if (show.includes("profile")) {
+        if (cleanName().split(" ").filter(Boolean).length < 3) return "يرجى إدخال الاسم الثلاثي على الأقل.";
+        if (!f.job_title.value.trim()) return "يرجى إدخال المسمى الوظيفي.";
+      }
+      if (show.includes("email") && (!f.email.value || !f.email.checkValidity())) return "أدخل بريداً إلكترونياً صحيحاً.";
+      if (show.includes("password") && !f.password.value) return "أدخل كلمة المرور.";
+      if (show.includes("confirm")) {
+        if (f.password.value.length < 8) return "كلمة المرور 8 أحرف على الأقل.";
+        if (f.password.value !== f.confirm.value) return "كلمتا المرور غير متطابقتين.";
+      }
+      return "";
+    }
     f.email.oninput = () => {
       const clean = normalizeEmail(f.email.value);
       if (clean !== f.email.value) f.email.value = clean;
-      sent = false;
-      f.code.value = "";
-      f.code.required = false;
-      f.code.style.display = "none";
-      $("auResend").style.display = "none";
-      $("auBtn").textContent = "إرسال رمز التحقق";
     };
-
-    async function sendCode() {
-      const email = normalizeEmail(f.email.value);
-      const existing = $("auHas").checked;
-      if (!email || !f.email.checkValidity()) {
-        msg("أدخل بريداً إلكترونياً صحيحاً.");
-        f.email.focus();
-        return;
-      }
-      if (!existing) {
-        const fullName = f.full_name.value.trim().replace(/\s+/g, " ");
-        if (fullName.split(" ").filter(Boolean).length < 3) {
-          msg("يرجى إدخال الاسم الثلاثي على الأقل.");
-          f.full_name.focus();
-          return;
-        }
-        if (!f.job_title.value.trim() || !f.phone.value.trim()) {
-          msg("يرجى استكمال المسمى الوظيفي ورقم الهاتف.");
-          return;
-        }
-      }
-      const options = { shouldCreateUser: !existing };
-      if (!existing) options.data = {
-        full_name: f.full_name.value.trim().replace(/\s+/g, " "),
-        job_title: f.job_title.value.trim(),
-        phone: f.phone.value.trim()
-      };
-      const { error } = await db.auth.signInWithOtp({ email, options });
-      if (error) {
-        msg("تعذر إرسال الرمز. تحقق من إعدادات البريد أو حاول لاحقاً.");
-        return;
-      }
-      sent = true;
-      f.code.style.display = "block";
-      f.code.required = true;
-      $("auResend").style.display = "block";
-      $("auBtn").textContent = "تأكيد رمز التحقق";
-      msg("تم إرسال رمز التحقق إلى بريدك الإلكتروني. أدخل الرمز للمتابعة.");
-      f.code.focus();
-    }
 
     form.onsubmit = async (e) => {
       e.preventDefault();
-      if (busy) return;
+      if (busy || !db) return;
+      const bad = problem();
+      if (bad) { msg(bad); return; }
       busy = true;
       $("auBtn").disabled = true;
+      msg("لحظة من فضلك...");
+      const email = normalizeEmail(f.email.value), password = f.password.value;
+      const profile = { full_name: cleanName(), job_title: f.job_title.value.trim() };
       try {
-        if (!sent) {
-          await sendCode();
-        } else {
-          const email = normalizeEmail(f.email.value);
-          const token = String(f.code.value || "").trim().replace(/\s/g, "");
-          if (!token) { msg("أدخل رمز التحقق المرسل إلى بريدك."); return; }
-          const { data, error } = await db.auth.verifyOtp({ email, token, type: "email" });
-          if (error || !data || !data.user) {
-            msg("الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزاً جديداً.");
-            return;
+        if (mode === "login") {
+          const { data, error } = await db.auth.signInWithPassword({ email, password });
+          if (error) {
+            msg(/not confirmed/i.test(error.message)
+              ? "أكّد بريدك أولاً من الرسالة المرسلة إليك."
+              : "البريد أو كلمة المرور غير صحيحة. إن سجلت سابقاً برمز البريد فاضغط «نسيت كلمة المرور».");
+          } else await enter(data.user);
+        } else if (mode === "signup") {
+          const { data, error } = await db.auth.signUp({ email, password, options: { data: profile, emailRedirectTo: REDIRECT } });
+          if (error) msg("تعذر إنشاء الحساب. جرّب كلمة مرور أقوى أو حاول لاحقاً.");
+          else if (data.session) await enter(data.user);
+          else if (data.user && data.user.identities && !data.user.identities.length) {
+            setMode("forgot");
+            msg("هذا البريد مسجل بالفعل. أرسل رابط تعيين كلمة المرور.");
+          } else {
+            setMode("login");
+            msg("أرسلنا رابط التأكيد إلى بريدك. افتحه ثم سجّل الدخول.");
           }
-          await enter(data.user);
+        } else if (mode === "forgot") {
+          const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT });
+          msg(error ? "تعذر إرسال الرابط الآن. حاول بعد قليل."
+                    : "إن كان البريد مسجلاً فسيصلك رابط تعيين كلمة المرور.");
+        } else if (mode === "newpass") {
+          const { data, error } = await db.auth.updateUser({ password });
+          if (error) msg("تعذر الحفظ. اختر كلمة مرور مختلفة، أو اطلب رابطاً جديداً.");
+          else { recovering = false; setMode("login"); await enter(data.user); }
+        } else if (mode === "profile") {
+          const { data, error } = await db.auth.updateUser({ data: profile });
+          if (error) msg("تعذر حفظ البيانات. حاول مرة أخرى.");
+          else { pendingUser = null; await enter(data.user); }
         }
-      } catch (e) {
+      } catch (err) {
         msg("تعذر إكمال العملية بسبب مشكلة اتصال. حاول مرة أخرى.");
       } finally {
         busy = false;
         $("auBtn").disabled = false;
       }
-    };
-
-    $("auResend").onclick = async () => {
-      if (busy) return;
-      sent = false;
-      f.code.value = "";
-      f.code.required = false;
-      f.code.style.display = "none";
-      $("auResend").style.display = "none";
-      $("auBtn").textContent = "إرسال رمز التحقق";
-      msg("يمكنك الآن طلب رمز جديد.");
-      $("auBtn").focus();
     };
 
     $("logoutBtn").onclick = async () => {
@@ -6539,6 +6564,8 @@ startxref
           return;
         }
         user = null;
+        // Progress is saved in the account, so guests on this device should not see it.
+        localStorage.removeItem(STORAGE_KEY);
         // Keep the owner marker: the next account on this browser must not inherit this user's local progress.
         location.reload();
       } catch (e) {
@@ -6550,23 +6577,35 @@ startxref
     };
 
     // Keep the UI synchronized with Supabase session changes. The callback does not await network work.
+    function startRecovery() {
+      recovering = true;
+      setMode("newpass");
+      openGate();
+    }
     db.auth.onAuthStateChange((event, session) => {
-      if (session && session.user) {
-        setTimeout(() => { enter(session.user); }, 0);
+      if (event === "PASSWORD_RECOVERY") {
+        startRecovery();
+      } else if (session && session.user) {
+        if (!recovering && !pendingUser) setTimeout(() => { enter(session.user); }, 0);
       } else if (event === "SIGNED_OUT") {
         user = null;
         $("userBar").style.display = "none";
-        authGate.style.display = "flex";
+        $("loginBtn").style.display = "block";
       }
     });
+    if (/type=recovery/.test(linkHash)) recovering = true;
 
     db.auth.getSession().then(({ data, error }) => {
-      if (error) {
-        msg("تعذر التحقق من الجلسة. أعد تحميل الصفحة.");
-        return;
+      if (error) { msg("تعذر التحقق من الجلسة. أعد تحميل الصفحة."); return; }
+      const u = data && data.session && data.session.user;
+      if (u && recovering) startRecovery();
+      else if (u) enter(u);
+      else if (/error_code=|error_description=/.test(linkHash)) {
+        recovering = false;
+        setMode("forgot");
+        msg("انتهت صلاحية الرابط أو استُخدم من قبل. اطلب رابطاً جديداً.");
+        openGate();
       }
-      if (data && data.session && data.session.user) enter(data.session.user);
-      else msg("أدخل بريدك الإلكتروني للبدء.");
     }).catch(() => msg("تعذر الاتصال بخدمة الحسابات. تحقق من الإنترنت."));
   })();
   </script>
