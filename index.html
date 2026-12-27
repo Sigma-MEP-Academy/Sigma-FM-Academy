@@ -6202,6 +6202,11 @@ startxref
     </form>
   </div>
   <style>
+    .calc-related-videos .video-chip, .topic-related-videos .video-chip {
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
+      border-radius:10px; font-family:inherit; font-weight:800; cursor:pointer;
+    }
+    #userBar .lang-btn { color:var(--text); }
     #authForm input,#authForm button{padding:10px;font:inherit;border-radius:8px;border:1px solid #889}
     #authForm input{background:#fff;color:#111;caret-color:#111;box-sizing:border-box;width:100%}
     #authForm input::placeholder{color:#666;opacity:1}
@@ -6382,36 +6387,69 @@ startxref
       return percent;
     };
 
-    async function save() {
-      if (!user || !db) return true;
-      if (saveInFlight) return saveInFlight;
-      const currentUser = user;
-      const snapshot = { ...completedLessons };
-      const percent = showProgress();
-      saveInFlight = (async () => {
-        const { error } = await db.from("profiles")
-          .update({ progress: snapshot, percent })
-          .eq("id", currentUser.id);
-        if (error) {
-          $("userInfo").textContent = currentUser.email + " — تعذر حفظ التقدم. احتفظنا بالنسخة المحلية.";
-          return false;
-        }
-        return true;
-      })().catch(() => {
-        $("userInfo").textContent = currentUser.email + " — تعذر الاتصال. احتفظنا بالنسخة المحلية.";
-        return false;
-      }).finally(() => { saveInFlight = null; });
-      return saveInFlight;
+    // The account (cloud) is the source of truth. This device only queues the lessons
+    // changed here, so an old tab or a second phone cannot overwrite newer progress.
+    let base = {}, chain = Promise.resolve();
+    const pendingKey = (id) => "sigma_pending_" + id;
+    const readPending = (id) => {
+      try { return JSON.parse(localStorage.getItem(pendingKey(id))) || {}; } catch (e) { return {}; }
+    };
+    const writePending = (id, p) => nativeSet.call(localStorage, pendingKey(id), JSON.stringify(p));
+    const percentOf = (done) => {
+      const all = MODULES.flatMap((m) => m.lessons);
+      return all.length ? Math.round(all.filter((l) => done[l.code]).length / all.length * 100) : 0;
+    };
+
+    async function sync(u) {
+      const sent = readPending(u.id);
+      const { data, error } = await db.from("profiles").select("progress").eq("id", u.id).single();
+      if (error) throw error;
+      const merged = { ...(isProgressObject(data.progress) ? data.progress : {}), ...sent };
+      if (Object.keys(sent).length) {
+        const res = await db.from("profiles")
+          .update({ progress: merged, percent: percentOf(merged) }).eq("id", u.id);
+        if (res.error) throw res.error;
+      }
+      const left = readPending(u.id);
+      Object.keys(sent).forEach((c) => { if (left[c] === sent[c]) delete left[c]; });
+      writePending(u.id, left);
+      if (!user || user.id !== u.id) return;
+      const view = { ...merged, ...left };
+      const differs = MODULES.some((m) => m.lessons.some((l) => !!view[l.code] !== !!completedLessons[l.code]));
+      completedLessons = view;
+      base = { ...view };
+      nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(view));
+      if (differs) {
+        renderCourses();
+        renderOverviewCards("hard", "hardOverviewGrid");
+        renderOverviewCards("soft", "softOverviewGrid");
+      }
+      showProgress();
     }
 
-    // Debounced remote save when the existing lesson code writes to localStorage.
+    function save() {
+      if (!user || !db) return Promise.resolve(true);
+      const u = user;
+      const run = chain.then(() => sync(u)).then(() => true, () => {
+        $("userInfo").textContent = u.email + " — تعذر حفظ التقدم. احتفظنا بالنسخة المحلية.";
+        return false;
+      });
+      chain = run;
+      return run;
+    }
+
     Storage.prototype.setItem = function (k, v) {
       nativeSet.call(this, k, v);
       if (this === localStorage && k === STORAGE_KEY && user) {
+        const next = JSON.parse(v), changed = readPending(user.id);
+        Object.keys({ ...base, ...next }).forEach((c) => { if (!!base[c] !== !!next[c]) changed[c] = !!next[c]; });
+        base = { ...next };
+        writePending(user.id, changed);
         clearTimeout(timer);
         timer = setTimeout(() => { save(); }, 900);
       }
     };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) save(); });
 
     async function enter(u) {
       if (!u || !u.id || enteringUserId === u.id || (user && user.id === u.id)) return;
@@ -6447,14 +6485,17 @@ startxref
 
         // Never import progress from a different account on this browser.
         const ownerId = localStorage.getItem(OWNER);
-        const localProgress = ownerId && ownerId !== u.id ? {} : (isProgressObject(completedLessons) ? completedLessons : {});
-        const remoteProgress = isProgressObject(row.progress) ? row.progress : {};
-        // Merge local + cloud so a partial cloud record cannot erase locally completed lessons.
-        completedLessons = { ...remoteProgress };
-        Object.keys(localProgress).forEach((code) => {
-          if (localProgress[code]) completedLessons[code] = true;
-          else if (!(code in completedLessons)) completedLessons[code] = false;
-        });
+        const remote = isProgressObject(row.progress) ? row.progress : {};
+        const pending = readPending(u.id);
+        const SYNCED = "sigma_synced_" + u.id;
+        // Once per device: keep lessons saved only on this device by the previous version.
+        if (!localStorage.getItem(SYNCED) && (!ownerId || ownerId === u.id) && isProgressObject(completedLessons)) {
+          Object.keys(completedLessons).forEach((c) => { if (completedLessons[c] && !(c in remote)) pending[c] = true; });
+        }
+        writePending(u.id, pending);
+        nativeSet.call(localStorage, SYNCED, "1");
+        completedLessons = { ...remote, ...pending };
+        base = { ...completedLessons };
         user = u;
         nativeSet.call(localStorage, OWNER, u.id);
         nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(completedLessons));
@@ -6465,11 +6506,7 @@ startxref
         $("dashBtn").style.display = u.email && u.email.toLowerCase() === ADMIN_EMAIL ? "inline-block" : "none";
         showProgress();
 
-        // Persist any locally recovered progress after the authenticated profile has loaded.
-        if (Object.keys(localProgress).length) {
-          const ok = await save();
-          if (!ok) $("userInfo").textContent += " — لم تتم مزامنة بعض البيانات بعد.";
-        }
+        await save();
       } catch (e) {
         msg("حدث خطأ أثناء تحميل الحساب. أعد المحاولة بعد التحقق من الاتصال.");
       } finally {
@@ -6553,7 +6590,8 @@ startxref
       $("logoutBtn").disabled = true;
       clearTimeout(timer);
       try {
-        const saved = await save();
+        let saved = await save();
+        if (saved && Object.keys(readPending(user.id)).length) saved = await save();
         if (!saved) {
           $("userInfo").textContent = (user ? user.email : "") + " — تعذرت مزامنة التقدم؛ لم يتم تسجيل الخروج حفاظاً على بياناتك.";
           return;
