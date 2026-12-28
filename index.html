@@ -1995,7 +1995,9 @@
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
       const fileName = imgEl.getAttribute("data-file") || "";
       const modId = Number(imgEl.getAttribute("data-module") || "2");
-      const folders = modId >= 8 ? ["soft-services-images", "images", "assets"] : modId === 1
+      const folders = modId === 0 ? ["fm-plates", "FM-plates", "images", "assets"]
+        : modId === 5 ? ["elevator-plates", "Elevator-plates", "images", "assets"]
+        : modId >= 8 ? ["soft-services-images", "images", "assets"] : modId === 1
         ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
         : (modId === 3)
           ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
@@ -5005,7 +5007,7 @@
             <div class="lesson-diagram-wrap">
               <img
                 class="lesson-diagram-img"
-                src="${encodeURI("./" + l.imgFile)}"
+                ${([0, 5].includes(Number(m.id)) && !window.sigmaFmElevatorUnlocked ? `data-auth-src="${encodeURI("./" + l.imgFile)}"` : `src="${encodeURI("./" + l.imgFile)}"`)}
                 data-file="${l.imgFile}"
                 data-module="${m.id}"
                 data-stage="0"
@@ -5046,7 +5048,10 @@
         }).join("");
 
         const firstImage = m.lessons.find(l => l.imgFile);
-        const moduleCover = m.coverImg ? `./${m.coverImg}` : firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
+        // FM fundamentals and elevators: keep the public module card visible, but do not expose lesson plates before login.
+        const moduleCover = ([0, 5].includes(Number(m.id)))
+          ? "./sigma-hard-services.webp"
+          : m.coverImg ? `./${m.coverImg}` : firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
         const fallbackCover = m.group !== "hard" ? "./sigma-soft-services.webp" : "./sigma-hard-services.webp";
         return `
           <article class="module-card" id="module-${m.id}">
@@ -6329,6 +6334,17 @@ startxref
       openGate();
     };
     ["click", "auxclick", "change", "keydown", "contextmenu"].forEach((t) => window.addEventListener(t, guard, true));
+
+    // Lesson plates for the FM and elevator modules are fetched only after authentication.
+    function unlockProtectedModuleImages() {
+      window.sigmaFmElevatorUnlocked = true;
+      document.querySelectorAll("img[data-auth-src]").forEach((img) => {
+        if (!img.getAttribute("src")) {
+          img.setAttribute("src", img.getAttribute("data-auth-src"));
+          img.removeAttribute("data-auth-src");
+        }
+      });
+    }
     setMode("login");
     $("loginBtn").onclick = () => { setMode("login"); openGate(); };
     $("auClose").onclick = closeGate;
@@ -6534,6 +6550,7 @@ startxref
         completedLessons = { ...remote, ...pending };
         base = { ...completedLessons };
         user = u;
+        unlockProtectedModuleImages();
         nativeSet.call(localStorage, OWNER, u.id);
         nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(completedLessons));
         renderAll();
