@@ -1810,6 +1810,7 @@
 
     <!-- Full Training Courses Modules (Hard 1 - 7, Soft 8 - 14, Integrated 15) -->
     <section class="section-block" id="courses-section">
+<details id="courseOutline"><summary>📋 عرض محتوى الدورة التعليمية</summary><div id="courseOutlineBody"></div></details>
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مهندس يراجع المخططات الكهربائية في الموقع" loading="lazy"></div>
         <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">15 دورة</span></div>
@@ -1878,20 +1879,16 @@
       </div>
     </section>
 
-    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (21) -->
+    <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (29) -->
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
         <div class="section-banner-media"><img src="./sigma-workshop.webp" alt="مهندس يفحص منظومة طاقة شمسية" loading="lazy"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (21)</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الموضوعات المهمة (29)</span></div>
       </div>
 
       <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
         <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</button>
-        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (21)</button>
-      </div>
-
-      <div class="res-panel" id="resPanelWorkshop">
-        <div class="workshop-card" id="workshopCard"></div>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (29)</button>
       </div>
 
       <div class="res-panel active" id="resPanelTopics">
@@ -5306,8 +5303,9 @@
     };
 
     function renderWorkshop() {
-      const isAr = currentLang === "ar";
-      document.getElementById("workshopCard").innerHTML = `
+const isAr = currentLang === "ar";
+if (!document.getElementById("workshopCard")) return;
+document.getElementById("workshopCard").innerHTML = `
         <h3>${isAr ? "☀️ الورشة الهندسية (1): منظومات الطاقة الشمسية المتكاملة للمرافق" : "☀️ Engineering Workshop (1): Integrated Solar PV Systems for Facilities"}</h3>
         <ul class="workshop-points">
           <li>${isAr ? "تحليل الأحمال الكهربائية للمنشأة وتحديد نسبة التغطية الشمسية (On-Grid / Hybrid)." : "Facility electrical load profiling and solar penetration sizing (On-Grid / Hybrid)."}</li>
@@ -5327,15 +5325,11 @@
     }
 
     window.switchResourceTab = function(tabName) {
-      activeResourceTab = tabName;
-      const isWorkshop = tabName === "workshop";
-      document.getElementById("resTabWorkshop").classList.toggle("active", isWorkshop);
-      document.getElementById("resTabTopics").classList.toggle("active", !isWorkshop);
-      document.getElementById("resPanelWorkshop").classList.toggle("active", isWorkshop);
-      document.getElementById("resPanelTopics").classList.toggle("active", !isWorkshop);
-    };
+activeResourceTab = "topics";
+if (tabName === "workshop" && typeof window.openTopic === "function") window.openTopic(31);
+};
 
-    // ===== Important topics: card grid + one-topic view =====
+// ===== Important topics: card grid + one-topic view =====
     let selectedTopic = 0;
     let pmSheetHidden = false;
     let pmData = {};
@@ -5343,7 +5337,8 @@
     const savePmData = () => { try { localStorage.setItem("sigma_pm_forms_v1", JSON.stringify(pmData)); } catch (e) {} };
     const pmKey = () => selectedMepSystem + "|" + selectedMepPeriod;
 
-    function topicsGridHtml(isAr) {
+    let topicOrder = [];
+function topicsGridHtml(isAr) {
       const cards = [
         { n: 1, img: "./topic-cover-cables.jpg", sym: "🔌", hue: 45,
           ta: "1. كابلات الكهرباء", te: "1. Electrical Cables",
@@ -5375,11 +5370,6 @@
           da: "100 سؤال مقابلة للمهندس الكهربائي في 12 صفحة، مقسمة إلى 10 محاور: أساسيات الكهرباء، المحركات، القواطع والحماية…",
           de: "A 12-page set of 100 electrical interview questions across 10 topics: basics, motors, breakers and protection,…",
           ma: "📄 PDF • 12 صفحة", me: "📄 PDF • 12 pages" },
-        { n: 8, img: "./topic-cover-types.jpg", sym: "🧯", hue: 8,
-          ta: "7. انواع طفايات الحريق", te: "7. Types of Fire Extinguishers",
-          da: "شرح أنواع طفايات الحريق واستخداماتها: الماء والرغوة والبودرة الجافة وCO2 والمواد الكيميائية الرطبة والعوامل ال…",
-          de: "Explains extinguisher types and uses: water, foam, dry powder, CO2, wet chemical, clean agent and class D, wit…",
-          ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
         { n: 9, img: "./topic-cover-hose.jpg", sym: "🧵", hue: 200,
           ta: "8. خراطيم وصناديق الحريق", te: "8. Fire Hoses & Hose Cabinets",
           da: "نظام الخراطيم Standpipe: أنواع المواسير الرأسية، وصندوق الحريق ومكوناته وأبعاده وتركيبه، والخرطوم ونهايته، وتص…",
@@ -5449,9 +5439,20 @@
           ta: "21. أعمال قسم اختبارات التشغيل والصيانة", te: "21. O&M Testing Department Works",
           da: "إجراءات الاختبار وفحص الأعطال: كابلات القدرة و33kV، المفاتيح، المحولات الكهربائية، وملحق سيارة الاختبارات (TDR/ARM/SURGE)…",
           de: "Testing & fault-finding procedures: power & 33kV cables, switchgear, transformers, and test van annex (TDR/ARM/SURGE)…",
-          ma: "📄 PDF • 44 صفحة", me: "📄 PDF • 44 pages" }
-      ];
-      return `<div class="cards-grid">` + cards.map(c => `
+          ma: "📄 PDF • 44 صفحة", me: "📄 PDF • 44 pages" },
+{ n: 23, img: "", sym: "🔁", hue: 30, ta: "0. مفاتيح التحويل الأوتوماتيكي ATS", te: "0. Automatic Transfer Switches", da: "الأنواع والاختيار والتحجيم وتسلسل العمل والاختبار.", de: "Automatic Transfer Switches (Arabic PDF).", ma: "📄 PDF • 9 صفحة", me: "📄 PDF • 9 pages" },
+{ n: 24, img: "", sym: "📏", hue: 45, ta: "0. اختيار مقطع الكابل", te: "0. Cable Sizing", da: "التيار وهبوط الجهد وتيار القصر ومعاملات التصحيح.", de: "Cable Sizing (Arabic PDF).", ma: "📄 PDF • 8 صفحة", me: "📄 PDF • 8 pages" },
+{ n: 25, img: "", sym: "⏚", hue: 120, ta: "0. أنظمة التأريض الكهربائي", te: "0. Electrical Earthing Systems", da: "الأنواع والحساب والقياس في الموقع.", de: "Electrical Earthing Systems (Arabic PDF).", ma: "📄 PDF • 9 صفحة", me: "📄 PDF • 9 pages" },
+{ n: 26, img: "", sym: "⚡", hue: 210, ta: "0. الموزع الرئيسي للجهد المتوسط RMU", te: "0. MV Ring Main Unit", da: "المكونات وقراءة الدوائر ومبادئ التشغيل الآمن.", de: "MV Ring Main Unit (Arabic PDF).", ma: "📄 PDF • 6 صفحة", me: "📄 PDF • 6 pages" },
+{ n: 27, img: "", sym: "🚒", hue: 8, ta: "0. طلمبات الحريق", te: "0. Fire Pumps", da: "المكونات والاختبار والتشغيل وفق NFPA 20 و25.", de: "Fire Pumps (Arabic PDF).", ma: "📄 PDF • 6 صفحة", me: "📄 PDF • 6 pages" },
+{ n: 28, img: "", sym: "🔋", hue: 190, ta: "0. حساب بطاريات أنظمة إنذار الحريق", te: "0. Fire Alarm Battery Calculation", da: "حساب السعة خطوة بخطوة وفق NFPA 72.", de: "Fire Alarm Battery Calculation (Arabic PDF).", ma: "📄 PDF • 7 صفحة", me: "📄 PDF • 7 pages" },
+{ n: 29, img: "", sym: "🔌", hue: 262, ta: "0. أنظمة UPS: الأنواع والتصميم والبطاريات", te: "0. UPS Systems: Types, Design & Batteries", da: "ملفان: الأنواع والحساب، وتصميم UPS بمثال محلول.", de: "UPS Systems: Types, Design & Batteries (Arabic PDF).", ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" },
+{ n: 30, img: "", sym: "🧮", hue: 45, ta: "0. حساب القاطع والكابل وهبوط الجهد وتيار القصر", te: "0. Breaker, Cable, Voltage Drop & Short-Circuit", da: "مثال تصميمي محلول لشبكة جهد منخفض.", de: "Breaker, Cable, Voltage Drop & Short-Circuit (Arabic PDF).", ma: "📄 PDF • 7 صفحة", me: "📄 PDF • 7 pages" },
+{ n: 31, img: "", sym: "☀️", hue: 40, ta: "0. منظومات الطاقة الشمسية (الورشة الهندسية)", te: "0. Solar PV Systems (Engineering Workshop)", da: "تحليل الأحمال وحساب الألواح والإنفرترات والحماية والصيانة.", de: "Load profiling, PV sizing, protection and maintenance.", ma: "📄 ورشة + PDF", me: "📄 Workshop + PDF" }
+];
+      topicOrder = cards.map(c => c.n);
+cards.forEach((c, i) => { c.ta = c.ta.replace(/^\d+\./, (i + 1) + "."); c.te = c.te.replace(/^\d+\./, (i + 1) + "."); });
+return `<div class="cards-grid">` + cards.map(c => `
         <button type="button" class="pro-card" onclick="openTopic(${c.n})" style="--hue:${c.hue}">
           <span class="card-media">
             <span class="card-symbol">${c.sym}</span>
@@ -5466,7 +5467,8 @@
     }
 
     window.openTopic = function(n) {
-      selectedTopic = n;
+if (n === 8) n = 13;
+selectedTopic = n;
       renderImportantTopics();
       const el = document.getElementById("resPanelTopics");
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5800,15 +5802,6 @@
 
         </div>
 
-        <div class="topic-block" data-topic="8" ${selectedTopic === 8 ? "" : "hidden"}>
-        <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${isAr ? "7. انواع طفايات الحريق" : "7. Types of Fire Extinguishers"}</h4>
-          <p class="topic-resource-desc">${isAr ? "شرح أنواع طفايات الحريق واستخداماتها: الماء والرغوة والبودرة الجافة وCO2 والمواد الكيميائية الرطبة والعوامل النظيفة والمعادن، مع فئات الحريق ومقارنة سريعة وطريقة PASS ونصائح السلامة." : "Explains extinguisher types and uses: water, foam, dry powder, CO2, wet chemical, clean agent and class D, with fire classes, a quick comparison, the PASS method and safety tips."}</p>
-          <a class="topic-file-link" href="${encodeURI("انواع طفايات الحريق.pdf")}" download="انواع طفايات الحريق.pdf" target="_blank" rel="noopener noreferrer">📄 انواع طفايات الحريق.pdf</a>
-        </div>
-
-        </div>
-
         <div class="topic-block" data-topic="9" ${selectedTopic === 9 ? "" : "hidden"}>
         <div class="topic-resource-card">
           <h4 class="topic-resource-title">${isAr ? "8. خراطيم وصناديق الحريق" : "8. Fire Hoses & Hose Cabinets"}</h4>
@@ -5850,6 +5843,7 @@
           <h4 class="topic-resource-title">${isAr ? "12. طفايات الحريق" : "12. Fire Extinguishers"}</h4>
           <p class="topic-resource-desc">${isAr ? "دليل طفايات الحريق: تصنيف الحرائق وأنواع الطفايات ومكوناتها وفكرة عملها، والتوزيع والتعليق وفق NFPA 10، والفحص والصيانة والاختبار الهيدروستاتيكي، وطريقة PASS." : "Fire extinguisher guide: fire classification, extinguisher types, components and operation, placement and mounting per NFPA 10, inspection, maintenance, hydrostatic test and the PASS method."}</p>
           <a class="topic-file-link" href="./${encodeURI("طفايات الحريق.pdf")}" target="_blank" rel="noopener noreferrer">📄 فتح طفايات الحريق.pdf</a>
+<a class="topic-file-link" href="./${encodeURI("انواع طفايات الحريق.pdf")}" target="_blank" rel="noopener noreferrer">📄 انواع طفايات الحريق.pdf</a>
         </div>
 
         </div>
@@ -5859,6 +5853,7 @@
           <h4 class="topic-resource-title">${isAr ? "13. إطفاء ب اف ام ٢٠٠" : "13. FM200 Fire Suppression"}</h4>
           <p class="topic-resource-desc">${isAr ? "نظام الإطفاء بغاز FM200: خواص الغاز، والمكونات، والأسطوانة، وطريقة العمل، وتصميم النظام وحساب الكمية بمعامل الغمر وبالمعادلة، ومثال تطبيقي، ومقارنة مع CO2." : "FM200 clean agent system: agent properties, components, cylinder, operation, design and quantity calculation by flooding factor and formula, a worked example and a comparison with CO2."}</p>
           <a class="topic-file-link" href="${encodeURI("إطفاء ب اف ام ٢٠٠.pdf")}" download="إطفاء ب اف ام ٢٠٠.pdf" target="_blank" rel="noopener noreferrer">📄 إطفاء ب اف ام ٢٠٠.pdf</a>
+<a class="topic-file-link" href="./${encodeURI("أنظمة_الإطفاء_بالغاز_النظيف_FM-200.pdf")}" target="_blank" rel="noopener noreferrer">📄 أنظمة_الإطفاء_بالغاز_النظيف_FM-200.pdf</a>
         </div>
 
         </div>
@@ -5935,10 +5930,25 @@
         </div>
 
         </div>
-      `;
-      pmRestore();
-      pmUpdateProgress();
-      listEl.oninput = listEl.onchange = (e) => {
+      <div class="topic-block" data-topic="23" ${selectedTopic === 23 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "مفاتيح التحويل الأوتوماتيكي ATS" : "Automatic Transfer Switches"}</h4><p class="topic-resource-desc">${isAr ? "الأنواع والاختيار والتحجيم وتسلسل العمل والاختبار." : "Automatic Transfer Switches"}</p><a class="topic-file-link" href="./${encodeURI("مفاتيح_التحويل_الأوتوماتيكي_ATS.pdf")}" target="_blank" rel="noopener noreferrer">📄 مفاتيح_التحويل_الأوتوماتيكي_ATS.pdf</a></div></div>
+<div class="topic-block" data-topic="24" ${selectedTopic === 24 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "اختيار مقطع الكابل" : "Cable Sizing"}</h4><p class="topic-resource-desc">${isAr ? "التيار وهبوط الجهد وتيار القصر ومعاملات التصحيح." : "Cable Sizing"}</p><a class="topic-file-link" href="./${encodeURI("اختيار_مقطع_الكابل.pdf")}" target="_blank" rel="noopener noreferrer">📄 اختيار_مقطع_الكابل.pdf</a></div></div>
+<div class="topic-block" data-topic="25" ${selectedTopic === 25 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "أنظمة التأريض الكهربائي" : "Electrical Earthing Systems"}</h4><p class="topic-resource-desc">${isAr ? "الأنواع والحساب والقياس في الموقع." : "Electrical Earthing Systems"}</p><a class="topic-file-link" href="./${encodeURI("أنظمة_التأريض_الكهربائي.pdf")}" target="_blank" rel="noopener noreferrer">📄 أنظمة_التأريض_الكهربائي.pdf</a></div></div>
+<div class="topic-block" data-topic="26" ${selectedTopic === 26 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "الموزع الرئيسي للجهد المتوسط RMU" : "MV Ring Main Unit"}</h4><p class="topic-resource-desc">${isAr ? "المكونات وقراءة الدوائر ومبادئ التشغيل الآمن." : "MV Ring Main Unit"}</p><a class="topic-file-link" href="./${encodeURI("الموزع_الرئيسي_للجهد_المتوسط_RMU.pdf")}" target="_blank" rel="noopener noreferrer">📄 الموزع_الرئيسي_للجهد_المتوسط_RMU.pdf</a></div></div>
+<div class="topic-block" data-topic="27" ${selectedTopic === 27 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "طلمبات الحريق" : "Fire Pumps"}</h4><p class="topic-resource-desc">${isAr ? "المكونات والاختبار والتشغيل وفق NFPA 20 و25." : "Fire Pumps"}</p><a class="topic-file-link" href="./${encodeURI("طلمبات_الحريق.pdf")}" target="_blank" rel="noopener noreferrer">📄 طلمبات_الحريق.pdf</a></div></div>
+<div class="topic-block" data-topic="28" ${selectedTopic === 28 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "حساب بطاريات أنظمة إنذار الحريق" : "Fire Alarm Battery Calculation"}</h4><p class="topic-resource-desc">${isAr ? "حساب السعة خطوة بخطوة وفق NFPA 72." : "Fire Alarm Battery Calculation"}</p><a class="topic-file-link" href="./${encodeURI("حساب_بطاريات_أنظمة_إنذار_الحريق.pdf")}" target="_blank" rel="noopener noreferrer">📄 حساب_بطاريات_أنظمة_إنذار_الحريق.pdf</a></div></div>
+<div class="topic-block" data-topic="29" ${selectedTopic === 29 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "أنظمة UPS: الأنواع والتصميم والبطاريات" : "UPS Systems: Types, Design & Batteries"}</h4><p class="topic-resource-desc">${isAr ? "ملفان: الأنواع والحساب، وتصميم UPS بمثال محلول." : "UPS Systems: Types, Design & Batteries"}</p><a class="topic-file-link" href="./${encodeURI("أنظمة_UPS_-_الأنواع_والحساب_والبطاريات.pdf")}" target="_blank" rel="noopener noreferrer">📄 أنظمة_UPS_-_الأنواع_والحساب_والبطاريات.pdf</a><a class="topic-file-link" href="./${encodeURI("تصميم_UPS_خطوة_بخطوة.pdf")}" target="_blank" rel="noopener noreferrer">📄 تصميم_UPS_خطوة_بخطوة.pdf</a></div></div>
+<div class="topic-block" data-topic="30" ${selectedTopic === 30 ? "" : "hidden"}><div class="topic-resource-card"><h4 class="topic-resource-title">0. ${isAr ? "حساب القاطع والكابل وهبوط الجهد وتيار القصر" : "Breaker, Cable, Voltage Drop & Short-Circuit"}</h4><p class="topic-resource-desc">${isAr ? "مثال تصميمي محلول لشبكة جهد منخفض." : "Breaker, Cable, Voltage Drop & Short-Circuit"}</p><a class="topic-file-link" href="./${encodeURI("حساب_القاطع_ومقطع_الكابل_وهبوط_الجهد_وتيار_القصر.pdf")}" target="_blank" rel="noopener noreferrer">📄 حساب_القاطع_ومقطع_الكابل_وهبوط_الجهد_وتيار_القصر.pdf</a></div></div>
+<div class="topic-block" data-topic="31" ${selectedTopic === 31 ? "" : "hidden"}><div class="workshop-card" id="workshopCard"></div></div>
+`;
+      if (!topicOrder.length) topicsGridHtml(isAr);
+listEl.querySelectorAll(".topic-block").forEach(b => {
+  const t = b.querySelector(".topic-resource-title"), i = topicOrder.indexOf(Number(b.dataset.topic));
+  if (t && i >= 0) t.textContent = t.textContent.replace(/^\s*\d+\./, (i + 1) + ".");
+});
+renderWorkshop();
+pmRestore();
+pmUpdateProgress();
+listEl.oninput = listEl.onchange = (e) => {
         if (e.target && e.target.closest && e.target.closest("#mepChecklistPrintable")) pmCollect();
       };
     }
@@ -6051,9 +6061,9 @@ startxref
       document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
-      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (21)" : "Engineering Workshop (1) • Important Topics (21)";
+      document.getElementById("workshopBadge").textContent = isAr ? "الموضوعات المهمة (29)" : "Important Topics (29)";
       document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
-      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (21)" : "📌 Important Topics (21)";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (29)" : "📌 Important Topics (29)";
 
       document.getElementById("footerText").textContent = isAr
         ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م.شريف مصطفي مهندس كهرباء | PMP | SCE Member"
@@ -6201,7 +6211,23 @@ startxref
       <button type="button" id="auForgot" class="au-link">نسيت كلمة المرور / سجلت سابقاً برمز البريد</button>
     </form>
   </div>
+  <script>
+  (function () {
+    const d = document.getElementById("courseOutline"), body = document.getElementById("courseOutlineBody");
+    d.addEventListener("toggle", () => {
+      if (!d.open) return;
+      const ar = currentLang === "ar", esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      body.innerHTML = MODULES.map((m) => "<details><summary>" + esc(ar ? m.titleAr : m.titleEn) + "</summary><ol>" +
+        m.lessons.map((l) => "<li>" + esc(ar ? l.ar : l.en) + "</li>").join("") + "</ol></details>").join("");
+    });
+  })();
+  </script>
   <style>
+    #courseOutline { margin:10px 0; }
+    #courseOutline > summary { cursor:pointer; padding:12px; border-radius:12px; background:var(--primary-grad); color:#fff; font-weight:800; text-align:center; }
+    #courseOutlineBody details { margin-top:8px; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); }
+    #courseOutlineBody summary { cursor:pointer; font-weight:800; }
+    .resources-switch-bar, #navBtnWorkshop { display:none !important; }
     .calc-related-videos .video-chip, .topic-related-videos .video-chip {
       background:var(--surface); color:var(--text); border:1px solid var(--border);
       border-radius:10px; font-family:inherit; font-weight:800; cursor:pointer;
