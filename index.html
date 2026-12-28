@@ -1993,32 +1993,43 @@
 
     window.handleDiagramImgError = function(imgEl) {
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
-      const fileName = imgEl.getAttribute("data-file") || "";
+      const fileName = String(imgEl.getAttribute("data-file") || "").replace(/^\.\//, "");
       const modId = Number(imgEl.getAttribute("data-module") || "2");
-      const folders = modId === 0 ? ["fm-plates", "FM-plates", "images", "assets"]
-        : modId === 5 ? ["elevator-plates", "Elevator-plates", "images", "assets"]
-        : modId >= 8 ? ["soft-services-images", "images", "assets"] : modId === 1
-        ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
-        : (modId === 3)
-          ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
-        : modId === 4
-          ? ["fire-course-images", "fire course images", "images", "assets"]
-        : modId === 7
-          ? ["bms course images", "bms-course-images", "electrical course images", "electrical-course-images", "images", "assets"]
+      const baseName = fileName.split("/").pop();
+      let candidates = [];
+      const add = (p) => { if (p && !candidates.includes(p)) candidates.push(p); };
+
+      // For FM and elevator plates, data-file already contains the folder name.
+      // Never prepend the same folder twice; try the canonical folder, case variants,
+      // common legacy folders, and finally the repository root.
+      if (modId === 0 || modId === 5) {
+        const primary = modId === 0 ? "fm-plates" : "elevator-plates";
+        const variants = modId === 0
+          ? ["fm-plates", "FM-plates", "FM-Plates", "images", "assets"]
+          : ["elevator-plates", "Elevator-plates", "Elevator-Plates", "images", "assets"];
+        if (fileName.includes("/")) add("./" + fileName);
+        variants.forEach(folder => add("./" + folder + "/" + baseName));
+        add("./" + baseName);
+      } else {
+        const folders = modId >= 8 ? ["soft-services-images", "images", "assets"] : modId === 1
+          ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
+          : modId === 3 ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
+          : modId === 4 ? ["fire-course-images", "fire course images", "images", "assets"]
+          : modId === 7 ? ["bms course images", "bms-course-images", "electrical course images", "electrical-course-images", "images", "assets"]
           : ["electrical course images", "electrical-course-images", "images", "assets"];
-      const candidates = [];
-      folders.forEach(f => {
-        candidates.push("./" + f + "/" + fileName);
-        candidates.push("./" + f + "/" + fileName.toLowerCase());
-      });
-      candidates.push("./" + fileName.toLowerCase());
+        if (fileName.includes("/")) add("./" + fileName);
+        folders.forEach(folder => { add("./" + folder + "/" + baseName); add("./" + folder + "/" + baseName.toLowerCase()); });
+        add("./" + baseName.toLowerCase());
+      }
+
       if (stage < candidates.length && fileName) {
         imgEl.setAttribute("data-stage", String(stage + 1));
-        imgEl.src = encodeURI(candidates[stage]);
+        imgEl.src = new URL(encodeURI(candidates[stage]), document.baseURI).href;
       } else {
         const wrap = imgEl.closest(".lesson-diagram-wrap");
         if (wrap) wrap.style.display = "none";
         else imgEl.style.display = "none";
+        console.warn("Sigma Academy: image unavailable", { module: modId, file: fileName, tried: candidates });
       }
     };
 
@@ -6108,6 +6119,7 @@ startxref
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
       renderCourses();
+      if (user && window.sigmaFmElevatorUnlocked) unlockProtectedModuleImages();
       if (window.renderVideos) window.renderVideos();
       renderCalculatorDetail();
       renderWorkshop();
@@ -6550,10 +6562,12 @@ startxref
         completedLessons = { ...remote, ...pending };
         base = { ...completedLessons };
         user = u;
-        unlockProtectedModuleImages();
+        window.sigmaFmElevatorUnlocked = true;
         nativeSet.call(localStorage, OWNER, u.id);
         nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(completedLessons));
         renderAll();
+        // Apply protected image URLs after the course renderer has recreated the lesson DOM.
+        unlockProtectedModuleImages();
         closeGate();
         $("loginBtn").style.display = "none";
         $("userBar").style.display = "block";
