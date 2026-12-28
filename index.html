@@ -1772,11 +1772,12 @@
         <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
         <p class="hero-desc" id="heroDesc">من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق.</p>
         <div class="hero-proof-row">
-          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 15 مساراً تدريبياً</a>
+          <a class="hero-proof" href="#courses-section" id="heroProof1">🎓 16 مساراً تدريبياً</a>
           <a class="hero-proof" href="#calculators-section" id="heroProof2">🧮 27 حاسبة هندسية</a>
           <a class="hero-proof" href="#workshop-section" id="heroProof3" onclick="switchResourceTab('topics')">🛠️ تطبيقات ومراجع عملية</a>
         </div>
         <div class="hero-nav-list">
+          <a class="hero-nav-btn" href="#fm-management"><span class="nav-icon">🏛️</span><span class="nav-label">إدارة المرافق</span></a>
           <a class="hero-nav-btn" href="#hard-services" id="navBtnHard"><span class="nav-icon">⚙️</span><span class="nav-label">الخدمات الصلبة</span><span class="nav-sub">أنظمة MEP والبنية التحتية</span></a>
           <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft"><span class="nav-icon">🏢</span><span class="nav-label">الخدمات الناعمة</span><span class="nav-sub">تشغيل المباني وتجربة المستخدم</span></a>
           <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses"><span class="nav-icon">🎓</span><span class="nav-label">الدورات التدريبية</span><span class="nav-sub">مسارات تعلم منظمة</span></a>
@@ -1786,6 +1787,11 @@
           <a class="hero-nav-btn" href="#workshop-section" id="navBtnTopics" onclick="switchResourceTab('topics')"><span class="nav-icon">📌</span><span class="nav-label">الموضوعات المهمة</span><span class="nav-sub">مراجع وأدلة فنية</span></a>
         </div>
       </div>
+    </section>
+
+    <section class="section-block" id="fm-management">
+      <div class="courses-group-title" id="fmTitle">🏛️ إدارة المرافق (الأساس قبل الخدمات الصلبة والناعمة)</div>
+      <div id="coursesFmContainer"></div>
     </section>
 
     <!-- Hard Services Topics Header (1 - 7) -->
@@ -1946,7 +1952,7 @@
     <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
       <span>📚</span>
       <span id="bWorkshopTxt">الموارد</span>
-      <span class="bottom-sub" id="bWorkshopSub">21 موضوعاً</span>
+      <span class="bottom-sub" id="bWorkshopSub">29 موضوعاً</span>
     </a>
     <a class="bottom-item" href="#calculators-section">
       <span>🧮</span>
@@ -3076,6 +3082,11 @@
         mod.lessons.push(lesson);
       });
     })();
+    MODULES.unshift({"id": 0, "group": "fm", "titleAr": "0. أساسيات إدارة المرافق", "titleEn": "0. Facility Management Fundamentals", "levelAr": "تأسيسي", "levelEn": "Foundation", "durationAr": "10 دروس", "durationEn": "10 lessons", "learnAr": ["مفهوم إدارة المرافق وعلاقتها بالخدمات الصلبة والناعمة", "دورة حياة الأصول ونظام CMMS وأوامر العمل", "استراتيجيات الصيانة والمراقبة التنبؤية", "إدارة الطاقة والسلامة والعمليات المتزامنة"], "learnEn": ["What FM is and how hard and soft services fit in", "Asset life cycle, CMMS and work orders", "Maintenance strategies and condition monitoring", "Energy, safety and SIMOPS"], "lessons": [{"code": "0.1", "ar": "مدخل إلى إدارة المرافق", "en": "Introduction to Facility Management", "noteAr": "إدارة المرافق نظام يدمج الأشخاص والمكان والعمليات والتقنية لضمان راحة وسلامة وكفاءة المبنى (ISO 41001). وتندرج تحته الخدمات الصلبة (الأنظمة الهندسية) والخدمات الناعمة (خدمات المستخدمين).", "noteEn": "FM integrates people, place, process and technology (ISO 41001). Hard services (engineering systems) and soft services (occupant services) are both parts of it.", "imgFile": "fm-plates/p01.jpg"}, {"code": "0.2", "ar": "دورة حياة الأصول", "en": "Asset Life Cycle", "noteAr": "التخطيط ثم الاقتناء ثم التشغيل ثم الصيانة ثم التجديد ثم الاستبعاد. أي خطأ في مرحلة يرفع تكلفة ما بعدها.", "noteEn": "Plan, acquire, operate, maintain, renew, dispose. A mistake in one stage raises later costs.", "imgFile": "fm-plates/p02.jpg"}, {"code": "0.3", "ar": "نظام إدارة الصيانة CMMS وأوامر العمل", "en": "CMMS & Work Orders", "noteAr": "دورة أمر العمل: المحفز، التخطيط، التصريح، التنفيذ والإغلاق. الأولويات: طارئ خلال ساعة، عاجل خلال 4 ساعات، عادي خلال 24 ساعة. المؤشرات: MTBF وMTTR.", "noteEn": "Trigger, plan, permit, execute and close. Priorities: P1 1h, P2 4h, P3 24h. KPIs: MTBF, MTTR.", "imgFile": "fm-plates/p03.jpg"}, {"code": "0.4", "ar": "استراتيجيات الصيانة", "en": "Maintenance Strategies", "noteAr": "من التصحيحية إلى الوقائية (PM) ثم المبنية على الحالة (CBM) ثم RCM/TPM.", "noteEn": "From reactive to preventive, condition-based, then RCM/TPM.", "imgFile": "fm-plates/p04.jpg"}, {"code": "0.5", "ar": "المراقبة التنبؤية للأنظمة", "en": "Condition Monitoring", "noteAr": "التصوير الحراري، تحليل الاهتزازات، الموجات فوق الصوتية، وتحليل الزيوت.", "noteEn": "Thermography, vibration, ultrasound and oil analysis.", "imgFile": "fm-plates/p05.jpg"}, {"code": "0.6", "ar": "إدارة المبنى والطاقة BMS", "en": "BMS & Energy", "noteAr": "ربط التكييف والكهرباء والحريق بواجهة تحكم واحدة لمتابعة الاستهلاك وتقليله.", "noteEn": "One control interface to monitor and reduce consumption.", "imgFile": "fm-plates/p12.jpg"}, {"code": "0.7", "ar": "العائد على استثمار كفاءة الطاقة", "en": "Energy Efficiency ROI", "noteAr": "قارن فترات استرداد الإضاءة LED ومحركات VFD وتحسين BMS وعزل الغلاف (ISO 50001).", "noteEn": "Compare paybacks of LED, VFD, BMS tuning and envelope works (ISO 50001).", "imgFile": "fm-plates/p13.jpg"}, {"code": "0.8", "ar": "السلامة وتداخل العمليات SIMOPS", "en": "Safety & SIMOPS", "noteAr": "الصيانة داخل مبنى مأهول أخطر من موقع البناء المغلق: روتين العمل، وجود الجمهور، تقاطع المسارات، الكيماويات، ومقاولو الباطن.", "noteEn": "Occupied buildings are riskier than closed sites: routine, the public, crossing paths, chemicals, subcontractors.", "imgFile": "fm-plates/p14.jpg"}, {"code": "0.9", "ar": "ضبط العمليات المتزامنة", "en": "Managing SIMOPS", "noteAr": "عزل مادي صلب، جدولة خارج ذروة الإشغال، وعزل أنظمة التهوية عن منطقة العمل، مع تصريح عمل PTW مطبق ميدانياً.", "noteEn": "Hard barriers, off-peak scheduling, HVAC isolation and a field-enforced permit to work.", "imgFile": "fm-plates/p20.jpg"}, {"code": "0.10", "ar": "المعايير وقائمة التحقق", "en": "Standards & Checklist", "noteAr": "ISO 55001 وSFG20 للأصول، NFPA 13 وEN 54 للحريق، ASHRAE 90.1 وIEC 60364 للطاقة والكهرباء.", "noteEn": "ISO 55001 and SFG20; NFPA 13 and EN 54; ASHRAE 90.1 and IEC 60364.", "imgFile": "fm-plates/p22.jpg"}]});
+    (function(){const m=MODULES.find(x=>x.id===5);m.lessons.push(...[{"code": "5.3", "ar": "ما هو المصعد وأنواعه", "en": "Lift basics and types", "noteAr": "راجع المخطط المرفق لتفاصيل: ما هو المصعد وأنواعه.", "noteEn": "See the plate for details: Lift basics and types.", "imgFile": "elevator-plates/s1.jpg"}, {"code": "5.4", "ar": "فحوصات أولية قبل الاتصال بالفني", "en": "Checks before calling a technician", "noteAr": "تأكد من إغلاق الباب والحمولة والكهرباء. عند احتجاز ركاب أو صوت غريب لا تفتح الباب واتصل بالفني فوراً.", "noteEn": "Check door, load and power. With trapped passengers or unusual noise, never force the door; call a technician.", "imgFile": "elevator-plates/s2.jpg"}, {"code": "5.5", "ar": "توقعات المستخدم من المصعد", "en": "User expectations", "noteAr": "راجع المخطط المرفق لتفاصيل: توقعات المستخدم من المصعد.", "noteEn": "See the plate for details: User expectations.", "imgFile": "elevator-plates/p02.jpg"}, {"code": "5.6", "ar": "نطاق العمل في مشاريع النقل الرأسي", "en": "Scope of work", "noteAr": "راجع المخطط المرفق لتفاصيل: نطاق العمل في مشاريع النقل الرأسي.", "noteEn": "See the plate for details: Scope of work.", "imgFile": "elevator-plates/p03.jpg"}, {"code": "5.7", "ar": "تداخل الأعمال المدنية والكهروميكانيكية", "en": "Trade interfaces", "noteAr": "راجع المخطط المرفق لتفاصيل: تداخل الأعمال المدنية والكهروميكانيكية.", "noteEn": "See the plate for details: Trade interfaces.", "imgFile": "elevator-plates/p04.jpg"}, {"code": "5.8", "ar": "سعة المناولة حسب نوع المبنى", "en": "Handling capacity", "noteAr": "راجع المخطط المرفق لتفاصيل: سعة المناولة حسب نوع المبنى.", "noteEn": "See the plate for details: Handling capacity.", "imgFile": "elevator-plates/p05.jpg"}, {"code": "5.9", "ar": "السرعة القصوى وزمن الرحلة", "en": "Speed and travel time", "noteAr": "راجع المخطط المرفق لتفاصيل: السرعة القصوى وزمن الرحلة.", "noteEn": "See the plate for details: Speed and travel time.", "imgFile": "elevator-plates/p06.jpg"}, {"code": "5.10", "ar": "مصاعد MRL مقابل الهيدروليكية", "en": "MRL vs hydraulic", "noteAr": "راجع المخطط المرفق لتفاصيل: مصاعد MRL مقابل الهيدروليكية.", "noteEn": "See the plate for details: MRL vs hydraulic.", "imgFile": "elevator-plates/p07.jpg"}, {"code": "5.11", "ar": "مكونات مصعد الجر", "en": "Traction lift anatomy", "noteAr": "راجع المخطط المرفق لتفاصيل: مكونات مصعد الجر.", "noteEn": "See the plate for details: Traction lift anatomy.", "imgFile": "elevator-plates/p08.jpg"}, {"code": "5.12", "ar": "ثقل الموازنة", "en": "Counterweight", "noteAr": "ثقل الموازنة يقلل الحمل على المحرك. تنبيه: المعتاد هندسياً أن يساوي وزنه وزن الكابينة مضافاً إليه 40–50% من الحمولة المقننة، فراجع المواصفة ولا تعتمد عبارة المخطط حرفياً.", "noteEn": "The counterweight usually equals car mass plus 40–50% of rated load. Verify against the specification rather than the plate wording.", "imgFile": "elevator-plates/p09.jpg"}, {"code": "5.13", "ar": "دلائل الحركة والتعليق", "en": "Guide rails and suspension", "noteAr": "راجع المخطط المرفق لتفاصيل: دلائل الحركة والتعليق.", "noteEn": "See the plate for details: Guide rails and suspension.", "imgFile": "elevator-plates/p10.jpg"}, {"code": "5.14", "ar": "أدوات التركيب", "en": "Installation tools", "noteAr": "راجع المخطط المرفق لتفاصيل: أدوات التركيب.", "noteEn": "See the plate for details: Installation tools.", "imgFile": "elevator-plates/p11.jpg"}, {"code": "5.15", "ar": "السلامة المهنية", "en": "Occupational safety", "noteAr": "راجع المخطط المرفق لتفاصيل: السلامة المهنية.", "noteEn": "See the plate for details: Occupational safety.", "imgFile": "elevator-plates/p12.jpg"}, {"code": "5.16", "ar": "المكونات الإلكترونية لدوائر التحكم", "en": "Control circuit components", "noteAr": "راجع المخطط المرفق لتفاصيل: المكونات الإلكترونية لدوائر التحكم.", "noteEn": "See the plate for details: Control circuit components.", "imgFile": "elevator-plates/p14.jpg"}, {"code": "5.17", "ar": "التزامات المالك والمورد", "en": "Owner and supplier duties", "noteAr": "راجع المخطط المرفق لتفاصيل: التزامات المالك والمورد.", "noteEn": "See the plate for details: Owner and supplier duties.", "imgFile": "elevator-plates/p15.jpg"}, {"code": "5.18", "ar": "المتطلبات الفنية SASO", "en": "SASO requirements", "noteAr": "راجع المخطط المرفق لتفاصيل: المتطلبات الفنية SASO.", "noteEn": "See the plate for details: SASO requirements.", "imgFile": "elevator-plates/p16.jpg"}, {"code": "5.19", "ar": "المصدات وأنظمة منع الحركة غير المقصودة", "en": "Buffers and movement protection", "noteAr": "راجع المخطط المرفق لتفاصيل: المصدات وأنظمة منع الحركة غير المقصودة.", "noteEn": "See the plate for details: Buffers and movement protection.", "imgFile": "elevator-plates/p17.jpg"}, {"code": "5.20", "ar": "الوقاية من الحوادث أثناء الصيانة", "en": "Maintenance accident prevention", "noteAr": "راجع المخطط المرفق لتفاصيل: الوقاية من الحوادث أثناء الصيانة.", "noteEn": "See the plate for details: Maintenance accident prevention.", "imgFile": "elevator-plates/p18.jpg"}, {"code": "5.21", "ar": "المنظومة المتكاملة للنقل الرأسي", "en": "Integrated vertical transport", "noteAr": "راجع المخطط المرفق لتفاصيل: المنظومة المتكاملة للنقل الرأسي.", "noteEn": "See the plate for details: Integrated vertical transport.", "imgFile": "elevator-plates/p19.jpg"}, {"code": "5.22", "ar": "السلالم والمشايات الكهربائية", "en": "Escalators and moving walks", "noteAr": "المكونات: الدرجات، سلسلة الدرجات، المحرك والفرامل، الدرابزين المتحرك، الأمشاط. الفحص: أزرار الإيقاف الطارئ، حساسات الأمشاط والدرابزين، انكسار السلسلة، الخلوصات والنظافة (EN 115).", "noteEn": "Steps, step chain, drive and brake, handrail, combs. Check emergency stops, comb and handrail switches, chain breakage, clearances (EN 115)."}]);
+      m.learnAr.push("أنواع المصاعد ومكوناتها وحساب سعة المناولة","متطلبات SASO والسلامة وصيانة السلالم الكهربائية");
+      m.learnEn.push("Lift types, components and handling capacity","SASO requirements, safety and escalator maintenance");
+      m.durationAr=m.lessons.length+" درساً";m.durationEn=m.lessons.length+" lessons";})();
     const LEGACY_MODULE_OF = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 14, 8: 15, 9: 16, 10: 7, 11: 8, 12: 9, 13: 10, 14: 11, 15: 12, 16: 13 };
     function legacyLessonCode(code) {
       const parts = String(code).split(".");
@@ -5066,15 +5077,13 @@
             </div>
 
             <div class="module-actions">
-              <button type="button" class="act-btn primary" onclick="toggleModuleLessons(${m.id})">
-                ${isAr ? (isOpen ? "إخفاء الدروس" : "عرض الدروس") : (isOpen ? "Hide Lessons" : "View Lessons")}
-              </button>
-              <button type="button" class="act-btn" onclick="markModuleDone(${m.id}, true)">
-                ${isAr ? "إكمال الكل ✓" : "Complete All ✓"}
-              </button>
-              <button type="button" class="act-btn" onclick="markModuleDone(${m.id}, false)">
-                ${isAr ? "إعادة ضبط ↺" : "Reset ↺"}
-              </button>
+              <button type="button" class="act-btn" onclick="openOutline(${m.id})">📋 ${isAr ? "المحتوى" : "Outline"}</button>
+              <button type="button" class="act-btn primary" onclick="toggleModuleLessons(${m.id})">${isAr ? (isOpen ? "إخفاء الدورة" : "▶ بدء الدورة") : (isOpen ? "Hide" : "▶ Start")}</button>
+              <button type="button" class="act-btn" onclick="this.parentNode.nextElementSibling.hidden^=1">📊 ${isAr ? "الإنجاز" : "Progress"}</button>
+            </div>
+            <div class="module-actions" hidden>
+              <button type="button" class="act-btn" onclick="markModuleDone(${m.id}, true)">${isAr ? "إكمال 100% ✓" : "Complete 100% ✓"}</button>
+              <button type="button" class="act-btn" onclick="if(confirm('${isAr ? "إعادة نسبة الإنجاز إلى صفر؟" : "Reset progress to 0?"}'))markModuleDone(${m.id}, false)">${isAr ? "إعادة الإنجاز ↺" : "Reset ↺"}</button>
             </div>
 
             <div class="learn-box">
@@ -5085,6 +5094,7 @@
             <div class="lessons-panel ${isOpen ? "open" : ""}">
               ${window.getModuleVideosHTML ? window.getModuleVideosHTML(m, isAr) : ""}
               ${lessonsRows}
+              <div class="quiz" data-m="${m.id}">${window.quizHTML ? quizHTML(m.id) : ""}</div>
             </div>
             </div>
           </article>
@@ -5093,6 +5103,7 @@
 
       hardBox.innerHTML = MODULES.filter(m => m.group === "hard").map(buildModuleHTML).join("");
       softBox.innerHTML = MODULES.filter(m => m.group === "soft").map(buildModuleHTML).join("");
+      document.getElementById("coursesFmContainer").innerHTML = MODULES.filter(m => m.group === "fm").map(buildModuleHTML).join("");
       intBox.innerHTML = MODULES.filter(m => m.group === "integrated").map(buildModuleHTML).join("");
     }
 
@@ -6015,7 +6026,7 @@ startxref
       document.getElementById("heroDesc").textContent = isAr
         ? "من المعرفة الهندسية إلى التميز التشغيلي — تعلّم، احسب، وطبّق من خلال مسارات تدريبية وأدوات عملية متخصصة."
         : "From engineering knowledge to operational excellence — learn, calculate and apply with focused training paths and practical tools.";
-      document.getElementById("heroProof1").textContent = isAr ? "🎓 15 مساراً تدريبياً" : "🎓 15 Learning Paths";
+      document.getElementById("heroProof1").textContent = isAr ? "🎓 16 مساراً تدريبياً" : "🎓 16 Learning Paths";
       document.getElementById("heroProof2").textContent = isAr ? "🧮 27 حاسبة هندسية" : "🧮 27 Engineering Calculators";
       setVideoLabels(isAr);
       document.getElementById("heroProof3").textContent = isAr ? "🛠️ تطبيقات ومراجع عملية" : "🛠️ Practical Guides & References";
@@ -6072,7 +6083,7 @@ startxref
       document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
       document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
-      document.getElementById("bWorkshopSub").textContent = isAr ? "21 موضوعاً" : "21 Topics";
+      document.getElementById("bWorkshopSub").textContent = isAr ? "29 موضوعاً" : "29 Topics";
       document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
       document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
     }
@@ -6673,5 +6684,57 @@ startxref
     }).catch(() => msg("تعذر الاتصال بخدمة الحسابات. تحقق من الإنترنت."));
   })();
   </script>
+<div id="outlineModal" hidden><div class="ol-box"><div class="ol-bar"><button type="button" class="act-btn primary" onclick="printOutline()">🖨️ PDF / طباعة</button><button type="button" class="act-btn" onclick="outlineModal.hidden=true">✕ إغلاق</button></div><div id="outlineBody"></div></div></div>
+<div id="printArea"></div>
+<style>
+#outlineModal{position:fixed;inset:0;z-index:3000;background:#000a;padding:12px;display:flex}#outlineModal[hidden],.module-actions[hidden]{display:none}
+.ol-box{margin:auto;width:min(700px,100%);max-height:92vh;overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px}
+.ol-bar{display:flex;gap:8px;position:sticky;top:-14px;background:#fff;padding:8px 0}.ol-bar .act-btn:not(.primary){color:#111}
+#outlineBody label,#printArea label{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #ddd}
+#printArea{display:none}
+@media print{body.printing>*{display:none!important}body.printing>#printArea{display:block!important;color:#000;background:#fff}body.printing{background:#fff!important}#printArea label{break-inside:avoid}}
+</style>
+<script>
+(()=>{
+ let current=null;
+ const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ const html=(id)=>MODULES.filter(m=>id===null||m.id===id).map(m=>{
+  const ar=currentLang==="ar", done=m.lessons.filter(l=>completedLessons[l.code]).length;
+  return `<div dir="${ar?"rtl":"ltr"}"><h2>${esc(ar?m.titleAr:m.titleEn)}</h2><p>${ar?"الإنجاز":"Progress"}: ${Math.round(done/m.lessons.length*100)}% (${done}/${m.lessons.length})</p><h3>${ar?"ماذا ستتعلم":"What you will learn"}</h3><ul>${(ar?m.learnAr:m.learnEn).map(t=>"<li>"+esc(t)+"</li>").join("")}</ul><h3>${ar?"نقاط الدورة":"Course points"}</h3>${m.lessons.map(l=>`<label><input type="checkbox" data-c="${l.code}" ${completedLessons[l.code]?"checked":""}><span>${l.code} — ${esc(ar?l.ar:l.en)}</span></label>`).join("")}</div>`;
+ }).join("");
+ window.openOutline=id=>{current=id;outlineBody.innerHTML=html(id);outlineModal.hidden=false};
+ outlineBody.addEventListener("change",e=>{const c=e.target.dataset.c;if(c){toggleLesson(c);outlineBody.innerHTML=html(current)}});
+ window.printOutline=(all)=>{const ar=currentLang==="ar";printArea.innerHTML=`<h1 dir="${ar?"rtl":"ltr"}">${ar?"أكاديمية سيجما لإدارة المرافق — محتوى الدورة":"Sigma FM Academy — Course Content"}</h1>`+html(all?null:current);document.body.classList.add("printing");window.print()};
+ window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+ const b=document.createElement("button");b.type="button";b.className="act-btn primary";b.style.width="100%";b.textContent="📄 تحميل محتوى الدورة كاملاً PDF";b.onclick=()=>printOutline(true);
+ document.getElementById("courseOutline").before(b);
+})();
+</script>
+<style>
+.quiz,.q-dash{margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+.q-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:8px 0}.q-stats div{border:1px solid var(--border);border-radius:10px;padding:8px}.q-stats b{display:block;font-size:1.3rem}
+.q-item{margin:12px 0}.q-item button{display:block;width:100%;margin-top:6px;padding:10px;text-align:start;border:1px solid var(--border);border-radius:10px;background:transparent;color:inherit;font:inherit}
+.q-item button.ok{border-color:#16a34a;background:#16a34a33}.q-item button.no{border-color:#dc2626;background:#dc262633}
+</style>
+<script>
+(()=>{
+ const Q={"0": [["ما العلاقة بين إدارة المرافق والخدمات الصلبة والناعمة؟", "الخدمات الصلبة والناعمة جزء منها", "هي جزء من الخدمات الصلبة", "لا توجد علاقة بينها", "إدارة المرافق هي المظلة التي تضم النوعين."], ["ما وظيفة نظام CMMS؟", "إدارة أوامر العمل وسجلات الصيانة", "تصميم الواجهات المعمارية", "صرف رواتب المقاولين", "يتابع أمر العمل من البلاغ حتى الإغلاق."], ["أي استراتيجية تعتمد على الحالة الفعلية للمعدة؟", "الصيانة المبنية على الحالة CBM", "الصيانة التصحيحية", "الصيانة حسب التقويم فقط", "تستخدم قراءات مثل الاهتزاز والحرارة لتحديد وقت التدخل."]], "1": [["ماذا يقيس مؤشر kW/RT في محطة التبريد؟", "القدرة الكهربائية لكل طن تبريد", "ضغط المياه لكل متر", "كمية الهواء لكل غرفة", "كلما انخفضت القيمة زادت الكفاءة."], ["ما وظيفة برج التبريد؟", "طرد حرارة مياه المكثف", "تسخين المياه المبردة", "ترشيح هواء الغرف", "يبرد مياه المكثف قبل عودتها للمبرد."], ["ما وظيفة وصلة REFNET في نظام VRF؟", "تفريع مواسير وسيط التبريد", "تصريف مياه التكثيف", "حماية الضاغط كهربائياً", "توزع وسيط التبريد بين الوحدات الداخلية."]], "2": [["ما معنى الحمل المتصل؟", "مجموع القدرات المقننة لكل الأحمال", "أعلى تيار قصر متوقع", "متوسط الاستهلاك الشهري", "أقصى طلب يحسب منه بتطبيق معاملات الطلب."], ["ماذا يوضح المخطط الأحادي SLD؟", "مسار توزيع القدرة وأجهزة الحماية", "مسارات مواسير الصرف", "توزيع الأثاث", "يمثل المنظومة الثلاثية بخط واحد مبسط."], ["ما المعيار المرتبط بالتمديدات الكهربائية منخفضة الجهد؟", "IEC 60364", "ISO 41001", "NFPA 13", "IEC 60364 للتمديدات، وNFPA 13 للرشاشات."]], "3": [["ما وظيفة مانع الروائح (السيفون)؟", "منع دخول غازات الصرف", "رفع ضغط التغذية", "قياس استهلاك المياه", "الحاجز المائي يمنع رجوع الغازات."], ["ما الغرض من ماسورة التهوية في الصرف؟", "موازنة الضغط وحماية الحاجز المائي", "تغذية الخزان العلوي", "تسخين المياه", "تمنع شفط مياه السيفونات."], ["ما وظيفة محبس عدم الرجوع؟", "السماح بالتدفق في اتجاه واحد", "تخفيض درجة الحرارة", "تنقية المياه من الأملاح", "يمنع ارتداد المياه نحو المضخة أو المصدر."]], "4": [["ما وظيفة مضخة الجوكي؟", "تعويض التسريب البسيط وحفظ الضغط", "إطفاء الحريق الكبير", "سحب الدخان", "تمنع تشغيل المضخة الرئيسية بلا حاجة."], ["كيف يبقى باب الحريق فعالاً؟", "يغلق ذاتياً ولا يثبت مفتوحاً يدوياً", "يبقى مفتوحاً للتهوية", "يقفل بالمفتاح من الداخل", "يحجز الدخان والنار ويحمي مسار الهروب."], ["أي طفاية تناسب حريقاً كهربائياً؟", "ثاني أكسيد الكربون CO2", "الماء", "الرغوة المائية", "لا يوصل الكهرباء."]], "5": [["ماذا تفعل عند احتجاز ركاب داخل المصعد؟", "تطمئنهم وتستدعي الفني المختص", "تفتح الباب بالقوة", "تطلب منهم القفز للخارج", "الإنقاذ يقوم به شخص مؤهل فقط."], ["ما وظيفة ثقل الموازنة؟", "تقليل الحمل على المحرك", "إيقاف المصعد عند الحريق", "فتح الأبواب", "يوازن وزن الكابينة وجزءاً من الحمولة."], ["ما الميزة الأساسية لمصعد MRL؟", "لا يحتاج غرفة ماكينات منفصلة", "لا يحتاج صيانة", "يعمل بلا كهرباء", "مكوناته داخل البئر."]], "6": [["ما أول خطوة عند ظهور تشقق في عنصر إنشائي؟", "توثيقه ومراقبته وتقييمه من مختص", "إخفاؤه بالدهان", "تجاهله حتى يتسع", "يجب معرفة السبب قبل المعالجة."], ["ما المصدر الشائع للرطوبة في الأسقف؟", "فشل العزل المائي أو انسداد التصريف", "زيادة الإضاءة", "انخفاض الجهد", "افحص العزل ومصارف السطح دورياً."], ["ما فائدة ربط المبنى بنظام BMS؟", "المراقبة والتحكم وترشيد الطاقة", "إلغاء الصيانة", "زيادة مساحة المبنى", "الأتمتة تكشف الهدر والأعطال."]], "7": [["ما وظيفة وحدة DDC؟", "التحكم الرقمي المباشر بالمعدات", "تخزين المياه", "إطفاء الحريق", "تقرأ الحساسات وتشغل المشغلات."], ["أي مما يلي بروتوكول اتصال في أنظمة BMS؟", "BACnet", "IPM", "RACI", "ويشيع معه بروتوكول Modbus."], ["ما الفرق بين الحساس والمشغل؟", "الحساس يقيس والمشغل ينفذ", "الحساس ينفذ والمشغل يقيس", "لا فرق بينهما", "مثل حساس الحرارة ومشغل المحبس."]], "8": [["ما وثيقة SDS؟", "بيانات سلامة المادة الكيميائية", "جدول حضور العمال", "عقد توريد المعدات", "توضح المخاطر والوقاية والإسعاف."], ["ما الترتيب الصحيح للتعقيم؟", "التنظيف أولاً ثم التعقيم", "التعقيم ثم التنظيف", "التعقيم يغني دائماً عن التنظيف", "الأوساخ تضعف فعالية المطهر."], ["على ماذا تعتمد حسابات عمالة النظافة؟", "المساحة ومعدل الإنتاجية وتكرار الخدمة", "عدد الأبواب فقط", "لون الأرضيات", "تحدد ساعات العمل المطلوبة."]], "9": [["ما أهم صفة لتقرير الحادثة؟", "الدقة والموضوعية وتسلسل الوقت", "إبداء الرأي الشخصي", "الاختصار دون تواريخ", "التقرير قد يستخدم دليلاً."], ["ماذا يعني التحكم بالدخول ACS؟", "السماح بالدخول حسب الصلاحية", "تشغيل الإنارة", "قياس الحرارة", "يسجل من دخل ومتى."], ["ما الأولوية عند الإخلاء؟", "سلامة الأشخاص", "إنقاذ الأثاث", "إكمال التقارير", "الأرواح أولاً ثم الممتلكات."]], "10": [["ما أفضل وقت للري لتقليل التبخر؟", "الصباح الباكر", "وقت الظهيرة", "أي وقت دون فرق", "الحرارة المنخفضة تقلل الفاقد."], ["ما ميزة الري بالتنقيط؟", "إيصال الماء للجذور بفاقد قليل", "استهلاك أعلى للماء", "لا يحتاج أي صيانة", "لكن يجب فحص النقاطات من الانسداد."], ["ما الهدف من التقليم الدوري؟", "صحة النبات وسلامة المكان", "زيادة استهلاك الماء", "إيقاف النمو نهائياً", "يزيل الأفرع التالفة والخطرة."]], "11": [["ما أساس المكافحة المتكاملة IPM؟", "الوقاية والرصد قبل المبيدات", "الرش اليومي المكثف", "انتظار الشكاوى فقط", "المبيد خيار مدروس وليس الأول."], ["ما أفضل إجراء ضد دخول القوارض؟", "سد الفتحات وإزالة مصادر الغذاء", "زيادة الإضاءة فقط", "فتح الأبواب للتهوية", "يقطع الوصول والغذاء."], ["لماذا توثق زيارات المكافحة؟", "لتتبع النشاط وإثبات الامتثال", "لزيادة استخدام المبيد", "لا حاجة للتوثيق", "السجلات تكشف البؤر المتكررة."]], "12": [["ما منطقة الخطر لحرارة الأغذية تقريباً؟", "من 5 إلى 60 درجة مئوية", "أقل من صفر", "أعلى من 90 درجة", "تتكاثر فيها البكتيريا بسرعة."], ["ماذا تعني قاعدة FIFO؟", "الوارد أولاً يصرف أولاً", "الأغلى يصرف أولاً", "الأحدث يصرف أولاً", "تقلل انتهاء الصلاحية والهدر."], ["كيف تمنع التلوث التبادلي؟", "فصل النيء عن الجاهز للأكل", "استخدام أداة واحدة للجميع", "ترك الطعام مكشوفاً", "مع غسل اليدين والأدوات."]], "13": [["ما أول خطوة عند استقبال شكوى؟", "الإنصات وتفهم المشكلة", "الدفاع عن المنشأة", "تأجيلها دون تسجيل", "ثم تسجيلها ومتابعتها حتى الإغلاق."], ["لماذا تصدر تصاريح للزوار؟", "للأمن ومعرفة الموجودين بالمبنى", "للزينة", "لتأخير الدخول", "تفيد أيضاً عند الإخلاء."], ["ماذا تفعل ببلاغ صيانة ورد للاستقبال؟", "تسجله في النظام وتحوله للمختص", "تحتفظ به شفهياً", "تصلحه بنفسك دائماً", "التسجيل يضمن المتابعة."]], "14": [["لماذا تحتاج المواقف المغلقة تهوية؟", "لطرد أول أكسيد الكربون والعوادم", "لتبريد السيارات فقط", "لزيادة الضوضاء", "الغاز سام وعديم الرائحة."], ["كيف تقلل تكدس وقت الذروة؟", "تنظيم المسارات ولوحات الإرشاد", "إغلاق المداخل", "السماح بالوقوف العشوائي", "مع أنظمة دخول سريعة."], ["ما وظيفة حساس الأمان في الحاجز؟", "منع نزول الذراع على سيارة أو شخص", "حساب الإيجار", "تشغيل التهوية", "يجب اختباره دورياً."]], "15": [["ماذا توضح مصفوفة RACI؟", "المسؤوليات والأدوار لكل نشاط", "استهلاك الطاقة", "أنواع الفلاتر", "منفذ، ومحاسب، ومستشار، ومطلع."], ["ماذا يعني RTO؟", "الزمن المستهدف لاستعادة الخدمة", "تكلفة المعدة", "عدد الموظفين", "أساس خطط الاستمرارية."], ["ما فائدة مؤشرات الأداء KPIs؟", "قياس الأداء واتخاذ القرار", "زيادة الأوراق", "إلغاء التفتيش", "ما لا يقاس يصعب تحسينه."]]}, KEY="sigma_fm_quiz_v1";
+ let A={}; try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+ const stats=ids=>{let t=0,n=0,c=0;ids.forEach(m=>Q[m].forEach((q,i)=>{t++;const a=A[m+"-"+i];if(a!==undefined){n++;if(a===0)c++}}));return{t,n,c,p:n?Math.round(c/n*100):0}};
+ const dash=(ids,title)=>{const s=stats(ids);return `<strong>${title}</strong><div class="q-stats"><div><b>${s.t}</b>إجمالي الأسئلة</div><div><b>${s.n}</b>تمت الإجابة</div><div><b>${s.p}%</b>الإجابات الصحيحة</div></div><small>النسبة محسوبة من الأسئلة المجابة (${s.c} صحيحة من ${s.n})</small>`};
+ window.quizHTML=m=>!Q[m]?"":`<div dir="rtl">${dash([m],"📝 اختبر فهمك")}${Q[m].map((q,i)=>{const a=A[m+"-"+i];return `<div class="q-item"><strong>${i+1}. ${q[0]}</strong>${[0,1,2].map(x=>(x+Number(m)+i)%3).map(o=>`<button type="button" data-q="${m}-${i}" data-o="${o}" class="${a===undefined?"":o===0?"ok":o===a?"no":""}" ${a===undefined?"":"disabled"}>${q[o+1]}</button>`).join("")}${a===undefined?"":`<p role="status">${a===0?"✅ إجابة صحيحة.":"❌ إجابة غير صحيحة."} ${q[4]}</p>`}</div>`}).join("")}<button type="button" class="act-btn" data-reset="${m}">↺ إعادة الاختبار</button></div>`;
+ const total=document.createElement("div");total.className="q-dash";total.dir="rtl";
+ document.getElementById("courseOutline").before(total);
+ const all=()=>total.innerHTML=dash(Object.keys(Q),"📊 لوحة نتائج الاختبارات");
+ document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-q],[data-reset]");if(!b)return;
+  const box=b.closest(".quiz"),m=box.dataset.m;
+  if(b.dataset.q)A[b.dataset.q]=Number(b.dataset.o);else Q[m].forEach((q,i)=>delete A[m+"-"+i]);
+  save();box.innerHTML=quizHTML(m);all();
+ });
+ all();renderCourses();
+})();
+</script>
 </body>
 </html>
