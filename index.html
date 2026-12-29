@@ -135,17 +135,11 @@
     }
 
     .brand-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--primary-grad);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1rem;
-      flex-shrink: 0;
+      width: 54px; height: 54px; flex: 0 0 54px; border-radius: 13px;
+      overflow: hidden; background: #07122f; display: grid; place-items: center;
+      border: 1px solid rgba(70,160,255,.45); box-shadow: 0 4px 14px rgba(0,0,0,.22);
     }
+    .brand-logo img { width:100%; height:100%; object-fit:contain; display:block; }
 
     .brand-title {
       font-weight: 800;
@@ -1385,7 +1379,7 @@
       position: relative; isolation: isolate; overflow: hidden;
       min-height: 330px; padding: clamp(22px,4vw,42px);
       text-align: right; border-radius: 24px;
-      background: linear-gradient(100deg, rgba(7,13,31,.96) 4%, rgba(9,22,46,.86) 54%, rgba(8,20,40,.30) 100%), url('./sigma-courses.webp') center/cover no-repeat;
+      background: linear-gradient(100deg, rgba(7,13,31,.96) 4%, rgba(9,22,46,.86) 54%, rgba(8,20,40,.30) 100%), url('./sigma-training.webp') center/cover no-repeat;
       border: 1px solid rgba(125,190,255,.25); box-shadow: 0 22px 55px rgba(0,0,0,.24);
     }
     html[dir="ltr"] .hero-card { text-align:left; }
@@ -1724,7 +1718,20 @@
     .to-top { position:fixed; inset-inline-start:14px; bottom:84px; z-index:940; width:42px; height:42px; border:1px solid var(--border); border-radius:50%; background:var(--primary-grad); color:#fff; font-size:1.2rem; font-weight:900; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.35); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease; }
     .to-top.show { opacity:1; pointer-events:auto; transform:none; }
     .section-block { scroll-margin-top: 12px; }
-  </style>
+  
+    /* Sigma FM branded photographic covers */
+    .overview-card::before, .topic-resource-card::before, .calc-detail-card::before {
+      content:""; display:block; width:100%; height:112px; border-radius:10px;
+      background-image:linear-gradient(0deg,rgba(3,12,32,.08),rgba(3,12,32,.08)),url("./sigma-smart-building.webp");
+      background-size:cover; background-position:center 45%; margin-bottom:5px;
+    }
+    .overview-card::before { background-image:url("./sigma-hard-services.webp"); }
+    .topic-resource-card::before { background-image:url("./sigma-smart-building.webp"); }
+    .calc-detail-card::before { background-image:url("./sigma-calculators.webp"); }
+    .brand-box { gap:10px; }
+    .section-banner-media img, .topics-visual img { object-fit:cover; }
+
+</style>
   </head>
 <body>
 
@@ -1733,7 +1740,7 @@
     <div class="header-inner">
       <div class="header-row-1">
         <div class="brand-box">
-          <div class="brand-logo" aria-hidden="true">Σ</div>
+          <div class="brand-logo"><img src="./sigma-main-logo.jpg" alt="شعار أكاديمية سيجما لإدارة المرافق"></div>
           <div class="brand-title" id="brandTitle">سيجما لإدارة المرافق</div>
           <a class="yt-logo-btn" id="ytSigmaBtn" href="https://youtube.com/@sigma-fm-academy?si=ZGw_5gG1c9X5QnXc" target="_blank" rel="noopener noreferrer" aria-label="قناة سيجما لإدارة المرافق على يوتيوب" title="قناة سيجما لإدارة المرافق على يوتيوب">
             <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M11.2 5.6v8.8L19 10z" fill="#ffffff"/></svg>
@@ -1790,6 +1797,10 @@
     </section>
 
     <section class="section-block" id="fm-management">
+      <div class="section-banner banner-hard">
+        <div class="section-banner-media"><img src="./sigma-fm-control-room.webp" alt="مركز تحكم وإدارة وتشغيل المرافق" loading="lazy"></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">FACILITIES MANAGEMENT • OPERATIONS</span><h2>🏛️ إدارة المرافق</h2><span class="section-banner-desc">منظومة متكاملة لإدارة الأصول والتشغيل والصيانة وجودة الخدمات.</span></div>
+      </div>
       <div class="courses-group-title" id="fmTitle">🏛️ إدارة المرافق (الأساس قبل الخدمات الصلبة والناعمة)</div>
       <div id="coursesFmContainer"></div>
     </section>
@@ -1818,7 +1829,7 @@
     <section class="section-block" id="courses-section">
 <details id="courseOutline"><summary>📋 عرض محتوى الدورة التعليمية</summary><div id="courseOutlineBody"></div></details>
       <div class="section-banner banner-hard">
-        <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مهندس يراجع المخططات الكهربائية في الموقع" loading="lazy"></div>
+        <div class="section-banner-media"><img src="./sigma-training.webp" alt="مهندس يراجع المخططات الكهربائية في الموقع" loading="lazy"></div>
         <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">15 دورة</span></div>
       </div>
 
@@ -1835,7 +1846,7 @@
     <!-- Videos Library Section (43 MP4 Videos: Video_1.mp4 - Video_43.mp4) -->
     <section class="section-block" id="videos-section">
       <div class="section-banner banner-videos">
-        <div class="section-banner-media"><img src="./sigma-courses.webp" alt="مكتبة الفيديوهات التعليمية لإدارة المرافق" loading="lazy"></div>
+        <div class="section-banner-media"><img src="./sigma-training.webp" alt="مكتبة الفيديوهات التعليمية لإدارة المرافق" loading="lazy"></div>
         <div class="section-banner-copy">
           <span class="section-banner-kicker">VIDEO LIBRARY • 43 MP4 LESSONS</span>
           <h2 id="videosSectionTitle">🎬 مكتبة الفيديوهات التعليمية</h2>
@@ -1888,7 +1899,7 @@
     <!-- Resources Section: Switcher between Engineering Workshop (1) & Important Topics (29) -->
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
-        <div class="section-banner-media"><img src="./sigma-workshop.webp" alt="مهندس يفحص منظومة طاقة شمسية" loading="lazy"></div>
+        <div class="section-banner-media"><img src="./sigma-smart-building.webp" alt="مهندس يفحص منظومة طاقة شمسية" loading="lazy"></div>
         <div class="section-banner-copy"><span class="section-banner-kicker">FIELD WORKSHOP • TECHNICAL LIBRARY</span><h2 id="workshopTitle">📚 الموارد</h2><span class="section-banner-desc" id="resourcesBannerDesc">ورش تطبيقية ومراجع هندسية تدعم التنفيذ والتشغيل.</span><span class="badge-count" id="workshopBadge">الموضوعات المهمة (29)</span></div>
       </div>
 
@@ -1899,7 +1910,7 @@
 
       <div class="res-panel active" id="resPanelTopics">
         <div class="topics-visual">
-          <img src="./sigma-topics.webp" alt="مراجع ومخططات وأدلة هندسية" loading="lazy">
+          <img src="./sigma-smart-building.webp" alt="مراجع ومخططات وأدلة هندسية" loading="lazy">
           <div class="topics-visual-copy"><strong id="topicsVisualTitle">المعرفة الفنية في متناول يدك</strong><p id="topicsVisualDesc">مراجع مختارة وملفات عملية تساعدك على مراجعة المواصفات وفهم الرسومات وتحسين جودة التنفيذ.</p></div>
         </div>
         <div class="important-topics-list" id="importantTopicsList"></div>
@@ -6269,7 +6280,10 @@ startxref
     #authForm button:disabled{opacity:.6;cursor:wait}
     #authForm [hidden]{display:none!important}
   </style>
-  <button type="button" id="loginBtn" style="position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;background:#0369a1;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">دخول / تسجيل</button>
+  <div id="guestAccessNote" dir="rtl" style="position:fixed;left:8px;bottom:calc(146px + env(safe-area-inset-bottom,0px));z-index:9998;max-width:min(310px,calc(100vw - 20px));background:rgba(20,24,48,.96);color:#fff;border:1px solid #394275;border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.65;box-shadow:0 5px 20px #0005">
+    تصفح الصفحة والعناوين متاح للجميع. لعرض كامل الدروس والفيديوهات والملفات والحاسبات، يرجى التسجيل مجاناً.
+  </div>
+  <button type="button" id="loginBtn" aria-describedby="guestAccessNote" style="position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;background:#0369a1;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">تسجيل مجاني / دخول</button>
   <div id="userBar" style="display:none;position:fixed;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:80vw;background:#141830;color:#fff;border:1px solid #394275;border-radius:12px;padding:8px;font-size:12px">
     <span id="userInfo"></span>
     <button type="button" class="lang-btn" id="dashBtn" style="display:none">📊 لوحة المتابعة</button>
@@ -6283,6 +6297,7 @@ startxref
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script>
   (() => {
     "use strict";
@@ -6616,13 +6631,19 @@ startxref
         if (mode === "login") {
           const { data, error } = await db.auth.signInWithPassword({ email, password });
           if (error) {
+            console.warn("Sigma sign-in rejected:", error);
             msg(/not confirmed/i.test(error.message)
               ? "أكّد بريدك أولاً من الرسالة المرسلة إليك."
-              : "البريد أو كلمة المرور غير صحيحة. إن سجلت سابقاً برمز البريد فاضغط «نسيت كلمة المرور».");
+              : (/invalid api key|apikey/i.test(error.message)
+                ? "مفتاح الاتصال بخدمة الحسابات غير مقبول. راجع إعدادات Supabase."
+                : "تعذر تسجيل الدخول: " + (error.message || "تحقق من البريد وكلمة المرور.") ));
           } else await enter(data.user);
         } else if (mode === "signup") {
           const { data, error } = await db.auth.signUp({ email, password, options: { data: profile, emailRedirectTo: REDIRECT } });
-          if (error) msg("تعذر إنشاء الحساب. جرّب كلمة مرور أقوى أو حاول لاحقاً.");
+          if (error) {
+            console.warn("Sigma sign-up rejected:", error);
+            msg("تعذر إنشاء الحساب: " + (error.message || "حاول مرة أخرى."));
+          }
           else if (data.session) await enter(data.user);
           else if (data.user && data.user.identities && !data.user.identities.length) {
             setMode("forgot");
@@ -6645,7 +6666,11 @@ startxref
           else { pendingUser = null; await enter(data.user); }
         }
       } catch (err) {
-        msg("تعذر إكمال العملية بسبب مشكلة اتصال. حاول مرة أخرى.");
+        console.error("Sigma auth operation failed:", err);
+        const detail = err && err.message ? String(err.message) : "";
+        msg(detail
+          ? "تعذر إكمال العملية: " + detail + " — تحقق من الاتصال وإعدادات Supabase ثم حاول مرة أخرى."
+          : "تعذر إكمال العملية بسبب مشكلة اتصال. تحقق من الإنترنت ثم حاول مرة أخرى.");
       } finally {
         busy = false;
         $("auBtn").disabled = false;
