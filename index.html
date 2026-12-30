@@ -6160,7 +6160,7 @@ startxref
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
       renderCourses();
-      if (user && window.sigmaFmElevatorUnlocked) unlockProtectedModuleImages();
+      if (window.sigmaFmElevatorUnlocked && window.unlockProtectedModuleImages) window.unlockProtectedModuleImages();
       if (window.renderVideos) window.renderVideos();
       renderCalculatorDetail();
       renderWorkshop();
@@ -6402,6 +6402,7 @@ startxref
         }
       });
     }
+    window.unlockProtectedModuleImages = unlockProtectedModuleImages;
     setMode("login");
     $("loginBtn").onclick = () => { setMode("login"); openGate(); };
     $("auClose").onclick = closeGate;
@@ -6621,6 +6622,7 @@ startxref
 
         await save();
       } catch (e) {
+        console.error("Sigma enter failed:", e);
         msg("حدث خطأ أثناء تحميل الحساب. أعد المحاولة بعد التحقق من الاتصال.");
       } finally {
         enteringUserId = null;
