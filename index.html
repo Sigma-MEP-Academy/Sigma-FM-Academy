@@ -133,21 +133,36 @@
       min-width: 0;
       flex: 1 1 auto;
     }
+    @media (max-width: 520px) {
+      .brand-box { gap: 6px; }
+      .brand-logo { width: 48px; height: 48px; flex-basis: 48px; }
+      .yt-logo-btn { flex: 0 0 auto; }
+      .brand-title { font-size: clamp(.7rem, 2.8vw, .88rem); }
+    }
 
     .brand-logo {
       width: 54px; height: 54px; flex: 0 0 54px; border-radius: 13px;
       overflow: hidden; background: #07122f; display: grid; place-items: center;
       border: 1px solid rgba(70,160,255,.45); box-shadow: 0 4px 14px rgba(0,0,0,.22);
     }
-    .brand-logo img { width:100%; height:100%; object-fit:contain; display:block; }
+    .brand-logo img { width:100%; height:100%; object-fit:cover; display:block; }
 
     .brand-title {
+      flex: 1 1 112px;
+      min-width: 0;
+      max-width: 100%;
       font-weight: 800;
-      font-size: clamp(0.78rem, 2.5vw, 1.05rem);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: clamp(0.72rem, 2.65vw, 1.05rem);
+      line-height: 1.35;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
       letter-spacing: -0.2px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     .header-controls {
@@ -5069,11 +5084,26 @@
           `;
         }).join("");
 
-        const firstImage = m.lessons.find(l => l.imgFile);
-        // FM fundamentals and elevators: keep the public module card visible, but do not expose lesson plates before login.
-        const moduleCover = ([0, 5].includes(Number(m.id)))
-          ? "./sigma-hard-services.webp"
-          : m.coverImg ? `./${m.coverImg}` : firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
+        // Dedicated public cover per learning module; never derive a module cover
+        // from the first lesson plate (several modules share/reuse lesson artwork).
+        const MODULE_COVERS = {
+          1: "./sigma-hard-services.webp",
+          2: "./sigma-electrical.webp",
+          3: "./sigma-smart-building.webp",
+          4: "./sigma-fire-pumps.webp",
+          5: "./sigma-elevators.webp",
+          6: "./sigma-workshop.webp",
+          7: "./sigma-fm-control-room.webp",
+          8: "./sigma-soft-services.webp",
+          9: "./sigma-training.webp",
+          10: "./sigma-topics.webp",
+          11: "./sigma-calculators.webp",
+          12: "./sigma-courses.webp",
+          13: "./sigma-workshop.webp",
+          14: "./sigma-smart-building.webp",
+          15: "./sigma-fm-control-room.webp"
+        };
+        const moduleCover = m.coverImg ? `./${m.coverImg}` : (MODULE_COVERS[Number(m.id)] || (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp"));
         const fallbackCover = m.group !== "hard" ? "./sigma-soft-services.webp" : "./sigma-hard-services.webp";
         return `
           <article class="module-card" id="module-${m.id}">
