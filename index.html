@@ -1447,7 +1447,6 @@
     .card-media { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:16/9; overflow:hidden; background:linear-gradient(135deg,hsl(var(--hue) 55% 22%),hsl(calc(var(--hue) + 25) 50% 12%)); }
     .card-symbol { font-size:3.2rem; font-weight:900; line-height:1; color:#fff; text-shadow:0 4px 18px rgba(0,0,0,.45); }
     .card-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .card-media:has(img) .card-symbol { display:none; }
     .card-body { display:flex; flex-direction:column; gap:6px; padding:14px 16px 16px; }
     .card-title { font-size:1rem; font-weight:900; line-height:1.5; }
     .card-desc { font-size:.84rem; color:var(--muted); line-height:1.7; }
@@ -1990,7 +1989,7 @@
 
   <button type="button" class="to-top" id="toTopBtn" aria-label="العودة للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-  <script src="./sigma_videos_Video_1_to_43.js"></script>
+  <script src="./sigma_videos_Video_1_to_43.js?v=20261231covers"></script>
   <script>
     const STORAGE_KEY = "sigma_fm_v5_progress";
     let completedLessons = {};
@@ -5274,9 +5273,11 @@
       const isAr = currentLang === "ar", m = CALC_META[c.id] || ["🧮", "fm", "", ""];
       const cat = CALC_CATS.find(x => x.k === m[1]) || CALC_CATS[0];
       const name = (isAr ? c.nameAr : c.nameEn).replace(/^\d+\.\s*/, "");
+      const calcCoverIndex = CALCULATORS.indexOf(c) + 1;
+      const calcCover = `./calc-${String(calcCoverIndex).padStart(2, "0")}.webp`;
       return `
         <button type="button" class="pro-card" onclick="selectCalc('${c.id}')" style="--hue:${cat.hue}">
-          <span class="card-media"><img src="./covers/calculators/calc-${String(CALCULATORS.indexOf(c) + 1).padStart(2, "0")}.webp" alt="${name}" loading="lazy" onerror="this.remove()" /><span class="card-symbol">${m[0]}</span></span>
+          <span class="card-media"><span class="card-symbol">${m[0]}</span><img src="${calcCover}" alt="" loading="lazy" onerror="this.remove()" /></span>
           <span class="card-body">
             <span class="card-title">${name}</span>
             <span class="card-desc">${isAr ? m[2] : m[3]}</span>
@@ -5411,123 +5412,123 @@ if (tabName === "workshop" && typeof window.openTopic === "function") window.ope
     let topicOrder = [];
 function topicsGridHtml(isAr) {
       const cards = [
-        { n: 1, img: "./covers/topics/topic-01.webp", sym: "🔌", hue: 45,
+        { n: 1, img: "./topic-cover-cables.jpg", sym: "🔌", hue: 45,
           ta: "1. كابلات الكهرباء", te: "1. Electrical Cables",
           da: "اختيار الكابل بالمقطع لا بالأمبير: القراءة والعزل والحساب والتركيب والاختبار.",
           de: "Sizing cables by cross-section: reading, insulation, calculation, installation and testing.",
           ma: "📄 دليل PDF • 20 صفحة", me: "📄 PDF guide • 20 pages" },
-        { n: 2, img: "./covers/topics/topic-02.webp", sym: "⚡", hue: 210,
+        { n: 2, img: "./topic-cover-journey.jpg", sym: "⚡", hue: 210,
           ta: "2. رحلة الكهرباء من المحطة للمستهلك", te: "2. Electricity Journey: Plant to Consumer",
           da: "سبع مراحل: التوليد، الرفع، النقل، المحطات الفرعية، التوزيع، المستهلك، الحماية.",
           de: "Seven stages: generation, step-up, transmission, substations, distribution, consumer, protection.",
           ma: "📄 دليل PDF • 9 صفحات", me: "📄 PDF guide • 9 pages" },
-        { n: 3, img: "./covers/topics/topic-03.webp", sym: "🛠️", hue: 160,
+        { n: 3, img: "", sym: "🛠️", hue: 160,
           ta: "3. نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية", te: "3. MEP Preventive Maintenance Checklists",
           da: "16 نظاماً و61 نموذج فحص (شهري، ربع سنوي، نصف سنوي، سنوي، مع نموذج طفايات الحريق) قابلة للطباعة.",
           de: "16 systems and 61 checklists (monthly to annual, plus the fire extinguisher form), printable.",
           ma: "🖨️ نماذج تفاعلية • 61 صفحة PDF", me: "🖨️ Interactive forms • 61-page PDF" },
-        { n: 5, img: "./covers/topics/topic-04.webp", sym: "🧯", hue: 8,
+        { n: 5, img: "./topic-cover-fire-extinguisher.jpg", sym: "🧯", hue: 8,
           ta: "4. قائمة فحص طفايات الحريق", te: "4. Fire Extinguisher Checklist",
           da: "نموذج فحص ميداني ثنائي اللغة من 11 بنداً مع جدول جرد حسب الطابق لطفايات CO2 وDCP.",
           de: "Bilingual 11-item site inspection form with an inventory-by-level table for CO2 and DCP extinguishers.",
           ma: "📄 نموذج PDF • 3 صفحات (AR/EN)", me: "📄 PDF form • 3 pages (AR/EN)" },
-        { n: 6, img: "./covers/topics/topic-05.webp", sym: "🔔", hue: 215,
+        { n: 6, img: "./topic-cover-nfpa72.jpg", sym: "🔔", hue: 215,
           ta: "5. كود NFPA 72: الإنذار والإشارة (إصدار 2022)", te: "5. NFPA 72 Fire Alarm & Signaling Code (2022)",
           da: "عرض توعوي مهني: بنية الكود والإشارات وأجهزة البدء والإشعار والفحص والاختبار والصيانة والأمن السيبراني.",
           de: "Professional awareness deck: code structure, signals, initiating and notification devices, ITM and cybersecurity.",
           ma: "📄 عرض PDF • 34 شريحة", me: "📄 PDF deck • 34 slides" },
-        { n: 7, img: "./covers/topics/topic-06.webp", sym: "🧠", hue: 262,
+        { n: 7, img: "./topic-cover-q100.jpg", sym: "🧠", hue: 262,
           ta: "6. 100 Q For Electrical interview", te: "6. 100 Q For Electrical interview",
           da: "100 سؤال مقابلة للمهندس الكهربائي في 12 صفحة، مقسمة إلى 10 محاور: أساسيات الكهرباء، المحركات، القواطع والحماية…",
           de: "A 12-page set of 100 electrical interview questions across 10 topics: basics, motors, breakers and protection,…",
           ma: "📄 PDF • 12 صفحة", me: "📄 PDF • 12 pages" },
-        { n: 9, img: "./covers/topics/topic-07.webp", sym: "🧵", hue: 200,
+        { n: 9, img: "./topic-cover-hose.jpg", sym: "🧵", hue: 200,
           ta: "8. خراطيم وصناديق الحريق", te: "8. Fire Hoses & Hose Cabinets",
           da: "نظام الخراطيم Standpipe: أنواع المواسير الرأسية، وصندوق الحريق ومكوناته وأبعاده وتركيبه، والخرطوم ونهايته، وتص…",
           de: "The standpipe and hose system: riser types, hose cabinet components, sizes and mounting, hose and nozzle, Clas…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
-        { n: 10, img: "./covers/topics/topic-08.webp", sym: "🌬️", hue: 190,
+        { n: 10, img: "./topic-cover-air.jpg", sym: "🌬️", hue: 190,
           ta: "9. مخارج الهواء", te: "9. Air Terminal Outlets",
           da: "مخارج الهواء في التكييف: الناشر المربع والدائري والجريلات، وأشهر الشركات، وعوامل اختيار المخرج، وتحديد المقاس …",
           de: "HVAC air terminal outlets: square and round diffusers and grilles, manufacturers, selection factors, sizing by…",
           ma: "📄 PDF • 10 صفحات", me: "📄 PDF • 10 pages" },
-        { n: 11, img: "./covers/topics/topic-09.webp", sym: "💦", hue: 20,
+        { n: 11, img: "./topic-cover-spr.jpg", sym: "💦", hue: 20,
           ta: "10. رشاشات الحريق", te: "10. Fire Sprinklers",
           da: "رشاشات الحريق: الوظيفة والمكونات ونظرية العمل، والحساسية الحرارية ودرجة الحرارة ومعامل K، واتجاه التركيب والحا…",
           de: "Fire sprinklers: function, components, theory of operation, thermal sensitivity, temperature rating, K-factor,…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
-        { n: 12, img: "./covers/topics/topic-10.webp", sym: "🔧", hue: 0,
+        { n: 12, img: "./topic-cover-zone.jpg", sym: "🔧", hue: 0,
           ta: "11. محابس الزونة", te: "11. Zone Control Valves (ZCV)",
           da: "مجموعة محابس الزونة ZCV: المكونات ومكان التركيب، ومحبس البوابة OS&Y والفراشة، وجهاز الإشراف Tamper Switch، وصم…",
           de: "Zone control valve assembly: components and location, OS&Y gate and butterfly valves, tamper switch, check val…",
           ma: "📄 PDF • 8 صفحات", me: "📄 PDF • 8 pages" },
-        { n: 13, img: "./covers/topics/topic-11.webp", sym: "🧯", hue: 5,
+        { n: 13, img: "./topic-cover-ext.jpg", sym: "🧯", hue: 5,
           ta: "12. طفايات الحريق", te: "12. Fire Extinguishers",
           da: "دليل طفايات الحريق: تصنيف الحرائق وأنواع الطفايات ومكوناتها وفكرة عملها، والتوزيع والتعليق وفق NFPA 10، والفحص…",
           de: "Fire extinguisher guide: fire classification, extinguisher types, components and operation, placement and moun…",
           ma: "📄 PDF • 11 صفحة", me: "📄 PDF • 11 pages" },
-        { n: 14, img: "./covers/topics/topic-12.webp", sym: "🧪", hue: 12,
+        { n: 14, img: "./topic-cover-fm200.jpg", sym: "🧪", hue: 12,
           ta: "13. إطفاء ب اف ام ٢٠٠", te: "13. FM200 Fire Suppression",
           da: "نظام الإطفاء بغاز FM200: خواص الغاز، والمكونات، والأسطوانة، وطريقة العمل، وتصميم النظام وحساب الكمية بمعامل ال…",
           de: "FM200 clean agent system: agent properties, components, cylinder, operation, design and quantity calculation b…",
           ma: "📄 PDF • 10 صفحات", me: "📄 PDF • 10 pages" },
-        { n: 15, img: "./covers/topics/topic-13.webp", sym: "💨", hue: 8,
+        { n: 15, img: "./topic-cover-co2.jpg", sym: "💨", hue: 8,
           ta: "14. إطفاء بالغاز", te: "14. Gas Fire Suppression (CO2)",
           da: "أنظمة الإطفاء التلقائي بالغازات وبخاصة CO2: المقدمة والخواص، والضغط المنخفض والعالي، والمكونات والأسطوانات وال…",
           de: "Automatic gas suppression with a focus on CO2: introduction and properties, low and high pressure, components,…",
           ma: "📄 PDF • 15 صفحة", me: "📄 PDF • 15 pages" },
-        { n: 16, img: "./covers/topics/topic-14.webp", sym: "❄️", hue: 205,
+        { n: 16, img: "./topic-cover-chw.jpg", sym: "❄️", hue: 205,
           ta: "15. المياة المثلجة", te: "15. Chilled Water Systems",
           da: "نظام المياه المثلجة للتكييف المركزي: المقارنة مع DX، والمكونات والشيلر، وتصميم شبكة المواسير وتحديد الأقطار، و…",
           de: "Central chilled water system: comparison with DX, components and chillers, piping design and sizing, pressure …",
           ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" },
-        { n: 17, img: "./covers/topics/topic-15.webp", sym: "👷", hue: 215,
+        { n: 17, img: "", sym: "👷", hue: 215,
           ta: "16. مهام مهندس التشغيل والصيانة", te: "16. O&M Engineer Duties",
           da: "مهام مهندس التوزيع: مكونات الشبكة، استلام المشاريع، اختبارات FAT/SAT، التشغيل الآمن LOTO، والصيانة الوقائية والتصحيحية…",
           de: "Distribution engineer duties: network components, handover, FAT/SAT tests, safe operation LOTO, and preventive/corrective…",
           ma: "📄 PDF • 53 صفحة", me: "📄 PDF • 53 pages" },
-        { n: 18, img: "./covers/topics/topic-16.webp", sym: "🔌", hue: 195,
+        { n: 18, img: "", sym: "🔌", hue: 195,
           ta: "17. شبكة الجهد المتوسط", te: "17. Medium Voltage Network",
           da: "دليل شبكة الجهد المتوسط: خلايا MV Switchgear، وحدات RMU، الكابلات، أنظمة SCADA والحماية، وطرق التغذية والتصميم…",
           de: "Medium voltage network guide: MV switchgear, RMUs, cables, SCADA, protection systems, feeding schemes and design…",
           ma: "📄 PDF • 35 صفحة", me: "📄 PDF • 35 pages" },
-        { n: 19, img: "./covers/topics/topic-17.webp", sym: "📘", hue: 145,
+        { n: 19, img: "", sym: "📘", hue: 145,
           ta: "18. دليل مهندس التوزيع المتدرب (PDP)", te: "18. PDP Distribution Engineer's Reference",
           da: "مرجع الشركة السعودية للكهرباء (أكثر من 100 سؤال وجواب): العمليات والصيانة، الحماية، التخطيط والإنشاءات، والسلامة…",
           de: "SEC reference (100+ Q&A): operations & maintenance, protection, planning & construction, customer service and safety…",
           ma: "📄 PDF • 201 صفحة", me: "📄 PDF • 201 pages" },
-        { n: 20, img: "./covers/topics/topic-18.webp", sym: "🗺️", hue: 175,
+        { n: 20, img: "", sym: "🗺️", hue: 175,
           ta: "19. دليل مبسط لشبكات التوزيع الكهربائية", te: "19. Simplified Electrical Distribution Guide",
           da: "دليل مبسط من الشركة السعودية للكهرباء مع ملحق إجراءات الكشفية على جاهزية موقع عداد المشترك ومعايير السلامة…",
           de: "Simplified SEC distribution networks guide with the meter site readiness inspection annex and safety requirements…",
           ma: "📄 PDF • 41 صفحة", me: "📄 PDF • 41 pages" },
-        { n: 21, img: "./covers/topics/topic-19.webp", sym: "🚰", hue: 205,
+        { n: 21, img: "", sym: "🚰", hue: 205,
           ta: "20. المضخات الطاردة المركزية", te: "20. Centrifugal Pumps",
           da: "مرجع عملي (28 موضوعاً): منحنيات الأداء، BEP، NPSH والتكهف، قوانين التشابه، المطرقة المائية، والميكانيكال سيل…",
           de: "Practical guide (28 topics): performance curves, BEP, NPSH & cavitation, affinity laws, water hammer, and mechanical seals…",
           ma: "📄 PDF • 55 صفحة", me: "📄 PDF • 55 pages" },
-        { n: 22, img: "./covers/topics/topic-20.webp", sym: "🧪", hue: 345,
+        { n: 22, img: "", sym: "🧪", hue: 345,
           ta: "21. أعمال قسم اختبارات التشغيل والصيانة", te: "21. O&M Testing Department Works",
           da: "إجراءات الاختبار وفحص الأعطال: كابلات القدرة و33kV، المفاتيح، المحولات الكهربائية، وملحق سيارة الاختبارات (TDR/ARM/SURGE)…",
           de: "Testing & fault-finding procedures: power & 33kV cables, switchgear, transformers, and test van annex (TDR/ARM/SURGE)…",
           ma: "📄 PDF • 44 صفحة", me: "📄 PDF • 44 pages" },
-{ n: 23, img: "./covers/topics/topic-21.webp", sym: "🔁", hue: 30, ta: "0. مفاتيح التحويل الأوتوماتيكي ATS", te: "0. Automatic Transfer Switches", da: "الأنواع والاختيار والتحجيم وتسلسل العمل والاختبار.", de: "Automatic Transfer Switches (Arabic PDF).", ma: "📄 PDF • 9 صفحة", me: "📄 PDF • 9 pages" },
-{ n: 24, img: "./covers/topics/topic-22.webp", sym: "📏", hue: 45, ta: "0. اختيار مقطع الكابل", te: "0. Cable Sizing", da: "التيار وهبوط الجهد وتيار القصر ومعاملات التصحيح.", de: "Cable Sizing (Arabic PDF).", ma: "📄 PDF • 8 صفحة", me: "📄 PDF • 8 pages" },
-{ n: 25, img: "./covers/topics/topic-23.webp", sym: "⏚", hue: 120, ta: "0. أنظمة التأريض الكهربائي", te: "0. Electrical Earthing Systems", da: "الأنواع والحساب والقياس في الموقع.", de: "Electrical Earthing Systems (Arabic PDF).", ma: "📄 PDF • 9 صفحة", me: "📄 PDF • 9 pages" },
-{ n: 26, img: "./covers/topics/topic-24.webp", sym: "⚡", hue: 210, ta: "0. الموزع الرئيسي للجهد المتوسط RMU", te: "0. MV Ring Main Unit", da: "المكونات وقراءة الدوائر ومبادئ التشغيل الآمن.", de: "MV Ring Main Unit (Arabic PDF).", ma: "📄 PDF • 6 صفحة", me: "📄 PDF • 6 pages" },
-{ n: 27, img: "./covers/topics/topic-25.webp", sym: "🚒", hue: 8, ta: "0. طلمبات الحريق", te: "0. Fire Pumps", da: "المكونات والاختبار والتشغيل وفق NFPA 20 و25.", de: "Fire Pumps (Arabic PDF).", ma: "📄 PDF • 6 صفحة", me: "📄 PDF • 6 pages" },
-{ n: 28, img: "./covers/topics/topic-26.webp", sym: "🔋", hue: 190, ta: "0. حساب بطاريات أنظمة إنذار الحريق", te: "0. Fire Alarm Battery Calculation", da: "حساب السعة خطوة بخطوة وفق NFPA 72.", de: "Fire Alarm Battery Calculation (Arabic PDF).", ma: "📄 PDF • 7 صفحة", me: "📄 PDF • 7 pages" },
-{ n: 29, img: "./covers/topics/topic-27.webp", sym: "🔌", hue: 262, ta: "0. أنظمة UPS: الأنواع والتصميم والبطاريات", te: "0. UPS Systems: Types, Design & Batteries", da: "ملفان: الأنواع والحساب، وتصميم UPS بمثال محلول.", de: "UPS Systems: Types, Design & Batteries (Arabic PDF).", ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" },
-{ n: 30, img: "./covers/topics/topic-28.webp", sym: "🧮", hue: 45, ta: "0. حساب القاطع والكابل وهبوط الجهد وتيار القصر", te: "0. Breaker, Cable, Voltage Drop & Short-Circuit", da: "مثال تصميمي محلول لشبكة جهد منخفض.", de: "Breaker, Cable, Voltage Drop & Short-Circuit (Arabic PDF).", ma: "📄 PDF • 7 صفحة", me: "📄 PDF • 7 pages" },
-{ n: 31, img: "./covers/topics/topic-29.webp", sym: "☀️", hue: 40, ta: "0. منظومات الطاقة الشمسية (الورشة الهندسية)", te: "0. Solar PV Systems (Engineering Workshop)", da: "تحليل الأحمال وحساب الألواح والإنفرترات والحماية والصيانة.", de: "Load profiling, PV sizing, protection and maintenance.", ma: "📄 ورشة + PDF", me: "📄 Workshop + PDF" }
+{ n: 23, img: "", sym: "🔁", hue: 30, ta: "0. مفاتيح التحويل الأوتوماتيكي ATS", te: "0. Automatic Transfer Switches", da: "الأنواع والاختيار والتحجيم وتسلسل العمل والاختبار.", de: "Automatic Transfer Switches (Arabic PDF).", ma: "📄 PDF • 9 صفحة", me: "📄 PDF • 9 pages" },
+{ n: 24, img: "", sym: "📏", hue: 45, ta: "0. اختيار مقطع الكابل", te: "0. Cable Sizing", da: "التيار وهبوط الجهد وتيار القصر ومعاملات التصحيح.", de: "Cable Sizing (Arabic PDF).", ma: "📄 PDF • 8 صفحة", me: "📄 PDF • 8 pages" },
+{ n: 25, img: "", sym: "⏚", hue: 120, ta: "0. أنظمة التأريض الكهربائي", te: "0. Electrical Earthing Systems", da: "الأنواع والحساب والقياس في الموقع.", de: "Electrical Earthing Systems (Arabic PDF).", ma: "📄 PDF • 9 صفحة", me: "📄 PDF • 9 pages" },
+{ n: 26, img: "", sym: "⚡", hue: 210, ta: "0. الموزع الرئيسي للجهد المتوسط RMU", te: "0. MV Ring Main Unit", da: "المكونات وقراءة الدوائر ومبادئ التشغيل الآمن.", de: "MV Ring Main Unit (Arabic PDF).", ma: "📄 PDF • 6 صفحة", me: "📄 PDF • 6 pages" },
+{ n: 27, img: "", sym: "🚒", hue: 8, ta: "0. طلمبات الحريق", te: "0. Fire Pumps", da: "المكونات والاختبار والتشغيل وفق NFPA 20 و25.", de: "Fire Pumps (Arabic PDF).", ma: "📄 PDF • 6 صفحة", me: "📄 PDF • 6 pages" },
+{ n: 28, img: "", sym: "🔋", hue: 190, ta: "0. حساب بطاريات أنظمة إنذار الحريق", te: "0. Fire Alarm Battery Calculation", da: "حساب السعة خطوة بخطوة وفق NFPA 72.", de: "Fire Alarm Battery Calculation (Arabic PDF).", ma: "📄 PDF • 7 صفحة", me: "📄 PDF • 7 pages" },
+{ n: 29, img: "", sym: "🔌", hue: 262, ta: "0. أنظمة UPS: الأنواع والتصميم والبطاريات", te: "0. UPS Systems: Types, Design & Batteries", da: "ملفان: الأنواع والحساب، وتصميم UPS بمثال محلول.", de: "UPS Systems: Types, Design & Batteries (Arabic PDF).", ma: "📄 PDF • 19 صفحة", me: "📄 PDF • 19 pages" },
+{ n: 30, img: "", sym: "🧮", hue: 45, ta: "0. حساب القاطع والكابل وهبوط الجهد وتيار القصر", te: "0. Breaker, Cable, Voltage Drop & Short-Circuit", da: "مثال تصميمي محلول لشبكة جهد منخفض.", de: "Breaker, Cable, Voltage Drop & Short-Circuit (Arabic PDF).", ma: "📄 PDF • 7 صفحة", me: "📄 PDF • 7 pages" },
+{ n: 31, img: "", sym: "☀️", hue: 40, ta: "0. منظومات الطاقة الشمسية (الورشة الهندسية)", te: "0. Solar PV Systems (Engineering Workshop)", da: "تحليل الأحمال وحساب الألواح والإنفرترات والحماية والصيانة.", de: "Load profiling, PV sizing, protection and maintenance.", ma: "📄 ورشة + PDF", me: "📄 Workshop + PDF" }
 ];
       topicOrder = cards.map(c => c.n);
 cards.forEach((c, i) => { c.ta = c.ta.replace(/^\d+\./, (i + 1) + "."); c.te = c.te.replace(/^\d+\./, (i + 1) + "."); });
-return `<div class="cards-grid">` + cards.map(c => `
+return `<div class="cards-grid">` + cards.map((c, i) => `
         <button type="button" class="pro-card" onclick="openTopic(${c.n})" style="--hue:${c.hue}">
           <span class="card-media">
             <span class="card-symbol">${c.sym}</span>
-            ${c.img ? `<img src="${c.img}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
+            <img src="./topic-${String(i + 1).padStart(2, "0")}.webp" alt="" loading="lazy" onerror="this.remove()" />
           </span>
           <span class="card-body">
             <span class="card-title">${isAr ? c.ta : c.te}</span>
