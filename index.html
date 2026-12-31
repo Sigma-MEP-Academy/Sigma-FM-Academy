@@ -133,36 +133,21 @@
       min-width: 0;
       flex: 1 1 auto;
     }
-    @media (max-width: 520px) {
-      .brand-box { gap: 6px; }
-      .brand-logo { width: 48px; height: 48px; flex-basis: 48px; }
-      .yt-logo-btn { flex: 0 0 auto; }
-      .brand-title { font-size: clamp(.7rem, 2.8vw, .88rem); }
-    }
 
     .brand-logo {
       width: 54px; height: 54px; flex: 0 0 54px; border-radius: 13px;
       overflow: hidden; background: #07122f; display: grid; place-items: center;
       border: 1px solid rgba(70,160,255,.45); box-shadow: 0 4px 14px rgba(0,0,0,.22);
     }
-    .brand-logo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .brand-logo img { width:100%; height:100%; object-fit:contain; display:block; }
 
     .brand-title {
-      flex: 1 1 112px;
-      min-width: 0;
-      max-width: 100%;
       font-weight: 800;
-      font-size: clamp(0.72rem, 2.65vw, 1.05rem);
-      line-height: 1.35;
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: anywhere;
+      font-size: clamp(0.78rem, 2.5vw, 1.05rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       letter-spacing: -0.2px;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
     }
 
     .header-controls {
@@ -1740,7 +1725,7 @@
       background-image:linear-gradient(0deg,rgba(3,12,32,.08),rgba(3,12,32,.08)),url("./sigma-smart-building.webp");
       background-size:cover; background-position:center 45%; margin-bottom:5px;
     }
-    .overview-card::before { background-image:var(--cover, url("./sigma-hard-services.webp")); }
+    .overview-card::before { background-image:url("./sigma-hard-services.webp"); }
     .topic-resource-card::before { background-image:url("./sigma-smart-building.webp"); }
     .calc-detail-card::before { background-image:url("./sigma-calculators.webp"); }
     .brand-box { gap:10px; }
@@ -2608,7 +2593,7 @@
           "FAS & PA systems: devices, FACP, Class A/B loops and voltage drop",
           "PA speaker, amplifier & battery calculations, cause & effect integration, testing and handover"
         ],
-        coverImg: "sigma-fire-pumps.webp",
+        coverImg: "sigma-hard-services.webp",
         lessons: [
           { code: "4.1", secAr: "1) نظام إنذار الحريق والنداء العام", secEn: "1) Fire Alarm & Public Address Systems", ar: "لوحات إنذار الحريق والكواشف ونقاط النداء", en: "Fire Alarm Panels, Detectors & MCPs", imgFile: "fire-16-fas-system-overview.jpg", noteAr: "نقاط نداء يدوية (كسر الزجاج) وكواشف دخان وحرارة تتصل بلوحة الإنذار FACP بسلكين لكل دائرة، وتتصل اللوحة بشاشة LCD بعيدة وبوحدة مرحل ذكية، وبخطي هاتف ومودم إلى محطة الاستقبال أو حاسب محلي. في الصيانة: فحص الدوائر وتنظيف الكواشف ومعالجة الإنذارات الكاذبة من جذرها.", noteEn: "Manual call points (break glass), smoke and heat detectors connect to the FACP on two wires per circuit; the panel feeds a remote LCD annunciator and a smart relay module and reaches a receiving station or local PC through telephone lines and a modem. In maintenance: test circuits, clean detectors and root-cause false alarms." },
           { code: "4.4", secAr: "1) نظام إنذار الحريق والنداء العام", secEn: "1) Fire Alarm & Public Address Systems", ar: "مدخل إلى نظامي إنذار الحريق FAS والنداء العام PA (ملخص حسابي)", en: "FAS & PA Basics & Quick Design Summary", imgFile: "fire-01-fas-pa-basics.jpg", noteAr: "نظام الإنذار FAS (كواشف + نقاط نداء MCP + لوحة FACP + صفارات وفلاشات) ونظام النداء PA (ميكروفون + مضخم + سماعات) من أنظمة التيار المنخفض ELV. مثال اللوحة: مبنى تجاري 10,000 م² بتغطية 100 م² لكل سماعة = 100 سماعة، وهبوط الجهد في حلقة 500 م بكابل 1.5 مم² ≈ 1.2 فولت وهو ضمن الحد المقبول (≤ 10% من الجهد المقنن). المراجع: NFPA 72 وBS 5839 وكود البناء السعودي SBC 801 ومتطلبات الدفاع المدني.", noteEn: "FAS (detectors, MCPs, FACP, sounders and strobes) and PA (microphone, amplifier, speakers) are low-current ELV systems. Worked example: a 10,000 m2 commercial building at 100 m2 per speaker needs 100 speakers; a 500 m loop in 1.5 mm2 cable drops about 1.2 V, within the 10% limit. References: NFPA 72, BS 5839, Saudi Building Code SBC 801 and Civil Defense requirements." },
@@ -5001,24 +4986,6 @@
       }
     ];
 
-    const MODULE_COVERS = {
-      1: "./sigma-hard-services.webp",
-      2: "./sigma-electrical.webp",
-      3: "./sigma-smart-building.webp",
-      4: "./sigma-fire-pumps.webp",
-      5: "./sigma-elevators.webp",
-      6: "./sigma-workshop.webp",
-      7: "./sigma-fm-control-room.webp",
-      8: "./sigma-soft-services.webp",
-      9: "./sigma-training.webp",
-      10: "./sigma-topics.webp",
-      11: "./sigma-calculators.webp",
-      12: "./sigma-courses.webp",
-      13: "./sigma-workshop.webp",
-      14: "./sigma-smart-building.webp",
-      15: "./sigma-fm-control-room.webp"
-    };
-
     function renderOverviewCards(groupName, containerId) {
       const container = document.getElementById(containerId);
       const isAr = currentLang === "ar";
@@ -5026,7 +4993,7 @@
       container.innerHTML = items.map(m => {
         const doneCount = m.lessons.filter(l => completedLessons[l.code]).length;
         return `
-          <div class="overview-card" style="--cover:url('${m.coverImg ? "./" + m.coverImg : MODULE_COVERS[m.id]}')" role="button" tabindex="0" onclick="jumpToModule(${m.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToModule(${m.id})}">
+          <div class="overview-card" role="button" tabindex="0" onclick="jumpToModule(${m.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToModule(${m.id})}">
             <div class="overview-card-top">
               <span>${isAr ? m.titleAr : m.titleEn}</span>
             </div>
@@ -5102,10 +5069,11 @@
           `;
         }).join("");
 
-        // Dedicated public cover per learning module; never derive a module cover
-        // from the first lesson plate (several modules share/reuse lesson artwork).
-
-        const moduleCover = m.coverImg ? `./${m.coverImg}` : (MODULE_COVERS[Number(m.id)] || (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp"));
+        const firstImage = m.lessons.find(l => l.imgFile);
+        // FM fundamentals and elevators: keep the public module card visible, but do not expose lesson plates before login.
+        const moduleCover = ([0, 5].includes(Number(m.id)))
+          ? "./sigma-hard-services.webp"
+          : m.coverImg ? `./${m.coverImg}` : firstImage ? `./${firstImage.imgFile}` : (m.group === "hard" ? "./sigma-hard-services.webp" : "./sigma-soft-services.webp");
         const fallbackCover = m.group !== "hard" ? "./sigma-soft-services.webp" : "./sigma-hard-services.webp";
         return `
           <article class="module-card" id="module-${m.id}">
@@ -6162,7 +6130,7 @@ startxref
       renderOverviewCards("hard", "hardOverviewGrid");
       renderOverviewCards("soft", "softOverviewGrid");
       renderCourses();
-      if (window.sigmaFmElevatorUnlocked && window.unlockProtectedModuleImages) window.unlockProtectedModuleImages();
+      if (user && window.sigmaFmElevatorUnlocked) unlockProtectedModuleImages();
       if (window.renderVideos) window.renderVideos();
       renderCalculatorDetail();
       renderWorkshop();
@@ -6404,7 +6372,6 @@ startxref
         }
       });
     }
-    window.unlockProtectedModuleImages = unlockProtectedModuleImages;
     setMode("login");
     $("loginBtn").onclick = () => { setMode("login"); openGate(); };
     $("auClose").onclick = closeGate;
@@ -6624,7 +6591,6 @@ startxref
 
         await save();
       } catch (e) {
-        console.error("Sigma enter failed:", e);
         msg("حدث خطأ أثناء تحميل الحساب. أعد المحاولة بعد التحقق من الاتصال.");
       } finally {
         enteringUserId = null;
