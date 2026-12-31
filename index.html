@@ -1313,7 +1313,7 @@
     }
 
     @media print {
-      body * {
+      body:not(.printing) * {
         visibility: hidden !important;
       }
       #mepChecklistPrintable, #mepChecklistPrintable * {
@@ -6788,7 +6788,7 @@ startxref
 <style>
 #outlineModal{position:fixed;inset:0;z-index:3000;background:#000a;padding:12px;display:flex}#outlineModal[hidden],.module-actions[hidden]{display:none}
 .ol-box{margin:auto;width:min(700px,100%);max-height:92vh;overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px}
-.ol-bar{display:flex;gap:8px;position:sticky;top:-14px;background:#fff;padding:8px 0}.ol-bar .act-btn:not(.primary){color:#111}
+.ol-bar{display:flex;gap:8px;position:sticky;top:-14px;background:#fff;padding:8px 0}.ol-bar .act-btn:not(.primary){background:#e2e8f0;color:#111;border:1px solid #64748b}
 #outlineBody label,#printArea label{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #ddd}
 #printArea{display:none}
 @media print{body.printing>*{display:none!important}body.printing>#printArea{display:block!important;color:#000;background:#fff}body.printing{background:#fff!important}#printArea label{break-inside:avoid}}
@@ -6804,7 +6804,7 @@ startxref
  window.openOutline=id=>{current=id;outlineBody.innerHTML=html(id);outlineModal.hidden=false};
  outlineBody.addEventListener("change",e=>{const c=e.target.dataset.c;if(c){toggleLesson(c);outlineBody.innerHTML=html(current)}});
  window.printOutline=(all)=>{const ar=currentLang==="ar";printArea.innerHTML=`<h1 dir="${ar?"rtl":"ltr"}">${ar?"أكاديمية سيجما لإدارة المرافق — محتوى الدورة":"Sigma FM Academy — Course Content"}</h1>`+html(all?null:current);document.body.classList.add("printing");window.print()};
- window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+ window.addEventListener("afterprint",()=>document.addEventListener("pointerdown",()=>document.body.classList.remove("printing"),{once:true,capture:true}));
  const b=document.createElement("button");b.type="button";b.className="act-btn primary";b.style.width="100%";b.textContent="📄 تحميل محتوى الدورة كاملاً PDF";b.id="pdfAllBtn";b.onclick=()=>printOutline(true);
  document.getElementById("courseOutline").before(b);
 })();
@@ -6835,6 +6835,7 @@ startxref
  });
  window.refreshI18n=()=>{
   const ar=currentLang==="ar", set=(sel,a,e)=>{const x=document.querySelector(sel);if(x)x.textContent=ar?a:e};
+  set('.hero-nav-btn[href="#fm-management"] .nav-label',"إدارة المرافق","Facility Management");
   set("#fm-management h2","🏛️ إدارة المرافق","🏛️ Facility Management");
   set("#fm-management .section-banner-desc","منظومة متكاملة لإدارة الأصول والتشغيل والصيانة وجودة الخدمات.","An integrated system for assets, operations, maintenance and service quality.");
   set("#fmTitle","🏛️ إدارة المرافق (الأساس قبل الخدمات الصلبة والناعمة)","🏛️ Facility Management (the foundation before hard and soft services)");
