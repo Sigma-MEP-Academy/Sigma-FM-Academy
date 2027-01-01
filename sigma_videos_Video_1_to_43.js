@@ -16,7 +16,7 @@
       titleEn: "How Large Buildings Breathe & Cool: Central HVAC Secrets",
       descAr: "شرح آلية التكييف المركزي وتوليد التبريد وتوزيع الهواء في المباني الكبيرة.",
       descEn: "Walkthrough of central HVAC cooling, air handling, and distribution in large buildings.",
-      file: "Video_1.mp4", thumb: "./video-01.webp",
+      file: "Video_1.mp4", youtubeId: "mJB5FnPsjTw", thumb: "./video-01.webp",
       topicAr: "التكييف المركزي (HVAC) وموازنة الهواء", topicEn: "Central HVAC & Air Balancing",
       lessons: ["1.01", "1.02", "1.15", "7.7"], primaryLesson: "1.01",
       calcs: ["cooling", "calc_8", "calc_10", "calc_11"], topics: [10, 16]
@@ -27,7 +27,7 @@
       titleEn: "How RMU Prevents Power Outages",
       descAr: "دور وحدات الربط الحلقي (RMU) في عزل الأعطال والحفاظ على استمرارية التغذية.",
       descEn: "How Ring Main Units (RMU) isolate faults and maintain power continuity.",
-      file: "Video_2.mp4", thumb: "./video-02.webp",
+      file: "Video_2.mp4", youtubeId: "ns8YDk1JfzE", thumb: "./video-02.webp",
       topicAr: "رحلة الكهرباء والشبكات والمحطات الفرعية", topicEn: "Power Networks & Substations",
       lessons: ["2.16", "2.18", "2.70", "2.71"], primaryLesson: "2.18",
       calcs: [], topics: [2, 18, 19, 20, 22]
@@ -38,7 +38,7 @@
       titleEn: "How Medium Voltage Networks Are Transmitted & Protected",
       descAr: "مكونات شبكة الجهد المتوسط والتحويل إلى الجهد المنخفض وأنظمة الحماية والتأريض.",
       descEn: "Medium-voltage distribution, step-down transformation, protection, and grounding.",
-      file: "Video_3.mp4", thumb: "./video-03.webp",
+      file: "Video_3.mp4", youtubeId: "BS63CXs6ZwI", thumb: "./video-03.webp",
       topicAr: "رحلة الكهرباء والجهد المتوسط والحماية والتأريض", topicEn: "MV Networks, Protection & Earthing",
       lessons: ["2.16", "2.24", "2.70", "2.71"], primaryLesson: "2.16",
       calcs: ["calc_4", "calc_5"], topics: [2, 18, 19, 20, 22]
@@ -49,7 +49,7 @@
       titleEn: "The Secret of High Voltage in Power Grids",
       descAr: "أهمية رفع الجهد لخفض التيار وتقليل فواقد الطاقة أثناء النقل لمسافات بعيدة.",
       descEn: "Why stepping up voltage reduces current and transmission losses over long distances.",
-      file: "Video_4.mp4", thumb: "./video-04.webp",
+      file: "Video_4.mp4", youtubeId: "W0VR0HuqYXM", thumb: "./video-04.webp",
       topicAr: "رحلة الكهرباء ونقل الطاقة بالجهد العالي", topicEn: "High-Voltage Power Transmission",
       lessons: ["2.03", "2.16", "2.45"], primaryLesson: "2.16",
       calcs: [], topics: [2, 18, 19, 20]
@@ -60,7 +60,7 @@
       titleEn: "How to Select Cable Cross-Section for a Distant Load",
       descAr: "تنسيق القواطع وحساب مقطع الكابل لمراعاة المسافة والحد من هبوط الجهد.",
       descEn: "Breaker coordination and conductor sizing across long runs to limit voltage drop.",
-      file: "Video_5.mp4", thumb: "./video-05.webp",
+      file: "Video_5.mp4", youtubeId: "tu_eC6FuVx4", thumb: "./video-05.webp",
       topicAr: "دليل كابلات الكهرباء وهبوط الجهد وتنسيق القواطع", topicEn: "Cable Sizing, Voltage Drop & Breaker Coordination",
       lessons: ["2.04", "2.21", "2.22"], primaryLesson: "2.04",
       calcs: ["calc_4", "calc_5"], topics: [1, 7, 18]
@@ -71,7 +71,7 @@
       titleEn: "How City Power Travels Without Melting Wires",
       descAr: "موازنة الجهد والتيار والقدرة عبر خطوط النقل للحفاظ على سلامة الموصلات.",
       descEn: "Balancing voltage, current, and power on transmission lines to prevent overheating.",
-      file: "Video_6.mp4", thumb: "./video-06.webp",
+      file: "Video_6.mp4", youtubeId: "Z4bEZ8J7_5U", thumb: "./video-06.webp",
       topicAr: "رحلة الكهرباء والكابلات وسلامة الموصلات", topicEn: "Conductors, Current Rating & Overheating",
       lessons: ["2.03", "2.16", "2.21"], primaryLesson: "2.03",
       calcs: ["calc_4", "calc_5"], topics: [1, 2, 20]
@@ -82,7 +82,7 @@
       titleEn: "How to Protect a Motor Against Phase Loss",
       descAr: "مخاطر فقدان إحدى الفازات على المحركات ثلاثية الأطوار ودور مرحل الحماية في الفصل الفوري.",
       descEn: "Single-phasing risks on three-phase motors and rapid protection via phase-loss relays.",
-      file: "Video_7.mp4", thumb: "./video-07.webp",
+      file: "Video_7.mp4", youtubeId: "rebfTLUtv-w", thumb: "./video-07.webp",
       topicAr: "حماية المحركات الكهربائية وأنظمة التحكم", topicEn: "Motor Protection & Control",
       lessons: ["2.13", "2.12", "1.11"], primaryLesson: "2.13",
       calcs: ["calc_10"], topics: [7, 17, 21]
@@ -93,7 +93,7 @@
       titleEn: "How a Single-Phase Induction Motor Starts & Rotates",
       descAr: "توليد عزم البدء في المحركات أحادية الطور باستخدام الملفات المساعدة والمكثف.",
       descEn: "Creating starting torque in single-phase motors using auxiliary windings and capacitors.",
-      file: "Video_8.mp4", thumb: "./video-08.webp",
+      file: "Video_8.mp4", youtubeId: "gDFyBMKBPyE", thumb: "./video-08.webp",
       topicAr: "المحركات الكهربائية والمعدات الدوارة", topicEn: "Electric Motors & Rotating Equipment",
       lessons: ["2.13", "2.14"], primaryLesson: "2.13",
       calcs: ["calc_10"], topics: [7, 21]
@@ -104,7 +104,7 @@
       titleEn: "How an Induction Motor Rotates Without Contact",
       descAr: "المجال المغناطيسي الدوار والحث الكهرومغناطيسي ومفهوم الانزلاق (Slip) دون احتكاك ميكانيكي.",
       descEn: "Rotating magnetic fields, electromagnetic induction, and slip without sliding contacts.",
-      file: "Video_9.mp4", thumb: "./video-09.webp",
+      file: "Video_9.mp4", youtubeId: "m-N3IAC2svY", thumb: "./video-09.webp",
       topicAr: "المحركات الحثية والحث الكهرومغناطيسي", topicEn: "Induction Motors & Electromagnetic Induction",
       lessons: ["2.13", "2.03"], primaryLesson: "2.13",
       calcs: ["calc_10"], topics: [7, 21]
@@ -115,7 +115,7 @@
       titleEn: "How Electrical Power Factor Works",
       descAr: "القدرة الفعالة والظاهرية والتفاعلية، وتحسين معامل القدرة بلوحات المكثفات لتجنب الغرامات.",
       descEn: "Real, apparent, and reactive power, and capacitor banks for power factor correction.",
-      file: "Video_10.mp4", thumb: "./video-10.webp",
+      file: "Video_10.mp4", youtubeId: "xHGfdnNE9-A", thumb: "./video-10.webp",
       topicAr: "تحسين معامل القدرة ولوحات المكثفات", topicEn: "Power Factor Correction & Capacitor Banks",
       lessons: ["2.02", "2.30"], primaryLesson: "2.02",
       calcs: ["pf", "calc_15", "calc_16"], topics: [7, 17]
@@ -126,7 +126,7 @@
       titleEn: "Synchronizing Power Sources in Parallel",
       descAr: "شروط المزامنة الأربع (الجهد، التردد، الطور، ترتيب الأوجه) وتقاسم الأحمال الفعلية والتفاعلية.",
       descEn: "The four synchronization conditions and active/reactive load sharing in parallel operation.",
-      file: "Video_11.mp4", thumb: "./video-11.webp",
+      file: "Video_11.mp4", youtubeId: "qQEyRfKDEN4", thumb: "./video-11.webp",
       topicAr: "توليد الطاقة ومزامنة المولدات على التوازي", topicEn: "Generation & Parallel Synchronization",
       lessons: ["2.26", "2.27", "2.03"], primaryLesson: "2.26",
       calcs: ["calc_6"], topics: [2, 7, 17, 18]
@@ -137,7 +137,7 @@
       titleEn: "Fire Pump Room Secrets & Coordinated Operation",
       descAr: "تنسيق عمل مضخة الجوكي والمضخة الكهربائية الرئيسية ومضخة الديزل للحفاظ على ضغط الشبكة.",
       descEn: "Coordinated operation of jockey, main electric, and diesel fire pumps.",
-      file: "Video_12.mp4", thumb: "./video-12.webp",
+      file: "Video_12.mp4", youtubeId: "TAlMmFajuFg", thumb: "./video-12.webp",
       topicAr: "السلامة من الحرائق وغرفة طلمبات الحريق", topicEn: "Fire Safety & Fire Pump Room",
       lessons: ["4.2", "4.14", "7.8"], primaryLesson: "4.2",
       calcs: ["calc_13", "calc_10", "calc_11"], topics: [9, 11, 21]
@@ -148,7 +148,7 @@
       titleEn: "How the Fire Alarm Panel Controls the Whole Building",
       descAr: "منطق السبب والنتيجة (Cause & Effect) لفصل التكييف واستدعاء المصاعد وتشغيل الإخلاء.",
       descEn: "Cause-and-effect sequences for HVAC shutdown, elevator recall, and evacuation.",
-      file: "Video_13.mp4", thumb: "./video-13.webp",
+      file: "Video_13.mp4", youtubeId: "w2n4khVH84o", thumb: "./video-13.webp",
       topicAr: "لوحة إنذار الحريق ومنطق السبب والنتيجة", topicEn: "Fire Alarm Panel & Cause-and-Effect Logic",
       lessons: ["4.1", "4.7", "4.12", "7.8"], primaryLesson: "4.1",
       calcs: ["calc_12"], topics: [6]
@@ -159,7 +159,7 @@
       titleEn: "How Enclosed Parking Garages Handle Fire Automatically",
       descAr: "الكواشف الحرارية المعنونة وسحب الدخان وتضغيط السلالم والرشاشات ومضخات الحريق والصاعد الرطب.",
       descEn: "Addressable heat detectors, smoke exhaust, stairwell pressurization, sprinklers, and standpipes.",
-      file: "Video_14.mp4", thumb: "./video-14.webp",
+      file: "Video_14.mp4", youtubeId: "lmtqZ8z3dhA", thumb: "./video-14.webp",
       topicAr: "إدارة الدخان والتهوية والرشاشات في المواقف المغلقة", topicEn: "Smoke Control, Ventilation & Sprinklers in Parking",
       lessons: ["14.2", "4.1", "4.2", "4.6"], primaryLesson: "14.2",
       calcs: ["calc_12", "calc_13", "calc_24"], topics: [6, 11]
@@ -170,7 +170,7 @@
       titleEn: "How Addressable Fire Alarm Handles Emergencies Automatically",
       descAr: "تحديد موقع الخطر بدقة عبر العناوين الرقمية وتفعيل الاستجابة الآلية في المباني متعددة الطوابق.",
       descEn: "Pinpointing fire locations via digital device addresses and automated emergency response.",
-      file: "Video_15.mp4", thumb: "./video-15.webp",
+      file: "Video_15.mp4", youtubeId: "-5HG3MAA1_k", thumb: "./video-15.webp",
       topicAr: "أنظمة إنذار الحريق المعنونة والاستجابة الآلية", topicEn: "Addressable Fire Alarm & Automated Response",
       lessons: ["4.1", "4.5", "4.9", "7.8"], primaryLesson: "4.1",
       calcs: ["calc_12"], topics: [6]
@@ -181,7 +181,7 @@
       titleEn: "How Smart Access Control Unlocks Doors During Emergencies",
       descAr: "ربط التحكم في الدخول (Access Control) بلوحة الحريق لتحرير الأبواب وإغلاق حواجز العزل تلقائياً.",
       descEn: "Integrating access control with fire alarm signals to release egress doors and close fire barriers.",
-      file: "Video_16.mp4", thumb: "./video-16.webp",
+      file: "Video_16.mp4", youtubeId: "7K1AAvu5Fug", thumb: "./video-16.webp",
       topicAr: "الأنظمة الذكية وELV والتحكم بالدخول وقت الطوارئ", topicEn: "Smart Systems, ELV & Emergency Access Control",
       lessons: ["9.1", "14.1", "7.8", "4.12"], primaryLesson: "9.1",
       calcs: [], topics: [6, 17]
@@ -193,7 +193,7 @@
       titleEn: "4 Engineering Secrets of UPS & Emergency Generators",
       descAr: "دور بطاريات الـ UPS في تغطية أول 10 ثوانٍ حتى استقرار المولد، اختيار Online (VFI)، أثر الحرارة على عمر البطاريات، ومعامل التقادم 1.25 عند التصميم.",
       descEn: "Bridging the ~10 s generator start gap, choosing Online (VFI) UPS, battery room cooling, and the 1.25 aging sizing factor.",
-      file: "Video_17.mp4", thumb: "./video-17.webp",
+      file: "Video_17.mp4", youtubeId: "WYD4zt-M2rw", thumb: "./video-17.webp",
       topicAr: "أنظمة الـ UPS ومولدات الطوارئ وتحجيم البطاريات", topicEn: "UPS Systems, Emergency Generators & Sizing",
       lessons: ["2.28", "2.26", "2.27", "2.85"], primaryLesson: "2.28",
       calcs: ["calc_6", "calc_7"], topics: [3, 17]
@@ -215,7 +215,7 @@
       titleEn: "How the Zone Control Valve Talks to the Fire Alarm Panel",
       descAr: "آلية ربط محطة صمام التحكم بالدور (ZCV) بلوحة الإنذار عبر وحدات المراقبة باستخدام حساس التدفق (Waterflow) ومفتاح العبث (Tamper).",
       descEn: "Interfacing Zone Control Valve stations with the FACP via monitor modules for Waterflow alarm and Tamper supervisory signals.",
-      file: "Video_19.mp4", thumb: "./video-19.webp",
+      file: "Video_19.mp4", youtubeId: "rtlq7zU1dPk", thumb: "./video-19.webp",
       topicAr: "محطة الزون كنترول وربطها بلوحة إنذار الحريق", topicEn: "ZCV Station & Fire Alarm Panel Integration",
       lessons: ["4.19", "4.39", "4.40", "4.6"], primaryLesson: "4.19",
       calcs: ["calc_13"], topics: [6, 11, 12]
@@ -226,7 +226,7 @@
       titleEn: "How Critical Facilities Never Lose Power",
       descAr: "خطة الاستمرارية ذات المراحل الثلاث: Online UPS بزمن تحويل صفر مللي ثانية، ثم ATS ومولد احتياطي خلال 10 ثوانٍ، وقواعد تغذية طلمبات الحريق.",
       descEn: "Three-stage power continuity: Online UPS (0 ms), ATS with NFPA 110 Type 10 standby generator, and dedicated fire pump rules.",
-      file: "Video_20.mp4", thumb: "./video-20.webp",
+      file: "Video_20.mp4", youtubeId: "4AqA4s5C-3M", thumb: "./video-20.webp",
       topicAr: "استمرارية التغذية للأحمال الحرجة والـ ATS والمولدات", topicEn: "Critical Load Continuity, ATS & Standby Power",
       lessons: ["2.28", "2.26", "2.27", "2.35", "4.2"], primaryLesson: "2.28",
       calcs: ["calc_6", "calc_7"], topics: [3, 17, 18]
@@ -237,7 +237,7 @@
       titleEn: "How Water Reaches Upper Floors in Tall Buildings",
       descAr: "مسار التغذية في مبنى 10 أدوار من شبكة المدينة للخزان الأرضي ثم المضخات والخزان العلوي وصواعد التوزيع وصمامات عدم الرجوع.",
       descEn: "Domestic water supply path in a 10-story building: municipal feed, ground tank, booster pumps, roof tank, gravity risers, and check valves.",
-      file: "Video_21.mp4", thumb: "./video-21.webp",
+      file: "Video_21.mp4", youtubeId: "li-w5uBVPiI", thumb: "./video-21.webp",
       topicAr: "تغذية المياه ومضخات الرفع للمباني متعددة الأدوار", topicEn: "Domestic Water Supply & Booster Pumping",
       lessons: ["3.4", "3.7", "3.49", "3.51", "3.52", "3.54"], primaryLesson: "3.4",
       calcs: ["calc_9", "calc_10", "calc_11"], topics: [21]
@@ -248,7 +248,7 @@
       titleEn: "How Smart Addressable Fire Alarm Systems Pinpoint Danger",
       descAr: "الفرق بين كواشف الدخان والحرارة وأماكن استخدامها، مسافات التركيب، العنوان الرقمي لكل كاشف، وتنفيذ مصفوفة السبب والنتيجة.",
       descEn: "Smoke vs. heat detectors, spacing rules, digital device addressing, second-detector verification, and Cause & Effect actions.",
-      file: "Video_22.mp4", thumb: "./video-22.webp",
+      file: "Video_22.mp4", youtubeId: "oqHPzA6bEhw", thumb: "./video-22.webp",
       topicAr: "أنظمة الإنذار المعنونة ومصفوفة السبب والنتيجة", topicEn: "Addressable Fire Alarm & Cause-and-Effect",
       lessons: ["4.5", "4.6", "4.7", "4.12", "4.28", "4.29"], primaryLesson: "4.5",
       calcs: ["calc_12"], topics: [6]
@@ -259,7 +259,7 @@
       titleEn: "How Electrical Room Fires Are Extinguished Without Water",
       descAr: "الإطفاء بالغازات النظيفة (FM-200) ومقارنتها بـ CO2، تفعيل الكاشفين المزدوج، العد التنازلي، فصل التكييف، الإطلاق خلال أقل من 10 ثوانٍ، وحكم إغلاق الغرفة.",
       descEn: "Clean agent suppression (FM-200) vs CO2, double-knock detection, pre-discharge countdown, HVAC shutdown, <10 s discharge, and room integrity.",
-      file: "Video_23.mp4", thumb: "./video-23.webp",
+      file: "Video_23.mp4", youtubeId: "SsXFqdAJHbE", thumb: "./video-23.webp",
       topicAr: "الإطفاء بالغازات النظيفة (FM-200 وCO2) لغرف الكهرباء", topicEn: "Gas Fire Suppression (FM-200 & CO2)",
       lessons: ["4.21", "4.22", "4.49", "4.50", "4.59"], primaryLesson: "4.21",
       calcs: [], topics: [8, 13, 14, 15]
@@ -270,7 +270,7 @@
       titleEn: "How to Choose the Right Motor Starter for Your Job",
       descAr: "مقارنة عملية بين التشغيل المباشر (DOL)، ستار-دلتا، السوفت ستارتر (Soft Starter)، والإنفرتر (VFD) من حيث تيار البدء والسلاسة والتحكم بالسرعة.",
       descEn: "Practical comparison of DOL, Star-Delta, Soft Starter, and VFD by starting current, mechanical smoothness, and speed control.",
-      file: "Video_24.mp4", thumb: "./video-24.webp",
+      file: "Video_24.mp4", youtubeId: "NVAdT9AbQ-U", thumb: "./video-24.webp",
       topicAr: "طرق بدء تشغيل المحركات (DOL / Star-Delta / Soft Starter / VFD)", topicEn: "Motor Starting Methods & VFD Selection",
       lessons: ["2.14", "2.15", "2.13", "2.12"], primaryLesson: "2.14",
       calcs: ["calc_6", "calc_10"], topics: [7, 21]
@@ -281,7 +281,7 @@
       titleEn: "How the Fire Water Network Protects Buildings",
       descAr: "غرفة الطلمبات (كهرباء، ديزل، جوكي)، الصاعد الرطب، صناديق الحريق، الرشاشات ذات البلبة الحرارية المستقلة، والاختبارات الدورية.",
       descEn: "Pump room coordination, wet riser, fire hose cabinets (FHC), independent thermal-bulb sprinklers, and weekly/annual testing.",
-      file: "Video_25.mp4", thumb: "./video-25.webp",
+      file: "Video_25.mp4", youtubeId: "hm1exfa-rVQ", thumb: "./video-25.webp",
       topicAr: "شبكة مياه الحريق والرشاشات والصاعد الرطب", topicEn: "Fire Water Network, Sprinklers & Standpipes",
       lessons: ["4.2", "4.35", "4.41", "4.19"], primaryLesson: "4.2",
       calcs: ["calc_13", "calc_11", "calc_9"], topics: [9, 11, 12, 21]
@@ -292,7 +292,7 @@
       titleEn: "Secrets of the Buried Drainage Network",
       descAr: "نموذج ثلاثي الأبعاد يوضح ميول المواسير الأفقية، الوصلات المائلة، عمود الصرف الرأسي، عمود التهوية، طبة التسليك، غرفة التفتيش، والربط بالصرف الرئيسي.",
       descEn: "3D walkthrough of sloped branch pipes, swept junctions, soil stack, vent pipe, cleanout cap, inspection chamber, and main sewer tie-in.",
-      file: "Video_26.mp4", thumb: "./video-26.webp",
+      file: "Video_26.mp4", youtubeId: "HxoYR3ZwAhw", thumb: "./video-26.webp",
       topicAr: "شبكات الصرف الصحي المدفونة والتهوية وغرف التفتيش", topicEn: "Buried Drainage Networks, Stacks & Inspection Chambers",
       lessons: ["3.9", "3.21", "3.25", "3.27", "3.29", "3.30", "3.31"], primaryLesson: "3.9",
       calcs: ["calc_11"], topics: [3]
@@ -303,7 +303,7 @@
       titleEn: "APFC Panel Simulation: Automatic Power Factor Control",
       descAr: "محاكاة ثلاثية الأبعاد لمكونات لوحة تحسين معامل القدرة الأوتوماتيكية: التغذية ثلاثية الأطوار، الباسبار النحاسي، محول التيار (CT Sensing)، متحكم معامل القدرة (PFC Controller)، قواطع وكونتاكتورات المكثفات، وبنك المكثفات لتعويض القدرة التفاعلية.",
       descEn: "3D simulation of an Automatic Power Factor Control (APFC) panel showing three-phase supply, copper busbars, CT sensing, PFC controller, breakers/contactors, and capacitor bank switching for reactive power compensation.",
-      file: "Video_27.mp4", thumb: "./video-27.webp",
+      file: "Video_27.mp4", youtubeId: "dQhXuAM8z_o", thumb: "./video-27.webp",
       topicAr: "لوحات تحسين معامل القدرة (APFC) وبنك المكثفات", topicEn: "APFC Panels & Reactive Power Compensation",
       lessons: ["2.30", "2.02", "2.18"], primaryLesson: "2.30",
       calcs: ["pf", "calc_15", "calc_16"], topics: [3, 7, 17]
@@ -314,7 +314,7 @@
       titleEn: "Main Switchgear Panel & Vacuum Circuit Breaker (VCB) Components",
       descAr: "محاكاة ثلاثية الأبعاد لمكونات خلية التوزيع الرئيسية للجهد المتوسط: الباسبار النحاسي (R, Y, B)، قاطع التفريغ (Vacuum Interrupter)، محولات التيار (CT)، ريلاي الحماية، ومفتاح التأريض.",
       descEn: "3D cutaway of a main MV switchgear panel showing copper busbars (R, Y, B), vacuum interrupter, current transformers (CT), protection relay, earthing switch, and trip action.",
-      file: "Video_28.mp4", thumb: "./video-28.webp",
+      file: "Video_28.mp4", youtubeId: "FBSJNjQvRLA", thumb: "./video-28.webp",
       topicAr: "لوحات التوزيع الرئيسية وخلايا الجهد المتوسط (VCB)", topicEn: "Main Switchgear & MV Vacuum Circuit Breakers",
       lessons: ["2.18", "2.08", "2.20", "2.71"], primaryLesson: "2.18",
       calcs: ["calc_4"], topics: [2, 18, 19, 20, 22]
@@ -380,7 +380,7 @@
       titleEn: "How Facilities Manage Solar, Batteries, Grid & Generators Together",
       descAr: "دور الإنفرتر الهجين (Hybrid Inverter) وتقنية MPPT في ترتيب أولوية الطاقة (الشمس ← البطاريات ← الشبكة/المولد)، وتبريد بطاريات الطوارئ، والنقل السلس عبر مفتاح ATS المغلق.",
       descEn: "How Hybrid Inverters with MPPT manage solar, battery, grid, and generator priorities, battery cooling requirements, and closed-transition ATS transfers under 100 ms.",
-      file: "Video_34.mp4", thumb: "./video-34.webp",
+      file: "Video_34.mp4", youtubeId: "vr4ov1_ltYY", thumb: "./video-34.webp",
       topicAr: "الإنفرتر الهجين (Hybrid Inverter) والطاقة الشمسية والـ ATS", topicEn: "Hybrid Solar Inverters, MPPT & Closed-Transition ATS",
       lessons: ["2.42", "2.43", "2.44"], primaryLesson: "2.42",
       calcs: ["solar", "calc_18", "calc_19", "calc_20"], topics: [17]
@@ -391,7 +391,7 @@
       titleEn: "How to Accurately Calculate Fire Water Tank Volume",
       descAr: "مثال حسابي وفق NFPA 13 لمبنى خطورة عادية: تدفق الرشاشات (225 GPM) + احتياطي الخراطيم (250 GPM) = 475 GPM × 60 دقيقة ≈ أكثر من 100 م³ (28,500 جالون) مخصصة للطوارئ.",
       descEn: "Step-by-step NFPA 13 Ordinary Hazard calculation: 225 GPM sprinklers + 250 GPM hose allowance = 475 GPM × 60 min ≈ 100+ m³ (28,500 gal) dedicated reserve.",
-      file: "Video_35.mp4", thumb: "./video-35.webp",
+      file: "Video_35.mp4", youtubeId: "mGOt0v1Ej5g", thumb: "./video-35.webp",
       topicAr: "حساب سعة خزانات مياه الحريق وفق NFPA 13", topicEn: "Fire Water Tank Sizing (NFPA 13)",
       lessons: ["4.2", "4.41", "4.19"], primaryLesson: "4.2",
       calcs: ["calc_9", "calc_13"], topics: [9, 11]
@@ -402,7 +402,7 @@
       titleEn: "How to Size a Fire Pump (Density-Area Method)",
       descAr: "شرح طريقة الكثافة والمساحة لتحديد تدفق مضخة الحريق بدقة: مساحة تشغيل 1500 قدم² × كثافة 0.15 = 225 GPM للرشاشات + 250 GPM احتياطي خراطيم = 475 GPM.",
       descEn: "Calculating fire pump flow rate via the density-area method: 1,500 ft² × 0.15 GPM/ft² = 225 GPM sprinklers + 250 GPM hose allowance = 475 GPM total.",
-      file: "Video_36.mp4", thumb: "./video-36.webp",
+      file: "Video_36.mp4", youtubeId: "PTm8_2IpI7o", thumb: "./video-36.webp",
       topicAr: "حساب سعة وتدفق مضخات الحريق (GPM)", topicEn: "Fire Pump Capacity Sizing (Density-Area)",
       lessons: ["4.2", "4.35", "4.41"], primaryLesson: "4.2",
       calcs: ["calc_13", "calc_10", "calc_11"], topics: [9, 11, 21]
@@ -413,7 +413,7 @@
       titleEn: "How to Choose the Right UPS: Offline vs Line-Interactive vs Online",
       descAr: "مقارنة عملية بين أنواع الـ UPS الثلاثة: Offline لأجهزة المكاتب العادية، Line-Interactive المزود بمنظم جهد (AVR)، وOnline Double Conversion بزمن تحويل صفر للأحمال الحرجة.",
       descEn: "Practical comparison of Offline UPS, Line-Interactive UPS with AVR, and Online Double Conversion UPS (0 ms transfer time) for critical loads.",
-      file: "Video_37.mp4", thumb: "./video-37.webp",
+      file: "Video_37.mp4", youtubeId: "A5emgQ6C7Y4", thumb: "./video-37.webp",
       topicAr: "أنواع الـ UPS الثلاثة ومعايير الاختيار", topicEn: "UPS Topologies & Selection Guide",
       lessons: ["2.28", "2.29", "2.35"], primaryLesson: "2.28",
       calcs: ["calc_7"], topics: [3, 17]
@@ -446,7 +446,7 @@
       titleEn: "Circuit Breaker Types: MCB vs. MCCB vs. ACB",
       descAr: "مقارنة شاملة بين القواطع الفرعية MCB (منحنيات B/C/D، معيار IEC 60898-1)، والقواطع المقولبة MCCB (25–150 kA)، والقواطع الهوائية ACB (الانتقائية Icw، معيار IEC 60947-2)، وقاعدة الاختيار Icu > Isc وIb ≤ In ≤ Iz.",
       descEn: "Comprehensive comparison of MCB (B/C/D curves, IEC 60898-1), MCCB (16–1600 A, 25–150 kA), and ACB (630–6300 A, Icw selectivity, IEC 60947-2) with Icu > Isc and Ib ≤ In ≤ Iz sizing rules.",
-      file: "Video_40.mp4", thumb: "./video-40.webp",
+      file: "Video_40.mp4", youtubeId: "3z6-Um1H7lQ", thumb: "./video-40.webp",
       topicAr: "مقارنة القواطع الكهربائية ومعايير اختيارها (IEC)", topicEn: "Circuit Breaker Types & IEC Selection Criteria",
       lessons: ["2.06", "2.07", "2.08", "2.24"], primaryLesson: "2.06",
       calcs: ["calc_4"], topics: [7, 18, 20, 22]
