@@ -674,6 +674,15 @@
     titleEl.textContent = "Video_" + vid.n + " — " + (isAr ? vid.titleAr : vid.titleEn);
 
     playerBox.innerHTML = "";
+    if (vid.youtubeId) {
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid.youtubeId) + "?autoplay=1&rel=0";
+      frame.title = titleEl.textContent;
+      frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.style.cssText = "width:min(100%,420px);aspect-ratio:9/16;max-height:75vh;border:0;display:block;margin:0 auto;background:#000";
+      playerBox.appendChild(frame);
+    } else {
     var video = document.createElement("video");
     video.controls = true;
     video.autoplay = true;
@@ -687,6 +696,7 @@
         '</div>';
     }, { once: true });
     playerBox.appendChild(video);
+    }
 
     if (lessonsBox) {
       lessonsBox.innerHTML = '<span class="video-lessons-label">' + (isAr ? "الدروس المرتبطة:" : "Linked lessons:") + '</span>' + lessonChipsHTML(vid, isAr, true);
