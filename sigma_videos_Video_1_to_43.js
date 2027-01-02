@@ -18,7 +18,7 @@
       descEn: "Walkthrough of central HVAC cooling, air handling, and distribution in large buildings.",
       file: "Video_1.mp4", youtubeId: "mJB5FnPsjTw", thumb: "./video-01.webp",
       topicAr: "التكييف المركزي (HVAC) وموازنة الهواء", topicEn: "Central HVAC & Air Balancing",
-      lessons: ["2.01", "2.02", "2.15", "8.7"], primaryLesson: "2.01",
+      lessons: ["2.03", "2.05", "2.04", "8.7"], primaryLesson: "2.03",
       calcs: ["cooling", "calc_8", "calc_10", "calc_11"], topics: [10, 16]
     },
     {
@@ -84,7 +84,7 @@
       descEn: "Single-phasing risks on three-phase motors and rapid protection via phase-loss relays.",
       file: "Video_7.mp4", youtubeId: "rebfTLUtv-w", thumb: "./video-07.webp",
       topicAr: "حماية المحركات الكهربائية وأنظمة التحكم", topicEn: "Motor Protection & Control",
-      lessons: ["3.13", "3.12", "2.11"], primaryLesson: "3.13",
+      lessons: ["3.13", "3.12", "2.16"], primaryLesson: "3.13",
       calcs: ["calc_10"], topics: [7, 17, 21]
     },
     {
