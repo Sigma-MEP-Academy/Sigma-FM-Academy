@@ -1824,27 +1824,27 @@
       <div id="coursesFmContainer"></div>
     </section>
 
-    <!-- Hard Services Topics Header (1 - 7) -->
+    <!-- Hard Services Topics Header (2 - 8) -->
     <section class="section-block" id="hard-services">
       <div class="section-banner banner-hard">
         <div class="section-banner-media"><img src="./sigma-hard-services.webp" alt="أنظمة التكييف والكهرباء والمعدات الميكانيكية" loading="lazy" decoding="async"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">HARD SERVICES • MEP SYSTEMS</span><h2 id="hardTitle">⚙️ الخدمات الصلبة</h2><span class="section-banner-desc" id="hardBannerDesc">منظومات المبنى الحيوية: كهرباء، تكييف، مياه، حريق وصيانة.</span><span class="badge-count" id="hardBadge">1 – 7</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">HARD SERVICES • MEP SYSTEMS</span><h2 id="hardTitle">⚙️ الخدمات الصلبة</h2><span class="section-banner-desc" id="hardBannerDesc">منظومات المبنى الحيوية: كهرباء، تكييف، مياه، حريق وصيانة.</span><span class="badge-count" id="hardBadge">2 – 8</span></div>
       </div>
       <div class="topics-heading" id="hardTopicsHeading">أقسام الخدمات الصلبة (7 مواضيع):</div>
       <div class="overview-grid" id="hardOverviewGrid"></div>
     </section>
 
-    <!-- Soft Services Topics Header (8 - 14) -->
+    <!-- Soft Services Topics Header (9 - 15) -->
     <section class="section-block" id="soft-services">
       <div class="section-banner banner-soft">
         <div class="section-banner-media"><img src="./sigma-soft-services.webp" alt="إدارة خدمات المباني والضيافة والنظافة" loading="lazy" decoding="async"></div>
-        <div class="section-banner-copy"><span class="section-banner-kicker">SOFT SERVICES • WORKPLACE EXPERIENCE</span><h2 id="softTitle">🏢 الخدمات الناعمة</h2><span class="section-banner-desc" id="softBannerDesc">خدمات النظافة والأمن والضيافة وإدارة تجربة شاغلي المبنى.</span><span class="badge-count" id="softBadge">8 – 14</span></div>
+        <div class="section-banner-copy"><span class="section-banner-kicker">SOFT SERVICES • WORKPLACE EXPERIENCE</span><h2 id="softTitle">🏢 الخدمات الناعمة</h2><span class="section-banner-desc" id="softBannerDesc">خدمات النظافة والأمن والضيافة وإدارة تجربة شاغلي المبنى.</span><span class="badge-count" id="softBadge">9 – 15</span></div>
       </div>
       <div class="topics-heading" id="softTopicsHeading">أقسام الخدمات الناعمة (7 مواضيع):</div>
       <div class="overview-grid" id="softOverviewGrid"></div>
     </section>
 
-    <!-- Full Training Courses Modules (Hard 1 - 7, Soft 8 - 14, Integrated 15) -->
+    <!-- Full Training Courses Modules (FM 1, Hard 2 - 8, Soft 9 - 15, Integrated 16) -->
     <section class="section-block" id="courses-section">
 <details id="courseOutline"><summary>📋 عرض محتوى الدورة التعليمية</summary><div id="courseOutlineBody"></div></details>
       <div class="section-banner banner-hard">
@@ -1852,13 +1852,13 @@
         <div class="section-banner-copy"><span class="section-banner-kicker">LEARN • PRACTICE • MASTER</span><h2 id="coursesMainTitle">🎓 الدورات التدريبية</h2><span class="section-banner-desc" id="coursesBannerDesc">مسارات تعليمية منظمة من الأساسيات إلى التطبيق والاحتراف.</span><span class="badge-count" id="coursesBadge">15 دورة</span></div>
       </div>
 
-      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 1 إلى 7)</div>
+      <div class="courses-group-title" id="coursesGroup1Title">الخدمات الصلبة (الموديولات 2 إلى 8)</div>
       <div id="coursesHardContainer"></div>
 
-      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 8 إلى 14)</div>
+      <div class="courses-group-title" id="coursesGroup2Title">الخدمات الناعمة (الموديولات 9 إلى 15)</div>
       <div id="coursesSoftContainer"></div>
 
-      <div class="courses-group-title" id="coursesGroup3Title">الوحدات التكاملية لجميع الخدمات (الموديول 15)</div>
+      <div class="courses-group-title" id="coursesGroup3Title">الوحدات التكاملية لجميع الخدمات (الموديول 16)</div>
       <div id="coursesIntegratedContainer"></div>
     </section>
 
@@ -1995,9 +1995,8 @@
 
   <button type="button" class="to-top" id="toTopBtn" aria-label="العودة للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-  <script src="./sigma_lessons_data.js?v=20270103"></script>
-<script src="./sigma_enhance_m0.js?v=5"></script>
-  <script src="./sigma_videos_Video_1_to_43.js?v=20270103"></script>
+  <script src="./sigma_lessons_data.js?v=20270105"></script>
+  <script src="./sigma_videos_Video_1_to_43.js?v=20270105"></script>
   <script>
     const STORAGE_KEY = "sigma_fm_v5_progress";
     let completedLessons = {};
@@ -2021,14 +2020,14 @@
     };
 
     window.getDiagramFallbackSrc = function(moduleId, fileName) {
-      const folder = Number(moduleId) === 1 ? "hvac course images" : "electrical course images";
+      const folder = Number(moduleId) === 2 ? "hvac course images" : "electrical course images";
       return encodeURI("./" + folder + "/" + fileName);
     };
 
     window.handleDiagramImgError = function(imgEl) {
       const stage = Number(imgEl.getAttribute("data-stage") || "0");
       const fileName = String(imgEl.getAttribute("data-file") || "").replace(/^\.\//, "");
-      const modId = Number(imgEl.getAttribute("data-module") || "2");
+      const modId = Number(imgEl.getAttribute("data-module") || "3");
       const baseName = fileName.split("/").pop();
       let candidates = [];
       const add = (p) => { if (p && !candidates.includes(p)) candidates.push(p); };
@@ -2036,20 +2035,20 @@
       // For FM and elevator plates, data-file already contains the folder name.
       // Never prepend the same folder twice; try the canonical folder, case variants,
       // common legacy folders, and finally the repository root.
-      if (modId === 0 || modId === 5) {
-        const primary = modId === 0 ? "fm-plates" : "elevator-plates";
-        const variants = modId === 0
+      if (modId === 1 || modId === 6) {
+        const primary = modId === 1 ? "fm-plates" : "elevator-plates";
+        const variants = modId === 1
           ? ["fm-plates", "FM-plates", "FM-Plates", "images", "assets"]
           : ["elevator-plates", "Elevator-plates", "Elevator-Plates", "images", "assets"];
         if (fileName.includes("/")) add("./" + fileName);
         variants.forEach(folder => add("./" + folder + "/" + baseName));
         add("./" + baseName);
       } else {
-        const folders = modId >= 8 ? ["soft-services-images", "images", "assets"] : modId === 1
+        const folders = modId >= 9 ? ["soft-services-images", "images", "assets"] : modId === 2
           ? ["hvac course images", "hvac-course-images", "Air Filters", "Air balance", "images", "assets"]
-          : modId === 3 ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
-          : modId === 4 ? ["fire-course-images", "fire course images", "images", "assets"]
-          : modId === 7 ? ["bms course images", "bms-course-images", "electrical course images", "electrical-course-images", "images", "assets"]
+          : modId === 4 ? ["plumbing-course-images", "plumbing course images", "images", "assets"]
+          : modId === 5 ? ["fire-course-images", "fire course images", "images", "assets"]
+          : modId === 8 ? ["bms course images", "bms-course-images", "electrical course images", "electrical-course-images", "images", "assets"]
           : ["electrical course images", "electrical-course-images", "images", "assets"];
         if (fileName.includes("/")) add("./" + fileName);
         folders.forEach(folder => { add("./" + folder + "/" + baseName); add("./" + folder + "/" + baseName.toLowerCase()); });
@@ -2092,11 +2091,11 @@
     }
     const V2_OF_NEW = {}, V2_TO_NEW_CODE = {}, LEGACY_TO_NEW_CODE = {};
     MODULES.forEach(m => m.lessons.forEach(l => {
-      const p = l.code.split(".");
+      const p = (l.pk || l.code).split(".");
       const v2 = l.v2 || ((Number(p[0]) >= 8 ? Number(p[0]) + 2 : Number(p[0])) + "." + p[1]);
       V2_OF_NEW[l.code] = v2;
-      V2_TO_NEW_CODE[v2] = l.code;
-      LEGACY_TO_NEW_CODE[legacyLessonCode(v2)] = l.code;
+      V2_TO_NEW_CODE[v2] = l.pk || l.code;
+      LEGACY_TO_NEW_CODE[legacyLessonCode(v2)] = l.pk || l.code;
     }));
     // One-time migration of saved progress from previous lesson codes to the current ones
     (function migrateProgress() {
@@ -3959,21 +3958,21 @@
     ];
 
     const MODULE_COVERS = {
-      1: "./sigma-hard-services.webp",
-      2: "./sigma-electrical.webp",
-      3: "./sigma-smart-building.webp",
-      4: "./sigma-fire-pumps.webp",
-      5: "./sigma-elevators.webp",
-      6: "./sigma-workshop.webp",
-      7: "./sigma-fm-control-room.webp",
-      8: "./sigma-soft-services.webp",
-      9: "./sigma-training.webp",
-      10: "./sigma-topics.webp",
-      11: "./sigma-calculators.webp",
-      12: "./sigma-courses.webp",
-      13: "./sigma-workshop.webp",
-      14: "./sigma-smart-building.webp",
-      15: "./sigma-fm-control-room.webp"
+      2: "./sigma-hard-services.webp",
+      3: "./sigma-electrical.webp",
+      4: "./sigma-smart-building.webp",
+      5: "./sigma-fire-pumps.webp",
+      6: "./sigma-elevators.webp",
+      7: "./sigma-workshop.webp",
+      8: "./sigma-fm-control-room.webp",
+      9: "./sigma-soft-services.webp",
+      10: "./sigma-training.webp",
+      11: "./sigma-topics.webp",
+      12: "./sigma-calculators.webp",
+      13: "./sigma-courses.webp",
+      14: "./sigma-workshop.webp",
+      15: "./sigma-smart-building.webp",
+      16: "./sigma-fm-control-room.webp"
     };
 
     function renderOverviewCards(groupName, containerId) {
@@ -3981,7 +3980,7 @@
       const isAr = currentLang === "ar";
       const items = MODULES.filter(m => m.group === groupName);
       container.innerHTML = items.map(m => {
-        const doneCount = m.lessons.filter(l => completedLessons[l.code]).length;
+        const doneCount = m.lessons.filter(l => completedLessons[l.pk||l.code]).length;
         return `
           <div class="overview-card" style="--cover:url('${m.coverImg ? "./" + m.coverImg : MODULE_COVERS[m.id]}')" role="button" tabindex="0" onclick="jumpToModule(${m.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToModule(${m.id})}">
             <div class="overview-card-top">
@@ -4004,7 +4003,7 @@
 
       const buildModuleHTML = (m) => {
         const total = m.lessons.length;
-        const done = m.lessons.filter(l => completedLessons[l.code]).length;
+        const done = m.lessons.filter(l => completedLessons[l.pk||l.code]).length;
         const pct = total ? Math.round((done / total) * 100) : 0;
         const isOpen = !!expandedModules[m.id];
 
@@ -4012,14 +4011,14 @@
         let lastSec = null;
         const lessonsRows = m.lessons.map(l => {
           const secHtml = (l.secAr && l.secAr !== lastSec) ? (lastSec = l.secAr, `<div class="lesson-section">${isAr ? l.secAr : l.secEn}</div>`) : "";
-          const checked = !!completedLessons[l.code];
+          const checked = !!completedLessons[l.pk||l.code];
           const noteOpen = !!openNotes[l.code];
           const lessonTitle = isAr ? l.ar : l.en;
           const diagramHtml = l.imgFile ? `
             <div class="lesson-diagram-wrap">
               <img
                 class="lesson-diagram-img"
-                ${([0, 5].includes(Number(m.id)) && !window.sigmaFmElevatorUnlocked ? `data-auth-src="${encodeURI("./" + l.imgFile)}"` : `data-src="${encodeURI("./" + l.imgFile)}"`)}
+                ${([1, 6].includes(Number(m.id)) && !window.sigmaFmElevatorUnlocked ? `data-auth-src="${encodeURI("./" + l.imgFile)}"` : `data-src="${encodeURI("./" + l.imgFile)}"`)}
                 data-file="${l.imgFile}"
                 data-module="${m.id}"
                 data-stage="0"
@@ -4150,7 +4149,8 @@
     };
 
     window.toggleLesson = function(code) {
-      completedLessons[code] = !completedLessons[code];
+      const k = (MODULES.flatMap(m => m.lessons).find(l => l.code === code) || {}).pk || code;
+      completedLessons[k] = !completedLessons[k];
       saveProgress();
       renderCourses();
       renderOverviewCards("hard", "hardOverviewGrid");
@@ -4167,8 +4167,8 @@
       if (!mod) return;
       if (!state && !window.confirm(currentLang === "ar" ? "مسح تقدمك في هذه الدورة؟" : "Reset your progress in this module?")) return;
       mod.lessons.forEach(l => {
-        if (state) completedLessons[l.code] = true;
-        else delete completedLessons[l.code];
+        if (state) completedLessons[l.pk||l.code] = true;
+        else delete completedLessons[l.pk||l.code];
       });
       saveProgress();
       renderCourses();
@@ -5072,18 +5072,18 @@ startxref
       document.getElementById("topicsVisualDesc").textContent = isAr ? "مراجع مختارة وملفات عملية تساعدك على مراجعة المواصفات وفهم الرسومات وتحسين جودة التنفيذ." : "Curated references and practical files to review standards, read drawings and improve execution quality.";
 
       document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
-      document.getElementById("hardBadge").textContent = "1 – 7";
+      document.getElementById("hardBadge").textContent = "2 – 8";
       document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (7 مواضيع):" : "Hard Services Topics (7 Topics):";
 
       document.getElementById("softTitle").textContent = isAr ? "🏢 الخدمات الناعمة" : "🏢 Soft Services";
-      document.getElementById("softBadge").textContent = "8 – 14";
+      document.getElementById("softBadge").textContent = "9 – 15";
       document.getElementById("softTopicsHeading").textContent = isAr ? "أقسام الخدمات الناعمة (7 مواضيع):" : "Soft Services Topics (7 Topics):";
 
       document.getElementById("coursesMainTitle").textContent = isAr ? "🎓 الدورات التدريبية" : "🎓 Training Courses";
       document.getElementById("coursesBadge").textContent = isAr ? "15 دورة" : "15 Courses";
-      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 1 إلى 7)" : "Hard Services (Modules 1 to 7)";
-      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 8 إلى 14)" : "Soft Services (Modules 8 to 14)";
-      document.getElementById("coursesGroup3Title").textContent = isAr ? "الوحدات التكاملية لجميع الخدمات (الموديول 15)" : "Integrated Units for All Services (Module 15)";
+      document.getElementById("coursesGroup1Title").textContent = isAr ? "الخدمات الصلبة (الموديولات 2 إلى 8)" : "Hard Services (Modules 2 to 8)";
+      document.getElementById("coursesGroup2Title").textContent = isAr ? "الخدمات الناعمة (الموديولات 9 إلى 15)" : "Soft Services (Modules 9 to 15)";
+      document.getElementById("coursesGroup3Title").textContent = isAr ? "الوحدات التكاملية لجميع الخدمات (الموديول 16)" : "Integrated Units for All Services (Module 16)";
 
       document.getElementById("calcSectionTitle").textContent = isAr ? "🧮 الحاسبات الهندسية" : "🧮 Engineering Calculators";
       document.getElementById("calcCountBadge").textContent = isAr ? "27 حاسبة هندسية" : "27 Calculators";
@@ -5457,7 +5457,7 @@ startxref
 
     const showProgress = () => {
       const total = MODULES.reduce((n, m) => n + m.lessons.length, 0);
-      const done = MODULES.reduce((n, m) => n + m.lessons.filter((l) => completedLessons[l.code]).length, 0);
+      const done = MODULES.reduce((n, m) => n + m.lessons.filter((l) => completedLessons[l.pk||l.code]).length, 0);
       const percent = total ? Math.round((done / total) * 100) : 0;
       $("userInfo").textContent = (user ? user.email : "") + " — نسبة الإنجاز " + percent + "%";
       return percent;
@@ -5491,7 +5491,7 @@ startxref
       writePending(u.id, left);
       if (!user || user.id !== u.id) return;
       const view = { ...merged, ...left };
-      const differs = MODULES.some((m) => m.lessons.some((l) => !!view[l.code] !== !!completedLessons[l.code]));
+      const differs = MODULES.some((m) => m.lessons.some((l) => !!view[l.pk||l.code] !== !!completedLessons[l.pk||l.code]));
       completedLessons = view;
       base = { ...view };
       nativeSet.call(localStorage, STORAGE_KEY, JSON.stringify(view));
@@ -5752,8 +5752,8 @@ startxref
  let current=null;
  const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
  const html=(id)=>MODULES.filter(m=>id===null||m.id===id).map(m=>{
-  const ar=currentLang==="ar", done=m.lessons.filter(l=>completedLessons[l.code]).length;
-  return `<div dir="${ar?"rtl":"ltr"}"><h2>${esc(ar?m.titleAr:m.titleEn)}</h2><p>${ar?"الإنجاز":"Progress"}: ${Math.round(done/m.lessons.length*100)}% (${done}/${m.lessons.length})</p><h3>${ar?"ماذا ستتعلم":"What you will learn"}</h3><ul>${(ar?m.learnAr:m.learnEn).map(t=>"<li>"+esc(t)+"</li>").join("")}</ul><h3>${ar?"نقاط الدورة":"Course points"}</h3>${m.lessons.map(l=>`<label><input type="checkbox" data-c="${l.code}" ${completedLessons[l.code]?"checked":""}><span>${l.code} — ${esc(ar?l.ar:l.en)}</span></label>`).join("")}</div>`;
+  const ar=currentLang==="ar", done=m.lessons.filter(l=>completedLessons[l.pk||l.code]).length;
+  return `<div dir="${ar?"rtl":"ltr"}"><h2>${esc(ar?m.titleAr:m.titleEn)}</h2><p>${ar?"الإنجاز":"Progress"}: ${Math.round(done/m.lessons.length*100)}% (${done}/${m.lessons.length})</p><h3>${ar?"ماذا ستتعلم":"What you will learn"}</h3><ul>${(ar?m.learnAr:m.learnEn).map(t=>"<li>"+esc(t)+"</li>").join("")}</ul><h3>${ar?"نقاط الدورة":"Course points"}</h3>${m.lessons.map(l=>`<label><input type="checkbox" data-c="${l.code}" ${completedLessons[l.pk||l.code]?"checked":""}><span>${l.code} — ${esc(ar?l.ar:l.en)}</span></label>`).join("")}</div>`;
  }).join("");
  window.openOutline=id=>{current=id;outlineBody.innerHTML=html(id);outlineModal.hidden=false};
  outlineBody.addEventListener("change",e=>{const c=e.target.dataset.c;if(c){toggleLesson(c);outlineBody.innerHTML=html(current)}});
@@ -5771,20 +5771,20 @@ startxref
 </style>
 <script>
 (()=>{
- const Q={"0": [["ما العلاقة بين إدارة المرافق والخدمات الصلبة والناعمة؟", "الخدمات الصلبة والناعمة جزء منها", "هي جزء من الخدمات الصلبة", "لا توجد علاقة بينها", "إدارة المرافق هي المظلة التي تضم النوعين."], ["ما وظيفة نظام CMMS؟", "إدارة أوامر العمل وسجلات الصيانة", "تصميم الواجهات المعمارية", "صرف رواتب المقاولين", "يتابع أمر العمل من البلاغ حتى الإغلاق."], ["أي استراتيجية تعتمد على الحالة الفعلية للمعدة؟", "الصيانة المبنية على الحالة CBM", "الصيانة التصحيحية", "الصيانة حسب التقويم فقط", "تستخدم قراءات مثل الاهتزاز والحرارة لتحديد وقت التدخل."]], "1": [["ماذا يقيس مؤشر kW/RT في محطة التبريد؟", "القدرة الكهربائية لكل طن تبريد", "ضغط المياه لكل متر", "كمية الهواء لكل غرفة", "كلما انخفضت القيمة زادت الكفاءة."], ["ما وظيفة برج التبريد؟", "طرد حرارة مياه المكثف", "تسخين المياه المبردة", "ترشيح هواء الغرف", "يبرد مياه المكثف قبل عودتها للمبرد."], ["ما وظيفة وصلة REFNET في نظام VRF؟", "تفريع مواسير وسيط التبريد", "تصريف مياه التكثيف", "حماية الضاغط كهربائياً", "توزع وسيط التبريد بين الوحدات الداخلية."]], "2": [["ما معنى الحمل المتصل؟", "مجموع القدرات المقننة لكل الأحمال", "أعلى تيار قصر متوقع", "متوسط الاستهلاك الشهري", "أقصى طلب يحسب منه بتطبيق معاملات الطلب."], ["ماذا يوضح المخطط الأحادي SLD؟", "مسار توزيع القدرة وأجهزة الحماية", "مسارات مواسير الصرف", "توزيع الأثاث", "يمثل المنظومة الثلاثية بخط واحد مبسط."], ["ما المعيار المرتبط بالتمديدات الكهربائية منخفضة الجهد؟", "IEC 60364", "ISO 41001", "NFPA 13", "IEC 60364 للتمديدات، وNFPA 13 للرشاشات."]], "3": [["ما وظيفة مانع الروائح (السيفون)؟", "منع دخول غازات الصرف", "رفع ضغط التغذية", "قياس استهلاك المياه", "الحاجز المائي يمنع رجوع الغازات."], ["ما الغرض من ماسورة التهوية في الصرف؟", "موازنة الضغط وحماية الحاجز المائي", "تغذية الخزان العلوي", "تسخين المياه", "تمنع شفط مياه السيفونات."], ["ما وظيفة محبس عدم الرجوع؟", "السماح بالتدفق في اتجاه واحد", "تخفيض درجة الحرارة", "تنقية المياه من الأملاح", "يمنع ارتداد المياه نحو المضخة أو المصدر."]], "4": [["ما وظيفة مضخة الجوكي؟", "تعويض التسريب البسيط وحفظ الضغط", "إطفاء الحريق الكبير", "سحب الدخان", "تمنع تشغيل المضخة الرئيسية بلا حاجة."], ["كيف يبقى باب الحريق فعالاً؟", "يغلق ذاتياً ولا يثبت مفتوحاً يدوياً", "يبقى مفتوحاً للتهوية", "يقفل بالمفتاح من الداخل", "يحجز الدخان والنار ويحمي مسار الهروب."], ["أي طفاية تناسب حريقاً كهربائياً؟", "ثاني أكسيد الكربون CO2", "الماء", "الرغوة المائية", "لا يوصل الكهرباء."]], "5": [["ماذا تفعل عند احتجاز ركاب داخل المصعد؟", "تطمئنهم وتستدعي الفني المختص", "تفتح الباب بالقوة", "تطلب منهم القفز للخارج", "الإنقاذ يقوم به شخص مؤهل فقط."], ["ما وظيفة ثقل الموازنة؟", "تقليل الحمل على المحرك", "إيقاف المصعد عند الحريق", "فتح الأبواب", "يوازن وزن الكابينة وجزءاً من الحمولة."], ["ما الميزة الأساسية لمصعد MRL؟", "لا يحتاج غرفة ماكينات منفصلة", "لا يحتاج صيانة", "يعمل بلا كهرباء", "مكوناته داخل البئر."]], "6": [["ما أول خطوة عند ظهور تشقق في عنصر إنشائي؟", "توثيقه ومراقبته وتقييمه من مختص", "إخفاؤه بالدهان", "تجاهله حتى يتسع", "يجب معرفة السبب قبل المعالجة."], ["ما المصدر الشائع للرطوبة في الأسقف؟", "فشل العزل المائي أو انسداد التصريف", "زيادة الإضاءة", "انخفاض الجهد", "افحص العزل ومصارف السطح دورياً."], ["ما فائدة ربط المبنى بنظام BMS؟", "المراقبة والتحكم وترشيد الطاقة", "إلغاء الصيانة", "زيادة مساحة المبنى", "الأتمتة تكشف الهدر والأعطال."]], "7": [["ما وظيفة وحدة DDC؟", "التحكم الرقمي المباشر بالمعدات", "تخزين المياه", "إطفاء الحريق", "تقرأ الحساسات وتشغل المشغلات."], ["أي مما يلي بروتوكول اتصال في أنظمة BMS؟", "BACnet", "IPM", "RACI", "ويشيع معه بروتوكول Modbus."], ["ما الفرق بين الحساس والمشغل؟", "الحساس يقيس والمشغل ينفذ", "الحساس ينفذ والمشغل يقيس", "لا فرق بينهما", "مثل حساس الحرارة ومشغل المحبس."]], "8": [["ما وثيقة SDS؟", "بيانات سلامة المادة الكيميائية", "جدول حضور العمال", "عقد توريد المعدات", "توضح المخاطر والوقاية والإسعاف."], ["ما الترتيب الصحيح للتعقيم؟", "التنظيف أولاً ثم التعقيم", "التعقيم ثم التنظيف", "التعقيم يغني دائماً عن التنظيف", "الأوساخ تضعف فعالية المطهر."], ["على ماذا تعتمد حسابات عمالة النظافة؟", "المساحة ومعدل الإنتاجية وتكرار الخدمة", "عدد الأبواب فقط", "لون الأرضيات", "تحدد ساعات العمل المطلوبة."]], "9": [["ما أهم صفة لتقرير الحادثة؟", "الدقة والموضوعية وتسلسل الوقت", "إبداء الرأي الشخصي", "الاختصار دون تواريخ", "التقرير قد يستخدم دليلاً."], ["ماذا يعني التحكم بالدخول ACS؟", "السماح بالدخول حسب الصلاحية", "تشغيل الإنارة", "قياس الحرارة", "يسجل من دخل ومتى."], ["ما الأولوية عند الإخلاء؟", "سلامة الأشخاص", "إنقاذ الأثاث", "إكمال التقارير", "الأرواح أولاً ثم الممتلكات."]], "10": [["ما أفضل وقت للري لتقليل التبخر؟", "الصباح الباكر", "وقت الظهيرة", "أي وقت دون فرق", "الحرارة المنخفضة تقلل الفاقد."], ["ما ميزة الري بالتنقيط؟", "إيصال الماء للجذور بفاقد قليل", "استهلاك أعلى للماء", "لا يحتاج أي صيانة", "لكن يجب فحص النقاطات من الانسداد."], ["ما الهدف من التقليم الدوري؟", "صحة النبات وسلامة المكان", "زيادة استهلاك الماء", "إيقاف النمو نهائياً", "يزيل الأفرع التالفة والخطرة."]], "11": [["ما أساس المكافحة المتكاملة IPM؟", "الوقاية والرصد قبل المبيدات", "الرش اليومي المكثف", "انتظار الشكاوى فقط", "المبيد خيار مدروس وليس الأول."], ["ما أفضل إجراء ضد دخول القوارض؟", "سد الفتحات وإزالة مصادر الغذاء", "زيادة الإضاءة فقط", "فتح الأبواب للتهوية", "يقطع الوصول والغذاء."], ["لماذا توثق زيارات المكافحة؟", "لتتبع النشاط وإثبات الامتثال", "لزيادة استخدام المبيد", "لا حاجة للتوثيق", "السجلات تكشف البؤر المتكررة."]], "12": [["ما منطقة الخطر لحرارة الأغذية تقريباً؟", "من 5 إلى 60 درجة مئوية", "أقل من صفر", "أعلى من 90 درجة", "تتكاثر فيها البكتيريا بسرعة."], ["ماذا تعني قاعدة FIFO؟", "الوارد أولاً يصرف أولاً", "الأغلى يصرف أولاً", "الأحدث يصرف أولاً", "تقلل انتهاء الصلاحية والهدر."], ["كيف تمنع التلوث التبادلي؟", "فصل النيء عن الجاهز للأكل", "استخدام أداة واحدة للجميع", "ترك الطعام مكشوفاً", "مع غسل اليدين والأدوات."]], "13": [["ما أول خطوة عند استقبال شكوى؟", "الإنصات وتفهم المشكلة", "الدفاع عن المنشأة", "تأجيلها دون تسجيل", "ثم تسجيلها ومتابعتها حتى الإغلاق."], ["لماذا تصدر تصاريح للزوار؟", "للأمن ومعرفة الموجودين بالمبنى", "للزينة", "لتأخير الدخول", "تفيد أيضاً عند الإخلاء."], ["ماذا تفعل ببلاغ صيانة ورد للاستقبال؟", "تسجله في النظام وتحوله للمختص", "تحتفظ به شفهياً", "تصلحه بنفسك دائماً", "التسجيل يضمن المتابعة."]], "14": [["لماذا تحتاج المواقف المغلقة تهوية؟", "لطرد أول أكسيد الكربون والعوادم", "لتبريد السيارات فقط", "لزيادة الضوضاء", "الغاز سام وعديم الرائحة."], ["كيف تقلل تكدس وقت الذروة؟", "تنظيم المسارات ولوحات الإرشاد", "إغلاق المداخل", "السماح بالوقوف العشوائي", "مع أنظمة دخول سريعة."], ["ما وظيفة حساس الأمان في الحاجز؟", "منع نزول الذراع على سيارة أو شخص", "حساب الإيجار", "تشغيل التهوية", "يجب اختباره دورياً."]], "15": [["ماذا توضح مصفوفة RACI؟", "المسؤوليات والأدوار لكل نشاط", "استهلاك الطاقة", "أنواع الفلاتر", "منفذ، ومحاسب، ومستشار، ومطلع."], ["ماذا يعني RTO؟", "الزمن المستهدف لاستعادة الخدمة", "تكلفة المعدة", "عدد الموظفين", "أساس خطط الاستمرارية."], ["ما فائدة مؤشرات الأداء KPIs؟", "قياس الأداء واتخاذ القرار", "زيادة الأوراق", "إلغاء التفتيش", "ما لا يقاس يصعب تحسينه."]]}, QE={"0": [["How does FM relate to hard and soft services?", "FM is the umbrella covering both", "Both services are part of hard services", "They are unrelated", "Hard and soft services are parts of FM."], ["What is a CMMS used for?", "Managing work orders and maintenance records", "Architectural design", "Paying contractor salaries", "It tracks a work order from report to closure."], ["Which strategy depends on the actual equipment condition?", "Condition-based maintenance (CBM)", "Corrective maintenance", "Calendar-only maintenance", "Readings such as vibration and heat decide when to act."]], "1": [["What does kW/RT measure in a chiller plant?", "Electrical power per ton of refrigeration", "Water pressure per metre", "Air volume per room", "The lower the value, the higher the efficiency."], ["What does a cooling tower do?", "Rejects heat from condenser water", "Heats chilled water", "Filters room air", "It cools condenser water before it returns to the chiller."], ["What is a REFNET joint for in a VRF system?", "Branching refrigerant pipes", "Draining condensate", "Protecting the compressor electrically", "It distributes refrigerant among indoor units."]], "2": [["What is connected load?", "Sum of the rated power of all loads", "Highest expected short-circuit current", "Average monthly consumption", "Maximum demand is derived from it using demand factors."], ["What does a single line diagram (SLD) show?", "Power distribution path and protective devices", "Drainage pipe routes", "Furniture layout", "It shows the three-phase system as one simplified line."], ["Which standard covers low-voltage electrical installations?", "IEC 60364", "ISO 41001", "NFPA 13", "IEC 60364 is for installations; NFPA 13 is for sprinklers."]], "3": [["What does a trap (water seal) do?", "Blocks sewer gases from entering", "Raises supply pressure", "Measures water consumption", "The water barrier stops gases coming back."], ["Why is a drainage vent pipe needed?", "To balance pressure and protect the water seal", "To feed the roof tank", "To heat water", "It prevents trap seals being siphoned out."], ["What does a non-return valve do?", "Allows flow in one direction only", "Lowers temperature", "Removes salts from water", "It stops backflow toward the pump or source."]], "4": [["What does a jockey pump do?", "Makes up small leaks and holds pressure", "Fights large fires", "Extracts smoke", "It stops the main pump starting needlessly."], ["How does a fire door stay effective?", "It self-closes and is never wedged open", "It stays open for ventilation", "It is key-locked from inside", "It holds back smoke and fire and protects the escape route."], ["Which extinguisher suits an electrical fire?", "Carbon dioxide (CO2)", "Water", "Water-based foam", "It does not conduct electricity."]], "5": [["What do you do when passengers are trapped in a lift?", "Reassure them and call a qualified technician", "Force the door open", "Ask them to jump out", "Only a qualified person may carry out the rescue."], ["What does the counterweight do?", "Reduces the load on the motor", "Stops the lift in a fire", "Opens the doors", "It balances the car and part of the load."], ["What is the main advantage of an MRL lift?", "No separate machine room is needed", "No maintenance is needed", "It runs without electricity", "Its components sit inside the shaft."]], "6": [["What is the first step when a structural crack appears?", "Record, monitor and have a specialist assess it", "Hide it with paint", "Ignore it until it widens", "The cause must be known before treatment."], ["What commonly causes damp ceilings?", "Failed waterproofing or blocked drainage", "More lighting", "Low voltage", "Inspect waterproofing and roof drains regularly."], ["Why connect a building to a BMS?", "Monitoring, control and energy saving", "To cancel maintenance", "To enlarge the building", "Automation reveals waste and faults."]], "7": [["What does a DDC unit do?", "Direct digital control of equipment", "Stores water", "Extinguishes fire", "It reads sensors and drives actuators."], ["Which of these is a BMS communication protocol?", "BACnet", "IPM", "RACI", "Modbus is also common."], ["How do a sensor and an actuator differ?", "A sensor measures; an actuator acts", "A sensor acts; an actuator measures", "There is no difference", "Example: a temperature sensor and a valve actuator."]], "8": [["What is an SDS?", "Safety data for a chemical", "Staff attendance sheet", "Equipment supply contract", "It explains hazards, protection and first aid."], ["What is the correct disinfection order?", "Clean first, then disinfect", "Disinfect, then clean", "Disinfection always replaces cleaning", "Dirt weakens the disinfectant."], ["What are cleaning staffing calculations based on?", "Area, productivity rate and service frequency", "Number of doors only", "Floor colour", "These set the required labour hours."]], "9": [["What matters most in an incident report?", "Accuracy, objectivity and time sequence", "Personal opinion", "Brevity without dates", "The report may be used as evidence."], ["What does access control (ACS) mean?", "Entry according to permission", "Switching on lights", "Measuring temperature", "It records who entered and when."], ["What is the priority during evacuation?", "People's safety", "Saving furniture", "Finishing reports", "Lives first, then property."]], "10": [["When is irrigation best to reduce evaporation?", "Early morning", "Midday", "Any time", "Lower temperatures reduce losses."], ["What is the advantage of drip irrigation?", "Water reaches roots with little loss", "Higher water use", "It needs no maintenance", "Drippers must still be checked for clogging."], ["Why prune periodically?", "Plant health and site safety", "To use more water", "To stop growth permanently", "It removes damaged and hazardous branches."]], "11": [["What is integrated pest management (IPM) based on?", "Prevention and monitoring before pesticides", "Heavy daily spraying", "Waiting for complaints only", "Pesticide is a considered option, not the first."], ["What best prevents rodent entry?", "Seal openings and remove food sources", "Only add lighting", "Open doors for ventilation", "This cuts off access and food."], ["Why document pest control visits?", "To track activity and prove compliance", "To use more pesticide", "No documentation is needed", "Records reveal recurring hotspots."]], "12": [["What is roughly the food temperature danger zone?", "5 to 60 \u00b0C", "Below zero", "Above 90 \u00b0C", "Bacteria multiply quickly in this range."], ["What does FIFO mean?", "First in, first out", "Most expensive out first", "Newest out first", "It reduces expiry and waste."], ["How do you prevent cross-contamination?", "Separate raw from ready-to-eat food", "Use one tool for everything", "Leave food uncovered", "Also wash hands and tools."]], "13": [["What is the first step on receiving a complaint?", "Listen and understand the problem", "Defend the organisation", "Postpone it without logging", "Then log it and follow it to closure."], ["Why issue visitor passes?", "For security and knowing who is in the building", "For decoration", "To delay entry", "They also help during evacuation."], ["What do you do with a maintenance report received at reception?", "Log it and refer it to the right person", "Keep it verbally", "Always fix it yourself", "Logging ensures follow-up."]], "14": [["Why do enclosed car parks need ventilation?", "To remove carbon monoxide and exhaust", "Only to cool cars", "To add noise", "The gas is toxic and odourless."], ["How do you reduce peak-time congestion?", "Organise routes and wayfinding signs", "Close the entrances", "Allow random parking", "Fast access systems help too."], ["What does a barrier safety sensor do?", "Stops the arm lowering onto a car or person", "Calculates fees", "Runs ventilation", "It must be tested regularly."]], "15": [["What does a RACI matrix show?", "Roles and responsibilities for each activity", "Energy consumption", "Filter types", "Responsible, Accountable, Consulted, Informed."], ["What does RTO mean?", "Target time to restore a service", "Equipment cost", "Number of employees", "It underpins continuity plans."], ["Why use KPIs?", "To measure performance and decide", "To add paperwork", "To cancel inspection", "What is not measured is hard to improve."]]}, KEY="sigma_fm_quiz_v1";
+ const Q={"1":[["ما العلاقة بين إدارة المرافق والخدمات الصلبة والناعمة؟", "الخدمات الصلبة والناعمة جزء منها", "هي جزء من الخدمات الصلبة", "لا توجد علاقة بينها", "إدارة المرافق هي المظلة التي تضم النوعين."], ["ما وظيفة نظام CMMS؟", "إدارة أوامر العمل وسجلات الصيانة", "تصميم الواجهات المعمارية", "صرف رواتب المقاولين", "يتابع أمر العمل من البلاغ حتى الإغلاق."], ["أي استراتيجية تعتمد على الحالة الفعلية للمعدة؟", "الصيانة المبنية على الحالة CBM", "الصيانة التصحيحية", "الصيانة حسب التقويم فقط", "تستخدم قراءات مثل الاهتزاز والحرارة لتحديد وقت التدخل."]], "2":[["ماذا يقيس مؤشر kW/RT في محطة التبريد؟", "القدرة الكهربائية لكل طن تبريد", "ضغط المياه لكل متر", "كمية الهواء لكل غرفة", "كلما انخفضت القيمة زادت الكفاءة."], ["ما وظيفة برج التبريد؟", "طرد حرارة مياه المكثف", "تسخين المياه المبردة", "ترشيح هواء الغرف", "يبرد مياه المكثف قبل عودتها للمبرد."], ["ما وظيفة وصلة REFNET في نظام VRF؟", "تفريع مواسير وسيط التبريد", "تصريف مياه التكثيف", "حماية الضاغط كهربائياً", "توزع وسيط التبريد بين الوحدات الداخلية."]], "3":[["ما معنى الحمل المتصل؟", "مجموع القدرات المقننة لكل الأحمال", "أعلى تيار قصر متوقع", "متوسط الاستهلاك الشهري", "أقصى طلب يحسب منه بتطبيق معاملات الطلب."], ["ماذا يوضح المخطط الأحادي SLD؟", "مسار توزيع القدرة وأجهزة الحماية", "مسارات مواسير الصرف", "توزيع الأثاث", "يمثل المنظومة الثلاثية بخط واحد مبسط."], ["ما المعيار المرتبط بالتمديدات الكهربائية منخفضة الجهد؟", "IEC 60364", "ISO 41001", "NFPA 13", "IEC 60364 للتمديدات، وNFPA 13 للرشاشات."]], "4":[["ما وظيفة مانع الروائح (السيفون)؟", "منع دخول غازات الصرف", "رفع ضغط التغذية", "قياس استهلاك المياه", "الحاجز المائي يمنع رجوع الغازات."], ["ما الغرض من ماسورة التهوية في الصرف؟", "موازنة الضغط وحماية الحاجز المائي", "تغذية الخزان العلوي", "تسخين المياه", "تمنع شفط مياه السيفونات."], ["ما وظيفة محبس عدم الرجوع؟", "السماح بالتدفق في اتجاه واحد", "تخفيض درجة الحرارة", "تنقية المياه من الأملاح", "يمنع ارتداد المياه نحو المضخة أو المصدر."]], "5":[["ما وظيفة مضخة الجوكي؟", "تعويض التسريب البسيط وحفظ الضغط", "إطفاء الحريق الكبير", "سحب الدخان", "تمنع تشغيل المضخة الرئيسية بلا حاجة."], ["كيف يبقى باب الحريق فعالاً؟", "يغلق ذاتياً ولا يثبت مفتوحاً يدوياً", "يبقى مفتوحاً للتهوية", "يقفل بالمفتاح من الداخل", "يحجز الدخان والنار ويحمي مسار الهروب."], ["أي طفاية تناسب حريقاً كهربائياً؟", "ثاني أكسيد الكربون CO2", "الماء", "الرغوة المائية", "لا يوصل الكهرباء."]], "6":[["ماذا تفعل عند احتجاز ركاب داخل المصعد؟", "تطمئنهم وتستدعي الفني المختص", "تفتح الباب بالقوة", "تطلب منهم القفز للخارج", "الإنقاذ يقوم به شخص مؤهل فقط."], ["ما وظيفة ثقل الموازنة؟", "تقليل الحمل على المحرك", "إيقاف المصعد عند الحريق", "فتح الأبواب", "يوازن وزن الكابينة وجزءاً من الحمولة."], ["ما الميزة الأساسية لمصعد MRL؟", "لا يحتاج غرفة ماكينات منفصلة", "لا يحتاج صيانة", "يعمل بلا كهرباء", "مكوناته داخل البئر."]], "7":[["ما أول خطوة عند ظهور تشقق في عنصر إنشائي؟", "توثيقه ومراقبته وتقييمه من مختص", "إخفاؤه بالدهان", "تجاهله حتى يتسع", "يجب معرفة السبب قبل المعالجة."], ["ما المصدر الشائع للرطوبة في الأسقف؟", "فشل العزل المائي أو انسداد التصريف", "زيادة الإضاءة", "انخفاض الجهد", "افحص العزل ومصارف السطح دورياً."], ["ما فائدة ربط المبنى بنظام BMS؟", "المراقبة والتحكم وترشيد الطاقة", "إلغاء الصيانة", "زيادة مساحة المبنى", "الأتمتة تكشف الهدر والأعطال."]], "8":[["ما وظيفة وحدة DDC؟", "التحكم الرقمي المباشر بالمعدات", "تخزين المياه", "إطفاء الحريق", "تقرأ الحساسات وتشغل المشغلات."], ["أي مما يلي بروتوكول اتصال في أنظمة BMS؟", "BACnet", "IPM", "RACI", "ويشيع معه بروتوكول Modbus."], ["ما الفرق بين الحساس والمشغل؟", "الحساس يقيس والمشغل ينفذ", "الحساس ينفذ والمشغل يقيس", "لا فرق بينهما", "مثل حساس الحرارة ومشغل المحبس."]], "9":[["ما وثيقة SDS؟", "بيانات سلامة المادة الكيميائية", "جدول حضور العمال", "عقد توريد المعدات", "توضح المخاطر والوقاية والإسعاف."], ["ما الترتيب الصحيح للتعقيم؟", "التنظيف أولاً ثم التعقيم", "التعقيم ثم التنظيف", "التعقيم يغني دائماً عن التنظيف", "الأوساخ تضعف فعالية المطهر."], ["على ماذا تعتمد حسابات عمالة النظافة؟", "المساحة ومعدل الإنتاجية وتكرار الخدمة", "عدد الأبواب فقط", "لون الأرضيات", "تحدد ساعات العمل المطلوبة."]], "10":[["ما أهم صفة لتقرير الحادثة؟", "الدقة والموضوعية وتسلسل الوقت", "إبداء الرأي الشخصي", "الاختصار دون تواريخ", "التقرير قد يستخدم دليلاً."], ["ماذا يعني التحكم بالدخول ACS؟", "السماح بالدخول حسب الصلاحية", "تشغيل الإنارة", "قياس الحرارة", "يسجل من دخل ومتى."], ["ما الأولوية عند الإخلاء؟", "سلامة الأشخاص", "إنقاذ الأثاث", "إكمال التقارير", "الأرواح أولاً ثم الممتلكات."]], "11":[["ما أفضل وقت للري لتقليل التبخر؟", "الصباح الباكر", "وقت الظهيرة", "أي وقت دون فرق", "الحرارة المنخفضة تقلل الفاقد."], ["ما ميزة الري بالتنقيط؟", "إيصال الماء للجذور بفاقد قليل", "استهلاك أعلى للماء", "لا يحتاج أي صيانة", "لكن يجب فحص النقاطات من الانسداد."], ["ما الهدف من التقليم الدوري؟", "صحة النبات وسلامة المكان", "زيادة استهلاك الماء", "إيقاف النمو نهائياً", "يزيل الأفرع التالفة والخطرة."]], "12":[["ما أساس المكافحة المتكاملة IPM؟", "الوقاية والرصد قبل المبيدات", "الرش اليومي المكثف", "انتظار الشكاوى فقط", "المبيد خيار مدروس وليس الأول."], ["ما أفضل إجراء ضد دخول القوارض؟", "سد الفتحات وإزالة مصادر الغذاء", "زيادة الإضاءة فقط", "فتح الأبواب للتهوية", "يقطع الوصول والغذاء."], ["لماذا توثق زيارات المكافحة؟", "لتتبع النشاط وإثبات الامتثال", "لزيادة استخدام المبيد", "لا حاجة للتوثيق", "السجلات تكشف البؤر المتكررة."]], "13":[["ما منطقة الخطر لحرارة الأغذية تقريباً؟", "من 5 إلى 60 درجة مئوية", "أقل من صفر", "أعلى من 90 درجة", "تتكاثر فيها البكتيريا بسرعة."], ["ماذا تعني قاعدة FIFO؟", "الوارد أولاً يصرف أولاً", "الأغلى يصرف أولاً", "الأحدث يصرف أولاً", "تقلل انتهاء الصلاحية والهدر."], ["كيف تمنع التلوث التبادلي؟", "فصل النيء عن الجاهز للأكل", "استخدام أداة واحدة للجميع", "ترك الطعام مكشوفاً", "مع غسل اليدين والأدوات."]], "14":[["ما أول خطوة عند استقبال شكوى؟", "الإنصات وتفهم المشكلة", "الدفاع عن المنشأة", "تأجيلها دون تسجيل", "ثم تسجيلها ومتابعتها حتى الإغلاق."], ["لماذا تصدر تصاريح للزوار؟", "للأمن ومعرفة الموجودين بالمبنى", "للزينة", "لتأخير الدخول", "تفيد أيضاً عند الإخلاء."], ["ماذا تفعل ببلاغ صيانة ورد للاستقبال؟", "تسجله في النظام وتحوله للمختص", "تحتفظ به شفهياً", "تصلحه بنفسك دائماً", "التسجيل يضمن المتابعة."]], "15":[["لماذا تحتاج المواقف المغلقة تهوية؟", "لطرد أول أكسيد الكربون والعوادم", "لتبريد السيارات فقط", "لزيادة الضوضاء", "الغاز سام وعديم الرائحة."], ["كيف تقلل تكدس وقت الذروة؟", "تنظيم المسارات ولوحات الإرشاد", "إغلاق المداخل", "السماح بالوقوف العشوائي", "مع أنظمة دخول سريعة."], ["ما وظيفة حساس الأمان في الحاجز؟", "منع نزول الذراع على سيارة أو شخص", "حساب الإيجار", "تشغيل التهوية", "يجب اختباره دورياً."]], "16":[["ماذا توضح مصفوفة RACI؟", "المسؤوليات والأدوار لكل نشاط", "استهلاك الطاقة", "أنواع الفلاتر", "منفذ، ومحاسب، ومستشار، ومطلع."], ["ماذا يعني RTO؟", "الزمن المستهدف لاستعادة الخدمة", "تكلفة المعدة", "عدد الموظفين", "أساس خطط الاستمرارية."], ["ما فائدة مؤشرات الأداء KPIs؟", "قياس الأداء واتخاذ القرار", "زيادة الأوراق", "إلغاء التفتيش", "ما لا يقاس يصعب تحسينه."]]}, QE={"1":[["How does FM relate to hard and soft services?", "FM is the umbrella covering both", "Both services are part of hard services", "They are unrelated", "Hard and soft services are parts of FM."], ["What is a CMMS used for?", "Managing work orders and maintenance records", "Architectural design", "Paying contractor salaries", "It tracks a work order from report to closure."], ["Which strategy depends on the actual equipment condition?", "Condition-based maintenance (CBM)", "Corrective maintenance", "Calendar-only maintenance", "Readings such as vibration and heat decide when to act."]], "2":[["What does kW/RT measure in a chiller plant?", "Electrical power per ton of refrigeration", "Water pressure per metre", "Air volume per room", "The lower the value, the higher the efficiency."], ["What does a cooling tower do?", "Rejects heat from condenser water", "Heats chilled water", "Filters room air", "It cools condenser water before it returns to the chiller."], ["What is a REFNET joint for in a VRF system?", "Branching refrigerant pipes", "Draining condensate", "Protecting the compressor electrically", "It distributes refrigerant among indoor units."]], "3":[["What is connected load?", "Sum of the rated power of all loads", "Highest expected short-circuit current", "Average monthly consumption", "Maximum demand is derived from it using demand factors."], ["What does a single line diagram (SLD) show?", "Power distribution path and protective devices", "Drainage pipe routes", "Furniture layout", "It shows the three-phase system as one simplified line."], ["Which standard covers low-voltage electrical installations?", "IEC 60364", "ISO 41001", "NFPA 13", "IEC 60364 is for installations; NFPA 13 is for sprinklers."]], "4":[["What does a trap (water seal) do?", "Blocks sewer gases from entering", "Raises supply pressure", "Measures water consumption", "The water barrier stops gases coming back."], ["Why is a drainage vent pipe needed?", "To balance pressure and protect the water seal", "To feed the roof tank", "To heat water", "It prevents trap seals being siphoned out."], ["What does a non-return valve do?", "Allows flow in one direction only", "Lowers temperature", "Removes salts from water", "It stops backflow toward the pump or source."]], "5":[["What does a jockey pump do?", "Makes up small leaks and holds pressure", "Fights large fires", "Extracts smoke", "It stops the main pump starting needlessly."], ["How does a fire door stay effective?", "It self-closes and is never wedged open", "It stays open for ventilation", "It is key-locked from inside", "It holds back smoke and fire and protects the escape route."], ["Which extinguisher suits an electrical fire?", "Carbon dioxide (CO2)", "Water", "Water-based foam", "It does not conduct electricity."]], "6":[["What do you do when passengers are trapped in a lift?", "Reassure them and call a qualified technician", "Force the door open", "Ask them to jump out", "Only a qualified person may carry out the rescue."], ["What does the counterweight do?", "Reduces the load on the motor", "Stops the lift in a fire", "Opens the doors", "It balances the car and part of the load."], ["What is the main advantage of an MRL lift?", "No separate machine room is needed", "No maintenance is needed", "It runs without electricity", "Its components sit inside the shaft."]], "7":[["What is the first step when a structural crack appears?", "Record, monitor and have a specialist assess it", "Hide it with paint", "Ignore it until it widens", "The cause must be known before treatment."], ["What commonly causes damp ceilings?", "Failed waterproofing or blocked drainage", "More lighting", "Low voltage", "Inspect waterproofing and roof drains regularly."], ["Why connect a building to a BMS?", "Monitoring, control and energy saving", "To cancel maintenance", "To enlarge the building", "Automation reveals waste and faults."]], "8":[["What does a DDC unit do?", "Direct digital control of equipment", "Stores water", "Extinguishes fire", "It reads sensors and drives actuators."], ["Which of these is a BMS communication protocol?", "BACnet", "IPM", "RACI", "Modbus is also common."], ["How do a sensor and an actuator differ?", "A sensor measures; an actuator acts", "A sensor acts; an actuator measures", "There is no difference", "Example: a temperature sensor and a valve actuator."]], "9":[["What is an SDS?", "Safety data for a chemical", "Staff attendance sheet", "Equipment supply contract", "It explains hazards, protection and first aid."], ["What is the correct disinfection order?", "Clean first, then disinfect", "Disinfect, then clean", "Disinfection always replaces cleaning", "Dirt weakens the disinfectant."], ["What are cleaning staffing calculations based on?", "Area, productivity rate and service frequency", "Number of doors only", "Floor colour", "These set the required labour hours."]], "10":[["What matters most in an incident report?", "Accuracy, objectivity and time sequence", "Personal opinion", "Brevity without dates", "The report may be used as evidence."], ["What does access control (ACS) mean?", "Entry according to permission", "Switching on lights", "Measuring temperature", "It records who entered and when."], ["What is the priority during evacuation?", "People's safety", "Saving furniture", "Finishing reports", "Lives first, then property."]], "11":[["When is irrigation best to reduce evaporation?", "Early morning", "Midday", "Any time", "Lower temperatures reduce losses."], ["What is the advantage of drip irrigation?", "Water reaches roots with little loss", "Higher water use", "It needs no maintenance", "Drippers must still be checked for clogging."], ["Why prune periodically?", "Plant health and site safety", "To use more water", "To stop growth permanently", "It removes damaged and hazardous branches."]], "12":[["What is integrated pest management (IPM) based on?", "Prevention and monitoring before pesticides", "Heavy daily spraying", "Waiting for complaints only", "Pesticide is a considered option, not the first."], ["What best prevents rodent entry?", "Seal openings and remove food sources", "Only add lighting", "Open doors for ventilation", "This cuts off access and food."], ["Why document pest control visits?", "To track activity and prove compliance", "To use more pesticide", "No documentation is needed", "Records reveal recurring hotspots."]], "13":[["What is roughly the food temperature danger zone?", "5 to 60 \u00b0C", "Below zero", "Above 90 \u00b0C", "Bacteria multiply quickly in this range."], ["What does FIFO mean?", "First in, first out", "Most expensive out first", "Newest out first", "It reduces expiry and waste."], ["How do you prevent cross-contamination?", "Separate raw from ready-to-eat food", "Use one tool for everything", "Leave food uncovered", "Also wash hands and tools."]], "14":[["What is the first step on receiving a complaint?", "Listen and understand the problem", "Defend the organisation", "Postpone it without logging", "Then log it and follow it to closure."], ["Why issue visitor passes?", "For security and knowing who is in the building", "For decoration", "To delay entry", "They also help during evacuation."], ["What do you do with a maintenance report received at reception?", "Log it and refer it to the right person", "Keep it verbally", "Always fix it yourself", "Logging ensures follow-up."]], "15":[["Why do enclosed car parks need ventilation?", "To remove carbon monoxide and exhaust", "Only to cool cars", "To add noise", "The gas is toxic and odourless."], ["How do you reduce peak-time congestion?", "Organise routes and wayfinding signs", "Close the entrances", "Allow random parking", "Fast access systems help too."], ["What does a barrier safety sensor do?", "Stops the arm lowering onto a car or person", "Calculates fees", "Runs ventilation", "It must be tested regularly."]], "16":[["What does a RACI matrix show?", "Roles and responsibilities for each activity", "Energy consumption", "Filter types", "Responsible, Accountable, Consulted, Informed."], ["What does RTO mean?", "Target time to restore a service", "Equipment cost", "Number of employees", "It underpins continuity plans."], ["Why use KPIs?", "To measure performance and decide", "To add paperwork", "To cancel inspection", "What is not measured is hard to improve."]]}, KEY="sigma_fm_quiz_v1";
  let A={}; try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
- const stats=ids=>{let t=0,n=0,c=0;ids.forEach(m=>Q[m].forEach((q,i)=>{t++;const a=A[m+"-"+i];if(a!==undefined){n++;if(a===0)c++}}));return{t,n,c,p:n?Math.round(c/n*100):0}};
+ const stats=ids=>{let t=0,n=0,c=0;ids.forEach(m=>Q[m].forEach((q,i)=>{t++;const a=A[(m-1)+"-"+i];if(a!==undefined){n++;if(a===0)c++}}));return{t,n,c,p:n?Math.round(c/n*100):0}};
  const L=(a,e)=>currentLang==="ar"?a:e;
  const dash=(ids,title)=>{const s=stats(ids);return `<strong>${title}</strong><div class="q-stats"><div><b>${s.t}</b>${L("إجمالي الأسئلة","Total questions")}</div><div><b>${s.n}</b>${L("تمت الإجابة","Answered")}</div><div><b>${s.p}%</b>${L("الإجابات الصحيحة","Correct")}</div></div><small>${currentLang==="ar"?"النسبة محسوبة من الأسئلة المجابة، الصحيحة: ":"Based on answered questions, correct: "}${s.c} / ${s.n}</small>`};
- window.quizHTML=m=>!Q[m]?"":`<div dir="${L("rtl","ltr")}">${dash([m],L("📝 اختبر فهمك","📝 Test your understanding"))}${(currentLang==="ar"?Q:QE)[m].map((q,i)=>{const a=A[m+"-"+i];return `<div class="q-item"><strong>${i+1}. ${q[0]}</strong>${[0,1,2].map(x=>(x+Number(m)+i)%3).map(o=>`<button type="button" data-q="${m}-${i}" data-o="${o}" class="${a===undefined?"":o===0?"ok":o===a?"no":""}" ${a===undefined?"":"disabled"}>${q[o+1]}</button>`).join("")}${a===undefined?"":`<p role="status">${a===0?"✅ إجابة صحيحة.":"❌ إجابة غير صحيحة."} ${q[4]}</p>`}</div>`}).join("")}<button type="button" class="act-btn" data-reset="${m}">↺ إعادة الاختبار</button></div>`;
+ window.quizHTML=m=>!Q[m]?"":`<div dir="${L("rtl","ltr")}">${dash([m],L("📝 اختبر فهمك","📝 Test your understanding"))}${(currentLang==="ar"?Q:QE)[m].map((q,i)=>{const a=A[(m-1)+"-"+i];return `<div class="q-item"><strong>${i+1}. ${q[0]}</strong>${[0,1,2].map(x=>(x+Number(m)+i)%3).map(o=>`<button type="button" data-q="${m-1}-${i}" data-o="${o}" class="${a===undefined?"":o===0?"ok":o===a?"no":""}" ${a===undefined?"":"disabled"}>${q[o+1]}</button>`).join("")}${a===undefined?"":`<p role="status">${a===0?"✅ إجابة صحيحة.":"❌ إجابة غير صحيحة."} ${q[4]}</p>`}</div>`}).join("")}<button type="button" class="act-btn" data-reset="${m}">↺ إعادة الاختبار</button></div>`;
  const total=document.createElement("div");total.className="q-dash";total.dir="rtl";
  document.getElementById("courseOutline").before(total);
  const all=()=>{total.dir=L("rtl","ltr");total.innerHTML=dash(Object.keys(Q),L("📊 لوحة نتائج الاختبارات","📊 Quiz results"))};
  document.addEventListener("click",e=>{
   const b=e.target.closest("[data-q],[data-reset]");if(!b)return;
   const box=b.closest(".quiz"),m=box.dataset.m;
-  if(b.dataset.q)A[b.dataset.q]=Number(b.dataset.o);else Q[m].forEach((q,i)=>delete A[m+"-"+i]);
+  if(b.dataset.q)A[b.dataset.q]=Number(b.dataset.o);else Q[m].forEach((q,i)=>delete A[(m-1)+"-"+i]);
   save();box.innerHTML=quizHTML(m);all();
  });
  window.refreshI18n=()=>{
